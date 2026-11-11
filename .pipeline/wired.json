@@ -1,0 +1,19 @@
+{
+  "wiredAt": "2026-11-11",
+  "vector": "java-spring-boot",
+  "framework": "spring-boot",
+  "buildTool": "gradle",
+  "basePackage": "com.onlinenewsmagazine",
+  "frameworkPath": "../development-pipeline-framework",
+  "registrySnapshot": ".pipeline/registry.json",
+  "registryVersion": "2026-09-14",
+  "installed": {
+    "skills": ["cl-pipeline", "cl-pipeline-check"],
+    "enforcement": ["archunit", "spotless", "checkers"],
+    "profile": "pipeline.profile",
+    "ci": "pipeline-rules:",
+    "preCommit": ".pre-commit-config.yaml",
+    "claudeMd": "CLAUDE.md"
+  },
+  "notes": "Bare repo — vector named by owner (Java / Spring Boot, Gradle). Minimal Spring Boot skeleton + Gradle wrapper 8.10.2 created during wiring so the ArchUnit gate can run. ArchUnit test adapted from axiomist-payment-trust (root-package + ..shared.. carve-outs; product-specific ISO-016 vendor test dropped). No git remote yet; CI include is wired but inert. Not committed (owner validates first)."
+}
