@@ -1,0 +1,72 @@
+# ==========================================================================================
+# pipeline-rules.gitlab-ci.yml — the authoritative gate for the Pipeline Rules enforcement layer.
+#
+# "Hooks are feedback; CI is the authority." Pre-commit gives fast local signal; THIS is where
+# a Blocking-severity mechanical rule actually stops a merge.
+#
+# Vector: Java / Spring Boot (Gradle). The language-agnostic checkers (traceability, secrets) run
+# on a Node image; the architecture gate runs ArchUnit inside the Gradle test phase.
+#
+# ADOPT: in the repo's .gitlab-ci.yml:
+#     include:
+#       - local: 'enforcement/ci/pipeline-rules.gitlab-ci.yml'
+# then ensure a `test` stage exists.
+#
+# registry.json is the source of truth for which rules are enabled/severity — the `manifest`
+# job surfaces it in the log so a reviewer can see the active rule set for this pipeline run.
+# ==========================================================================================
+
+variables:
+  PIPELINE_RULES_REGISTRY: ".pipeline/registry.json"
+
+# --- 0. Manifest: echo the active rule set (from registry.json) so the run is auditable. ----
+pipeline-rules:manifest:
+  stage: test
+  image: node:22-alpine
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
+    - if: '$CI_COMMIT_BRANCH'
+  script:
+    - apk add --no-cache jq >/dev/null
+    - echo "Pipeline Rules active manifest ($PIPELINE_RULES_REGISTRY):"
+    - jq '.totals' "$PIPELINE_RULES_REGISTRY"
+    - echo "Blocking + enabled mechanical rules enforced by the jobs below:"
+    - jq -r '.rules[] | select(.enabled and .check=="mechanical" and .severity=="Blocking") | "  \(.id)  \(.title)"' "$PIPELINE_RULES_REGISTRY"
+  allow_failure: true # informational only
+
+# --- 1. Requirement traceability: REQ-011/013/060/065/067, FMT-031/032/033, TST-021 --------
+pipeline-rules:traceability:
+  stage: test
+  image: node:22-alpine
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
+    - if: '$CI_COMMIT_BRANCH'
+  script:
+    - node enforcement/checkers/check-traceability.mjs
+  # Blocking: an untraced requirement fails the pipeline.
+
+# --- 2. Secret scan (tripwire): FMT-049 (partial) ------------------------------------------
+pipeline-rules:secrets:
+  stage: test
+  image: node:22-alpine
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
+    - if: '$CI_COMMIT_BRANCH'
+  script:
+    - node enforcement/checkers/check-secrets.mjs
+  # Blocking: a high-signal secret match fails the pipeline. Pair with gitleaks for real coverage.
+
+# --- 3. Java/Spring architecture + tests (ArchUnit): ARC-002/003/004/005/010/160/161/162/163 --
+# ArchUnit runs inside the normal Gradle test phase, so it is the architecture gate AND the unit
+# test run. Uses the official Gradle image (no committed wrapper jar required); skips where there
+# is no build.gradle. Spotless format check (FMT-*) runs in the same job.
+pipeline-rules:java-arch:
+  stage: test
+  image: gradle:8.10-jdk21
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
+      exists: [build.gradle]
+    - if: '$CI_COMMIT_BRANCH'
+      exists: [build.gradle]
+  script:
+    - gradle --no-daemon spotlessCheck test

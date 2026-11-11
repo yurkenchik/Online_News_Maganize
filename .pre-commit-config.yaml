@@ -1,0 +1,48 @@
+# Pre-commit wiring for the Pipeline Rules enforcement layer (mechanical, pre-commit tier).
+# "Hooks are feedback; CI is the authority" — these give fast local signal; the authoritative
+# checks (ArchUnit + Spotless via Gradle) run in ci/pipeline-rules.gitlab-ci.yml.
+#
+# Vector: Java / Spring Boot (Gradle). Gradle-based checks are intentionally left to CI (a full
+# Gradle run per commit is too slow); run `gradle spotlessApply` locally before pushing.
+#
+# Adopt: `pip install pre-commit && pre-commit install`.
+
+repos:
+  # --- Formatting / whitespace / file hygiene: FMT-065/066/069/070 ---------------------
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v4.6.0
+    hooks:
+      - id: trailing-whitespace          # FMT-070
+      - id: end-of-file-fixer            # FMT-070
+      - id: mixed-line-ending            # FMT-069
+        args: ["--fix=lf"]
+      - id: check-merge-conflict
+      - id: detect-private-key           # FMT-049 (complements check-secrets.mjs)
+      - id: check-yaml
+      - id: check-json
+
+  # --- Local checkers (language-agnostic; run via Node) --------------------------------
+  - repo: local
+    hooks:
+      # REQ-011/013/060/065/067, FMT-031/032/033, TST-021
+      - id: traceability
+        name: requirement traceability
+        entry: node enforcement/checkers/check-traceability.mjs
+        language: system
+        pass_filenames: false
+
+      # FMT-049 (partial — regex tripwire)
+      - id: secret-scan
+        name: hard-coded secret scan
+        entry: node enforcement/checkers/check-secrets.mjs
+        language: system
+        pass_filenames: false
+
+      # FMT-001/002/065/066/069/070 — Spotless format check (opt-in locally; slower).
+      # Uncomment to gate formatting at commit time instead of relying on CI + `spotlessApply`.
+      # - id: spotless
+      #   name: spotless format check
+      #   entry: gradle --no-daemon spotlessCheck
+      #   language: system
+      #   pass_filenames: false
+      #   files: \.java$

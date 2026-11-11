@@ -1,0 +1,13 @@
+# CI for online-news-magazine.
+# The pipeline-rules gate is the AUTHORITY (hooks are only local feedback).
+# Registry is snapshotted into the repo (.pipeline/registry.json) so CI is self-contained;
+# refresh it when the development-pipeline-framework registry changes.
+
+stages:
+  - test
+
+variables:
+  PIPELINE_RULES_REGISTRY: ".pipeline/registry.json"
+
+include:
+  - local: "enforcement/ci/pipeline-rules.gitlab-ci.yml"
