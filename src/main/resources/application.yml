@@ -1,0 +1,17 @@
+spring:
+  application:
+    name: online-news-magazine
+  mvc:
+    problemdetails:
+      enabled: true          # RFC-7807 ProblemDetail for framework-raised exceptions
+
+server:
+  port: 8080
+  error:
+    include-message: never   # do not leak internals in error bodies by default
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health, info

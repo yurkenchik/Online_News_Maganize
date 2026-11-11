@@ -1,0 +1,15 @@
+# Gradle / Java
+.gradle/
+build/
+!gradle/wrapper/gradle-wrapper.jar
+*.class
+
+# Editors / OS
+.idea/
+*.iml
+.DS_Store
+
+# Env / logs
+.env
+.env.*
+*.log
