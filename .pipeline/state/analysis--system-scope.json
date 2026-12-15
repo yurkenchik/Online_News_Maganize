@@ -1,0 +1,172 @@
+{
+  "schemaVersion": 1,
+  "branch": "analysis/system-scope",
+  "branchType": "analysis",
+  "ladder": [
+    "requirements",
+    "design",
+    "final"
+  ],
+  "ladderOverrideReason": null,
+  "room": "requirements",
+  "mode": null,
+  "slice": null,
+  "startedAt": "2026-12-15T12:54:17.965Z",
+  "roomEnteredAt": "2026-12-15T12:57:45.094Z",
+  "completed": false,
+  "opened": true,
+  "profileFingerprint": "00fe815eb9ee3dac70cad2d1338b407d1d1d779cc4671189731132d15cd45e66",
+  "returnTo": null,
+  "escapes": [],
+  "gates": [
+    {
+      "gate": "RunStart",
+      "room": "requirements",
+      "verdict": "NeedsConsideration",
+      "summary": "ValidationRun::RunStart: 0 Blocking failed, 0 Should-fix failed, 2 NeedsConsideration open",
+      "openItems": [
+        "RS-03",
+        "RS-04"
+      ],
+      "report": ".pipeline/runs/analysis--system-scope/2026-12-15T12-54-17.967Z-RunStart.txt",
+      "kind": "runStart",
+      "at": "2026-12-15T12:54:17.968Z"
+    },
+    {
+      "gate": "RunStart",
+      "room": "requirements",
+      "verdict": "GatePassed",
+      "summary": "ValidationRun::RunStart passed",
+      "openItems": [],
+      "report": ".pipeline/runs/analysis--system-scope/2026-12-15T12-57-45.093Z-RunStart.txt",
+      "kind": "runStart",
+      "at": "2026-12-15T12:57:45.094Z"
+    }
+  ],
+  "parked": [],
+  "slices": [],
+  "violations": [
+    {
+      "id": "VIO-001",
+      "at": "2026-12-15T12:54:18.321Z",
+      "path": ".pipeline/runs/analysis--system-scope/2026-12-15T12-54-17.967Z-RunStart.json",
+      "room": "requirements",
+      "mode": null,
+      "command": ".pipeline/bin/pipeline init; echo \"exit=$?\"",
+      "reason": "pipeline state, attestations, run records and gate reports are written by the engine or the human only",
+      "status": "resolved",
+      "resolution": "engine-written run record from pipeline init, flagged by hook false positive",
+      "resolvedOn": "2026-12-15T12:57:16.698Z"
+    },
+    {
+      "id": "VIO-002",
+      "at": "2026-12-15T12:54:18.321Z",
+      "path": ".pipeline/runs/analysis--system-scope/2026-12-15T12-54-17.967Z-RunStart.txt",
+      "room": "requirements",
+      "mode": null,
+      "command": ".pipeline/bin/pipeline init; echo \"exit=$?\"",
+      "reason": "pipeline state, attestations, run records and gate reports are written by the engine or the human only",
+      "status": "resolved",
+      "resolution": "engine-written run record from pipeline init, flagged by hook false positive",
+      "resolvedOn": "2026-12-15T12:57:24.411Z"
+    },
+    {
+      "id": "VIO-003",
+      "at": "2026-12-15T12:54:18.321Z",
+      "path": ".pipeline/state/analysis--system-scope.json",
+      "room": "requirements",
+      "mode": null,
+      "command": ".pipeline/bin/pipeline init; echo \"exit=$?\"",
+      "reason": "pipeline state, attestations, run records and gate reports are written by the engine or the human only",
+      "status": "resolved",
+      "resolution": "engine-written run record from pipeline init, flagged by hook false positive",
+      "resolvedOn": "2026-12-15T12:57:31.315Z"
+    },
+    {
+      "id": "VIO-004",
+      "at": "2026-12-15T12:54:34.595Z",
+      "path": ".pipeline/runs/analysis--system-scope/2026-12-15T12-54-34.242Z-RunStart.json",
+      "room": "requirements",
+      "mode": null,
+      "command": "P=.pipeline/bin/pipeline; $P judge RS-03 --pass && $P judge RS-04 --pass && $P judge RS-05 --pass; echo \"exit=$?\"; $P gate; echo \"exit=$?\"",
+      "reason": "pipeline state, attestations, run records and gate reports are written by the engine or the human only",
+      "status": "resolved",
+      "resolution": "engine-written gate report from pipeline gate, flagged by hook false positive",
+      "resolvedOn": "2026-12-15T12:57:44.604Z"
+    },
+    {
+      "id": "VIO-005",
+      "at": "2026-12-15T12:54:34.595Z",
+      "path": ".pipeline/runs/analysis--system-scope/2026-12-15T12-54-34.242Z-RunStart.txt",
+      "room": "requirements",
+      "mode": null,
+      "command": "P=.pipeline/bin/pipeline; $P judge RS-03 --pass && $P judge RS-04 --pass && $P judge RS-05 --pass; echo \"exit=$?\"; $P gate; echo \"exit=$?\"",
+      "reason": "pipeline state, attestations, run records and gate reports are written by the engine or the human only",
+      "status": "resolved",
+      "resolution": "engine-written gate report from pipeline gate, flagged by hook false positive",
+      "resolvedOn": "2026-12-15T12:57:44.844Z"
+    }
+  ],
+  "alignments": [],
+  "history": [
+    {
+      "at": "2026-12-15T12:54:17.965Z",
+      "event": "init",
+      "detail": "entered Requirements as a analysis branch",
+      "head": "9c27c03a838252f232b5a8e727611d1e9a9edcf8",
+      "room": "requirements"
+    },
+    {
+      "at": "2026-12-15T12:54:17.968Z",
+      "event": "runStart",
+      "detail": "Run start · NeedsConsideration"
+    },
+    {
+      "at": "2026-12-15T12:54:18.321Z",
+      "event": "violation",
+      "detail": "VIO-001 .pipeline/runs/analysis--system-scope/2026-12-15T12-54-17.967Z-RunStart.json, VIO-002 .pipeline/runs/analysis--system-scope/2026-12-15T12-54-17.967Z-RunStart.txt, VIO-003 .pipeline/state/analysis--system-scope.json"
+    },
+    {
+      "at": "2026-12-15T12:54:34.595Z",
+      "event": "violation",
+      "detail": "VIO-004 .pipeline/runs/analysis--system-scope/2026-12-15T12-54-34.242Z-RunStart.json, VIO-005 .pipeline/runs/analysis--system-scope/2026-12-15T12-54-34.242Z-RunStart.txt"
+    },
+    {
+      "at": "2026-12-15T12:57:16.698Z",
+      "event": "violation-resolve",
+      "detail": "VIO-001: engine-written run record from pipeline init, flagged by hook false positive"
+    },
+    {
+      "at": "2026-12-15T12:57:24.411Z",
+      "event": "violation-resolve",
+      "detail": "VIO-002: engine-written run record from pipeline init, flagged by hook false positive"
+    },
+    {
+      "at": "2026-12-15T12:57:31.315Z",
+      "event": "violation-resolve",
+      "detail": "VIO-003: engine-written run record from pipeline init, flagged by hook false positive"
+    },
+    {
+      "at": "2026-12-15T12:57:44.604Z",
+      "event": "violation-resolve",
+      "detail": "VIO-004: engine-written gate report from pipeline gate, flagged by hook false positive"
+    },
+    {
+      "at": "2026-12-15T12:57:44.844Z",
+      "event": "violation-resolve",
+      "detail": "VIO-005: engine-written gate report from pipeline gate, flagged by hook false positive"
+    },
+    {
+      "at": "2026-12-15T12:57:45.094Z",
+      "event": "runStart",
+      "detail": "Run start · GatePassed"
+    },
+    {
+      "at": "2026-12-15T12:57:45.094Z",
+      "event": "open",
+      "detail": "RunStart passed — Requirements is open",
+      "head": "9c27c03a838252f232b5a8e727611d1e9a9edcf8",
+      "room": "requirements"
+    }
+  ]
+}
