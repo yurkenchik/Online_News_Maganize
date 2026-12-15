@@ -1,0 +1,15 @@
+> **Status:** living glossary · **Feature:** NEWS · **Fragment:** CONTEXT.
+> **Created:** 2026-12-15 · **Last updated at:** 2026-12-15 · **Last updated by:** yurkenchik
+
+# Online News Magazine — Ubiquitous Language
+
+> Glossary only (DOC-009) — no problem statements, no design, no implementation. Every term below is used **strictly** in every other fragment; vendor or legacy terms map *onto* these, never replace them.
+
+| Term | Definition |
+|------|------------|
+| **Actor** | Anyone or anything that interacts with the system, seen from the business domain as it is: a person, an organisation, an external system or a schedule. The original business projection: it says *who is there*, not what they are allowed to do. Not a **Role**. (OWNER-STATED 2026-12-15) |
+| **Role** | A business role: an actor's responsibilities after the responsibility split has been settled, meaning what it is accountable for and allowed to do. Derived from the actors; one actor may hold several roles, and one role may be held by several actors. Not an **Actor**. (OWNER-STATED 2026-12-15) |
+| **Access level** | What a Reader may read and whether they see ads: Free, Premium, Student or Corporate. Belongs only to the Reader role; Free is the default. Changes when the Reader pays, upgrades, lets it lapse or cancels; changes nothing about responsibility. Not a **Role**. (OWNER-STATED 2026-12-15) |
+| **External system** | A non-human party the business depends on, such as the payment provider or email/push delivery. Not an **Actor**; never holds a **Role**. (OWNER-STATED 2026-12-15) |
+| **Subscription owner** | The person who pays for a given subscription. A relation between one person and one subscription, not a **Role**. The owner of a Corporate subscription may add and remove its members. (OWNER-STATED 2026-12-15) |
+| **Free reader** | A Reader at the Free access level. Not a separate role. (OWNER-STATED 2026-12-15) |

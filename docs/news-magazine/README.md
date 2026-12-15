@@ -1,0 +1,32 @@
+# Online News Magazine — System Workspace
+
+| Field | Value |
+|---|---|
+| **Status** | designing — 2026-12-15 |
+| **Feature code** | `NEWS` |
+| **Owning repo(s)** | `online-news-magazine` (this repo) |
+| **Last updated at** | 2026-12-15 |
+
+## What this capability is
+
+A web application that works like a modern online newspaper: readers get news articles, analysis, topical sections and an archive, with a personalised feed, subscriptions, comments and notifications; an administrator manages the content and settings. Built as coursework variant 10 (`BUSINESS_ANALYSIS.md` §0.1), with simulated business intent.
+
+This is the **system-scope** workspace: the module map, shared actors, cross-module rules and scope. Each business module — News feed, Content personalisation, User profile, Notifications, Subscription system — gets its own sibling workspace under `docs/` once its analysis starts (NEWS-DEC-06).
+
+**→ New here?** Read in this order: `CONTEXT.md` → `BUSINESS_ANALYSIS.md` → `DECISIONS.md`.
+
+## Files
+
+| File | Purpose |
+|------|---------|
+| `README.md` | Entry point: status, this file map, History |
+| `CONTEXT.md` | Glossary — terms used strictly across every fragment |
+| `BUSINESS_ANALYSIS.md` | Source assignment, module split, actors, use cases, business rules, scope |
+| `DECISIONS.md` | Decision log (`NEWS-DEC-NN`) and open questions (`NEWS-Q-NN`) |
+
+## History
+
+- 2026-12-15: people model agreed: actors, external systems, roles, access levels, subscription owner; cross-module business rules BRU-01..05 (NEWS-DEC-07, NEWS-DEC-08).
+- 2026-12-15: glossary started — Actor vs Role.
+- 2026-12-15: declared the system-scope workspace; module workspaces to be siblings (NEWS-DEC-06).
+- 2026-12-15: workspace created — assignment captured, five-module split, monetisation deferred to last (Requirements room, `analysis/system-scope`).
