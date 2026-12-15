@@ -26,6 +26,7 @@ This is the **system-scope** workspace: the module map, shared actors, cross-mod
 
 ## History
 
+- 2026-12-15: review of Editors' own articles decided by the number of active Editors (NEWS-DEC-13, BRU-09).
 - 2026-12-15: Editor role confirmed; Administrator vs Editor split; role combinations, review with remarks and sections ownership decided (NEWS-DEC-09..12, BRU-06..08).
 - 2026-12-15: people model agreed: actors, external systems, roles, access levels, subscription owner; cross-module business rules BRU-01..05 (NEWS-DEC-07, NEWS-DEC-08).
 - 2026-12-15: glossary started — Actor vs Role.

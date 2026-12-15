@@ -83,7 +83,7 @@ OWNER-STATED 2026-12-15 — confirmed (NEWS-DEC-09):
 2. **Presentation:** decide which sections the magazine has · choose which stories lead the home page · mark a published article as breaking news, which alerts readers.
 3. **Comment moderation:** hide comments that break the magazine's rules. Blocking the reader who wrote them is the Administrator's (BRU-08).
 
-An Editor may also write: one person may hold Editor and Author, so the magazine does not need separate accounts for editors who write. Their own articles go through another Editor (BRU-01).
+An Editor may also write: one person may hold Editor and Author, so the magazine does not need separate accounts for editors who write. Their own articles go through another Editor (BRU-01), except in a magazine with exactly one active Editor (BRU-09).
 
 #### 1.3.2 Administrator vs Editor
 
@@ -132,7 +132,7 @@ Only rules that hold across modules.
 
 | ID | Rule | Source |
 |----|------|--------|
-| BRU-01 | No one approves their own article: an author's article is approved by an Editor, and an Editor's own article by another Editor. | OWNER-STATED 2026-12-15 |
+| BRU-01 | No one approves their own article: an author's article is approved by an Editor, and an Editor's own article by another Editor. The only exception is a magazine with exactly one active Editor (BRU-09). | OWNER-STATED 2026-12-15 |
 | BRU-02 | The Administrator does not touch content: they do not create, change, approve, publish or moderate it. | OWNER-STATED 2026-12-15 |
 | BRU-03 | Access levels belong only to the Reader role; every new Reader starts at Free. | OWNER-STATED 2026-12-15 |
 | BRU-04 | Only live people are actors; external systems never hold a role. | OWNER-STATED 2026-12-15 |
@@ -140,6 +140,7 @@ Only rules that hold across modules.
 | BRU-06 | The Administrator role is never held together with Editor or Author by one person. Editor + Author, and any role + Reader, are allowed. | OWNER-STATED 2026-12-15 |
 | BRU-07 | An Editor never changes an author's text. They return it with a list of remarks; the author revises and resubmits, as in a common review. | OWNER-STATED 2026-12-15 |
 | BRU-08 | Hiding a comment is the Editor's decision; blocking the reader who wrote it is the Administrator's. | OWNER-STATED 2026-12-15 |
+| BRU-09 | How an Editor's own article is reviewed depends on how many **active Editors** the magazine has. **Two or more:** Editors review each other's articles. **Exactly one:** that Editor's own articles are published without review, marked as such, and reviewed after publication once a second Editor exists. **None:** articles wait in review, and the Administrator is told that the magazine has no Editor. Why: a magazine with one Editor is at launch and must still be able to publish, but nothing may escape review for good. | OWNER-STATED 2026-12-15 |
 
 ## 5. Non-functional requirements
 

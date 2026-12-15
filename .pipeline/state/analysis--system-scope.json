@@ -43,7 +43,19 @@
       "at": "2026-12-15T12:57:45.094Z"
     }
   ],
-  "parked": [],
+  "parked": [
+    {
+      "id": "PARK-001",
+      "raisedIn": "requirements",
+      "belongsTo": "design",
+      "item": "The system must keep working (no crash, no inconsistent state) when the number of Editors drops to 1 or 0, e.g. after accounts are removed or blocked",
+      "raisedBy": "agent",
+      "date": "2026-12-15T17:38:36.449Z",
+      "status": "parked",
+      "resolution": null,
+      "resolvedOn": null
+    }
+  ],
   "slices": [],
   "violations": [
     {
@@ -167,6 +179,11 @@
       "detail": "RunStart passed — Requirements is open",
       "head": "9c27c03a838252f232b5a8e727611d1e9a9edcf8",
       "room": "requirements"
+    },
+    {
+      "at": "2026-12-15T17:38:36.449Z",
+      "event": "park",
+      "detail": "PARK-001 for Design: The system must keep working (no crash, no inconsistent state) when the number of Editors drops to 1 or 0, e.g. after accounts are removed or blocked"
     }
   ]
 }

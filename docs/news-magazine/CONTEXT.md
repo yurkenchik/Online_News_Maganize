@@ -15,3 +15,5 @@
 | **Free reader** | A Reader at the Free access level. Not a separate role. (OWNER-STATED 2026-12-15) |
 | **Remark** | One point an Editor raises on a submitted article. An article is returned to its author with a list of remarks; the author revises and resubmits. The Editor never edits the text. (OWNER-STATED 2026-12-15) |
 | **Section** | A topical part of the magazine (politics, economy, culture, sport, technology, …). Which sections exist is the Editor's decision. (VERIFIED: assignment p. 8 · owner OWNER-STATED 2026-12-15) |
+| **Active Editor** | A person who holds the Editor role and is not blocked. Whether they are online has nothing to do with it. The count of active Editors decides how Editors' own articles are reviewed (BRU-09). (OWNER-STATED 2026-12-15) |
+| **Review after publication** | The review of an article that was published without review because the magazine had only one active Editor. It happens once a second active Editor exists. (OWNER-STATED 2026-12-15) |
