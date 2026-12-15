@@ -13,3 +13,5 @@
 | **External system** | A non-human party the business depends on, such as the payment provider or email/push delivery. Not an **Actor**; never holds a **Role**. (OWNER-STATED 2026-12-15) |
 | **Subscription owner** | The person who pays for a given subscription. A relation between one person and one subscription, not a **Role**. The owner of a Corporate subscription may add and remove its members. (OWNER-STATED 2026-12-15) |
 | **Free reader** | A Reader at the Free access level. Not a separate role. (OWNER-STATED 2026-12-15) |
+| **Remark** | One point an Editor raises on a submitted article. An article is returned to its author with a list of remarks; the author revises and resubmits. The Editor never edits the text. (OWNER-STATED 2026-12-15) |
+| **Section** | A topical part of the magazine (politics, economy, culture, sport, technology, …). Which sections exist is the Editor's decision. (VERIFIED: assignment p. 8 · owner OWNER-STATED 2026-12-15) |

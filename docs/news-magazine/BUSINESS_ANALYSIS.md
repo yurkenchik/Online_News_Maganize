@@ -47,7 +47,7 @@ ASSUMED ⏳ — order in which the module workspaces are analysed: M1 News feed 
 |-------|------|---------------|--------|
 | Reader (person) | stay informed; follow topics and authors | Visitor (before sign-up) · Reader | VERIFIED (assignment p. 8) |
 | Author | publish their writing under their name | Author | VERIFIED (assignment p. 8, "favourite authors") |
-| Editor | decide what is published, when, and how it is presented | Editor | OWNER-STATED 2026-12-15 |
+| Editor | decide what is published, when, and how it is presented | Editor · may also hold Author | OWNER-STATED 2026-12-15 |
 | Administrator | keep the magazine running as a business and a service | Administrator | VERIFIED (assignment p. 2) |
 | Corporate client | give a group of people paid access | Reader (as the owner of a Corporate subscription) | VERIFIED (assignment p. 8, "corporate package") |
 | Advertiser | show ads to free readers | **no role**: their ads are entered by the Administrator | OWNER-STATED 2026-12-15 |
@@ -69,22 +69,37 @@ OWNER-STATED 2026-12-15.
 |------|----------------|-----|---------|
 | **Visitor** | none: the role of anyone without an account | read freely available content, browse sections and the archive, search; sees ads; sign up | comment, rate, save articles, set preferences, receive personal notifications |
 | **Reader** | their own reading and their own contributions | everything a Visitor may · comment and rate articles · save articles for later · choose favourite topics, sections and authors · choose which notifications to receive · hold an access level (§1.4) | write or publish articles |
-| **Author** | the content of their own articles | write and revise their own articles · submit them for review · revise after they are returned · see the status of their own articles | publish anything, including their own article (BRU-01) |
-| **Editor** | what readers see, and when | see §1.3.1 | manage users, roles, sections, settings or ads |
-| **Administrator** | the running of the magazine | manage people and their roles · manage the magazine's settings · enter and manage ads · manage access levels | create, change, approve, publish or moderate content (BRU-02) |
+| **Author** | the content of their own articles | write and revise their own articles · submit them for review · revise them against the Editor's remarks and resubmit · see the status of their own articles | publish anything, including their own article (BRU-01) |
+| **Editor** | what readers see, and when | see §1.3.1 | manage people, roles, settings, access levels or ads · change an author's text (BRU-07) · approve their own article (BRU-01) |
+| **Administrator** | the running of the magazine | manage people and their roles · block a reader who keeps breaking the rules · manage the magazine's settings · enter and manage ads · manage access levels | create, change, approve, publish or moderate content, sections included (BRU-02) |
 
 OWNER-STATED 2026-12-15, except where §1.3.1 says otherwise.
 
-#### 1.3.1 Editor responsibilities (proposed — awaiting the owner's confirmation)
+#### 1.3.1 Editor responsibilities
 
-ASSUMED ⏳ — the owner keeps the Editor role on condition that these responsibilities are clear and accepted:
+OWNER-STATED 2026-12-15 — confirmed (NEWS-DEC-09):
 
-1. **Review:** approve an author's submitted article, or return it to the author with remarks.
-2. **Publish:** publish an approved article immediately or at a chosen time; take a published article down.
-3. **Corrections:** approve an author's correction to an already published article before readers see it.
-4. **Breaking news:** mark a published article as breaking news, which alerts readers.
-5. **Front page:** choose which stories lead the home page.
-6. **Comments:** hide or remove comments that break the magazine's rules.
+1. **Publication:** approve an author's article for publication, now or at a chosen time, or return it to the author with a list of remarks · take a published article down · approve an author's correction to a published article before readers see it.
+2. **Presentation:** decide which sections the magazine has · choose which stories lead the home page · mark a published article as breaking news, which alerts readers.
+3. **Comment moderation:** hide comments that break the magazine's rules. Blocking the reader who wrote them is the Administrator's (BRU-08).
+
+An Editor may also write: one person may hold Editor and Author, so the magazine does not need separate accounts for editors who write. Their own articles go through another Editor (BRU-01).
+
+#### 1.3.2 Administrator vs Editor
+
+OWNER-STATED 2026-12-15 — the split of responsibility domains between the two roles:
+
+| | Administrator | Editor |
+|---|---|---|
+| Acts on | people, money, settings | articles, sections and comments |
+| Question they answer | *Who may do what, and how does the magazine run?* | *What do readers see, and when?* |
+| People | create accounts, give and take away roles, block a rule-breaking reader | — |
+| Business | manage access levels, enter advertisers' ads, magazine settings | — |
+| Publication | — | approve (now or at a chosen time) or return with remarks; take down; approve corrections |
+| Presentation | — | sections, front page leads, breaking news |
+| Reader contributions | block the *person* | hide the *comment* |
+
+Why two roles: the Administrator hands out roles. If they could also publish, one person could create an author account and publish with no one checking. Keeping the two apart means the person who controls access never controls content, and the reverse.
 
 ### 1.4 Access levels
 
@@ -117,11 +132,14 @@ Only rules that hold across modules.
 
 | ID | Rule | Source |
 |----|------|--------|
-| BRU-01 | An author cannot publish their own article; publishing is an Editor's decision. | OWNER-STATED 2026-12-15 |
+| BRU-01 | No one approves their own article: an author's article is approved by an Editor, and an Editor's own article by another Editor. | OWNER-STATED 2026-12-15 |
 | BRU-02 | The Administrator does not touch content: they do not create, change, approve, publish or moderate it. | OWNER-STATED 2026-12-15 |
 | BRU-03 | Access levels belong only to the Reader role; every new Reader starts at Free. | OWNER-STATED 2026-12-15 |
 | BRU-04 | Only live people are actors; external systems never hold a role. | OWNER-STATED 2026-12-15 |
 | BRU-05 | Only the owner of a Corporate subscription may add or remove its members, and never beyond its member limit. | OWNER-STATED 2026-12-15 |
+| BRU-06 | The Administrator role is never held together with Editor or Author by one person. Editor + Author, and any role + Reader, are allowed. | OWNER-STATED 2026-12-15 |
+| BRU-07 | An Editor never changes an author's text. They return it with a list of remarks; the author revises and resubmits, as in a common review. | OWNER-STATED 2026-12-15 |
+| BRU-08 | Hiding a comment is the Editor's decision; blocking the reader who wrote it is the Administrator's. | OWNER-STATED 2026-12-15 |
 
 ## 5. Non-functional requirements
 
