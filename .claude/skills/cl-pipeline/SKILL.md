@@ -1,76 +1,92 @@
 ---
 name: cl-pipeline
-description: The development-pipeline-framework driver. Use whenever implementing a feature, fix, or improvement in a repo governed by this framework — or when the user says "follow the pipeline", "check against the rules", "run the pipeline", "does this violate the rules", "pipeline-check", or references a pipeline.profile. Loads the active rule-set from registry.json + the project's pipeline.profile, walks the gated milestones one at a time, self-checks the work against the judgment rules, runs (or defers to CI for) the mechanical validators, and reports every mismatch by rule ID. This is how the AI dynamically consults the pipeline so nothing is built out of compliance.
+description: Drives the development-pipeline-framework engine. Use whenever implementing a feature, fix, or improvement in a repo wired to the framework (it has .pipeline/bin/pipeline or a pipeline.profile), or when the user says "follow the pipeline", "next stage", "run the gate", "does this violate the rules". The engine keeps the run, the rooms and every verdict; this skill does the room's work and the judgment, and explains the result.
 ---
 
-# cl-pipeline — the pipeline driver skill
+# cl-pipeline — working with the pipeline engine
 
-This skill makes the framework **active** instead of passive. Without it, the 513 rules are prose an agent may ignore. With it, an agent **resolves the active rules for this project, checks the work against them continuously, and refuses to advance a red gate.**
+The engine (`.pipeline/bin/pipeline`, pinned by `.pipeline/framework.lock`) owns the run: which room is open, what may be written, every gate verdict. You do what only an AI can: the room's work, the judgment part of constraints, and explaining the result to the human.
 
-> **Iron Law**
-> ```
-> NEVER IMPLEMENT AGAINST A RULE YOU HAVE NOT LOADED. RESOLVE THE ACTIVE SET FIRST — THEN WORK.
-> ```
+Three rules:
+- **The engine decides.** Never keep, edit or guess run state yourself — ask the engine and report what it says.
+- **The human's commands stay the human's.** Propose them with the exact command; never run them (§6).
+- **Never write an attestation** (`.pipeline/attestations/`). Draft the text if asked; the human saves it.
 
-## 0. When this runs
+## 1. Before anything
 
-Any implementation work inside a framework-governed repo. The trigger is: *about to design, write, test, or review code that the pipeline governs.* If there is a `pipeline.profile` file (or the framework is referenced in the host's `CLAUDE.md`), this skill owns the loop.
+- Every command below runs as `.pipeline/bin/pipeline <command>`; this file writes it `pipeline <command>`.
+- Framework docs (room briefs, guides, gates) are in the pinned framework: `.pipeline/bin/pipeline --framework-root` prints its folder. This file writes it `<framework>/…`.
+- **If `pipeline` can't run** (missing shim, exit 2, Node too old): stop and show the human the error. There is no fallback.
+- No `.pipeline/bin/pipeline` in the repo → it isn't wired yet; suggest `cl-pipeline-init`.
+- Once per session, read `<framework>/ENFORCEMENT-LAYERS.md` (verdicts, report format) and skim `<framework>/DECISIONS.md`.
 
-## 1. Locate the framework and resolve the active rule-set
+## 2. Start or resume
 
-Do this **before touching code** — it is the fixed point the whole session hangs on.
+- Session start already shows the room. Check any time with `pipeline status`.
+- No run on this branch → `pipeline init`. It runs `ValidationRun::RunStart`. If it doesn't pass: fix the profile, judge the judgment parts (§5), hand the rest to the human, then `pipeline advance` opens the first room.
+- On `main`, `development` or a branch without a known prefix nothing may be written — ask the human for a work branch (`feature/`, `fix/`, `improvement/`, …).
 
-1. Find the framework root (this repo, or the path the host `CLAUDE.md` points at) and read:
-   - `milestones/06-pipeline-rules/registry.json` — the flat, machine-readable rule index (every rule's `id`, `area`, `severity`, `enabled`, `isolatable`, `check`, `enforced_at`).
-   - the project's `pipeline.profile` (from `milestones/06-pipeline-rules/profiles/` template, filled in the host repo).
-2. **Resolve the active set** — the exact rules this work is judged against:
-   - Start from every rule with `enabled: true`.
-   - Drop rules whose **area** is `off` in the profile's §3, and rules whose **milestone** is `off` in §2.
-   - Apply §4 per-rule overrides (only `isolatable: true` rules may be disabled/demoted; each needs a recorded reason).
-   - Record the resolution (count, disabled-with-reasons) into the run's `_milestone-state.md` §6.
-3. **Split the active set by `check`:**
-   - `mechanical` → the [enforcement layer](../../enforcement/README.md) (validators/CI) owns these. You run them or trust CI; you do not eyeball them.
-   - `judgment` → **you** own these. Load the relevant area files (`rules/architecture.md`, etc.) for the milestone you are in and hold them in working memory.
+## 3. In a room
 
-See [`references/resolve-active-rules.md`](./references/resolve-active-rules.md) for the exact resolution algorithm and edge cases.
+| Room | Gate and guides | Produces | Human-only steps |
+|------|-----------------|----------|------------------|
+| Requirements | `<framework>/milestones/01-requirements-compliance/` | business analysis, `REQUIREMENTS.md`, context, blockers, decision rows | answers the sharp questions · narrates the scenarios · confirms shared understanding |
+| Design | `<framework>/milestones/02-system-design/` | design doc, inventory, core design, happy path | the design itself · design-authorship attestation |
+| Architecture | `<framework>/milestones/03-architecture/` | `ARCHITECTURE.md`, decisions / ADRs, optional skeleton | architecture approval attestation |
+| Testing | `<framework>/milestones/05-testing/` | tests, then code — one requirement at a time (§4) | `repro-impossible.md` on a `fix/` branch, if needed |
+| Final check | the whole active rule set | — | — |
 
-## 2. Walk the milestones one at a time
+After every gate the engine also runs the documentation pass (`<framework>/milestones/04-documentation-maintenance/CONSTRAINTS.md`) — leave the fragments the room is due to leave.
 
-Follow [`MILESTONES.md`](../../MILESTONES.md). The pipeline is **gated**: do not open milestone N+1 until N's gate is green. For each milestone, load its judgment rules and its gate:
+1. **Read the room's brief** — `<framework>/milestones/07-orchestrator/rooms/` (one file per room) — and its gate, `CONSTRAINTS.md` in the room's folder. Its `guides/` say how to do the work well.
+2. **Parked items for this room first:** `pipeline park take PARK-NNN`, or `pipeline park drop PARK-NNN --reason "<why>"`.
+3. **Do the work.** Read anything; write only what the room allows. Unsure → `pipeline can-write <path>`. The write hook refuses the rest.
+4. **Ideas that belong elsewhere:**
+   - a later room or the roadmap → say so in one line, then `pipeline park "<item>" --for <room|roadmap> --by agent`;
+   - a gap in an earlier room → propose an Escape to the human (§6); never work around a frozen artifact;
+   - you notice you drifted → `pipeline drift "<summary>" --belongs <room>`.
 
-| Milestone | Load these rules | Gate |
-|-----------|------------------|------|
-| 1 · Requirements | `REQ-` (+ its guides) | Every requirement classified, ID'd, re-validated, traced; human narrates scenarios |
-| 2 · System Design | design guides | Design validated against project patterns/components |
-| 3 · Architecture | `ARC-` | Work fits the chosen vector's layering, rich-model, ports-in-domain |
-| 5 · Testing | `TST-` | Failing wrappers exist for every requirement **before** implementation; each test carries its ID |
-| 6 · Pipeline Rules | full active set | No enabled rule violated |
+## 4. Testing: one slice at a time
 
-At every gate, run the **gate check** in [`references/gate-check.md`](./references/gate-check.md): mechanical validators (or CI status) + a judgment self-review against the loaded rules. Emit findings as `RULE-ID — file:line — what's wrong — how to fix`.
+1. `pipeline slice start <requirement-id>` — one slice is one requirement.
+2. Blue / Red: write tests only, then `pipeline test`. A failing run moves the slice to Green.
+3. Green: write production code only, then `pipeline test` until the slice and the full suite are green. Touching one of the slice's tests sends it back to Blue — the engine does this.
+4. After a finished slice, `pipeline align` opens an alignment pass; it ends on a green `pipeline test`.
 
-## 3. Prevent mismatches continuously (not just at the gate)
+Never write production code for a requirement before its failing run is recorded.
 
-This is the point of the skill — catch drift **as you write**, not after:
+## 5. The gate
 
-- **Before writing a file**, name the layer it belongs to and the rules that govern it (e.g. a new entity → `ARC-031` rich model, `ARC-040` no persistence method, `ARC-037` construct-valid-or-fail).
-- **Before adding an import**, check it against the import matrix (`ARC-002/003/004/005`, `FMT-021`). A domain file importing infrastructure is a hard stop.
-- **Before implementation**, confirm the failing test wrapper exists (`TST-001`). No wrapper → do not write the code.
-- **After a slice**, run the mechanical validators for the touched vector; fix Blocking findings before the next slice.
+1. `pipeline gate` — runs the room's gate and prints the `ValidationRun::<Gate>` report. It never moves the run.
+2. **Judge every judgment part** marked `not judged`, per [`references/gate-check.md`](./references/gate-check.md): `pipeline judge <ID> --pass`, or `pipeline judge <ID> --concern "<file / section: the defect>"`. A concern is not a failure, and a clean result is a valid result.
+3. **GateFailed** → fix it and run `pipeline gate` again. A Blocking failure can't be traded off.
+4. **Attestation missing** → tell the human which file to write and where.
+5. **Something only the human can settle** → give them the command (§6).
+6. **Commit, then `pipeline advance`.** It re-runs the gate and the documentation pass, and opens the next room when both pass. Read the new room's brief.
 
-## 4. Report
+`pipeline check` audits every run in the repo (pre-push runs it too) — use it when asked whether the repo as a whole still holds.
 
-End every pipeline run (or gate) with:
-- **Gate verdict** per milestone: GREEN / RED, with the blocking rule IDs.
-- **Mismatches**: table of `RULE-ID | severity | file:line | fix`.
-- **Resolution record**: active-rule count and any disabled rules (with reasons).
-- **A clean verdict is valid** — "no active rule violated" is a real, common result. Do not invent findings.
+## 6. Human-only commands
 
-## 5. What this skill will NOT do
+Propose these with the reason and the exact command; the human runs them in their own terminal. The hooks refuse `escape` and `resolve` from you anyway.
 
-- It will not change a rule's outcome to fit the code — the rule is the authority; the code conforms or the gate stays red.
-- It will not enforce a rule that is `off` in the profile, nor block on `Hardening` severity (advisory only).
-- It will not silently disable a rule — every `off` is an explicit, recorded profile decision (`ISO` rules).
+| Command (the human runs it) | When to propose it |
+|-----------------------------|--------------------|
+| `pipeline escape --to <room> --reason "<text>" [--trigger <id>]` (human) | an earlier room's artifact is wrong or missing — backward only |
+| `pipeline resolve <ID> --as passed\|tradeoff --reason "<text>"` (human) | a `NeedsConsideration` to settle, a Should-fix to trade off, a `VIO-NNN` to settle |
+| `pipeline upgrade <version\|latest>` (human, on an `infra/` branch) | a newer framework release is announced |
+| an attestation file in `.pipeline/attestations/` (human) | a gate says it is missing or stale |
+
+## 7. Reporting
+
+After each gate: show the engine's `ValidationRun` report as it is (never restate a verdict differently), then your judgments, then what the human must do next.
+
+## 8. What this skill will not do
+
+- Edit `.pipeline/state/`, `.pipeline/runs/` or `.pipeline/evidence/` by hand — they are the engine's.
+- Advance past a failed gate, trade off a Blocking failure, or accept "faster" as a reason.
+- Change a rule to fit the code, or enforce a rule the profile turned off.
 
 ---
 
-> **Install:** copy `skills/cl-pipeline/` into the host repo's `.claude/skills/` (or your global `~/.claude/skills/`) so the harness auto-surfaces it, and reference the framework path in the host `CLAUDE.md`. The skill is self-sufficient — it reads the framework's `registry.json` and the host's `pipeline.profile` at runtime.
+> **Install:** `pipeline setup` copies this skill into the host's `.claude/skills/`; the human's `pipeline upgrade` replaces it with the new version's copy. Don't edit the host copy — the drift check flags it.

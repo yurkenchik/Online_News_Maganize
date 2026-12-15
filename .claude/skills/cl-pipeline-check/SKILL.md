@@ -1,107 +1,87 @@
 ---
 name: cl-pipeline-check
 disable-model-invocation: true
-description: Manual, on-demand full-catalogue validation of a repo against the development-pipeline-framework rules. Use when the user says "pipeline check", "validate against the pipeline rules", "check rule compatibility", "audit this repo", "/cl-pipeline-check", "run pipeline validation", or "is this compliant". Unlike the continuous `cl-pipeline` driver (which walks the gated milestones during a task), this is a one-shot audit: it detects the language vector (TypeScript vs Java/Spring), resolves the full active rule-set, runs every mechanical validator, self-reviews every judgment rule, applies the vector- and framework-specific rules for what it detected, and prints one compliance report. Read-only — it reports mismatches, it does not fix them.
+description: Manual, on-demand audit of a repo wired to the development-pipeline-framework. Use when the user says "pipeline check", "audit this repo", "is this compliant", "validate against the pipeline rules", or "/cl-pipeline-check". Runs the engine's `pipeline check` (every run in the repo — the verdict), then always adds its own review (language and framework rules, the registry rules no validator covers) as NeedsConsideration only. Read-only — it reports, it does not fix.
 ---
 
-# cl-pipeline-check — manual full-catalogue validation
+# cl-pipeline-check — the audit
 
-A **deliberate, explicit** compliance run. Where `cl-pipeline` is the driver that keeps a single task in compliance milestone-by-milestone, this skill answers a different question, on demand: **"Given everything in this repo right now, which pipeline rules does it satisfy and which does it violate?"** It is the audit you run before a release, after adopting the framework, or when someone asks "is this compliant?".
+Answers one question on demand: **given everything in this repo right now, does it still hold?** Run it before a release, after adopting the framework, or when someone asks "is this compliant?".
 
-> **Iron Law**
-> ```
-> DETECT THE VECTOR FIRST. A CHECK THAT GUESSED THE LANGUAGE CHECKED THE WRONG RULES.
-> ```
+Two parts, always both:
 
-## 0. When this runs
+| Part | Who | Decides the verdict? |
+|------|-----|----------------------|
+| **Engine audit** — `pipeline check` | the engine | **yes** — the only pass / fail |
+| **Review** — vector, framework and registry rules | you | **no** — always reported, only as `NeedsConsideration` |
 
-Only on an explicit request — it is **manual**, never automatic (that is `cl-pipeline`'s job). Triggers: "pipeline check", "validate the pipeline rules", "audit compliance", "/cl-pipeline-check". It reads the whole repo; it changes nothing.
+Commands run as `.pipeline/bin/pipeline <command>` (written `pipeline <command>` here). Framework files are in the pinned framework, `.pipeline/bin/pipeline --framework-root` (written `<framework>/…`). If `pipeline` can't run, stop and show the error — there is no audit without the engine. No shim in the repo → not wired; suggest `cl-pipeline-init`.
 
-## 1. Detect the vector and framework
+Read-only: change nothing, record nothing — not even `pipeline judge` (that belongs to a run, in `cl-pipeline`).
 
-The active rule-set depends on the language. Detect it from the repo, do not assume:
+## 1. Engine audit
 
-| Signal (in repo root / manifests) | Vector | Framework | Adds these framework-specific rules |
-|-----------------------------------|--------|-----------|-------------------------------------|
-| `tsconfig.json` + `package.json` | **TypeScript** | — | `ARC-157` (alias-addressed layers), `ARC-158` (no `any` across a port), `ARC-159` (curated published index), `ARC-164` |
-| deps include `@nestjs/core` | TypeScript | **NestJS** | + module-boundary / DI-token checks (`ARC-161`-analogue: framework decorators out of domain) |
-| deps include `express` (no Nest) | TypeScript | **Express** | + middleware-at-edge only (no domain logic in handlers) |
-| deps include `aws-lambda` / `serverless` | TypeScript | **AWS Lambda** | + handler is presentation-thin; composition at the adapter edge |
-| `pom.xml` / `build.gradle` with `org.springframework.boot` | **Java** | **Spring Boot** | `ARC-160` (package-by-layer-within-context), `ARC-161` (annotations out of domain), `ARC-162` (constructor injection only), `ARC-163` (separate JPA entity), `ARC-164` |
+Run `pipeline check`. It re-checks every run in `.pipeline/state/` against the repo as it is now:
+- a completed run (a merged feature) — every gate and documentation pass, then Final;
+- an unfinished run — RunStart and the rooms it has passed;
+- a run that never opened — RunStart.
 
-Rules:
-- **Both detected** (a polyglot repo) — run each vector's check over its own subtree; report per vector.
-- **Neither detected** — stop and report: "no supported vector found; this framework validates TypeScript and Java/Spring." Do not fabricate findings against an unknown language.
-- Framework-specific rule **packs** live at `milestones/06-pipeline-rules/rules/frameworks/<framework>.md` when present. Apply the pack for the detected framework; if the pack is absent, apply the base vector rules and note "no `<framework>` pack — base vector rules only."
+Exit 0 = every run holds · 1 = something failed · 2 = it couldn't run (show the error, stop). No runs → it passes with "nothing to audit"; say so plainly, the review still runs.
 
-Record what you detected (vector, framework, evidence file) at the top of the report — a reader must be able to see *why* these rules were chosen.
+Keep its `ValidationRun::Check` report exactly as printed.
 
-## 2. Resolve the full active rule-set
+## 2. Review — always, never the verdict
 
-This is a **full-catalogue** check, so the default scope is **every `enabled` rule** in `registry.json`, not a milestone slice.
+### 2.1 Detect the vector and framework
 
-1. Read `milestones/06-pipeline-rules/registry.json`.
-2. If the repo has a `pipeline.profile`, apply it (§2 milestones, §3 rule-sets, §4 per-rule overrides, §5 severity policy) — the same resolution as [`../cl-pipeline/references/resolve-active-rules.md`](../cl-pipeline/references/resolve-active-rules.md). A profiled repo is judged against its profile; report which rules the profile switched off (with their reasons) so "not checked" is never silent.
-3. If there is **no** profile, judge against the full enabled catalogue and say so — an unprofiled repo is held to everything.
-4. Add the vector/framework-specific rules from §1 to the active set.
-5. Split by `check`: `mechanical` → validators; `judgment` → self-review.
+Detect from the repo, never assume:
 
-## 3. Run the mechanical half
+| Signal | Vector | Framework | Rules to add |
+|--------|--------|-----------|--------------|
+| `tsconfig.json` + `package.json` | TypeScript | — | `ARC-157` (alias-addressed layers), `ARC-158` (no `any` across a port), `ARC-159` (curated published index), `ARC-164` |
+| deps include `@nestjs/core` | TypeScript | NestJS | + framework decorators stay out of the domain, module boundaries |
+| deps include `express` (no Nest) | TypeScript | Express | + middleware at the edge only, no domain logic in handlers |
+| deps include `aws-lambda` / `serverless` | TypeScript | AWS Lambda | + thin handlers, composition at the adapter edge |
+| `pom.xml` / `build.gradle` with `org.springframework.boot` | Java | Spring Boot | `ARC-160` (package-by-layer within a context), `ARC-161` (annotations out of the domain), `ARC-162` (constructor injection only), `ARC-163` (separate JPA entity), `ARC-164` |
 
-For the detected vector, run the [enforcement layer](../../enforcement/README.md) — or read the CI `pipeline-rules:` job status if it is authoritative and current:
+- Both found → review each vector over its own subtree.
+- Neither found → say "no supported vector (TypeScript, Java/Spring)" and skip the vector rules; never invent findings for an unknown language.
+- A framework rule pack, if the framework ships one, is `<framework>/milestones/06-pipeline-rules/rules/frameworks/<name>.md`. None → "no pack for <name> — base vector rules only".
 
-- **TypeScript:** `dependency-cruiser` (layer/import rules), ESLint (`.eslintrc.cjs`), `tsconfig.strict.json` compile, the `checkers/*.mjs` (traceability, secret tripwire).
-- **Java/Spring:** the ArchUnit `ArchitectureRulesTest`, the `checkers/*.mjs`.
+### 2.2 Which registry rules to review
 
-Map every validator failure back to its rule ID via the enforcement `README.md` table. Do not eyeball a `mechanical` rule — that is the validator's verdict, not yours.
+Per [`references/resolve-active-rules.md`](./references/resolve-active-rules.md): the rules the profile keeps active, plus the vector rules from 2.1. Report what the profile switched off, with its reasons, so "not reviewed" is never silent.
 
-## 4. Run the judgment half
+### 2.3 Review them
 
-For each `judgment` rule in the active set, inspect the repo and decide **satisfied / violated / not-applicable**. Group the walk by area so it is legible and complete:
+- **Skip what the engine already decided** — every constraint in the engine report has its verdict; don't re-judge it.
+- **Check the profile's §7 commands fit the vector** — e.g. a Spring repo whose `AR-01` command is `depcruise` is a concern.
+- **Read the remaining active rules against the code and docs** — mostly architecture and testing rules no validator covers.
+- Each concern: rule ID, anchor (file, line or section), the defect the rule prevents, the fix. Clean is a valid result — never invent a concern.
 
-- `REQ-` — requirements traced, classified, ID-tagged, re-validated.
-- `ARC-` — layering, rich model (`ARC-031`), ports-in-domain / adapters-in-infra (`ARC-016/017`), no persistence on entities (`ARC-040`), vendor names confined (`ARC-141`), **plus the vector/framework rules from §1**.
-- `TST-` — wrapper-before-code, no tautological / implementation-coupled / horizontal-slice tests, traceability IDs on tests.
-- `FMT-` — formatting/import/secret rules not already covered mechanically.
-- `ISO-` — feature-isolation invariants (a disabled rule is reasoned & isolatable).
-
-Every violation must name the **file, line, and the defect the rule prevents** — a finding without a concrete anchor is not a finding.
-
-## 5. Report — the compliance matrix
-
-One report. It must make the scope explicit so the reader trusts the coverage:
+## 3. Report
 
 ```
-PIPELINE CHECK — <repo> — 2026-09-08
+PIPELINE CHECK — <repo> — <date>
 
-Detected: TypeScript · NestJS  (evidence: package.json @nestjs/core, tsconfig.json)
-Scope:    full catalogue (no pipeline.profile) · 517 active of 513+pack
-          mechanical 95 / judgment 422
+Engine audit (the verdict)
+<the ValidationRun::Check report, as printed>
 
-Compliance by area
-| Area | Active | Pass | Violations | Blocking |
-|------|--------|------|------------|----------|
-| REQ  |   94   |  90  |     4      |    1     |
-| ARC  |  168   | 160  |     8      |    3     |
-| TST  |   93   |  93  |     0      |    0     |
-| FMT  |   90   |  88  |     2      |    0     |
-| ISO  |   72   |  72  |     0      |    0     |
+Review (NeedsConsideration — does not change the verdict)
+Detected: Java · Spring Boot  (build.gradle: org.springframework.boot)
+Scope:    pipeline.profile · 566 of 570 active (4 off, reasons below)
+| Rule    | Anchor                                     | Concern                         | Fix                   |
+|---------|--------------------------------------------|---------------------------------|-----------------------|
+| ARC-162 | billing/infrastructure/InvoiceRepo.java:14 | field injection with @Autowired | constructor injection |
+Not reviewed (profile off): <RULE-ID — reason>
 
-Violations (Blocking first)
-| RULE-ID | severity | file:line                        | defect / fix                          |
-|---------|----------|----------------------------------|---------------------------------------|
-| ARC-163 | Blocking | domain/order/order.entity.ts:1   | @Entity on domain type — split JPA entity |
-| ARC-031 | Blocking | domain/order/order.entity.ts:14  | anemic entity — move status logic on    |
-| ...     | ...      | ...                              | ...                                   |
-
-Not checked (profile-disabled): none
-Verdict: NOT COMPLIANT — 4 Blocking. Production-ready gate fails (<95% traceable coverage).
+Verdict: GateFailed — 1 run fails (feature/news-feed: Architecture) · 1 review concern open
 ```
 
-- A clean repo prints `COMPLIANT — no active rule violated`. **Clean is a valid verdict; never manufacture a finding to look thorough.**
-- Tie the verdict back to the prime directive: any Blocking finding or untraced requirement means **not production-ready** (the 95% bar).
-- This skill **reports**; it does not edit. If the user then asks to fix, hand off to `cl-pipeline` to remediate under the gates.
+- The verdict line is the engine's: `GatePassed` / `GateFailed`. Review concerns are counted next to it, never folded into it.
+- A Blocking engine failure means not production-ready.
+- This skill reports; it does not fix. If the user asks to fix, hand over to `cl-pipeline` on a work branch.
 
 ---
 
-> **Install:** copy `skills/cl-pipeline-check/` into the host repo's `.claude/skills/` alongside `cl-pipeline`. It reads the framework's `registry.json` + `enforcement/` and the host's `pipeline.profile` at runtime. `cl-pipeline-init` installs it for you.
+> **Install:** `pipeline setup` copies this skill into the host's `.claude/skills/`; the human's `pipeline upgrade` replaces it. Don't edit the host copy — the drift check flags it.

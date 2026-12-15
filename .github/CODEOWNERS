@@ -1,0 +1,6 @@
+pipeline.profile           @yurkenchik
+.pipeline/attestations/    @yurkenchik
+.github/workflows/         @yurkenchik
+.pipeline/bin/             @yurkenchik
+.pipeline/framework.lock   @yurkenchik
+.githooks/                 @yurkenchik

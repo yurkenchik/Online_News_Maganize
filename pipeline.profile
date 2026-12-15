@@ -1,5 +1,5 @@
 > **Status:** live profile for `online-news-magazine`.
-> **Last updated at:** 2026-11-11 · Template: `development-pipeline-framework/milestones/06-pipeline-rules/profiles/pipeline.profile.template.md`.
+> **Last updated at:** 2026-12-15 · Template: framework `milestones/06-pipeline-rules/profiles/pipeline.profile.template.md` @ v0.1.0.
 
 # Pipeline Profile — `online-news-magazine`
 
@@ -9,6 +9,7 @@ Online news magazine. A Java / Spring Boot service (Gradle). Product scope and b
 > ```
 > A DISABLED RULE IS AN EXPLICIT, RECORDED DECISION — NEVER A SILENT OMISSION.
 > ```
+> Every `off` below must carry a `reason`. A rule with `isolatable: false` in the registry **cannot** be turned off here; disabling its whole area is the only lever.
 
 ---
 
@@ -16,12 +17,18 @@ Online news magazine. A Java / Spring Boot service (Gradle). Product scope and b
 
 | Input | Value |
 |-------|-------|
-| Repository / root | `/Users/yurii/proffesional/online-news-magazine` |
-| Framework path | `../development-pipeline-framework` |
+| Framework ref | `https://github.com/yurkenchik/development-pipeline-framework` @ `v0.1.0` — what CI fetches; written by pipeline setup / upgrade |
+| Repository / root | `https://github.com/yurkenchik/Online_News_Maganize` |
 | Architecture vector | `java-spring-boot` |
-| Runtime framework | **Spring Boot 3.3.x** (Gradle build; Java 21 toolchain) |
-| Documentation style | Not set yet — framework fragment format (README-mandatory, kebab fragments) under `docs/` once the first doc is written |
-| Base package | `com.onlinenewsmagazine` — one bounded context per package, package-by-layer-within-context (`domain / application / infrastructure / presentation`); `shared` + the Spring Boot entrypoint (root package) carved out of the placement rule |
+| Documentation home | `docs/` — one workspace per capability under it (DOC-001, DOC-036) |
+| Documentation routing map | framework default |
+| Documentation style | framework fragment format (README-mandatory, kebab fragments, provenance marks, `## Files` table) |
+| Base package / import alias root | `com.onlinenewsmagazine.<context>` — package-by-layer-within-context (`domain / application / infrastructure / presentation`); `shared` + the Spring Boot entrypoint (root package) carved out of the placement rule |
+| Test paths (globs) | `src/test/**` — writable in Blue / Red (Milestone 5, Layer 1) |
+| Production paths (globs) | `src/main/**` — writable in Green only |
+| Slice test command | `./gradlew test --tests "*{slice}*"` — run by `pipeline test` for the open slice; `{slice}` is replaced by the requirement ID (ENG-FR-16) |
+| Full-suite command | `./gradlew test` — must pass for a slice to leave Green (ENG-FR-16) |
+| Base branch | `main` — what the history checks diff against (G6, OP-V4) |
 
 These affect **where and how** output is placed — never **what** a milestone concludes.
 
@@ -34,13 +41,15 @@ These affect **where and how** output is placed — never **what** a milestone c
 | 1 · Requirements Compliance | on | |
 | 2 · System Design | on | |
 | 3 · Architecture | on | |
-| 4 · Documentation Maintenance | off | deferred framework-wide |
+| 4 · Documentation Maintenance | on | |
 | 5 · Testing | on | |
 | 6 · Pipeline Rules | on | (never off — this is the gate) |
 
 ---
 
 ## 3. Active rule-sets
+
+Vector `java-spring-boot`: the Java/Spring rules (`ARC-160/161/162/163`, `ARC-164`) apply and are enforced mechanically by ArchUnit (`ArchitectureRulesTest`); the TypeScript-vector rules do not apply.
 
 | Rule-set | Prefix | Active | Reason if `off` |
 |----------|--------|:------:|-----------------|
@@ -49,30 +58,45 @@ These affect **where and how** output is placed — never **what** a milestone c
 | Testing | `TST-` | on | |
 | Project Formatting | `FMT-` | on | |
 | Feature Isolation | `ISO-` | on | |
-
-Vector-specific rules applied: Java/Spring (`ARC-160/161/162/163`) — mechanically enforced by ArchUnit (`ArchitectureRulesTest`). TypeScript rules (`ARC-157/158/159/164/165/166`) are **not applicable** — vector is `java-spring-boot`.
+| System Design | `DSN-` | on | |
+| Documentation | `DOC-` | on | |
 
 ---
 
 ## 4. Per-rule overrides
 
-None at bootstrap. (Only `isolatable: true` rules may be added here, each with a reason.)
-
-| Rule ID | Override | Reason |
-|---------|----------|--------|
-| — | — | — |
+None. Only rules with `isolatable: true` in the registry may be added here, each with a reason; switching off a Blocking rule also needs the owner's sign-off file in `.pipeline/attestations/`.
 
 ---
 
 ## 5. Severity gate policy
 
-Defaults kept: Blocking fails the gate; Should-fix must fix-or-waive (record the waiver); Hardening advisory.
+| Severity | Gate effect |
+|----------|-------------|
+| Blocking | Fails the gate; must be fixed to advance. |
+| Should-fix | Gate finding; fix or explicitly waive (record the waiver). |
+| Hardening | Advisory; surfaced, never blocks. |
 
 ---
 
 ## 6. Resolution record
 
-- **Resolved at:** 2026-11-11 (bootstrap).
-- **Active rules:** 522 of 522 enabled _(vector `java-spring-boot`; TypeScript-vector rules not applicable; Milestone 4 disabled but owns no rule area; 0 overrides)_
-- **Disabled (with reasons):** none
-- **Registry snapshot / version:** `.pipeline/registry.json @ 2026-09-14`
+Filled by the Orchestrator at run start — the frozen set of rules a run is judged against. No run yet.
+
+---
+
+## 7. Check commands
+
+Run in the repo root (exit 0 = passed). Gradle 8.10 needs a JDK 21–23 as `JAVA_HOME`. The `JAVA_TOOL_OPTIONS` settings reach the forked test JVM without a build change: JUnit reads them as configuration parameters (random order), and an unreachable SOCKS proxy blocks outbound sockets (localhost stays direct).
+
+| Constraint(s) | Command |
+|---------------|---------|
+| `AR-01` · `AR-03` · `AR-05` | `./gradlew test --tests "*ArchitectureRulesTest*"` — layers present, ports in domain / adapters in infrastructure, framework-free domain |
+| `TS-06` | `JAVA_TOOL_OPTIONS='-Djunit.jupiter.testmethod.order.default=org.junit.jupiter.api.MethodOrderer$Random -Djunit.jupiter.testclass.order.default=org.junit.jupiter.api.ClassOrderer$Random' ./gradlew test --rerun-tasks && ./gradlew test --rerun-tasks` — random order, then again |
+| `TS-12` | `./gradlew testClasses && JAVA_TOOL_OPTIONS='-DsocksProxyHost=203.0.113.1 -DsocksProxyPort=9' ./gradlew test --offline --rerun-tasks` — the whole suite with outbound network blocked |
+| `TS-13` | `bad=$(grep -L -F -e assert -e 'verify(' -e '.check(' -e expect -e 'then(' $(grep -rl '@Test' src/test/java)); if [ -n "$bad" ]; then echo "assertion-free test files: $bad"; exit 1; fi` — no assertion-free tests (a file with `@Test` and no assertion fails) |
+| `TS-14` · `TS-27` | `./gradlew test --tests "*ArchitectureRulesTest*"` — the dependency rule, mechanical architecture conventions (ArchUnit) |
+| `TS-15` | `node enforcement/checkers/check-secrets.mjs` — safety-critical rules (secrets) |
+| `TS-18` · `TS-31` | `./gradlew test --tests "*FeatureRemovalTest*"` — the feature removal test (feature off → prior behaviour); each feature ships one |
+| `TS-26` | `perl -e 'alarm shift; exec @ARGV' 300 ./gradlew test` — the suite under a 5-minute budget |
+| `TS-29` | `./gradlew spotlessCheck` — mechanical formatting and hygiene |
