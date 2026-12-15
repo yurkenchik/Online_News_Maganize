@@ -13,3 +13,6 @@ build/
 .env
 .env.*
 *.log
+
+# Pipeline — captured test runs stay local
+.pipeline/evidence/*/testing/runs/

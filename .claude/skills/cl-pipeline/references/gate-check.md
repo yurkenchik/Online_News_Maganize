@@ -1,62 +1,46 @@
-> **Status:** reference for the `cl-pipeline` skill — how to run a milestone gate check.
-> **Last updated at:** 2026-09-08 · Read [`../SKILL.md`](../SKILL.md) first.
+> **Status:** reference for the `cl-pipeline` skill — reading the engine's gate report and judging the judgment parts.
+> **Last updated at:** 2026-12-15 · Read [`../SKILL.md`](../SKILL.md) first. Verdicts: `<framework>/ENFORCEMENT-LAYERS.md` §5.
 
-# Running a gate check
+# Running a gate
 
-A gate check answers one question: **may the pipeline advance past this milestone?** It combines the deterministic (mechanical) verdict with the AI (judgment) verdict over the milestone's active rules.
+A gate answers one question: **may the run leave this room?** `pipeline gate` evaluates the room's `CONSTRAINTS.md` and prints the report. You add the one thing it can't: judgment.
 
-## 1. The two verdicts
+## 1. Who checks what
 
-```
-              MECHANICAL                         JUDGMENT
-        ┌───────────────────────┐        ┌───────────────────────────┐
-        │ enforcement layer runs │        │ you read the loaded rules  │
-        │ validators / CI status │   +    │ against the actual diff    │
-        │ (ARC-002, FMT-021, …)  │        │ (ARC-031 anemic? etc.)     │
-        └───────────┬───────────┘        └─────────────┬─────────────┘
-                    └──────────────┬──────────────────┘
-                              GATE VERDICT
-                   GREEN only if no Blocking finding
-```
+| Check kind | Who | Your part |
+|------------|-----|-----------|
+| `mechanical` | the engine (validator, or the host's command from `pipeline.profile` §7) | fix what it reports |
+| `evidence` | the engine (records, their shape, captured test runs) | produce the record by doing the work — never write engine records by hand |
+| `attestation` | the engine checks the human's file exists and is fresh | tell the human what to write; never write it |
+| `judgment` | **you**, via `pipeline judge` | below |
 
-## 2. Mechanical half
+A constraint with two kinds reports the worse of the two.
 
-- Run the [enforcement layer](../../../enforcement/README.md) for the touched vector (dependency-cruiser / eslint / ArchUnit / the traceability checker), **or** read the CI `pipeline-rules:` job status if it has already run. Do not manually eyeball a `mechanical` rule — that's the validator's job.
-- Map each validator failure back to its rule ID (the enforcement `README.md` table gives the mapping).
+## 2. Judging
 
-## 3. Judgment half
+- Read the rules the constraint cites against the actual work.
+- Nothing wrong → `pipeline judge <ID> --pass`.
+- Something wrong → `pipeline judge <ID> --concern "<file / section: the defect>"`. One concern per defect, specific enough to act on.
+- A concern shows as `NeedsConsideration`, never `GateFailed`. The human settles it with `pipeline resolve` (they run it — the human's command, not yours).
+- Clean is a valid verdict. Never invent a concern to look thorough.
 
-For each `judgment` rule active in this milestone, inspect the diff and decide: satisfied / violated / not-applicable. Be concrete — a violation must name the file, the line, and the defect. Anchor examples per milestone:
+## 3. What blocks the move
 
-| Milestone | High-value judgment checks |
-|-----------|----------------------------|
-| 1 · Requirements | `REQ-001` one classification · re-validation rounds done · outcome predicted · human can narrate scenarios |
-| 3 · Architecture | `ARC-031` no anemic entity · `ARC-074` use-case holds no domain logic · `ARC-040` no persistence on entity · `ARC-016/017` port-in-domain/adapter-in-infra · `ARC-141` vendor name confined |
-| 5 · Testing | `TST-001` wrapper-before-code · no tautological/implementation-coupled/horizontal-slice tests · seams pre-agreed |
+- **Blocking `GateFailed`** → fix it. No trade-off; the only other lever is the human disabling the rule in `pipeline.profile` with a signed-off reason.
+- **Should-fix `GateFailed`** → fix it, or the human trades it off.
+- **`NeedsConsideration`** → fixed, or settled by the human.
+- **Hardening** → reported, never blocks.
 
-## 4. Severity → gate effect
+`pipeline advance` moves only when the gate and the documentation pass after it both pass.
 
-Apply the profile's §5 policy (defaults):
-
-| Severity | Effect on the gate |
-|----------|--------------------|
-| Blocking | **RED** — must be fixed to advance. |
-| Should-fix | Gate finding — fix, or record an explicit waiver, before advancing. |
-| Hardening | Advisory — surfaced, never blocks. |
-
-## 5. Report shape
+## 4. Report shape (printed by the engine)
 
 ```
-GATE: Milestone 3 · Architecture — RED
-
-Mismatches
-| RULE-ID | severity   | file:line                       | fix                                   |
-|---------|------------|---------------------------------|---------------------------------------|
-| ARC-031 | Blocking   | domain/order/order.entity.ts:14 | move status logic onto the entity     |
-| FMT-021 | Blocking   | application/place-order.ts:3    | replace ../../infra with @infra alias |
-| ARC-074 | Should-fix | application/place-order.ts:40   | move the tax rule into a domain svc   |
-
-Verdict: 2 Blocking → RED. Fix and re-run the gate.
+ValidationRun::RequirementsCompliance   branch=feature/news-feed   stage=Requirements
+ RC-01  one source of truth                  mechanical   L2      GatePassed
+ RC-05  acceptance is testable               judgment     L3/4    NeedsConsideration  NEWS-FR-04: "fast" has no threshold
+ RC-07  scenarios narrated unaided           attestation  L1+L2   GateFailed          narration.md missing — the human writes it
+VERDICT: GateFailed (1 Blocking) · 1 NeedsConsideration open → stage stays at Requirements
 ```
 
-A clean gate prints `GREEN — no active rule violated.` and the pipeline advances. **Clean is a valid verdict; never manufacture a finding to look thorough.**
+Show it as it is, then your judgments and what the human does next.

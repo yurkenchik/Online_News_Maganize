@@ -1,0 +1,6 @@
+#!/bin/sh
+# Pipeline git hook (CI-FR-11): feedback only, CI is the authority. Written by 'pipeline githooks install'.
+input="$(cat)"
+printf '%s\n' "$input" | "$(git rev-parse --show-toplevel)/.pipeline/bin/pipeline" githook pre-push "$@" || exit $?
+previous="$(git rev-parse --git-common-dir)/hooks/pre-push"
+if [ -x "$previous" ]; then printf '%s\n' "$input" | "$previous" "$@"; fi

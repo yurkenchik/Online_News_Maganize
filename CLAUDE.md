@@ -4,16 +4,13 @@ Online news magazine. This repo is **governed by the development pipeline framew
 
 ## Pipeline governance
 
-- **Framework:** `../development-pipeline-framework` (read its `README.md` + `MILESTONES.md` first).
-- **Profile:** `./pipeline.profile` — the active milestones, rule-sets, and overrides for this repo.
-- **Rule index:** the framework's `milestones/06-pipeline-rules/registry.json` (a `2026-09-14` snapshot is vendored at `./.pipeline/registry.json` so CI is self-contained — refresh it when the framework registry changes).
+This repo is governed by the development pipeline. Use `cl-pipeline` for all feature / fix work and `cl-pipeline-check` to audit. Never write under `.pipeline/attestations/`. Engine: `.pipeline/bin/pipeline`.
 
-**How to work here:**
-- Use **`cl-pipeline`** for every feature / fix / improvement — it resolves the active rules from `registry.json` + `pipeline.profile`, walks the gated milestones one at a time, and refuses a red gate. **Do not advance past a red gate.**
-- Use **`cl-pipeline-check`** to audit the whole repo on demand (before a release, or "is this compliant?").
-- Both skills are installed under `.claude/skills/`. **Do not re-run `cl-pipeline-init`** — the repo is wired (`.pipeline/wired.json`).
+- **Framework:** pinned by `.pipeline/framework.lock` (fetched through the shim `.pipeline/bin/pipeline`; `.pipeline/bin/pipeline --framework-root` prints its folder). Upgrade with `.pipeline/bin/pipeline upgrade <version|latest>` on its own `infra/` branch.
+- **Profile:** `./pipeline.profile` — the active milestones, rule-sets, overrides and check commands for this repo.
+- **Do not advance past a red gate.** The repo is set up; `cl-pipeline-init` is only needed to finish a half-done wiring.
 
-**Enforcement (mechanical rules):** `./enforcement/` — **ArchUnit** (`src/test/java/com/onlinenewsmagazine/architecture/ArchitectureRulesTest.java`, the DDD-layering gate), **Spotless** (`build.gradle`), and the traceability + secret checkers. Wired via `.pre-commit-config.yaml` (feedback) and `.gitlab-ci.yml` → `pipeline-rules:` (authority — ArchUnit + Spotless run in the Gradle test phase). *Hooks are feedback; CI is the authority.*
+**Enforcement (mechanical rules):** `./enforcement/` — **ArchUnit** (`src/test/java/com/onlinenewsmagazine/architecture/ArchitectureRulesTest.java`, the DDD-layering gate), **Spotless** (`build.gradle`), and the traceability + secret checkers. Run as the profile's §7 check commands. CI (`.github/workflows/pipeline.yml`, check `pipeline`) is the authority; git hooks (`.pipeline/bin/pipeline githooks install`) are feedback.
 
 **Build / test:** `./gradlew test` (runs ArchUnit + unit tests) and `./gradlew spotlessApply` to format. Gradle 8.10 does not run on JDK 25 — point `JAVA_HOME` at a JDK 21–23 (the Java 21 toolchain is auto-provisioned).
 

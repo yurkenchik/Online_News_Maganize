@@ -1,16 +1,16 @@
 {
-  "version": "2026-09-14",
+  "version": "2026-11-15",
   "source": "rules/*.md (authoritative)",
   "totals": {
-    "rules": 522,
-    "mechanical": 96,
-    "judgment": 426,
+    "rules": 570,
+    "mechanical": 112,
+    "judgment": 458,
     "by_severity": {
-      "Blocking": 167,
-      "Should-fix": 280,
-      "Hardening": 75
+      "Blocking": 184,
+      "Should-fix": 305,
+      "Hardening": 81
     },
-    "isolatable": 331
+    "isolatable": 361
   },
   "rules": [
     {
@@ -22,7 +22,8 @@
       "enabled": true,
       "isolatable": false,
       "check": "judgment",
-      "enforced_at": "requirements-review"
+      "enforced_at": "requirements-review",
+      "earliest_milestone": 1
     },
     {
       "id": "REQ-002",
@@ -33,7 +34,8 @@
       "enabled": true,
       "isolatable": true,
       "check": "judgment",
-      "enforced_at": "requirements-review"
+      "enforced_at": "requirements-review",
+      "earliest_milestone": 1
     },
     {
       "id": "REQ-003",
@@ -44,7 +46,8 @@
       "enabled": true,
       "isolatable": true,
       "check": "judgment",
-      "enforced_at": "requirements-review"
+      "enforced_at": "requirements-review",
+      "earliest_milestone": 1
     },
     {
       "id": "REQ-004",
@@ -55,7 +58,8 @@
       "enabled": true,
       "isolatable": true,
       "check": "judgment",
-      "enforced_at": "requirements-review"
+      "enforced_at": "requirements-review",
+      "earliest_milestone": 1
     },
     {
       "id": "REQ-005",
@@ -66,7 +70,8 @@
       "enabled": true,
       "isolatable": true,
       "check": "judgment",
-      "enforced_at": "requirements-review"
+      "enforced_at": "requirements-review",
+      "earliest_milestone": 1
     },
     {
       "id": "REQ-006",
@@ -77,7 +82,8 @@
       "enabled": true,
       "isolatable": false,
       "check": "judgment",
-      "enforced_at": "requirements-review"
+      "enforced_at": "requirements-review",
+      "earliest_milestone": 1
     },
     {
       "id": "REQ-007",
@@ -88,7 +94,8 @@
       "enabled": true,
       "isolatable": false,
       "check": "mechanical",
-      "enforced_at": "requirements-review"
+      "enforced_at": "requirements-review",
+      "earliest_milestone": 1
     },
     {
       "id": "REQ-008",
@@ -99,7 +106,8 @@
       "enabled": true,
       "isolatable": true,
       "check": "judgment",
-      "enforced_at": "requirements-review"
+      "enforced_at": "requirements-review",
+      "earliest_milestone": 1
     },
     {
       "id": "REQ-009",
@@ -110,7 +118,8 @@
       "enabled": true,
       "isolatable": true,
       "check": "judgment",
-      "enforced_at": "requirements-review"
+      "enforced_at": "requirements-review",
+      "earliest_milestone": 1
     },
     {
       "id": "REQ-010",
@@ -121,7 +130,8 @@
       "enabled": true,
       "isolatable": true,
       "check": "judgment",
-      "enforced_at": "requirements-review"
+      "enforced_at": "requirements-review",
+      "earliest_milestone": 1
     },
     {
       "id": "REQ-011",
@@ -132,7 +142,8 @@
       "enabled": true,
       "isolatable": false,
       "check": "mechanical",
-      "enforced_at": "requirements-review"
+      "enforced_at": "requirements-review",
+      "earliest_milestone": 1
     },
     {
       "id": "REQ-012",
@@ -143,7 +154,8 @@
       "enabled": true,
       "isolatable": false,
       "check": "judgment",
-      "enforced_at": "requirements-review"
+      "enforced_at": "requirements-review",
+      "earliest_milestone": 1
     },
     {
       "id": "REQ-013",
@@ -154,7 +166,8 @@
       "enabled": true,
       "isolatable": true,
       "check": "mechanical",
-      "enforced_at": "pre-commit"
+      "enforced_at": "pre-commit",
+      "earliest_milestone": 1
     },
     {
       "id": "REQ-014",
@@ -165,7 +178,8 @@
       "enabled": true,
       "isolatable": true,
       "check": "judgment",
-      "enforced_at": "requirements-review"
+      "enforced_at": "requirements-review",
+      "earliest_milestone": 1
     },
     {
       "id": "REQ-015",
@@ -176,7 +190,8 @@
       "enabled": true,
       "isolatable": true,
       "check": "judgment",
-      "enforced_at": "design-review"
+      "enforced_at": "design-review",
+      "earliest_milestone": 2
     },
     {
       "id": "REQ-016",
@@ -187,7 +202,8 @@
       "enabled": true,
       "isolatable": false,
       "check": "judgment",
-      "enforced_at": "requirements-review"
+      "enforced_at": "requirements-review",
+      "earliest_milestone": 1
     },
     {
       "id": "REQ-017",
@@ -198,7 +214,8 @@
       "enabled": true,
       "isolatable": false,
       "check": "judgment",
-      "enforced_at": "merge-gate"
+      "enforced_at": "merge-gate",
+      "earliest_milestone": 5
     },
     {
       "id": "REQ-018",
@@ -209,7 +226,8 @@
       "enabled": true,
       "isolatable": false,
       "check": "judgment",
-      "enforced_at": "merge-gate"
+      "enforced_at": "merge-gate",
+      "earliest_milestone": 5
     },
     {
       "id": "REQ-019",
@@ -220,7 +238,8 @@
       "enabled": true,
       "isolatable": false,
       "check": "judgment",
-      "enforced_at": "requirements-review"
+      "enforced_at": "requirements-review",
+      "earliest_milestone": 1
     },
     {
       "id": "REQ-020",
@@ -231,7 +250,8 @@
       "enabled": true,
       "isolatable": true,
       "check": "judgment",
-      "enforced_at": "requirements-review"
+      "enforced_at": "requirements-review",
+      "earliest_milestone": 1
     },
     {
       "id": "REQ-021",
@@ -242,7 +262,8 @@
       "enabled": true,
       "isolatable": true,
       "check": "mechanical",
-      "enforced_at": "requirements-review"
+      "enforced_at": "requirements-review",
+      "earliest_milestone": 1
     },
     {
       "id": "REQ-022",
@@ -253,7 +274,8 @@
       "enabled": true,
       "isolatable": false,
       "check": "judgment",
-      "enforced_at": "requirements-review"
+      "enforced_at": "requirements-review",
+      "earliest_milestone": 1
     },
     {
       "id": "REQ-023",
@@ -264,7 +286,8 @@
       "enabled": true,
       "isolatable": false,
       "check": "judgment",
-      "enforced_at": "requirements-review"
+      "enforced_at": "requirements-review",
+      "earliest_milestone": 1
     },
     {
       "id": "REQ-024",
@@ -275,7 +298,8 @@
       "enabled": true,
       "isolatable": true,
       "check": "judgment",
-      "enforced_at": "requirements-review"
+      "enforced_at": "requirements-review",
+      "earliest_milestone": 1
     },
     {
       "id": "REQ-025",
@@ -286,7 +310,8 @@
       "enabled": true,
       "isolatable": false,
       "check": "judgment",
-      "enforced_at": "requirements-review"
+      "enforced_at": "requirements-review",
+      "earliest_milestone": 1
     },
     {
       "id": "REQ-026",
@@ -297,7 +322,8 @@
       "enabled": true,
       "isolatable": true,
       "check": "judgment",
-      "enforced_at": "requirements-review"
+      "enforced_at": "requirements-review",
+      "earliest_milestone": 1
     },
     {
       "id": "REQ-027",
@@ -308,7 +334,8 @@
       "enabled": true,
       "isolatable": true,
       "check": "judgment",
-      "enforced_at": "requirements-review"
+      "enforced_at": "requirements-review",
+      "earliest_milestone": 1
     },
     {
       "id": "REQ-028",
@@ -319,7 +346,8 @@
       "enabled": true,
       "isolatable": true,
       "check": "judgment",
-      "enforced_at": "requirements-review"
+      "enforced_at": "requirements-review",
+      "earliest_milestone": 1
     },
     {
       "id": "REQ-029",
@@ -330,7 +358,8 @@
       "enabled": true,
       "isolatable": true,
       "check": "judgment",
-      "enforced_at": "requirements-review"
+      "enforced_at": "requirements-review",
+      "earliest_milestone": 1
     },
     {
       "id": "REQ-030",
@@ -341,7 +370,8 @@
       "enabled": true,
       "isolatable": true,
       "check": "judgment",
-      "enforced_at": "requirements-review"
+      "enforced_at": "requirements-review",
+      "earliest_milestone": 1
     },
     {
       "id": "REQ-031",
@@ -352,7 +382,8 @@
       "enabled": true,
       "isolatable": true,
       "check": "judgment",
-      "enforced_at": "requirements-review"
+      "enforced_at": "requirements-review",
+      "earliest_milestone": 1
     },
     {
       "id": "REQ-032",
@@ -363,7 +394,8 @@
       "enabled": true,
       "isolatable": false,
       "check": "judgment",
-      "enforced_at": "merge-gate"
+      "enforced_at": "merge-gate",
+      "earliest_milestone": 5
     },
     {
       "id": "REQ-033",
@@ -374,7 +406,8 @@
       "enabled": true,
       "isolatable": true,
       "check": "judgment",
-      "enforced_at": "requirements-review"
+      "enforced_at": "requirements-review",
+      "earliest_milestone": 1
     },
     {
       "id": "REQ-034",
@@ -385,7 +418,8 @@
       "enabled": true,
       "isolatable": true,
       "check": "judgment",
-      "enforced_at": "requirements-review"
+      "enforced_at": "requirements-review",
+      "earliest_milestone": 1
     },
     {
       "id": "REQ-035",
@@ -396,7 +430,8 @@
       "enabled": true,
       "isolatable": true,
       "check": "judgment",
-      "enforced_at": "requirements-review"
+      "enforced_at": "requirements-review",
+      "earliest_milestone": 1
     },
     {
       "id": "REQ-036",
@@ -407,7 +442,8 @@
       "enabled": true,
       "isolatable": true,
       "check": "judgment",
-      "enforced_at": "requirements-review"
+      "enforced_at": "requirements-review",
+      "earliest_milestone": 1
     },
     {
       "id": "REQ-037",
@@ -418,7 +454,8 @@
       "enabled": true,
       "isolatable": true,
       "check": "judgment",
-      "enforced_at": "requirements-review"
+      "enforced_at": "requirements-review",
+      "earliest_milestone": 1
     },
     {
       "id": "REQ-038",
@@ -429,7 +466,8 @@
       "enabled": true,
       "isolatable": true,
       "check": "judgment",
-      "enforced_at": "requirements-review"
+      "enforced_at": "requirements-review",
+      "earliest_milestone": 1
     },
     {
       "id": "REQ-039",
@@ -440,7 +478,8 @@
       "enabled": true,
       "isolatable": true,
       "check": "judgment",
-      "enforced_at": "requirements-review"
+      "enforced_at": "requirements-review",
+      "earliest_milestone": 1
     },
     {
       "id": "REQ-040",
@@ -451,7 +490,8 @@
       "enabled": true,
       "isolatable": false,
       "check": "judgment",
-      "enforced_at": "requirements-review"
+      "enforced_at": "requirements-review",
+      "earliest_milestone": 1
     },
     {
       "id": "REQ-041",
@@ -462,7 +502,8 @@
       "enabled": true,
       "isolatable": false,
       "check": "judgment",
-      "enforced_at": "requirements-review"
+      "enforced_at": "requirements-review",
+      "earliest_milestone": 1
     },
     {
       "id": "REQ-042",
@@ -473,7 +514,8 @@
       "enabled": true,
       "isolatable": false,
       "check": "judgment",
-      "enforced_at": "requirements-review"
+      "enforced_at": "requirements-review",
+      "earliest_milestone": 1
     },
     {
       "id": "REQ-043",
@@ -484,7 +526,8 @@
       "enabled": true,
       "isolatable": true,
       "check": "judgment",
-      "enforced_at": "requirements-review"
+      "enforced_at": "requirements-review",
+      "earliest_milestone": 1
     },
     {
       "id": "REQ-044",
@@ -495,7 +538,8 @@
       "enabled": true,
       "isolatable": true,
       "check": "judgment",
-      "enforced_at": "requirements-review"
+      "enforced_at": "requirements-review",
+      "earliest_milestone": 1
     },
     {
       "id": "REQ-045",
@@ -506,7 +550,8 @@
       "enabled": true,
       "isolatable": false,
       "check": "judgment",
-      "enforced_at": "requirements-review"
+      "enforced_at": "requirements-review",
+      "earliest_milestone": 1
     },
     {
       "id": "REQ-046",
@@ -517,7 +562,8 @@
       "enabled": true,
       "isolatable": true,
       "check": "judgment",
-      "enforced_at": "requirements-review"
+      "enforced_at": "requirements-review",
+      "earliest_milestone": 1
     },
     {
       "id": "REQ-047",
@@ -528,7 +574,8 @@
       "enabled": true,
       "isolatable": false,
       "check": "judgment",
-      "enforced_at": "requirements-review"
+      "enforced_at": "requirements-review",
+      "earliest_milestone": 1
     },
     {
       "id": "REQ-048",
@@ -539,7 +586,8 @@
       "enabled": true,
       "isolatable": true,
       "check": "judgment",
-      "enforced_at": "requirements-review"
+      "enforced_at": "requirements-review",
+      "earliest_milestone": 1
     },
     {
       "id": "REQ-049",
@@ -550,7 +598,8 @@
       "enabled": true,
       "isolatable": true,
       "check": "judgment",
-      "enforced_at": "requirements-review"
+      "enforced_at": "requirements-review",
+      "earliest_milestone": 1
     },
     {
       "id": "REQ-050",
@@ -561,7 +610,8 @@
       "enabled": true,
       "isolatable": true,
       "check": "judgment",
-      "enforced_at": "requirements-review"
+      "enforced_at": "requirements-review",
+      "earliest_milestone": 1
     },
     {
       "id": "REQ-051",
@@ -572,7 +622,8 @@
       "enabled": true,
       "isolatable": true,
       "check": "judgment",
-      "enforced_at": "requirements-review"
+      "enforced_at": "requirements-review",
+      "earliest_milestone": 1
     },
     {
       "id": "REQ-052",
@@ -583,7 +634,8 @@
       "enabled": true,
       "isolatable": true,
       "check": "judgment",
-      "enforced_at": "requirements-review"
+      "enforced_at": "requirements-review",
+      "earliest_milestone": 1
     },
     {
       "id": "REQ-053",
@@ -594,7 +646,8 @@
       "enabled": true,
       "isolatable": true,
       "check": "judgment",
-      "enforced_at": "requirements-review"
+      "enforced_at": "requirements-review",
+      "earliest_milestone": 1
     },
     {
       "id": "REQ-054",
@@ -605,7 +658,8 @@
       "enabled": true,
       "isolatable": true,
       "check": "judgment",
-      "enforced_at": "requirements-review"
+      "enforced_at": "requirements-review",
+      "earliest_milestone": 1
     },
     {
       "id": "REQ-055",
@@ -616,7 +670,8 @@
       "enabled": true,
       "isolatable": true,
       "check": "judgment",
-      "enforced_at": "requirements-review"
+      "enforced_at": "requirements-review",
+      "earliest_milestone": 1
     },
     {
       "id": "REQ-056",
@@ -627,7 +682,8 @@
       "enabled": true,
       "isolatable": true,
       "check": "judgment",
-      "enforced_at": "requirements-review"
+      "enforced_at": "requirements-review",
+      "earliest_milestone": 1
     },
     {
       "id": "REQ-057",
@@ -638,7 +694,8 @@
       "enabled": true,
       "isolatable": true,
       "check": "judgment",
-      "enforced_at": "requirements-review"
+      "enforced_at": "requirements-review",
+      "earliest_milestone": 1
     },
     {
       "id": "REQ-058",
@@ -649,7 +706,8 @@
       "enabled": true,
       "isolatable": true,
       "check": "judgment",
-      "enforced_at": "requirements-review"
+      "enforced_at": "requirements-review",
+      "earliest_milestone": 1
     },
     {
       "id": "REQ-059",
@@ -660,7 +718,8 @@
       "enabled": true,
       "isolatable": true,
       "check": "judgment",
-      "enforced_at": "design-review"
+      "enforced_at": "post-launch-review",
+      "earliest_milestone": "post-launch"
     },
     {
       "id": "REQ-060",
@@ -671,7 +730,8 @@
       "enabled": true,
       "isolatable": true,
       "check": "mechanical",
-      "enforced_at": "merge-gate"
+      "enforced_at": "merge-gate",
+      "earliest_milestone": 5
     },
     {
       "id": "REQ-061",
@@ -682,7 +742,8 @@
       "enabled": true,
       "isolatable": true,
       "check": "judgment",
-      "enforced_at": "merge-gate"
+      "enforced_at": "merge-gate",
+      "earliest_milestone": 5
     },
     {
       "id": "REQ-062",
@@ -693,7 +754,8 @@
       "enabled": true,
       "isolatable": false,
       "check": "judgment",
-      "enforced_at": "merge-gate"
+      "enforced_at": "merge-gate",
+      "earliest_milestone": 5
     },
     {
       "id": "REQ-063",
@@ -704,7 +766,8 @@
       "enabled": true,
       "isolatable": true,
       "check": "judgment",
-      "enforced_at": "merge-gate"
+      "enforced_at": "merge-gate",
+      "earliest_milestone": 5
     },
     {
       "id": "REQ-064",
@@ -715,7 +778,8 @@
       "enabled": true,
       "isolatable": true,
       "check": "judgment",
-      "enforced_at": "merge-gate"
+      "enforced_at": "merge-gate",
+      "earliest_milestone": 5
     },
     {
       "id": "REQ-065",
@@ -726,7 +790,8 @@
       "enabled": true,
       "isolatable": true,
       "check": "mechanical",
-      "enforced_at": "pre-commit"
+      "enforced_at": "pre-commit",
+      "earliest_milestone": 5
     },
     {
       "id": "REQ-066",
@@ -737,7 +802,8 @@
       "enabled": true,
       "isolatable": true,
       "check": "judgment",
-      "enforced_at": "merge-gate"
+      "enforced_at": "merge-gate",
+      "earliest_milestone": 5
     },
     {
       "id": "REQ-067",
@@ -748,7 +814,8 @@
       "enabled": true,
       "isolatable": true,
       "check": "mechanical",
-      "enforced_at": "pre-commit"
+      "enforced_at": "pre-commit",
+      "earliest_milestone": 5
     },
     {
       "id": "REQ-068",
@@ -759,7 +826,8 @@
       "enabled": true,
       "isolatable": true,
       "check": "judgment",
-      "enforced_at": "merge-gate"
+      "enforced_at": "merge-gate",
+      "earliest_milestone": 5
     },
     {
       "id": "REQ-069",
@@ -770,7 +838,8 @@
       "enabled": true,
       "isolatable": true,
       "check": "judgment",
-      "enforced_at": "merge-gate"
+      "enforced_at": "merge-gate",
+      "earliest_milestone": 5
     },
     {
       "id": "REQ-070",
@@ -781,7 +850,8 @@
       "enabled": true,
       "isolatable": false,
       "check": "judgment",
-      "enforced_at": "merge-gate"
+      "enforced_at": "merge-gate",
+      "earliest_milestone": 5
     },
     {
       "id": "REQ-071",
@@ -792,7 +862,8 @@
       "enabled": true,
       "isolatable": false,
       "check": "judgment",
-      "enforced_at": "merge-gate"
+      "enforced_at": "merge-gate",
+      "earliest_milestone": 5
     },
     {
       "id": "REQ-072",
@@ -803,7 +874,8 @@
       "enabled": true,
       "isolatable": false,
       "check": "judgment",
-      "enforced_at": "merge-gate"
+      "enforced_at": "merge-gate",
+      "earliest_milestone": 5
     },
     {
       "id": "REQ-073",
@@ -814,7 +886,8 @@
       "enabled": true,
       "isolatable": false,
       "check": "judgment",
-      "enforced_at": "merge-gate"
+      "enforced_at": "merge-gate",
+      "earliest_milestone": 5
     },
     {
       "id": "REQ-074",
@@ -825,7 +898,8 @@
       "enabled": true,
       "isolatable": true,
       "check": "judgment",
-      "enforced_at": "merge-gate"
+      "enforced_at": "merge-gate",
+      "earliest_milestone": 5
     },
     {
       "id": "REQ-075",
@@ -836,7 +910,8 @@
       "enabled": true,
       "isolatable": true,
       "check": "judgment",
-      "enforced_at": "merge-gate"
+      "enforced_at": "merge-gate",
+      "earliest_milestone": 5
     },
     {
       "id": "REQ-076",
@@ -847,7 +922,8 @@
       "enabled": true,
       "isolatable": false,
       "check": "judgment",
-      "enforced_at": "merge-gate"
+      "enforced_at": "merge-gate",
+      "earliest_milestone": 5
     },
     {
       "id": "REQ-077",
@@ -858,7 +934,8 @@
       "enabled": true,
       "isolatable": false,
       "check": "judgment",
-      "enforced_at": "merge-gate"
+      "enforced_at": "merge-gate",
+      "earliest_milestone": 5
     },
     {
       "id": "REQ-078",
@@ -869,7 +946,8 @@
       "enabled": true,
       "isolatable": true,
       "check": "judgment",
-      "enforced_at": "merge-gate"
+      "enforced_at": "merge-gate",
+      "earliest_milestone": 5
     },
     {
       "id": "REQ-079",
@@ -880,7 +958,8 @@
       "enabled": true,
       "isolatable": false,
       "check": "judgment",
-      "enforced_at": "merge-gate"
+      "enforced_at": "merge-gate",
+      "earliest_milestone": 5
     },
     {
       "id": "REQ-080",
@@ -891,7 +970,8 @@
       "enabled": true,
       "isolatable": false,
       "check": "judgment",
-      "enforced_at": "merge-gate"
+      "enforced_at": "merge-gate",
+      "earliest_milestone": 5
     },
     {
       "id": "REQ-081",
@@ -902,7 +982,8 @@
       "enabled": true,
       "isolatable": true,
       "check": "judgment",
-      "enforced_at": "requirements-review"
+      "enforced_at": "requirements-review",
+      "earliest_milestone": 1
     },
     {
       "id": "REQ-082",
@@ -913,7 +994,8 @@
       "enabled": true,
       "isolatable": true,
       "check": "judgment",
-      "enforced_at": "requirements-review"
+      "enforced_at": "requirements-review",
+      "earliest_milestone": 1
     },
     {
       "id": "REQ-083",
@@ -924,7 +1006,8 @@
       "enabled": true,
       "isolatable": false,
       "check": "judgment",
-      "enforced_at": "requirements-review"
+      "enforced_at": "requirements-review",
+      "earliest_milestone": 1
     },
     {
       "id": "REQ-084",
@@ -935,7 +1018,8 @@
       "enabled": true,
       "isolatable": true,
       "check": "judgment",
-      "enforced_at": "requirements-review"
+      "enforced_at": "requirements-review",
+      "earliest_milestone": 1
     },
     {
       "id": "REQ-085",
@@ -946,7 +1030,8 @@
       "enabled": true,
       "isolatable": true,
       "check": "judgment",
-      "enforced_at": "requirements-review"
+      "enforced_at": "requirements-review",
+      "earliest_milestone": 1
     },
     {
       "id": "REQ-086",
@@ -957,7 +1042,8 @@
       "enabled": true,
       "isolatable": true,
       "check": "judgment",
-      "enforced_at": "requirements-review"
+      "enforced_at": "requirements-review",
+      "earliest_milestone": 1
     },
     {
       "id": "REQ-087",
@@ -968,7 +1054,8 @@
       "enabled": true,
       "isolatable": true,
       "check": "judgment",
-      "enforced_at": "requirements-review"
+      "enforced_at": "requirements-review",
+      "earliest_milestone": 1
     },
     {
       "id": "REQ-088",
@@ -979,7 +1066,8 @@
       "enabled": true,
       "isolatable": true,
       "check": "judgment",
-      "enforced_at": "requirements-review"
+      "enforced_at": "requirements-review",
+      "earliest_milestone": 1
     },
     {
       "id": "REQ-089",
@@ -990,7 +1078,8 @@
       "enabled": true,
       "isolatable": true,
       "check": "judgment",
-      "enforced_at": "requirements-review"
+      "enforced_at": "requirements-review",
+      "earliest_milestone": 1
     },
     {
       "id": "REQ-090",
@@ -1001,7 +1090,8 @@
       "enabled": true,
       "isolatable": true,
       "check": "judgment",
-      "enforced_at": "requirements-review"
+      "enforced_at": "requirements-review",
+      "earliest_milestone": 1
     },
     {
       "id": "REQ-091",
@@ -1012,7 +1102,8 @@
       "enabled": true,
       "isolatable": false,
       "check": "judgment",
-      "enforced_at": "merge-gate"
+      "enforced_at": "merge-gate",
+      "earliest_milestone": 5
     },
     {
       "id": "REQ-092",
@@ -1023,7 +1114,8 @@
       "enabled": true,
       "isolatable": true,
       "check": "judgment",
-      "enforced_at": "merge-gate"
+      "enforced_at": "merge-gate",
+      "earliest_milestone": 5
     },
     {
       "id": "REQ-093",
@@ -1034,7 +1126,8 @@
       "enabled": true,
       "isolatable": false,
       "check": "judgment",
-      "enforced_at": "requirements-review"
+      "enforced_at": "requirements-review",
+      "earliest_milestone": 1
     },
     {
       "id": "REQ-094",
@@ -1045,7 +1138,560 @@
       "enabled": true,
       "isolatable": true,
       "check": "judgment",
-      "enforced_at": "merge-gate"
+      "enforced_at": "merge-gate",
+      "earliest_milestone": 5
+    },
+    {
+      "id": "DSN-001",
+      "area": "System Design",
+      "prefix": "DSN",
+      "title": "Every component has a named design approach",
+      "severity": "Blocking",
+      "enabled": true,
+      "isolatable": false,
+      "check": "judgment",
+      "enforced_at": "design-review",
+      "earliest_milestone": 2
+    },
+    {
+      "id": "DSN-002",
+      "area": "System Design",
+      "prefix": "DSN",
+      "title": "The component map, boundaries, and data & control flow are drawn",
+      "severity": "Blocking",
+      "enabled": true,
+      "isolatable": false,
+      "check": "judgment",
+      "enforced_at": "design-review",
+      "earliest_milestone": 2
+    },
+    {
+      "id": "DSN-003",
+      "area": "System Design",
+      "prefix": "DSN",
+      "title": "Every invariant has a named guardian",
+      "severity": "Blocking",
+      "enabled": true,
+      "isolatable": false,
+      "check": "judgment",
+      "enforced_at": "design-review",
+      "earliest_milestone": 2
+    },
+    {
+      "id": "DSN-004",
+      "area": "System Design",
+      "prefix": "DSN",
+      "title": "The design relies on no assumed inventory entry",
+      "severity": "Blocking",
+      "enabled": true,
+      "isolatable": false,
+      "check": "judgment",
+      "enforced_at": "design-review",
+      "earliest_milestone": 2
+    },
+    {
+      "id": "DSN-005",
+      "area": "System Design",
+      "prefix": "DSN",
+      "title": "Inventory entries carry provenance",
+      "severity": "Should-fix",
+      "enabled": true,
+      "isolatable": true,
+      "check": "judgment",
+      "enforced_at": "design-review",
+      "earliest_milestone": 2
+    },
+    {
+      "id": "DSN-006",
+      "area": "System Design",
+      "prefix": "DSN",
+      "title": "The design is the human's",
+      "severity": "Blocking",
+      "enabled": true,
+      "isolatable": false,
+      "check": "judgment",
+      "enforced_at": "design-review",
+      "earliest_milestone": 2
+    },
+    {
+      "id": "DSN-007",
+      "area": "System Design",
+      "prefix": "DSN",
+      "title": "The validation passes are run",
+      "severity": "Blocking",
+      "enabled": true,
+      "isolatable": false,
+      "check": "judgment",
+      "enforced_at": "design-review",
+      "earliest_milestone": 2
+    },
+    {
+      "id": "DSN-008",
+      "area": "System Design",
+      "prefix": "DSN",
+      "title": "A correction cites a pattern, a component, or a defect",
+      "severity": "Blocking",
+      "enabled": true,
+      "isolatable": false,
+      "check": "judgment",
+      "enforced_at": "design-review",
+      "earliest_milestone": 2
+    },
+    {
+      "id": "DSN-009",
+      "area": "System Design",
+      "prefix": "DSN",
+      "title": "Every correction is closed",
+      "severity": "Blocking",
+      "enabled": true,
+      "isolatable": false,
+      "check": "judgment",
+      "enforced_at": "design-review",
+      "earliest_milestone": 2
+    },
+    {
+      "id": "DSN-010",
+      "area": "System Design",
+      "prefix": "DSN",
+      "title": "Corrections that touch architecture are carried forward",
+      "severity": "Should-fix",
+      "enabled": true,
+      "isolatable": true,
+      "check": "judgment",
+      "enforced_at": "design-review",
+      "earliest_milestone": 2
+    },
+    {
+      "id": "DOC-001",
+      "area": "Documentation",
+      "prefix": "DOC",
+      "title": "One workspace per capability; tasks never get folders",
+      "severity": "Should-fix",
+      "enabled": true,
+      "isolatable": false,
+      "check": "judgment",
+      "enforced_at": "documentation-review",
+      "earliest_milestone": 4
+    },
+    {
+      "id": "DOC-002",
+      "area": "Documentation",
+      "prefix": "DOC",
+      "title": "README.md is the only mandatory fragment",
+      "severity": "Blocking",
+      "enabled": true,
+      "isolatable": false,
+      "check": "mechanical",
+      "enforced_at": "documentation-review",
+      "earliest_milestone": 4
+    },
+    {
+      "id": "DOC-003",
+      "area": "Documentation",
+      "prefix": "DOC",
+      "title": "The README carries a status header, a `## Files` map, and a `## History`",
+      "severity": "Blocking",
+      "enabled": true,
+      "isolatable": false,
+      "check": "mechanical",
+      "enforced_at": "documentation-review",
+      "earliest_milestone": 4
+    },
+    {
+      "id": "DOC-004",
+      "area": "Documentation",
+      "prefix": "DOC",
+      "title": "Fixed slots are UPPER-CASE; everything else is kebab-case",
+      "severity": "Should-fix",
+      "enabled": true,
+      "isolatable": true,
+      "check": "mechanical",
+      "enforced_at": "documentation-review",
+      "earliest_milestone": 4
+    },
+    {
+      "id": "DOC-005",
+      "area": "Documentation",
+      "prefix": "DOC",
+      "title": "No iteration folders, no versioned copies",
+      "severity": "Blocking",
+      "enabled": true,
+      "isolatable": false,
+      "check": "mechanical",
+      "enforced_at": "documentation-review",
+      "earliest_milestone": 4
+    },
+    {
+      "id": "DOC-006",
+      "area": "Documentation",
+      "prefix": "DOC",
+      "title": "No loose files outside a workspace",
+      "severity": "Should-fix",
+      "enabled": true,
+      "isolatable": true,
+      "check": "mechanical",
+      "enforced_at": "documentation-review",
+      "earliest_milestone": 4
+    },
+    {
+      "id": "DOC-007",
+      "area": "Documentation",
+      "prefix": "DOC",
+      "title": "Every fragment carries a metadata header",
+      "severity": "Should-fix",
+      "enabled": true,
+      "isolatable": true,
+      "check": "mechanical",
+      "enforced_at": "documentation-review",
+      "earliest_milestone": 4
+    },
+    {
+      "id": "DOC-008",
+      "area": "Documentation",
+      "prefix": "DOC",
+      "title": "Ticket IDs live in entries and commits, never in filenames",
+      "severity": "Hardening",
+      "enabled": true,
+      "isolatable": true,
+      "check": "mechanical",
+      "enforced_at": "documentation-review",
+      "earliest_milestone": 4
+    },
+    {
+      "id": "DOC-009",
+      "area": "Documentation",
+      "prefix": "DOC",
+      "title": "CONTEXT.md is a glossary only",
+      "severity": "Should-fix",
+      "enabled": true,
+      "isolatable": true,
+      "check": "judgment",
+      "enforced_at": "documentation-review",
+      "earliest_milestone": 4
+    },
+    {
+      "id": "DOC-010",
+      "area": "Documentation",
+      "prefix": "DOC",
+      "title": "BUSINESS_ANALYSIS.md has a fixed shape",
+      "severity": "Should-fix",
+      "enabled": true,
+      "isolatable": true,
+      "check": "mechanical",
+      "enforced_at": "documentation-review",
+      "earliest_milestone": 4
+    },
+    {
+      "id": "DOC-011",
+      "area": "Documentation",
+      "prefix": "DOC",
+      "title": "Decision entries carry what, why, impact, alternatives, and lineage",
+      "severity": "Should-fix",
+      "enabled": true,
+      "isolatable": true,
+      "check": "judgment",
+      "enforced_at": "documentation-review",
+      "earliest_milestone": 4
+    },
+    {
+      "id": "DOC-012",
+      "area": "Documentation",
+      "prefix": "DOC",
+      "title": "Decision logs are append-only",
+      "severity": "Blocking",
+      "enabled": true,
+      "isolatable": false,
+      "check": "mechanical",
+      "enforced_at": "documentation-review",
+      "earliest_milestone": 4
+    },
+    {
+      "id": "DOC-013",
+      "area": "Documentation",
+      "prefix": "DOC",
+      "title": "ADRs are numbered, statused, and indexed",
+      "severity": "Should-fix",
+      "enabled": true,
+      "isolatable": true,
+      "check": "mechanical",
+      "enforced_at": "documentation-review",
+      "earliest_milestone": 4
+    },
+    {
+      "id": "DOC-014",
+      "area": "Documentation",
+      "prefix": "DOC",
+      "title": "Every blocker has an owner and a mitigation, or is parked",
+      "severity": "Should-fix",
+      "enabled": true,
+      "isolatable": true,
+      "check": "mechanical",
+      "enforced_at": "documentation-review",
+      "earliest_milestone": 4
+    },
+    {
+      "id": "DOC-015",
+      "area": "Documentation",
+      "prefix": "DOC",
+      "title": "As-built docs are present-tense and superseding",
+      "severity": "Should-fix",
+      "enabled": true,
+      "isolatable": true,
+      "check": "judgment",
+      "enforced_at": "documentation-review",
+      "earliest_milestone": 4
+    },
+    {
+      "id": "DOC-016",
+      "area": "Documentation",
+      "prefix": "DOC",
+      "title": "Reviews are dated, frozen, and tracked elsewhere",
+      "severity": "Should-fix",
+      "enabled": true,
+      "isolatable": true,
+      "check": "mechanical",
+      "enforced_at": "documentation-review",
+      "earliest_milestone": 4
+    },
+    {
+      "id": "DOC-017",
+      "area": "Documentation",
+      "prefix": "DOC",
+      "title": "ROADMAP is for long-run programs; build plans are implementation plans",
+      "severity": "Hardening",
+      "enabled": true,
+      "isolatable": true,
+      "check": "judgment",
+      "enforced_at": "documentation-review",
+      "earliest_milestone": 4
+    },
+    {
+      "id": "DOC-018",
+      "area": "Documentation",
+      "prefix": "DOC",
+      "title": "One concern per fragment; cross-link, don't duplicate",
+      "severity": "Hardening",
+      "enabled": true,
+      "isolatable": true,
+      "check": "judgment",
+      "enforced_at": "documentation-review",
+      "earliest_milestone": 4
+    },
+    {
+      "id": "DOC-019",
+      "area": "Documentation",
+      "prefix": "DOC",
+      "title": "Every non-obvious claim carries exactly one provenance mark",
+      "severity": "Blocking",
+      "enabled": true,
+      "isolatable": false,
+      "check": "judgment",
+      "enforced_at": "documentation-review",
+      "earliest_milestone": 4
+    },
+    {
+      "id": "DOC-020",
+      "area": "Documentation",
+      "prefix": "DOC",
+      "title": "VERIFIED cites its evidence",
+      "severity": "Should-fix",
+      "enabled": true,
+      "isolatable": true,
+      "check": "judgment",
+      "enforced_at": "documentation-review",
+      "earliest_milestone": 4
+    },
+    {
+      "id": "DOC-021",
+      "area": "Documentation",
+      "prefix": "DOC",
+      "title": "Every other mark carries its source or trigger",
+      "severity": "Should-fix",
+      "enabled": true,
+      "isolatable": true,
+      "check": "judgment",
+      "enforced_at": "documentation-review",
+      "earliest_milestone": 4
+    },
+    {
+      "id": "DOC-022",
+      "area": "Documentation",
+      "prefix": "DOC",
+      "title": "A doc found wrong is fixed or flagged on the spot",
+      "severity": "Should-fix",
+      "enabled": true,
+      "isolatable": true,
+      "check": "judgment",
+      "enforced_at": "documentation-review",
+      "earliest_milestone": 4
+    },
+    {
+      "id": "DOC-023",
+      "area": "Documentation",
+      "prefix": "DOC",
+      "title": "Known gaps between docs and reality are standing warnings",
+      "severity": "Hardening",
+      "enabled": true,
+      "isolatable": true,
+      "check": "judgment",
+      "enforced_at": "documentation-review",
+      "earliest_milestone": 4
+    },
+    {
+      "id": "DOC-024",
+      "area": "Documentation",
+      "prefix": "DOC",
+      "title": "Read before write",
+      "severity": "Should-fix",
+      "enabled": true,
+      "isolatable": true,
+      "check": "judgment",
+      "enforced_at": "documentation-review",
+      "earliest_milestone": 4
+    },
+    {
+      "id": "DOC-025",
+      "area": "Documentation",
+      "prefix": "DOC",
+      "title": "Docs change in the same change as the code, or the change declares why not",
+      "severity": "Blocking",
+      "enabled": true,
+      "isolatable": false,
+      "check": "mechanical",
+      "enforced_at": "documentation-review",
+      "earliest_milestone": 4
+    },
+    {
+      "id": "DOC-026",
+      "area": "Documentation",
+      "prefix": "DOC",
+      "title": "A task leaves lines, not files",
+      "severity": "Should-fix",
+      "enabled": true,
+      "isolatable": true,
+      "check": "judgment",
+      "enforced_at": "documentation-review",
+      "earliest_milestone": 4
+    },
+    {
+      "id": "DOC-027",
+      "area": "Documentation",
+      "prefix": "DOC",
+      "title": "Every change to a workspace adds a History line",
+      "severity": "Should-fix",
+      "enabled": true,
+      "isolatable": true,
+      "check": "mechanical",
+      "enforced_at": "documentation-review",
+      "earliest_milestone": 4
+    },
+    {
+      "id": "DOC-028",
+      "area": "Documentation",
+      "prefix": "DOC",
+      "title": "Last-updated dates are current",
+      "severity": "Should-fix",
+      "enabled": true,
+      "isolatable": true,
+      "check": "mechanical",
+      "enforced_at": "documentation-review",
+      "earliest_milestone": 4
+    },
+    {
+      "id": "DOC-029",
+      "area": "Documentation",
+      "prefix": "DOC",
+      "title": "The README agrees with the fragments it summarises",
+      "severity": "Should-fix",
+      "enabled": true,
+      "isolatable": true,
+      "check": "judgment",
+      "enforced_at": "documentation-review",
+      "earliest_milestone": 4
+    },
+    {
+      "id": "DOC-030",
+      "area": "Documentation",
+      "prefix": "DOC",
+      "title": "Code citations in docs resolve",
+      "severity": "Should-fix",
+      "enabled": true,
+      "isolatable": true,
+      "check": "mechanical",
+      "enforced_at": "documentation-review",
+      "earliest_milestone": 4
+    },
+    {
+      "id": "DOC-031",
+      "area": "Documentation",
+      "prefix": "DOC",
+      "title": "Superseded material is archived with a tombstone",
+      "severity": "Should-fix",
+      "enabled": true,
+      "isolatable": true,
+      "check": "judgment",
+      "enforced_at": "documentation-review",
+      "earliest_milestone": 4
+    },
+    {
+      "id": "DOC-032",
+      "area": "Documentation",
+      "prefix": "DOC",
+      "title": "As-built reconciliation before production-ready",
+      "severity": "Blocking",
+      "enabled": true,
+      "isolatable": false,
+      "check": "judgment",
+      "enforced_at": "documentation-review",
+      "earliest_milestone": 4
+    },
+    {
+      "id": "DOC-033",
+      "area": "Documentation",
+      "prefix": "DOC",
+      "title": "Drift is swept periodically",
+      "severity": "Hardening",
+      "enabled": true,
+      "isolatable": true,
+      "check": "judgment",
+      "enforced_at": "documentation-review",
+      "earliest_milestone": 4
+    },
+    {
+      "id": "DOC-034",
+      "area": "Documentation",
+      "prefix": "DOC",
+      "title": "Every task ends with a routing pass",
+      "severity": "Should-fix",
+      "enabled": true,
+      "isolatable": true,
+      "check": "judgment",
+      "enforced_at": "documentation-review",
+      "earliest_milestone": 4
+    },
+    {
+      "id": "DOC-035",
+      "area": "Documentation",
+      "prefix": "DOC",
+      "title": "Knowledge and machinery are kept apart",
+      "severity": "Hardening",
+      "enabled": true,
+      "isolatable": true,
+      "check": "judgment",
+      "enforced_at": "documentation-review",
+      "earliest_milestone": 4
+    },
+    {
+      "id": "DOC-036",
+      "area": "Documentation",
+      "prefix": "DOC",
+      "title": "One declared documentation home and routing map",
+      "severity": "Should-fix",
+      "enabled": true,
+      "isolatable": true,
+      "check": "judgment",
+      "enforced_at": "documentation-review",
+      "earliest_milestone": 4
     },
     {
       "id": "ARC-001",
@@ -1056,7 +1702,8 @@
       "enabled": true,
       "isolatable": false,
       "check": "judgment",
-      "enforced_at": "architecture-review"
+      "enforced_at": "architecture-review",
+      "earliest_milestone": 3
     },
     {
       "id": "ARC-002",
@@ -1067,7 +1714,8 @@
       "enabled": true,
       "isolatable": false,
       "check": "mechanical",
-      "enforced_at": "pre-commit"
+      "enforced_at": "pre-commit",
+      "earliest_milestone": 5
     },
     {
       "id": "ARC-003",
@@ -1078,7 +1726,8 @@
       "enabled": true,
       "isolatable": false,
       "check": "mechanical",
-      "enforced_at": "pre-commit"
+      "enforced_at": "pre-commit",
+      "earliest_milestone": 5
     },
     {
       "id": "ARC-004",
@@ -1089,7 +1738,8 @@
       "enabled": true,
       "isolatable": false,
       "check": "mechanical",
-      "enforced_at": "pre-commit"
+      "enforced_at": "pre-commit",
+      "earliest_milestone": 5
     },
     {
       "id": "ARC-005",
@@ -1100,7 +1750,8 @@
       "enabled": true,
       "isolatable": false,
       "check": "mechanical",
-      "enforced_at": "pre-commit"
+      "enforced_at": "pre-commit",
+      "earliest_milestone": 5
     },
     {
       "id": "ARC-006",
@@ -1111,7 +1762,8 @@
       "enabled": true,
       "isolatable": false,
       "check": "judgment",
-      "enforced_at": "architecture-review"
+      "enforced_at": "architecture-review",
+      "earliest_milestone": 3
     },
     {
       "id": "ARC-007",
@@ -1122,7 +1774,8 @@
       "enabled": true,
       "isolatable": false,
       "check": "judgment",
-      "enforced_at": "merge-gate"
+      "enforced_at": "merge-gate",
+      "earliest_milestone": 5
     },
     {
       "id": "ARC-008",
@@ -1133,7 +1786,8 @@
       "enabled": true,
       "isolatable": true,
       "check": "judgment",
-      "enforced_at": "architecture-review"
+      "enforced_at": "architecture-review",
+      "earliest_milestone": 3
     },
     {
       "id": "ARC-009",
@@ -1144,7 +1798,8 @@
       "enabled": true,
       "isolatable": false,
       "check": "judgment",
-      "enforced_at": "architecture-review"
+      "enforced_at": "architecture-review",
+      "earliest_milestone": 3
     },
     {
       "id": "ARC-010",
@@ -1155,7 +1810,8 @@
       "enabled": true,
       "isolatable": false,
       "check": "mechanical",
-      "enforced_at": "pre-commit"
+      "enforced_at": "pre-commit",
+      "earliest_milestone": 5
     },
     {
       "id": "ARC-011",
@@ -1166,7 +1822,8 @@
       "enabled": true,
       "isolatable": false,
       "check": "mechanical",
-      "enforced_at": "pre-commit"
+      "enforced_at": "pre-commit",
+      "earliest_milestone": 5
     },
     {
       "id": "ARC-012",
@@ -1177,7 +1834,8 @@
       "enabled": true,
       "isolatable": true,
       "check": "mechanical",
-      "enforced_at": "pre-commit"
+      "enforced_at": "pre-commit",
+      "earliest_milestone": 5
     },
     {
       "id": "ARC-013",
@@ -1188,7 +1846,8 @@
       "enabled": true,
       "isolatable": false,
       "check": "judgment",
-      "enforced_at": "architecture-review"
+      "enforced_at": "architecture-review",
+      "earliest_milestone": 3
     },
     {
       "id": "ARC-014",
@@ -1199,7 +1858,8 @@
       "enabled": true,
       "isolatable": false,
       "check": "judgment",
-      "enforced_at": "architecture-review"
+      "enforced_at": "architecture-review",
+      "earliest_milestone": 3
     },
     {
       "id": "ARC-015",
@@ -1210,7 +1870,8 @@
       "enabled": true,
       "isolatable": true,
       "check": "mechanical",
-      "enforced_at": "pre-commit"
+      "enforced_at": "pre-commit",
+      "earliest_milestone": 5
     },
     {
       "id": "ARC-016",
@@ -1221,7 +1882,8 @@
       "enabled": true,
       "isolatable": false,
       "check": "judgment",
-      "enforced_at": "architecture-review"
+      "enforced_at": "architecture-review",
+      "earliest_milestone": 3
     },
     {
       "id": "ARC-017",
@@ -1232,7 +1894,8 @@
       "enabled": true,
       "isolatable": false,
       "check": "judgment",
-      "enforced_at": "architecture-review"
+      "enforced_at": "architecture-review",
+      "earliest_milestone": 3
     },
     {
       "id": "ARC-018",
@@ -1243,7 +1906,8 @@
       "enabled": true,
       "isolatable": false,
       "check": "judgment",
-      "enforced_at": "architecture-review"
+      "enforced_at": "architecture-review",
+      "earliest_milestone": 3
     },
     {
       "id": "ARC-019",
@@ -1254,7 +1918,8 @@
       "enabled": true,
       "isolatable": true,
       "check": "judgment",
-      "enforced_at": "architecture-review"
+      "enforced_at": "architecture-review",
+      "earliest_milestone": 3
     },
     {
       "id": "ARC-020",
@@ -1265,7 +1930,8 @@
       "enabled": true,
       "isolatable": false,
       "check": "judgment",
-      "enforced_at": "architecture-review"
+      "enforced_at": "architecture-review",
+      "earliest_milestone": 3
     },
     {
       "id": "ARC-021",
@@ -1276,7 +1942,8 @@
       "enabled": true,
       "isolatable": false,
       "check": "judgment",
-      "enforced_at": "architecture-review"
+      "enforced_at": "architecture-review",
+      "earliest_milestone": 3
     },
     {
       "id": "ARC-022",
@@ -1287,7 +1954,8 @@
       "enabled": true,
       "isolatable": true,
       "check": "judgment",
-      "enforced_at": "architecture-review"
+      "enforced_at": "architecture-review",
+      "earliest_milestone": 3
     },
     {
       "id": "ARC-023",
@@ -1298,7 +1966,8 @@
       "enabled": true,
       "isolatable": true,
       "check": "judgment",
-      "enforced_at": "code-review"
+      "enforced_at": "code-review",
+      "earliest_milestone": 5
     },
     {
       "id": "ARC-024",
@@ -1309,7 +1978,8 @@
       "enabled": true,
       "isolatable": false,
       "check": "judgment",
-      "enforced_at": "code-review"
+      "enforced_at": "code-review",
+      "earliest_milestone": 5
     },
     {
       "id": "ARC-025",
@@ -1320,7 +1990,8 @@
       "enabled": true,
       "isolatable": true,
       "check": "judgment",
-      "enforced_at": "architecture-review"
+      "enforced_at": "architecture-review",
+      "earliest_milestone": 3
     },
     {
       "id": "ARC-026",
@@ -1331,7 +2002,8 @@
       "enabled": true,
       "isolatable": false,
       "check": "judgment",
-      "enforced_at": "merge-gate"
+      "enforced_at": "merge-gate",
+      "earliest_milestone": 5
     },
     {
       "id": "ARC-027",
@@ -1342,7 +2014,8 @@
       "enabled": true,
       "isolatable": false,
       "check": "judgment",
-      "enforced_at": "code-review"
+      "enforced_at": "code-review",
+      "earliest_milestone": 5
     },
     {
       "id": "ARC-028",
@@ -1353,7 +2026,8 @@
       "enabled": true,
       "isolatable": false,
       "check": "judgment",
-      "enforced_at": "code-review"
+      "enforced_at": "code-review",
+      "earliest_milestone": 5
     },
     {
       "id": "ARC-029",
@@ -1364,7 +2038,8 @@
       "enabled": true,
       "isolatable": false,
       "check": "mechanical",
-      "enforced_at": "pre-commit"
+      "enforced_at": "pre-commit",
+      "earliest_milestone": 5
     },
     {
       "id": "ARC-030",
@@ -1375,7 +2050,8 @@
       "enabled": true,
       "isolatable": false,
       "check": "judgment",
-      "enforced_at": "architecture-review"
+      "enforced_at": "architecture-review",
+      "earliest_milestone": 3
     },
     {
       "id": "ARC-031",
@@ -1386,7 +2062,8 @@
       "enabled": true,
       "isolatable": false,
       "check": "judgment",
-      "enforced_at": "architecture-review"
+      "enforced_at": "architecture-review",
+      "earliest_milestone": 3
     },
     {
       "id": "ARC-032",
@@ -1397,7 +2074,8 @@
       "enabled": true,
       "isolatable": false,
       "check": "judgment",
-      "enforced_at": "code-review"
+      "enforced_at": "code-review",
+      "earliest_milestone": 5
     },
     {
       "id": "ARC-033",
@@ -1408,7 +2086,8 @@
       "enabled": true,
       "isolatable": false,
       "check": "judgment",
-      "enforced_at": "code-review"
+      "enforced_at": "code-review",
+      "earliest_milestone": 5
     },
     {
       "id": "ARC-034",
@@ -1419,7 +2098,8 @@
       "enabled": true,
       "isolatable": false,
       "check": "judgment",
-      "enforced_at": "architecture-review"
+      "enforced_at": "architecture-review",
+      "earliest_milestone": 3
     },
     {
       "id": "ARC-035",
@@ -1430,7 +2110,8 @@
       "enabled": true,
       "isolatable": false,
       "check": "judgment",
-      "enforced_at": "code-review"
+      "enforced_at": "code-review",
+      "earliest_milestone": 5
     },
     {
       "id": "ARC-036",
@@ -1441,7 +2122,8 @@
       "enabled": true,
       "isolatable": false,
       "check": "judgment",
-      "enforced_at": "code-review"
+      "enforced_at": "code-review",
+      "earliest_milestone": 5
     },
     {
       "id": "ARC-037",
@@ -1452,7 +2134,8 @@
       "enabled": true,
       "isolatable": false,
       "check": "judgment",
-      "enforced_at": "code-review"
+      "enforced_at": "code-review",
+      "earliest_milestone": 5
     },
     {
       "id": "ARC-038",
@@ -1463,7 +2146,8 @@
       "enabled": true,
       "isolatable": true,
       "check": "judgment",
-      "enforced_at": "code-review"
+      "enforced_at": "code-review",
+      "earliest_milestone": 5
     },
     {
       "id": "ARC-039",
@@ -1474,7 +2158,8 @@
       "enabled": true,
       "isolatable": false,
       "check": "judgment",
-      "enforced_at": "code-review"
+      "enforced_at": "code-review",
+      "earliest_milestone": 5
     },
     {
       "id": "ARC-040",
@@ -1485,7 +2170,8 @@
       "enabled": true,
       "isolatable": false,
       "check": "judgment",
-      "enforced_at": "architecture-review"
+      "enforced_at": "architecture-review",
+      "earliest_milestone": 3
     },
     {
       "id": "ARC-041",
@@ -1496,7 +2182,8 @@
       "enabled": true,
       "isolatable": false,
       "check": "judgment",
-      "enforced_at": "architecture-review"
+      "enforced_at": "architecture-review",
+      "earliest_milestone": 3
     },
     {
       "id": "ARC-042",
@@ -1507,7 +2194,8 @@
       "enabled": true,
       "isolatable": true,
       "check": "judgment",
-      "enforced_at": "code-review"
+      "enforced_at": "code-review",
+      "earliest_milestone": 5
     },
     {
       "id": "ARC-043",
@@ -1518,7 +2206,8 @@
       "enabled": true,
       "isolatable": true,
       "check": "judgment",
-      "enforced_at": "code-review"
+      "enforced_at": "code-review",
+      "earliest_milestone": 5
     },
     {
       "id": "ARC-044",
@@ -1529,7 +2218,8 @@
       "enabled": true,
       "isolatable": false,
       "check": "judgment",
-      "enforced_at": "code-review"
+      "enforced_at": "code-review",
+      "earliest_milestone": 5
     },
     {
       "id": "ARC-045",
@@ -1540,7 +2230,8 @@
       "enabled": true,
       "isolatable": false,
       "check": "judgment",
-      "enforced_at": "code-review"
+      "enforced_at": "code-review",
+      "earliest_milestone": 5
     },
     {
       "id": "ARC-046",
@@ -1551,7 +2242,8 @@
       "enabled": true,
       "isolatable": true,
       "check": "judgment",
-      "enforced_at": "code-review"
+      "enforced_at": "code-review",
+      "earliest_milestone": 5
     },
     {
       "id": "ARC-047",
@@ -1562,7 +2254,8 @@
       "enabled": true,
       "isolatable": true,
       "check": "judgment",
-      "enforced_at": "code-review"
+      "enforced_at": "code-review",
+      "earliest_milestone": 5
     },
     {
       "id": "ARC-048",
@@ -1573,7 +2266,8 @@
       "enabled": true,
       "isolatable": false,
       "check": "mechanical",
-      "enforced_at": "pre-commit"
+      "enforced_at": "pre-commit",
+      "earliest_milestone": 5
     },
     {
       "id": "ARC-049",
@@ -1584,7 +2278,8 @@
       "enabled": true,
       "isolatable": true,
       "check": "judgment",
-      "enforced_at": "architecture-review"
+      "enforced_at": "architecture-review",
+      "earliest_milestone": 3
     },
     {
       "id": "ARC-050",
@@ -1595,7 +2290,8 @@
       "enabled": true,
       "isolatable": false,
       "check": "judgment",
-      "enforced_at": "code-review"
+      "enforced_at": "code-review",
+      "earliest_milestone": 5
     },
     {
       "id": "ARC-051",
@@ -1606,7 +2302,8 @@
       "enabled": true,
       "isolatable": false,
       "check": "judgment",
-      "enforced_at": "code-review"
+      "enforced_at": "code-review",
+      "earliest_milestone": 5
     },
     {
       "id": "ARC-052",
@@ -1617,7 +2314,8 @@
       "enabled": true,
       "isolatable": false,
       "check": "judgment",
-      "enforced_at": "code-review"
+      "enforced_at": "code-review",
+      "earliest_milestone": 5
     },
     {
       "id": "ARC-053",
@@ -1628,7 +2326,8 @@
       "enabled": true,
       "isolatable": false,
       "check": "judgment",
-      "enforced_at": "code-review"
+      "enforced_at": "code-review",
+      "earliest_milestone": 5
     },
     {
       "id": "ARC-054",
@@ -1639,7 +2338,8 @@
       "enabled": true,
       "isolatable": true,
       "check": "judgment",
-      "enforced_at": "code-review"
+      "enforced_at": "code-review",
+      "earliest_milestone": 5
     },
     {
       "id": "ARC-055",
@@ -1650,7 +2350,8 @@
       "enabled": true,
       "isolatable": false,
       "check": "judgment",
-      "enforced_at": "code-review"
+      "enforced_at": "code-review",
+      "earliest_milestone": 5
     },
     {
       "id": "ARC-056",
@@ -1661,7 +2362,8 @@
       "enabled": true,
       "isolatable": true,
       "check": "mechanical",
-      "enforced_at": "code-review"
+      "enforced_at": "code-review",
+      "earliest_milestone": 5
     },
     {
       "id": "ARC-057",
@@ -1672,7 +2374,8 @@
       "enabled": true,
       "isolatable": false,
       "check": "judgment",
-      "enforced_at": "code-review"
+      "enforced_at": "code-review",
+      "earliest_milestone": 5
     },
     {
       "id": "ARC-058",
@@ -1683,7 +2386,8 @@
       "enabled": true,
       "isolatable": false,
       "check": "judgment",
-      "enforced_at": "code-review"
+      "enforced_at": "code-review",
+      "earliest_milestone": 5
     },
     {
       "id": "ARC-059",
@@ -1694,7 +2398,8 @@
       "enabled": true,
       "isolatable": false,
       "check": "mechanical",
-      "enforced_at": "pre-commit"
+      "enforced_at": "pre-commit",
+      "earliest_milestone": 5
     },
     {
       "id": "ARC-060",
@@ -1705,7 +2410,8 @@
       "enabled": true,
       "isolatable": false,
       "check": "mechanical",
-      "enforced_at": "pre-commit"
+      "enforced_at": "pre-commit",
+      "earliest_milestone": 5
     },
     {
       "id": "ARC-061",
@@ -1716,7 +2422,8 @@
       "enabled": true,
       "isolatable": false,
       "check": "judgment",
-      "enforced_at": "architecture-review"
+      "enforced_at": "architecture-review",
+      "earliest_milestone": 3
     },
     {
       "id": "ARC-062",
@@ -1727,7 +2434,8 @@
       "enabled": true,
       "isolatable": false,
       "check": "judgment",
-      "enforced_at": "code-review"
+      "enforced_at": "code-review",
+      "earliest_milestone": 5
     },
     {
       "id": "ARC-063",
@@ -1738,7 +2446,8 @@
       "enabled": true,
       "isolatable": false,
       "check": "judgment",
-      "enforced_at": "code-review"
+      "enforced_at": "code-review",
+      "earliest_milestone": 5
     },
     {
       "id": "ARC-064",
@@ -1749,7 +2458,8 @@
       "enabled": true,
       "isolatable": false,
       "check": "judgment",
-      "enforced_at": "architecture-review"
+      "enforced_at": "architecture-review",
+      "earliest_milestone": 3
     },
     {
       "id": "ARC-065",
@@ -1760,7 +2470,8 @@
       "enabled": true,
       "isolatable": true,
       "check": "judgment",
-      "enforced_at": "architecture-review"
+      "enforced_at": "architecture-review",
+      "earliest_milestone": 3
     },
     {
       "id": "ARC-066",
@@ -1771,7 +2482,8 @@
       "enabled": true,
       "isolatable": false,
       "check": "judgment",
-      "enforced_at": "code-review"
+      "enforced_at": "code-review",
+      "earliest_milestone": 5
     },
     {
       "id": "ARC-067",
@@ -1782,7 +2494,8 @@
       "enabled": true,
       "isolatable": true,
       "check": "judgment",
-      "enforced_at": "code-review"
+      "enforced_at": "code-review",
+      "earliest_milestone": 5
     },
     {
       "id": "ARC-068",
@@ -1793,7 +2506,8 @@
       "enabled": true,
       "isolatable": false,
       "check": "judgment",
-      "enforced_at": "code-review"
+      "enforced_at": "code-review",
+      "earliest_milestone": 5
     },
     {
       "id": "ARC-069",
@@ -1804,7 +2518,8 @@
       "enabled": true,
       "isolatable": false,
       "check": "judgment",
-      "enforced_at": "code-review"
+      "enforced_at": "code-review",
+      "earliest_milestone": 5
     },
     {
       "id": "ARC-070",
@@ -1815,7 +2530,8 @@
       "enabled": true,
       "isolatable": true,
       "check": "judgment",
-      "enforced_at": "architecture-review"
+      "enforced_at": "architecture-review",
+      "earliest_milestone": 3
     },
     {
       "id": "ARC-071",
@@ -1826,7 +2542,8 @@
       "enabled": true,
       "isolatable": false,
       "check": "judgment",
-      "enforced_at": "code-review"
+      "enforced_at": "code-review",
+      "earliest_milestone": 5
     },
     {
       "id": "ARC-072",
@@ -1837,7 +2554,8 @@
       "enabled": true,
       "isolatable": true,
       "check": "judgment",
-      "enforced_at": "architecture-review"
+      "enforced_at": "architecture-review",
+      "earliest_milestone": 3
     },
     {
       "id": "ARC-073",
@@ -1848,7 +2566,8 @@
       "enabled": true,
       "isolatable": true,
       "check": "judgment",
-      "enforced_at": "architecture-review"
+      "enforced_at": "architecture-review",
+      "earliest_milestone": 3
     },
     {
       "id": "ARC-074",
@@ -1859,7 +2578,8 @@
       "enabled": true,
       "isolatable": false,
       "check": "judgment",
-      "enforced_at": "code-review"
+      "enforced_at": "code-review",
+      "earliest_milestone": 5
     },
     {
       "id": "ARC-075",
@@ -1870,7 +2590,8 @@
       "enabled": true,
       "isolatable": false,
       "check": "mechanical",
-      "enforced_at": "pre-commit"
+      "enforced_at": "pre-commit",
+      "earliest_milestone": 5
     },
     {
       "id": "ARC-076",
@@ -1881,7 +2602,8 @@
       "enabled": true,
       "isolatable": false,
       "check": "judgment",
-      "enforced_at": "code-review"
+      "enforced_at": "code-review",
+      "earliest_milestone": 5
     },
     {
       "id": "ARC-077",
@@ -1892,7 +2614,8 @@
       "enabled": true,
       "isolatable": false,
       "check": "judgment",
-      "enforced_at": "code-review"
+      "enforced_at": "code-review",
+      "earliest_milestone": 5
     },
     {
       "id": "ARC-078",
@@ -1903,7 +2626,8 @@
       "enabled": true,
       "isolatable": false,
       "check": "judgment",
-      "enforced_at": "code-review"
+      "enforced_at": "code-review",
+      "earliest_milestone": 5
     },
     {
       "id": "ARC-079",
@@ -1914,7 +2638,8 @@
       "enabled": true,
       "isolatable": false,
       "check": "judgment",
-      "enforced_at": "architecture-review"
+      "enforced_at": "architecture-review",
+      "earliest_milestone": 3
     },
     {
       "id": "ARC-080",
@@ -1925,7 +2650,8 @@
       "enabled": true,
       "isolatable": true,
       "check": "judgment",
-      "enforced_at": "architecture-review"
+      "enforced_at": "architecture-review",
+      "earliest_milestone": 3
     },
     {
       "id": "ARC-081",
@@ -1936,7 +2662,8 @@
       "enabled": true,
       "isolatable": true,
       "check": "judgment",
-      "enforced_at": "architecture-review"
+      "enforced_at": "architecture-review",
+      "earliest_milestone": 3
     },
     {
       "id": "ARC-082",
@@ -1947,7 +2674,8 @@
       "enabled": true,
       "isolatable": true,
       "check": "judgment",
-      "enforced_at": "code-review"
+      "enforced_at": "code-review",
+      "earliest_milestone": 5
     },
     {
       "id": "ARC-083",
@@ -1958,7 +2686,8 @@
       "enabled": true,
       "isolatable": false,
       "check": "judgment",
-      "enforced_at": "architecture-review"
+      "enforced_at": "architecture-review",
+      "earliest_milestone": 3
     },
     {
       "id": "ARC-084",
@@ -1969,7 +2698,8 @@
       "enabled": true,
       "isolatable": false,
       "check": "judgment",
-      "enforced_at": "code-review"
+      "enforced_at": "code-review",
+      "earliest_milestone": 5
     },
     {
       "id": "ARC-085",
@@ -1980,7 +2710,8 @@
       "enabled": true,
       "isolatable": false,
       "check": "mechanical",
-      "enforced_at": "pre-commit"
+      "enforced_at": "pre-commit",
+      "earliest_milestone": 5
     },
     {
       "id": "ARC-086",
@@ -1991,7 +2722,8 @@
       "enabled": true,
       "isolatable": true,
       "check": "judgment",
-      "enforced_at": "architecture-review"
+      "enforced_at": "architecture-review",
+      "earliest_milestone": 3
     },
     {
       "id": "ARC-087",
@@ -2002,7 +2734,8 @@
       "enabled": true,
       "isolatable": false,
       "check": "judgment",
-      "enforced_at": "design-review"
+      "enforced_at": "design-review",
+      "earliest_milestone": 2
     },
     {
       "id": "ARC-088",
@@ -2013,7 +2746,8 @@
       "enabled": true,
       "isolatable": true,
       "check": "judgment",
-      "enforced_at": "code-review"
+      "enforced_at": "code-review",
+      "earliest_milestone": 5
     },
     {
       "id": "ARC-089",
@@ -2024,7 +2758,8 @@
       "enabled": true,
       "isolatable": false,
       "check": "judgment",
-      "enforced_at": "architecture-review"
+      "enforced_at": "architecture-review",
+      "earliest_milestone": 3
     },
     {
       "id": "ARC-090",
@@ -2035,7 +2770,8 @@
       "enabled": true,
       "isolatable": false,
       "check": "judgment",
-      "enforced_at": "architecture-review"
+      "enforced_at": "architecture-review",
+      "earliest_milestone": 3
     },
     {
       "id": "ARC-091",
@@ -2046,7 +2782,8 @@
       "enabled": true,
       "isolatable": false,
       "check": "judgment",
-      "enforced_at": "code-review"
+      "enforced_at": "code-review",
+      "earliest_milestone": 5
     },
     {
       "id": "ARC-092",
@@ -2057,7 +2794,8 @@
       "enabled": true,
       "isolatable": false,
       "check": "judgment",
-      "enforced_at": "code-review"
+      "enforced_at": "code-review",
+      "earliest_milestone": 5
     },
     {
       "id": "ARC-093",
@@ -2068,7 +2806,8 @@
       "enabled": true,
       "isolatable": false,
       "check": "judgment",
-      "enforced_at": "code-review"
+      "enforced_at": "code-review",
+      "earliest_milestone": 5
     },
     {
       "id": "ARC-094",
@@ -2079,7 +2818,8 @@
       "enabled": true,
       "isolatable": false,
       "check": "judgment",
-      "enforced_at": "code-review"
+      "enforced_at": "code-review",
+      "earliest_milestone": 5
     },
     {
       "id": "ARC-095",
@@ -2090,7 +2830,8 @@
       "enabled": true,
       "isolatable": true,
       "check": "judgment",
-      "enforced_at": "architecture-review"
+      "enforced_at": "architecture-review",
+      "earliest_milestone": 3
     },
     {
       "id": "ARC-096",
@@ -2101,7 +2842,8 @@
       "enabled": true,
       "isolatable": false,
       "check": "judgment",
-      "enforced_at": "code-review"
+      "enforced_at": "code-review",
+      "earliest_milestone": 5
     },
     {
       "id": "ARC-097",
@@ -2112,7 +2854,8 @@
       "enabled": true,
       "isolatable": false,
       "check": "judgment",
-      "enforced_at": "architecture-review"
+      "enforced_at": "architecture-review",
+      "earliest_milestone": 3
     },
     {
       "id": "ARC-098",
@@ -2123,7 +2866,8 @@
       "enabled": true,
       "isolatable": true,
       "check": "judgment",
-      "enforced_at": "code-review"
+      "enforced_at": "code-review",
+      "earliest_milestone": 5
     },
     {
       "id": "ARC-099",
@@ -2134,7 +2878,8 @@
       "enabled": true,
       "isolatable": true,
       "check": "judgment",
-      "enforced_at": "architecture-review"
+      "enforced_at": "architecture-review",
+      "earliest_milestone": 3
     },
     {
       "id": "ARC-100",
@@ -2145,7 +2890,8 @@
       "enabled": true,
       "isolatable": false,
       "check": "judgment",
-      "enforced_at": "code-review"
+      "enforced_at": "code-review",
+      "earliest_milestone": 5
     },
     {
       "id": "ARC-101",
@@ -2156,7 +2902,8 @@
       "enabled": true,
       "isolatable": true,
       "check": "judgment",
-      "enforced_at": "code-review"
+      "enforced_at": "code-review",
+      "earliest_milestone": 5
     },
     {
       "id": "ARC-102",
@@ -2167,7 +2914,8 @@
       "enabled": true,
       "isolatable": true,
       "check": "judgment",
-      "enforced_at": "design-review"
+      "enforced_at": "design-review",
+      "earliest_milestone": 2
     },
     {
       "id": "ARC-103",
@@ -2178,7 +2926,8 @@
       "enabled": true,
       "isolatable": false,
       "check": "judgment",
-      "enforced_at": "architecture-review"
+      "enforced_at": "architecture-review",
+      "earliest_milestone": 3
     },
     {
       "id": "ARC-104",
@@ -2189,7 +2938,8 @@
       "enabled": true,
       "isolatable": true,
       "check": "judgment",
-      "enforced_at": "design-review"
+      "enforced_at": "design-review",
+      "earliest_milestone": 2
     },
     {
       "id": "ARC-105",
@@ -2200,7 +2950,8 @@
       "enabled": true,
       "isolatable": false,
       "check": "judgment",
-      "enforced_at": "architecture-review"
+      "enforced_at": "architecture-review",
+      "earliest_milestone": 3
     },
     {
       "id": "ARC-106",
@@ -2211,7 +2962,8 @@
       "enabled": true,
       "isolatable": true,
       "check": "judgment",
-      "enforced_at": "code-review"
+      "enforced_at": "code-review",
+      "earliest_milestone": 5
     },
     {
       "id": "ARC-107",
@@ -2222,7 +2974,8 @@
       "enabled": true,
       "isolatable": false,
       "check": "judgment",
-      "enforced_at": "code-review"
+      "enforced_at": "code-review",
+      "earliest_milestone": 5
     },
     {
       "id": "ARC-108",
@@ -2233,7 +2986,8 @@
       "enabled": true,
       "isolatable": true,
       "check": "judgment",
-      "enforced_at": "architecture-review"
+      "enforced_at": "architecture-review",
+      "earliest_milestone": 3
     },
     {
       "id": "ARC-109",
@@ -2244,7 +2998,8 @@
       "enabled": true,
       "isolatable": false,
       "check": "judgment",
-      "enforced_at": "code-review"
+      "enforced_at": "code-review",
+      "earliest_milestone": 5
     },
     {
       "id": "ARC-110",
@@ -2255,7 +3010,8 @@
       "enabled": true,
       "isolatable": true,
       "check": "judgment",
-      "enforced_at": "code-review"
+      "enforced_at": "code-review",
+      "earliest_milestone": 5
     },
     {
       "id": "ARC-111",
@@ -2266,7 +3022,8 @@
       "enabled": true,
       "isolatable": false,
       "check": "judgment",
-      "enforced_at": "code-review"
+      "enforced_at": "code-review",
+      "earliest_milestone": 5
     },
     {
       "id": "ARC-112",
@@ -2277,7 +3034,8 @@
       "enabled": true,
       "isolatable": false,
       "check": "mechanical",
-      "enforced_at": "pre-commit"
+      "enforced_at": "pre-commit",
+      "earliest_milestone": 5
     },
     {
       "id": "ARC-113",
@@ -2288,7 +3046,8 @@
       "enabled": true,
       "isolatable": false,
       "check": "mechanical",
-      "enforced_at": "code-review"
+      "enforced_at": "code-review",
+      "earliest_milestone": 5
     },
     {
       "id": "ARC-114",
@@ -2299,7 +3058,8 @@
       "enabled": true,
       "isolatable": true,
       "check": "judgment",
-      "enforced_at": "architecture-review"
+      "enforced_at": "architecture-review",
+      "earliest_milestone": 3
     },
     {
       "id": "ARC-115",
@@ -2310,7 +3070,8 @@
       "enabled": true,
       "isolatable": false,
       "check": "judgment",
-      "enforced_at": "architecture-review"
+      "enforced_at": "architecture-review",
+      "earliest_milestone": 3
     },
     {
       "id": "ARC-116",
@@ -2321,7 +3082,8 @@
       "enabled": true,
       "isolatable": false,
       "check": "judgment",
-      "enforced_at": "code-review"
+      "enforced_at": "code-review",
+      "earliest_milestone": 5
     },
     {
       "id": "ARC-117",
@@ -2332,7 +3094,8 @@
       "enabled": true,
       "isolatable": true,
       "check": "judgment",
-      "enforced_at": "architecture-review"
+      "enforced_at": "architecture-review",
+      "earliest_milestone": 3
     },
     {
       "id": "ARC-118",
@@ -2343,7 +3106,8 @@
       "enabled": true,
       "isolatable": false,
       "check": "mechanical",
-      "enforced_at": "pre-commit"
+      "enforced_at": "pre-commit",
+      "earliest_milestone": 5
     },
     {
       "id": "ARC-119",
@@ -2354,7 +3118,8 @@
       "enabled": true,
       "isolatable": true,
       "check": "judgment",
-      "enforced_at": "architecture-review"
+      "enforced_at": "architecture-review",
+      "earliest_milestone": 3
     },
     {
       "id": "ARC-120",
@@ -2365,7 +3130,8 @@
       "enabled": true,
       "isolatable": true,
       "check": "judgment",
-      "enforced_at": "code-review"
+      "enforced_at": "code-review",
+      "earliest_milestone": 5
     },
     {
       "id": "ARC-121",
@@ -2376,7 +3142,8 @@
       "enabled": true,
       "isolatable": false,
       "check": "judgment",
-      "enforced_at": "architecture-review"
+      "enforced_at": "architecture-review",
+      "earliest_milestone": 3
     },
     {
       "id": "ARC-122",
@@ -2387,7 +3154,8 @@
       "enabled": true,
       "isolatable": false,
       "check": "judgment",
-      "enforced_at": "code-review"
+      "enforced_at": "code-review",
+      "earliest_milestone": 5
     },
     {
       "id": "ARC-123",
@@ -2398,7 +3166,8 @@
       "enabled": true,
       "isolatable": false,
       "check": "mechanical",
-      "enforced_at": "pre-commit"
+      "enforced_at": "pre-commit",
+      "earliest_milestone": 5
     },
     {
       "id": "ARC-124",
@@ -2409,7 +3178,8 @@
       "enabled": true,
       "isolatable": true,
       "check": "mechanical",
-      "enforced_at": "pre-commit"
+      "enforced_at": "pre-commit",
+      "earliest_milestone": 5
     },
     {
       "id": "ARC-125",
@@ -2420,7 +3190,8 @@
       "enabled": true,
       "isolatable": false,
       "check": "judgment",
-      "enforced_at": "code-review"
+      "enforced_at": "code-review",
+      "earliest_milestone": 5
     },
     {
       "id": "ARC-126",
@@ -2431,7 +3202,8 @@
       "enabled": true,
       "isolatable": false,
       "check": "judgment",
-      "enforced_at": "code-review"
+      "enforced_at": "code-review",
+      "earliest_milestone": 5
     },
     {
       "id": "ARC-127",
@@ -2442,7 +3214,8 @@
       "enabled": true,
       "isolatable": false,
       "check": "mechanical",
-      "enforced_at": "code-review"
+      "enforced_at": "code-review",
+      "earliest_milestone": 5
     },
     {
       "id": "ARC-128",
@@ -2453,7 +3226,8 @@
       "enabled": true,
       "isolatable": false,
       "check": "judgment",
-      "enforced_at": "code-review"
+      "enforced_at": "code-review",
+      "earliest_milestone": 5
     },
     {
       "id": "ARC-129",
@@ -2464,7 +3238,8 @@
       "enabled": true,
       "isolatable": false,
       "check": "judgment",
-      "enforced_at": "code-review"
+      "enforced_at": "code-review",
+      "earliest_milestone": 5
     },
     {
       "id": "ARC-130",
@@ -2475,7 +3250,8 @@
       "enabled": true,
       "isolatable": true,
       "check": "judgment",
-      "enforced_at": "code-review"
+      "enforced_at": "code-review",
+      "earliest_milestone": 5
     },
     {
       "id": "ARC-131",
@@ -2486,7 +3262,8 @@
       "enabled": true,
       "isolatable": false,
       "check": "judgment",
-      "enforced_at": "architecture-review"
+      "enforced_at": "architecture-review",
+      "earliest_milestone": 3
     },
     {
       "id": "ARC-132",
@@ -2497,7 +3274,8 @@
       "enabled": true,
       "isolatable": false,
       "check": "judgment",
-      "enforced_at": "architecture-review"
+      "enforced_at": "architecture-review",
+      "earliest_milestone": 3
     },
     {
       "id": "ARC-133",
@@ -2508,7 +3286,8 @@
       "enabled": true,
       "isolatable": false,
       "check": "judgment",
-      "enforced_at": "code-review"
+      "enforced_at": "code-review",
+      "earliest_milestone": 5
     },
     {
       "id": "ARC-134",
@@ -2519,7 +3298,8 @@
       "enabled": true,
       "isolatable": true,
       "check": "judgment",
-      "enforced_at": "code-review"
+      "enforced_at": "code-review",
+      "earliest_milestone": 5
     },
     {
       "id": "ARC-135",
@@ -2530,7 +3310,8 @@
       "enabled": true,
       "isolatable": false,
       "check": "mechanical",
-      "enforced_at": "pre-commit"
+      "enforced_at": "pre-commit",
+      "earliest_milestone": 5
     },
     {
       "id": "ARC-136",
@@ -2541,7 +3322,8 @@
       "enabled": true,
       "isolatable": true,
       "check": "judgment",
-      "enforced_at": "design-review"
+      "enforced_at": "design-review",
+      "earliest_milestone": 2
     },
     {
       "id": "ARC-137",
@@ -2552,7 +3334,8 @@
       "enabled": true,
       "isolatable": true,
       "check": "judgment",
-      "enforced_at": "architecture-review"
+      "enforced_at": "architecture-review",
+      "earliest_milestone": 3
     },
     {
       "id": "ARC-138",
@@ -2563,7 +3346,8 @@
       "enabled": true,
       "isolatable": false,
       "check": "judgment",
-      "enforced_at": "design-review"
+      "enforced_at": "design-review",
+      "earliest_milestone": 2
     },
     {
       "id": "ARC-139",
@@ -2574,7 +3358,8 @@
       "enabled": true,
       "isolatable": true,
       "check": "judgment",
-      "enforced_at": "merge-gate"
+      "enforced_at": "merge-gate",
+      "earliest_milestone": 5
     },
     {
       "id": "ARC-140",
@@ -2585,7 +3370,8 @@
       "enabled": true,
       "isolatable": true,
       "check": "judgment",
-      "enforced_at": "code-review"
+      "enforced_at": "code-review",
+      "earliest_milestone": 5
     },
     {
       "id": "ARC-141",
@@ -2596,7 +3382,8 @@
       "enabled": true,
       "isolatable": false,
       "check": "judgment",
-      "enforced_at": "architecture-review"
+      "enforced_at": "architecture-review",
+      "earliest_milestone": 3
     },
     {
       "id": "ARC-142",
@@ -2607,7 +3394,8 @@
       "enabled": true,
       "isolatable": true,
       "check": "judgment",
-      "enforced_at": "architecture-review"
+      "enforced_at": "architecture-review",
+      "earliest_milestone": 3
     },
     {
       "id": "ARC-143",
@@ -2618,7 +3406,8 @@
       "enabled": true,
       "isolatable": false,
       "check": "judgment",
-      "enforced_at": "code-review"
+      "enforced_at": "code-review",
+      "earliest_milestone": 5
     },
     {
       "id": "ARC-144",
@@ -2629,7 +3418,8 @@
       "enabled": true,
       "isolatable": true,
       "check": "judgment",
-      "enforced_at": "design-review"
+      "enforced_at": "design-review",
+      "earliest_milestone": 2
     },
     {
       "id": "ARC-145",
@@ -2640,7 +3430,8 @@
       "enabled": true,
       "isolatable": true,
       "check": "judgment",
-      "enforced_at": "architecture-review"
+      "enforced_at": "architecture-review",
+      "earliest_milestone": 3
     },
     {
       "id": "ARC-146",
@@ -2651,7 +3442,8 @@
       "enabled": true,
       "isolatable": true,
       "check": "judgment",
-      "enforced_at": "code-review"
+      "enforced_at": "code-review",
+      "earliest_milestone": 5
     },
     {
       "id": "ARC-147",
@@ -2662,7 +3454,8 @@
       "enabled": true,
       "isolatable": true,
       "check": "judgment",
-      "enforced_at": "code-review"
+      "enforced_at": "code-review",
+      "earliest_milestone": 5
     },
     {
       "id": "ARC-148",
@@ -2673,7 +3466,8 @@
       "enabled": true,
       "isolatable": true,
       "check": "judgment",
-      "enforced_at": "architecture-review"
+      "enforced_at": "architecture-review",
+      "earliest_milestone": 3
     },
     {
       "id": "ARC-149",
@@ -2684,7 +3478,8 @@
       "enabled": true,
       "isolatable": true,
       "check": "judgment",
-      "enforced_at": "design-review"
+      "enforced_at": "design-review",
+      "earliest_milestone": 2
     },
     {
       "id": "ARC-150",
@@ -2695,7 +3490,8 @@
       "enabled": true,
       "isolatable": false,
       "check": "judgment",
-      "enforced_at": "code-review"
+      "enforced_at": "code-review",
+      "earliest_milestone": 5
     },
     {
       "id": "ARC-151",
@@ -2706,7 +3502,8 @@
       "enabled": true,
       "isolatable": false,
       "check": "judgment",
-      "enforced_at": "code-review"
+      "enforced_at": "code-review",
+      "earliest_milestone": 5
     },
     {
       "id": "ARC-152",
@@ -2717,7 +3514,8 @@
       "enabled": true,
       "isolatable": false,
       "check": "judgment",
-      "enforced_at": "code-review"
+      "enforced_at": "code-review",
+      "earliest_milestone": 5
     },
     {
       "id": "ARC-153",
@@ -2728,7 +3526,8 @@
       "enabled": true,
       "isolatable": false,
       "check": "judgment",
-      "enforced_at": "code-review"
+      "enforced_at": "code-review",
+      "earliest_milestone": 5
     },
     {
       "id": "ARC-154",
@@ -2739,7 +3538,8 @@
       "enabled": true,
       "isolatable": true,
       "check": "judgment",
-      "enforced_at": "code-review"
+      "enforced_at": "code-review",
+      "earliest_milestone": 5
     },
     {
       "id": "ARC-155",
@@ -2750,7 +3550,8 @@
       "enabled": true,
       "isolatable": false,
       "check": "judgment",
-      "enforced_at": "architecture-review"
+      "enforced_at": "architecture-review",
+      "earliest_milestone": 3
     },
     {
       "id": "ARC-156",
@@ -2761,7 +3562,8 @@
       "enabled": true,
       "isolatable": false,
       "check": "judgment",
-      "enforced_at": "code-review"
+      "enforced_at": "code-review",
+      "earliest_milestone": 5
     },
     {
       "id": "ARC-157",
@@ -2772,7 +3574,8 @@
       "enabled": true,
       "isolatable": true,
       "check": "mechanical",
-      "enforced_at": "pre-commit"
+      "enforced_at": "pre-commit",
+      "earliest_milestone": 5
     },
     {
       "id": "ARC-158",
@@ -2783,7 +3586,8 @@
       "enabled": true,
       "isolatable": false,
       "check": "mechanical",
-      "enforced_at": "pre-commit"
+      "enforced_at": "pre-commit",
+      "earliest_milestone": 5
     },
     {
       "id": "ARC-159",
@@ -2794,7 +3598,8 @@
       "enabled": true,
       "isolatable": true,
       "check": "judgment",
-      "enforced_at": "code-review"
+      "enforced_at": "code-review",
+      "earliest_milestone": 5
     },
     {
       "id": "ARC-160",
@@ -2805,7 +3610,8 @@
       "enabled": true,
       "isolatable": true,
       "check": "mechanical",
-      "enforced_at": "pre-commit"
+      "enforced_at": "pre-commit",
+      "earliest_milestone": 5
     },
     {
       "id": "ARC-161",
@@ -2816,7 +3622,8 @@
       "enabled": true,
       "isolatable": false,
       "check": "mechanical",
-      "enforced_at": "architecture-review"
+      "enforced_at": "architecture-review",
+      "earliest_milestone": 3
     },
     {
       "id": "ARC-162",
@@ -2827,7 +3634,8 @@
       "enabled": true,
       "isolatable": false,
       "check": "mechanical",
-      "enforced_at": "pre-commit"
+      "enforced_at": "pre-commit",
+      "earliest_milestone": 5
     },
     {
       "id": "ARC-163",
@@ -2838,7 +3646,8 @@
       "enabled": true,
       "isolatable": false,
       "check": "judgment",
-      "enforced_at": "architecture-review"
+      "enforced_at": "architecture-review",
+      "earliest_milestone": 3
     },
     {
       "id": "ARC-164",
@@ -2849,7 +3658,8 @@
       "enabled": true,
       "isolatable": false,
       "check": "judgment",
-      "enforced_at": "architecture-review"
+      "enforced_at": "architecture-review",
+      "earliest_milestone": 3
     },
     {
       "id": "ARC-165",
@@ -2860,7 +3670,8 @@
       "enabled": true,
       "isolatable": true,
       "check": "judgment",
-      "enforced_at": "code-review"
+      "enforced_at": "code-review",
+      "earliest_milestone": 5
     },
     {
       "id": "ARC-166",
@@ -2871,7 +3682,8 @@
       "enabled": true,
       "isolatable": true,
       "check": "judgment",
-      "enforced_at": "code-review"
+      "enforced_at": "code-review",
+      "earliest_milestone": 5
     },
     {
       "id": "ARC-167",
@@ -2882,7 +3694,8 @@
       "enabled": true,
       "isolatable": true,
       "check": "judgment",
-      "enforced_at": "architecture-review"
+      "enforced_at": "architecture-review",
+      "earliest_milestone": 3
     },
     {
       "id": "ARC-168",
@@ -2893,7 +3706,8 @@
       "enabled": true,
       "isolatable": true,
       "check": "judgment",
-      "enforced_at": "architecture-review"
+      "enforced_at": "architecture-review",
+      "earliest_milestone": 3
     },
     {
       "id": "ARC-169",
@@ -2904,7 +3718,32 @@
       "enabled": true,
       "isolatable": true,
       "check": "judgment",
-      "enforced_at": "architecture-review"
+      "enforced_at": "architecture-review",
+      "earliest_milestone": 3
+    },
+    {
+      "id": "ARC-170",
+      "area": "Architecture",
+      "prefix": "ARC",
+      "title": "The architecture is recorded in one architecture doc before code",
+      "severity": "Blocking",
+      "enabled": true,
+      "isolatable": false,
+      "check": "judgment",
+      "enforced_at": "architecture-review",
+      "earliest_milestone": 3
+    },
+    {
+      "id": "ARC-171",
+      "area": "Architecture",
+      "prefix": "ARC",
+      "title": "The architecture is the human's, approved after its last change",
+      "severity": "Blocking",
+      "enabled": true,
+      "isolatable": false,
+      "check": "judgment",
+      "enforced_at": "architecture-review",
+      "earliest_milestone": 3
     },
     {
       "id": "TST-001",
@@ -2915,7 +3754,8 @@
       "enabled": true,
       "isolatable": false,
       "check": "judgment",
-      "enforced_at": "merge-gate"
+      "enforced_at": "merge-gate",
+      "earliest_milestone": 5
     },
     {
       "id": "TST-002",
@@ -2926,7 +3766,8 @@
       "enabled": true,
       "isolatable": true,
       "check": "judgment",
-      "enforced_at": "merge-gate"
+      "enforced_at": "merge-gate",
+      "earliest_milestone": 5
     },
     {
       "id": "TST-003",
@@ -2937,7 +3778,8 @@
       "enabled": true,
       "isolatable": false,
       "check": "judgment",
-      "enforced_at": "merge-gate"
+      "enforced_at": "merge-gate",
+      "earliest_milestone": 5
     },
     {
       "id": "TST-004",
@@ -2948,7 +3790,8 @@
       "enabled": true,
       "isolatable": true,
       "check": "judgment",
-      "enforced_at": "merge-gate"
+      "enforced_at": "merge-gate",
+      "earliest_milestone": 5
     },
     {
       "id": "TST-005",
@@ -2959,7 +3802,8 @@
       "enabled": true,
       "isolatable": true,
       "check": "judgment",
-      "enforced_at": "merge-gate"
+      "enforced_at": "merge-gate",
+      "earliest_milestone": 5
     },
     {
       "id": "TST-006",
@@ -2970,7 +3814,8 @@
       "enabled": true,
       "isolatable": false,
       "check": "judgment",
-      "enforced_at": "pre-push"
+      "enforced_at": "pre-push",
+      "earliest_milestone": 5
     },
     {
       "id": "TST-007",
@@ -2981,7 +3826,8 @@
       "enabled": true,
       "isolatable": true,
       "check": "judgment",
-      "enforced_at": "pre-push"
+      "enforced_at": "pre-push",
+      "earliest_milestone": 5
     },
     {
       "id": "TST-008",
@@ -2992,7 +3838,8 @@
       "enabled": true,
       "isolatable": true,
       "check": "judgment",
-      "enforced_at": "merge-gate"
+      "enforced_at": "merge-gate",
+      "earliest_milestone": 5
     },
     {
       "id": "TST-009",
@@ -3003,7 +3850,8 @@
       "enabled": true,
       "isolatable": false,
       "check": "judgment",
-      "enforced_at": "merge-gate"
+      "enforced_at": "merge-gate",
+      "earliest_milestone": 5
     },
     {
       "id": "TST-010",
@@ -3014,7 +3862,8 @@
       "enabled": true,
       "isolatable": true,
       "check": "judgment",
-      "enforced_at": "merge-gate"
+      "enforced_at": "merge-gate",
+      "earliest_milestone": 5
     },
     {
       "id": "TST-011",
@@ -3025,7 +3874,8 @@
       "enabled": true,
       "isolatable": false,
       "check": "judgment",
-      "enforced_at": "merge-gate"
+      "enforced_at": "merge-gate",
+      "earliest_milestone": 5
     },
     {
       "id": "TST-012",
@@ -3036,7 +3886,8 @@
       "enabled": true,
       "isolatable": true,
       "check": "judgment",
-      "enforced_at": "merge-gate"
+      "enforced_at": "merge-gate",
+      "earliest_milestone": 5
     },
     {
       "id": "TST-013",
@@ -3047,7 +3898,8 @@
       "enabled": true,
       "isolatable": true,
       "check": "judgment",
-      "enforced_at": "requirements-review"
+      "enforced_at": "requirements-review",
+      "earliest_milestone": 1
     },
     {
       "id": "TST-014",
@@ -3058,7 +3910,8 @@
       "enabled": true,
       "isolatable": true,
       "check": "judgment",
-      "enforced_at": "merge-gate"
+      "enforced_at": "merge-gate",
+      "earliest_milestone": 5
     },
     {
       "id": "TST-015",
@@ -3069,7 +3922,8 @@
       "enabled": true,
       "isolatable": false,
       "check": "judgment",
-      "enforced_at": "merge-gate"
+      "enforced_at": "merge-gate",
+      "earliest_milestone": 5
     },
     {
       "id": "TST-016",
@@ -3080,7 +3934,8 @@
       "enabled": true,
       "isolatable": true,
       "check": "judgment",
-      "enforced_at": "merge-gate"
+      "enforced_at": "merge-gate",
+      "earliest_milestone": 5
     },
     {
       "id": "TST-017",
@@ -3091,7 +3946,8 @@
       "enabled": true,
       "isolatable": true,
       "check": "judgment",
-      "enforced_at": "merge-gate"
+      "enforced_at": "merge-gate",
+      "earliest_milestone": 5
     },
     {
       "id": "TST-018",
@@ -3102,7 +3958,8 @@
       "enabled": true,
       "isolatable": true,
       "check": "judgment",
-      "enforced_at": "merge-gate"
+      "enforced_at": "merge-gate",
+      "earliest_milestone": 5
     },
     {
       "id": "TST-019",
@@ -3113,7 +3970,8 @@
       "enabled": true,
       "isolatable": true,
       "check": "judgment",
-      "enforced_at": "merge-gate"
+      "enforced_at": "merge-gate",
+      "earliest_milestone": 5
     },
     {
       "id": "TST-020",
@@ -3124,7 +3982,8 @@
       "enabled": true,
       "isolatable": true,
       "check": "judgment",
-      "enforced_at": "merge-gate"
+      "enforced_at": "merge-gate",
+      "earliest_milestone": 5
     },
     {
       "id": "TST-021",
@@ -3135,7 +3994,8 @@
       "enabled": true,
       "isolatable": true,
       "check": "mechanical",
-      "enforced_at": "pre-commit"
+      "enforced_at": "pre-commit",
+      "earliest_milestone": 5
     },
     {
       "id": "TST-022",
@@ -3146,7 +4006,8 @@
       "enabled": true,
       "isolatable": true,
       "check": "judgment",
-      "enforced_at": "merge-gate"
+      "enforced_at": "merge-gate",
+      "earliest_milestone": 5
     },
     {
       "id": "TST-023",
@@ -3157,7 +4018,8 @@
       "enabled": true,
       "isolatable": true,
       "check": "judgment",
-      "enforced_at": "design-review"
+      "enforced_at": "design-review",
+      "earliest_milestone": 2
     },
     {
       "id": "TST-024",
@@ -3168,7 +4030,8 @@
       "enabled": true,
       "isolatable": true,
       "check": "judgment",
-      "enforced_at": "design-review"
+      "enforced_at": "design-review",
+      "earliest_milestone": 2
     },
     {
       "id": "TST-025",
@@ -3179,7 +4042,8 @@
       "enabled": true,
       "isolatable": true,
       "check": "judgment",
-      "enforced_at": "merge-gate"
+      "enforced_at": "merge-gate",
+      "earliest_milestone": 5
     },
     {
       "id": "TST-026",
@@ -3190,7 +4054,8 @@
       "enabled": true,
       "isolatable": true,
       "check": "judgment",
-      "enforced_at": "merge-gate"
+      "enforced_at": "merge-gate",
+      "earliest_milestone": 5
     },
     {
       "id": "TST-027",
@@ -3201,7 +4066,8 @@
       "enabled": true,
       "isolatable": true,
       "check": "judgment",
-      "enforced_at": "design-review"
+      "enforced_at": "design-review",
+      "earliest_milestone": 2
     },
     {
       "id": "TST-028",
@@ -3212,7 +4078,8 @@
       "enabled": true,
       "isolatable": true,
       "check": "judgment",
-      "enforced_at": "merge-gate"
+      "enforced_at": "merge-gate",
+      "earliest_milestone": 5
     },
     {
       "id": "TST-029",
@@ -3223,7 +4090,8 @@
       "enabled": true,
       "isolatable": true,
       "check": "judgment",
-      "enforced_at": "merge-gate"
+      "enforced_at": "merge-gate",
+      "earliest_milestone": 5
     },
     {
       "id": "TST-030",
@@ -3234,7 +4102,8 @@
       "enabled": true,
       "isolatable": true,
       "check": "judgment",
-      "enforced_at": "merge-gate"
+      "enforced_at": "merge-gate",
+      "earliest_milestone": 5
     },
     {
       "id": "TST-031",
@@ -3245,7 +4114,8 @@
       "enabled": true,
       "isolatable": true,
       "check": "judgment",
-      "enforced_at": "merge-gate"
+      "enforced_at": "merge-gate",
+      "earliest_milestone": 5
     },
     {
       "id": "TST-032",
@@ -3256,7 +4126,8 @@
       "enabled": true,
       "isolatable": true,
       "check": "judgment",
-      "enforced_at": "merge-gate"
+      "enforced_at": "merge-gate",
+      "earliest_milestone": 5
     },
     {
       "id": "TST-033",
@@ -3267,7 +4138,8 @@
       "enabled": true,
       "isolatable": true,
       "check": "judgment",
-      "enforced_at": "merge-gate"
+      "enforced_at": "merge-gate",
+      "earliest_milestone": 5
     },
     {
       "id": "TST-034",
@@ -3278,7 +4150,8 @@
       "enabled": true,
       "isolatable": true,
       "check": "judgment",
-      "enforced_at": "merge-gate"
+      "enforced_at": "merge-gate",
+      "earliest_milestone": 5
     },
     {
       "id": "TST-035",
@@ -3289,7 +4162,8 @@
       "enabled": true,
       "isolatable": true,
       "check": "judgment",
-      "enforced_at": "merge-gate"
+      "enforced_at": "merge-gate",
+      "earliest_milestone": 5
     },
     {
       "id": "TST-036",
@@ -3300,7 +4174,8 @@
       "enabled": true,
       "isolatable": true,
       "check": "judgment",
-      "enforced_at": "merge-gate"
+      "enforced_at": "merge-gate",
+      "earliest_milestone": 5
     },
     {
       "id": "TST-037",
@@ -3311,7 +4186,8 @@
       "enabled": true,
       "isolatable": true,
       "check": "judgment",
-      "enforced_at": "merge-gate"
+      "enforced_at": "merge-gate",
+      "earliest_milestone": 5
     },
     {
       "id": "TST-038",
@@ -3322,7 +4198,8 @@
       "enabled": true,
       "isolatable": true,
       "check": "judgment",
-      "enforced_at": "merge-gate"
+      "enforced_at": "merge-gate",
+      "earliest_milestone": 5
     },
     {
       "id": "TST-039",
@@ -3333,7 +4210,8 @@
       "enabled": true,
       "isolatable": true,
       "check": "judgment",
-      "enforced_at": "pre-push"
+      "enforced_at": "pre-push",
+      "earliest_milestone": 5
     },
     {
       "id": "TST-040",
@@ -3344,7 +4222,8 @@
       "enabled": true,
       "isolatable": true,
       "check": "judgment",
-      "enforced_at": "merge-gate"
+      "enforced_at": "merge-gate",
+      "earliest_milestone": 5
     },
     {
       "id": "TST-041",
@@ -3355,7 +4234,8 @@
       "enabled": true,
       "isolatable": true,
       "check": "judgment",
-      "enforced_at": "merge-gate"
+      "enforced_at": "merge-gate",
+      "earliest_milestone": 5
     },
     {
       "id": "TST-042",
@@ -3366,7 +4246,8 @@
       "enabled": true,
       "isolatable": true,
       "check": "judgment",
-      "enforced_at": "merge-gate"
+      "enforced_at": "merge-gate",
+      "earliest_milestone": 5
     },
     {
       "id": "TST-043",
@@ -3377,7 +4258,8 @@
       "enabled": true,
       "isolatable": true,
       "check": "judgment",
-      "enforced_at": "merge-gate"
+      "enforced_at": "merge-gate",
+      "earliest_milestone": 5
     },
     {
       "id": "TST-044",
@@ -3388,7 +4270,8 @@
       "enabled": true,
       "isolatable": false,
       "check": "judgment",
-      "enforced_at": "merge-gate"
+      "enforced_at": "merge-gate",
+      "earliest_milestone": 5
     },
     {
       "id": "TST-045",
@@ -3399,7 +4282,8 @@
       "enabled": true,
       "isolatable": true,
       "check": "judgment",
-      "enforced_at": "merge-gate"
+      "enforced_at": "merge-gate",
+      "earliest_milestone": 5
     },
     {
       "id": "TST-046",
@@ -3410,7 +4294,8 @@
       "enabled": true,
       "isolatable": true,
       "check": "judgment",
-      "enforced_at": "merge-gate"
+      "enforced_at": "merge-gate",
+      "earliest_milestone": 5
     },
     {
       "id": "TST-047",
@@ -3421,7 +4306,8 @@
       "enabled": true,
       "isolatable": true,
       "check": "judgment",
-      "enforced_at": "pre-push"
+      "enforced_at": "pre-push",
+      "earliest_milestone": 5
     },
     {
       "id": "TST-048",
@@ -3432,7 +4318,8 @@
       "enabled": true,
       "isolatable": true,
       "check": "judgment",
-      "enforced_at": "merge-gate"
+      "enforced_at": "merge-gate",
+      "earliest_milestone": 5
     },
     {
       "id": "TST-049",
@@ -3443,7 +4330,8 @@
       "enabled": true,
       "isolatable": true,
       "check": "judgment",
-      "enforced_at": "merge-gate"
+      "enforced_at": "merge-gate",
+      "earliest_milestone": 5
     },
     {
       "id": "TST-050",
@@ -3454,7 +4342,8 @@
       "enabled": true,
       "isolatable": true,
       "check": "judgment",
-      "enforced_at": "merge-gate"
+      "enforced_at": "merge-gate",
+      "earliest_milestone": 5
     },
     {
       "id": "TST-051",
@@ -3465,7 +4354,8 @@
       "enabled": true,
       "isolatable": true,
       "check": "judgment",
-      "enforced_at": "merge-gate"
+      "enforced_at": "merge-gate",
+      "earliest_milestone": 5
     },
     {
       "id": "TST-052",
@@ -3476,7 +4366,8 @@
       "enabled": true,
       "isolatable": true,
       "check": "judgment",
-      "enforced_at": "merge-gate"
+      "enforced_at": "merge-gate",
+      "earliest_milestone": 5
     },
     {
       "id": "TST-053",
@@ -3487,7 +4378,8 @@
       "enabled": true,
       "isolatable": true,
       "check": "judgment",
-      "enforced_at": "merge-gate"
+      "enforced_at": "merge-gate",
+      "earliest_milestone": 5
     },
     {
       "id": "TST-054",
@@ -3498,7 +4390,8 @@
       "enabled": true,
       "isolatable": true,
       "check": "judgment",
-      "enforced_at": "merge-gate"
+      "enforced_at": "merge-gate",
+      "earliest_milestone": 5
     },
     {
       "id": "TST-055",
@@ -3509,7 +4402,8 @@
       "enabled": true,
       "isolatable": true,
       "check": "judgment",
-      "enforced_at": "merge-gate"
+      "enforced_at": "merge-gate",
+      "earliest_milestone": 5
     },
     {
       "id": "TST-056",
@@ -3520,7 +4414,8 @@
       "enabled": true,
       "isolatable": true,
       "check": "judgment",
-      "enforced_at": "merge-gate"
+      "enforced_at": "merge-gate",
+      "earliest_milestone": 5
     },
     {
       "id": "TST-057",
@@ -3531,7 +4426,8 @@
       "enabled": true,
       "isolatable": true,
       "check": "judgment",
-      "enforced_at": "merge-gate"
+      "enforced_at": "merge-gate",
+      "earliest_milestone": 5
     },
     {
       "id": "TST-058",
@@ -3542,7 +4438,8 @@
       "enabled": true,
       "isolatable": true,
       "check": "judgment",
-      "enforced_at": "merge-gate"
+      "enforced_at": "merge-gate",
+      "earliest_milestone": 5
     },
     {
       "id": "TST-059",
@@ -3553,7 +4450,8 @@
       "enabled": true,
       "isolatable": true,
       "check": "judgment",
-      "enforced_at": "merge-gate"
+      "enforced_at": "merge-gate",
+      "earliest_milestone": 5
     },
     {
       "id": "TST-060",
@@ -3564,7 +4462,8 @@
       "enabled": true,
       "isolatable": true,
       "check": "judgment",
-      "enforced_at": "merge-gate"
+      "enforced_at": "merge-gate",
+      "earliest_milestone": 5
     },
     {
       "id": "TST-061",
@@ -3575,7 +4474,8 @@
       "enabled": true,
       "isolatable": true,
       "check": "judgment",
-      "enforced_at": "merge-gate"
+      "enforced_at": "merge-gate",
+      "earliest_milestone": 5
     },
     {
       "id": "TST-062",
@@ -3586,7 +4486,8 @@
       "enabled": true,
       "isolatable": true,
       "check": "judgment",
-      "enforced_at": "merge-gate"
+      "enforced_at": "merge-gate",
+      "earliest_milestone": 5
     },
     {
       "id": "TST-063",
@@ -3597,7 +4498,8 @@
       "enabled": true,
       "isolatable": true,
       "check": "judgment",
-      "enforced_at": "merge-gate"
+      "enforced_at": "merge-gate",
+      "earliest_milestone": 5
     },
     {
       "id": "TST-064",
@@ -3608,7 +4510,8 @@
       "enabled": true,
       "isolatable": true,
       "check": "judgment",
-      "enforced_at": "design-review"
+      "enforced_at": "design-review",
+      "earliest_milestone": 2
     },
     {
       "id": "TST-065",
@@ -3619,7 +4522,8 @@
       "enabled": true,
       "isolatable": true,
       "check": "judgment",
-      "enforced_at": "merge-gate"
+      "enforced_at": "merge-gate",
+      "earliest_milestone": 5
     },
     {
       "id": "TST-066",
@@ -3630,7 +4534,8 @@
       "enabled": true,
       "isolatable": true,
       "check": "judgment",
-      "enforced_at": "merge-gate"
+      "enforced_at": "merge-gate",
+      "earliest_milestone": 5
     },
     {
       "id": "TST-067",
@@ -3641,7 +4546,8 @@
       "enabled": true,
       "isolatable": true,
       "check": "judgment",
-      "enforced_at": "pre-push"
+      "enforced_at": "pre-push",
+      "earliest_milestone": 5
     },
     {
       "id": "TST-068",
@@ -3652,7 +4558,8 @@
       "enabled": true,
       "isolatable": true,
       "check": "judgment",
-      "enforced_at": "merge-gate"
+      "enforced_at": "merge-gate",
+      "earliest_milestone": 5
     },
     {
       "id": "TST-069",
@@ -3663,7 +4570,8 @@
       "enabled": true,
       "isolatable": false,
       "check": "judgment",
-      "enforced_at": "merge-gate"
+      "enforced_at": "merge-gate",
+      "earliest_milestone": 5
     },
     {
       "id": "TST-070",
@@ -3674,7 +4582,8 @@
       "enabled": true,
       "isolatable": true,
       "check": "judgment",
-      "enforced_at": "merge-gate"
+      "enforced_at": "merge-gate",
+      "earliest_milestone": 5
     },
     {
       "id": "TST-071",
@@ -3685,7 +4594,8 @@
       "enabled": true,
       "isolatable": false,
       "check": "judgment",
-      "enforced_at": "merge-gate"
+      "enforced_at": "merge-gate",
+      "earliest_milestone": 5
     },
     {
       "id": "TST-072",
@@ -3696,7 +4606,8 @@
       "enabled": true,
       "isolatable": true,
       "check": "judgment",
-      "enforced_at": "merge-gate"
+      "enforced_at": "merge-gate",
+      "earliest_milestone": 5
     },
     {
       "id": "TST-073",
@@ -3707,7 +4618,8 @@
       "enabled": true,
       "isolatable": true,
       "check": "judgment",
-      "enforced_at": "merge-gate"
+      "enforced_at": "merge-gate",
+      "earliest_milestone": 5
     },
     {
       "id": "TST-074",
@@ -3718,7 +4630,8 @@
       "enabled": true,
       "isolatable": true,
       "check": "judgment",
-      "enforced_at": "design-review"
+      "enforced_at": "design-review",
+      "earliest_milestone": 2
     },
     {
       "id": "TST-075",
@@ -3729,7 +4642,8 @@
       "enabled": true,
       "isolatable": true,
       "check": "judgment",
-      "enforced_at": "merge-gate"
+      "enforced_at": "merge-gate",
+      "earliest_milestone": 5
     },
     {
       "id": "TST-076",
@@ -3740,7 +4654,8 @@
       "enabled": true,
       "isolatable": true,
       "check": "judgment",
-      "enforced_at": "merge-gate"
+      "enforced_at": "merge-gate",
+      "earliest_milestone": 5
     },
     {
       "id": "TST-077",
@@ -3751,7 +4666,8 @@
       "enabled": true,
       "isolatable": true,
       "check": "judgment",
-      "enforced_at": "merge-gate"
+      "enforced_at": "merge-gate",
+      "earliest_milestone": 5
     },
     {
       "id": "TST-078",
@@ -3762,7 +4678,8 @@
       "enabled": true,
       "isolatable": true,
       "check": "judgment",
-      "enforced_at": "merge-gate"
+      "enforced_at": "merge-gate",
+      "earliest_milestone": 5
     },
     {
       "id": "TST-079",
@@ -3773,7 +4690,8 @@
       "enabled": true,
       "isolatable": false,
       "check": "judgment",
-      "enforced_at": "merge-gate"
+      "enforced_at": "merge-gate",
+      "earliest_milestone": 5
     },
     {
       "id": "TST-080",
@@ -3784,7 +4702,8 @@
       "enabled": true,
       "isolatable": true,
       "check": "judgment",
-      "enforced_at": "merge-gate"
+      "enforced_at": "merge-gate",
+      "earliest_milestone": 5
     },
     {
       "id": "TST-081",
@@ -3795,7 +4714,8 @@
       "enabled": true,
       "isolatable": true,
       "check": "judgment",
-      "enforced_at": "merge-gate"
+      "enforced_at": "merge-gate",
+      "earliest_milestone": 5
     },
     {
       "id": "TST-082",
@@ -3806,7 +4726,8 @@
       "enabled": true,
       "isolatable": false,
       "check": "judgment",
-      "enforced_at": "merge-gate"
+      "enforced_at": "merge-gate",
+      "earliest_milestone": 5
     },
     {
       "id": "TST-083",
@@ -3817,7 +4738,8 @@
       "enabled": true,
       "isolatable": true,
       "check": "mechanical",
-      "enforced_at": "pre-commit"
+      "enforced_at": "pre-commit",
+      "earliest_milestone": 5
     },
     {
       "id": "TST-084",
@@ -3828,7 +4750,8 @@
       "enabled": true,
       "isolatable": true,
       "check": "judgment",
-      "enforced_at": "pre-push"
+      "enforced_at": "pre-push",
+      "earliest_milestone": 5
     },
     {
       "id": "TST-085",
@@ -3839,7 +4762,8 @@
       "enabled": true,
       "isolatable": true,
       "check": "judgment",
-      "enforced_at": "merge-gate"
+      "enforced_at": "merge-gate",
+      "earliest_milestone": 5
     },
     {
       "id": "TST-086",
@@ -3850,7 +4774,8 @@
       "enabled": true,
       "isolatable": true,
       "check": "judgment",
-      "enforced_at": "merge-gate"
+      "enforced_at": "merge-gate",
+      "earliest_milestone": 5
     },
     {
       "id": "TST-087",
@@ -3861,7 +4786,8 @@
       "enabled": true,
       "isolatable": true,
       "check": "mechanical",
-      "enforced_at": "merge-gate"
+      "enforced_at": "merge-gate",
+      "earliest_milestone": 5
     },
     {
       "id": "TST-088",
@@ -3872,7 +4798,8 @@
       "enabled": true,
       "isolatable": true,
       "check": "judgment",
-      "enforced_at": "merge-gate"
+      "enforced_at": "merge-gate",
+      "earliest_milestone": 5
     },
     {
       "id": "TST-089",
@@ -3883,7 +4810,8 @@
       "enabled": true,
       "isolatable": true,
       "check": "mechanical",
-      "enforced_at": "pre-commit"
+      "enforced_at": "pre-commit",
+      "earliest_milestone": 5
     },
     {
       "id": "TST-090",
@@ -3894,7 +4822,8 @@
       "enabled": true,
       "isolatable": true,
       "check": "judgment",
-      "enforced_at": "merge-gate"
+      "enforced_at": "merge-gate",
+      "earliest_milestone": 5
     },
     {
       "id": "TST-091",
@@ -3905,7 +4834,8 @@
       "enabled": true,
       "isolatable": false,
       "check": "judgment",
-      "enforced_at": "merge-gate"
+      "enforced_at": "merge-gate",
+      "earliest_milestone": 5
     },
     {
       "id": "TST-092",
@@ -3916,7 +4846,8 @@
       "enabled": true,
       "isolatable": true,
       "check": "judgment",
-      "enforced_at": "merge-gate"
+      "enforced_at": "merge-gate",
+      "earliest_milestone": 5
     },
     {
       "id": "TST-093",
@@ -3927,7 +4858,8 @@
       "enabled": true,
       "isolatable": true,
       "check": "judgment",
-      "enforced_at": "merge-gate"
+      "enforced_at": "merge-gate",
+      "earliest_milestone": 5
     },
     {
       "id": "FMT-001",
@@ -3938,7 +4870,8 @@
       "enabled": true,
       "isolatable": true,
       "check": "mechanical",
-      "enforced_at": "pre-commit"
+      "enforced_at": "pre-commit",
+      "earliest_milestone": 5
     },
     {
       "id": "FMT-002",
@@ -3949,7 +4882,8 @@
       "enabled": true,
       "isolatable": true,
       "check": "mechanical",
-      "enforced_at": "pre-commit"
+      "enforced_at": "pre-commit",
+      "earliest_milestone": 5
     },
     {
       "id": "FMT-003",
@@ -3960,7 +4894,8 @@
       "enabled": true,
       "isolatable": true,
       "check": "judgment",
-      "enforced_at": "code-review"
+      "enforced_at": "code-review",
+      "earliest_milestone": 5
     },
     {
       "id": "FMT-004",
@@ -3971,7 +4906,8 @@
       "enabled": true,
       "isolatable": true,
       "check": "mechanical",
-      "enforced_at": "code-review"
+      "enforced_at": "code-review",
+      "earliest_milestone": 5
     },
     {
       "id": "FMT-005",
@@ -3982,7 +4918,8 @@
       "enabled": true,
       "isolatable": true,
       "check": "mechanical",
-      "enforced_at": "code-review"
+      "enforced_at": "code-review",
+      "earliest_milestone": 5
     },
     {
       "id": "FMT-006",
@@ -3993,7 +4930,8 @@
       "enabled": true,
       "isolatable": true,
       "check": "judgment",
-      "enforced_at": "code-review"
+      "enforced_at": "code-review",
+      "earliest_milestone": 5
     },
     {
       "id": "FMT-007",
@@ -4004,7 +4942,8 @@
       "enabled": true,
       "isolatable": true,
       "check": "judgment",
-      "enforced_at": "code-review"
+      "enforced_at": "code-review",
+      "earliest_milestone": 5
     },
     {
       "id": "FMT-008",
@@ -4015,7 +4954,8 @@
       "enabled": true,
       "isolatable": true,
       "check": "judgment",
-      "enforced_at": "code-review"
+      "enforced_at": "code-review",
+      "earliest_milestone": 5
     },
     {
       "id": "FMT-009",
@@ -4026,7 +4966,8 @@
       "enabled": true,
       "isolatable": false,
       "check": "mechanical",
-      "enforced_at": "pre-commit"
+      "enforced_at": "pre-commit",
+      "earliest_milestone": 5
     },
     {
       "id": "FMT-010",
@@ -4037,7 +4978,8 @@
       "enabled": true,
       "isolatable": true,
       "check": "mechanical",
-      "enforced_at": "pre-commit"
+      "enforced_at": "pre-commit",
+      "earliest_milestone": 5
     },
     {
       "id": "FMT-011",
@@ -4048,7 +4990,8 @@
       "enabled": true,
       "isolatable": false,
       "check": "mechanical",
-      "enforced_at": "pre-commit"
+      "enforced_at": "pre-commit",
+      "earliest_milestone": 5
     },
     {
       "id": "FMT-012",
@@ -4059,7 +5002,8 @@
       "enabled": true,
       "isolatable": false,
       "check": "mechanical",
-      "enforced_at": "pre-commit"
+      "enforced_at": "pre-commit",
+      "earliest_milestone": 5
     },
     {
       "id": "FMT-013",
@@ -4070,7 +5014,8 @@
       "enabled": true,
       "isolatable": true,
       "check": "mechanical",
-      "enforced_at": "code-review"
+      "enforced_at": "code-review",
+      "earliest_milestone": 5
     },
     {
       "id": "FMT-014",
@@ -4081,7 +5026,8 @@
       "enabled": true,
       "isolatable": true,
       "check": "mechanical",
-      "enforced_at": "code-review"
+      "enforced_at": "code-review",
+      "earliest_milestone": 5
     },
     {
       "id": "FMT-015",
@@ -4092,7 +5038,8 @@
       "enabled": true,
       "isolatable": true,
       "check": "judgment",
-      "enforced_at": "code-review"
+      "enforced_at": "code-review",
+      "earliest_milestone": 5
     },
     {
       "id": "FMT-016",
@@ -4103,7 +5050,8 @@
       "enabled": true,
       "isolatable": true,
       "check": "judgment",
-      "enforced_at": "code-review"
+      "enforced_at": "code-review",
+      "earliest_milestone": 5
     },
     {
       "id": "FMT-017",
@@ -4114,7 +5062,8 @@
       "enabled": true,
       "isolatable": true,
       "check": "mechanical",
-      "enforced_at": "code-review"
+      "enforced_at": "code-review",
+      "earliest_milestone": 5
     },
     {
       "id": "FMT-018",
@@ -4125,7 +5074,8 @@
       "enabled": true,
       "isolatable": true,
       "check": "mechanical",
-      "enforced_at": "code-review"
+      "enforced_at": "code-review",
+      "earliest_milestone": 5
     },
     {
       "id": "FMT-019",
@@ -4136,7 +5086,8 @@
       "enabled": true,
       "isolatable": true,
       "check": "judgment",
-      "enforced_at": "code-review"
+      "enforced_at": "code-review",
+      "earliest_milestone": 5
     },
     {
       "id": "FMT-020",
@@ -4147,7 +5098,8 @@
       "enabled": true,
       "isolatable": true,
       "check": "judgment",
-      "enforced_at": "code-review"
+      "enforced_at": "code-review",
+      "earliest_milestone": 5
     },
     {
       "id": "FMT-021",
@@ -4158,7 +5110,8 @@
       "enabled": true,
       "isolatable": false,
       "check": "mechanical",
-      "enforced_at": "pre-commit"
+      "enforced_at": "pre-commit",
+      "earliest_milestone": 5
     },
     {
       "id": "FMT-022",
@@ -4169,7 +5122,8 @@
       "enabled": true,
       "isolatable": true,
       "check": "mechanical",
-      "enforced_at": "pre-commit"
+      "enforced_at": "pre-commit",
+      "earliest_milestone": 5
     },
     {
       "id": "FMT-023",
@@ -4180,7 +5134,8 @@
       "enabled": true,
       "isolatable": false,
       "check": "mechanical",
-      "enforced_at": "pre-commit"
+      "enforced_at": "pre-commit",
+      "earliest_milestone": 5
     },
     {
       "id": "FMT-024",
@@ -4191,7 +5146,8 @@
       "enabled": true,
       "isolatable": false,
       "check": "mechanical",
-      "enforced_at": "pre-commit"
+      "enforced_at": "pre-commit",
+      "earliest_milestone": 5
     },
     {
       "id": "FMT-025",
@@ -4202,7 +5158,8 @@
       "enabled": true,
       "isolatable": true,
       "check": "mechanical",
-      "enforced_at": "pre-commit"
+      "enforced_at": "pre-commit",
+      "earliest_milestone": 5
     },
     {
       "id": "FMT-026",
@@ -4213,7 +5170,8 @@
       "enabled": true,
       "isolatable": false,
       "check": "mechanical",
-      "enforced_at": "pre-commit"
+      "enforced_at": "pre-commit",
+      "earliest_milestone": 5
     },
     {
       "id": "FMT-027",
@@ -4224,7 +5182,8 @@
       "enabled": true,
       "isolatable": true,
       "check": "mechanical",
-      "enforced_at": "pre-commit"
+      "enforced_at": "pre-commit",
+      "earliest_milestone": 5
     },
     {
       "id": "FMT-028",
@@ -4235,7 +5194,8 @@
       "enabled": true,
       "isolatable": true,
       "check": "mechanical",
-      "enforced_at": "pre-commit"
+      "enforced_at": "pre-commit",
+      "earliest_milestone": 5
     },
     {
       "id": "FMT-029",
@@ -4246,7 +5206,8 @@
       "enabled": true,
       "isolatable": true,
       "check": "mechanical",
-      "enforced_at": "code-review"
+      "enforced_at": "code-review",
+      "earliest_milestone": 5
     },
     {
       "id": "FMT-030",
@@ -4257,7 +5218,8 @@
       "enabled": true,
       "isolatable": true,
       "check": "mechanical",
-      "enforced_at": "architecture-review"
+      "enforced_at": "architecture-review",
+      "earliest_milestone": 3
     },
     {
       "id": "FMT-031",
@@ -4268,7 +5230,8 @@
       "enabled": true,
       "isolatable": false,
       "check": "mechanical",
-      "enforced_at": "code-review"
+      "enforced_at": "code-review",
+      "earliest_milestone": 5
     },
     {
       "id": "FMT-032",
@@ -4279,7 +5242,8 @@
       "enabled": true,
       "isolatable": true,
       "check": "mechanical",
-      "enforced_at": "code-review"
+      "enforced_at": "code-review",
+      "earliest_milestone": 5
     },
     {
       "id": "FMT-033",
@@ -4290,7 +5254,8 @@
       "enabled": true,
       "isolatable": false,
       "check": "mechanical",
-      "enforced_at": "code-review"
+      "enforced_at": "code-review",
+      "earliest_milestone": 5
     },
     {
       "id": "FMT-034",
@@ -4301,7 +5266,8 @@
       "enabled": true,
       "isolatable": true,
       "check": "judgment",
-      "enforced_at": "code-review"
+      "enforced_at": "code-review",
+      "earliest_milestone": 5
     },
     {
       "id": "FMT-035",
@@ -4312,7 +5278,8 @@
       "enabled": true,
       "isolatable": true,
       "check": "judgment",
-      "enforced_at": "code-review"
+      "enforced_at": "code-review",
+      "earliest_milestone": 5
     },
     {
       "id": "FMT-036",
@@ -4323,7 +5290,8 @@
       "enabled": true,
       "isolatable": true,
       "check": "judgment",
-      "enforced_at": "code-review"
+      "enforced_at": "code-review",
+      "earliest_milestone": 5
     },
     {
       "id": "FMT-037",
@@ -4334,7 +5302,8 @@
       "enabled": true,
       "isolatable": false,
       "check": "mechanical",
-      "enforced_at": "pre-commit"
+      "enforced_at": "pre-commit",
+      "earliest_milestone": 5
     },
     {
       "id": "FMT-038",
@@ -4345,7 +5314,8 @@
       "enabled": true,
       "isolatable": true,
       "check": "judgment",
-      "enforced_at": "code-review"
+      "enforced_at": "code-review",
+      "earliest_milestone": 5
     },
     {
       "id": "FMT-039",
@@ -4356,7 +5326,8 @@
       "enabled": true,
       "isolatable": false,
       "check": "judgment",
-      "enforced_at": "code-review"
+      "enforced_at": "code-review",
+      "earliest_milestone": 5
     },
     {
       "id": "FMT-040",
@@ -4367,7 +5338,8 @@
       "enabled": true,
       "isolatable": true,
       "check": "judgment",
-      "enforced_at": "code-review"
+      "enforced_at": "code-review",
+      "earliest_milestone": 5
     },
     {
       "id": "FMT-041",
@@ -4378,7 +5350,8 @@
       "enabled": true,
       "isolatable": true,
       "check": "judgment",
-      "enforced_at": "code-review"
+      "enforced_at": "code-review",
+      "earliest_milestone": 5
     },
     {
       "id": "FMT-042",
@@ -4389,7 +5362,8 @@
       "enabled": true,
       "isolatable": false,
       "check": "judgment",
-      "enforced_at": "code-review"
+      "enforced_at": "code-review",
+      "earliest_milestone": 5
     },
     {
       "id": "FMT-043",
@@ -4400,7 +5374,8 @@
       "enabled": true,
       "isolatable": true,
       "check": "mechanical",
-      "enforced_at": "code-review"
+      "enforced_at": "code-review",
+      "earliest_milestone": 5
     },
     {
       "id": "FMT-044",
@@ -4411,7 +5386,8 @@
       "enabled": true,
       "isolatable": true,
       "check": "mechanical",
-      "enforced_at": "code-review"
+      "enforced_at": "code-review",
+      "earliest_milestone": 5
     },
     {
       "id": "FMT-045",
@@ -4422,7 +5398,8 @@
       "enabled": true,
       "isolatable": false,
       "check": "judgment",
-      "enforced_at": "code-review"
+      "enforced_at": "code-review",
+      "earliest_milestone": 5
     },
     {
       "id": "FMT-046",
@@ -4433,7 +5410,8 @@
       "enabled": true,
       "isolatable": true,
       "check": "judgment",
-      "enforced_at": "code-review"
+      "enforced_at": "code-review",
+      "earliest_milestone": 5
     },
     {
       "id": "FMT-047",
@@ -4444,7 +5422,8 @@
       "enabled": true,
       "isolatable": true,
       "check": "judgment",
-      "enforced_at": "code-review"
+      "enforced_at": "code-review",
+      "earliest_milestone": 5
     },
     {
       "id": "FMT-048",
@@ -4455,7 +5434,8 @@
       "enabled": true,
       "isolatable": true,
       "check": "judgment",
-      "enforced_at": "code-review"
+      "enforced_at": "code-review",
+      "earliest_milestone": 5
     },
     {
       "id": "FMT-049",
@@ -4466,7 +5446,8 @@
       "enabled": true,
       "isolatable": false,
       "check": "mechanical",
-      "enforced_at": "pre-commit"
+      "enforced_at": "pre-commit",
+      "earliest_milestone": 5
     },
     {
       "id": "FMT-050",
@@ -4477,7 +5458,8 @@
       "enabled": true,
       "isolatable": true,
       "check": "judgment",
-      "enforced_at": "code-review"
+      "enforced_at": "code-review",
+      "earliest_milestone": 5
     },
     {
       "id": "FMT-051",
@@ -4488,7 +5470,8 @@
       "enabled": true,
       "isolatable": true,
       "check": "judgment",
-      "enforced_at": "code-review"
+      "enforced_at": "code-review",
+      "earliest_milestone": 5
     },
     {
       "id": "FMT-052",
@@ -4499,7 +5482,8 @@
       "enabled": true,
       "isolatable": true,
       "check": "judgment",
-      "enforced_at": "code-review"
+      "enforced_at": "code-review",
+      "earliest_milestone": 5
     },
     {
       "id": "FMT-053",
@@ -4510,7 +5494,8 @@
       "enabled": true,
       "isolatable": false,
       "check": "judgment",
-      "enforced_at": "architecture-review"
+      "enforced_at": "architecture-review",
+      "earliest_milestone": 3
     },
     {
       "id": "FMT-054",
@@ -4521,7 +5506,8 @@
       "enabled": true,
       "isolatable": true,
       "check": "mechanical",
-      "enforced_at": "code-review"
+      "enforced_at": "code-review",
+      "earliest_milestone": 5
     },
     {
       "id": "FMT-055",
@@ -4532,7 +5518,8 @@
       "enabled": true,
       "isolatable": true,
       "check": "judgment",
-      "enforced_at": "code-review"
+      "enforced_at": "code-review",
+      "earliest_milestone": 5
     },
     {
       "id": "FMT-056",
@@ -4543,7 +5530,8 @@
       "enabled": true,
       "isolatable": true,
       "check": "judgment",
-      "enforced_at": "architecture-review"
+      "enforced_at": "architecture-review",
+      "earliest_milestone": 3
     },
     {
       "id": "FMT-057",
@@ -4554,7 +5542,8 @@
       "enabled": true,
       "isolatable": true,
       "check": "judgment",
-      "enforced_at": "code-review"
+      "enforced_at": "code-review",
+      "earliest_milestone": 5
     },
     {
       "id": "FMT-058",
@@ -4565,7 +5554,8 @@
       "enabled": true,
       "isolatable": false,
       "check": "judgment",
-      "enforced_at": "code-review"
+      "enforced_at": "code-review",
+      "earliest_milestone": 5
     },
     {
       "id": "FMT-059",
@@ -4576,7 +5566,8 @@
       "enabled": true,
       "isolatable": true,
       "check": "mechanical",
-      "enforced_at": "pre-commit"
+      "enforced_at": "pre-commit",
+      "earliest_milestone": 5
     },
     {
       "id": "FMT-060",
@@ -4587,7 +5578,8 @@
       "enabled": true,
       "isolatable": true,
       "check": "mechanical",
-      "enforced_at": "code-review"
+      "enforced_at": "code-review",
+      "earliest_milestone": 5
     },
     {
       "id": "FMT-061",
@@ -4598,7 +5590,8 @@
       "enabled": true,
       "isolatable": true,
       "check": "mechanical",
-      "enforced_at": "code-review"
+      "enforced_at": "code-review",
+      "earliest_milestone": 5
     },
     {
       "id": "FMT-062",
@@ -4609,7 +5602,8 @@
       "enabled": true,
       "isolatable": true,
       "check": "judgment",
-      "enforced_at": "code-review"
+      "enforced_at": "code-review",
+      "earliest_milestone": 5
     },
     {
       "id": "FMT-063",
@@ -4620,7 +5614,8 @@
       "enabled": true,
       "isolatable": false,
       "check": "mechanical",
-      "enforced_at": "pre-commit"
+      "enforced_at": "pre-commit",
+      "earliest_milestone": 5
     },
     {
       "id": "FMT-064",
@@ -4631,7 +5626,8 @@
       "enabled": true,
       "isolatable": false,
       "check": "mechanical",
-      "enforced_at": "pre-commit"
+      "enforced_at": "pre-commit",
+      "earliest_milestone": 5
     },
     {
       "id": "FMT-065",
@@ -4642,7 +5638,8 @@
       "enabled": true,
       "isolatable": true,
       "check": "mechanical",
-      "enforced_at": "pre-commit"
+      "enforced_at": "pre-commit",
+      "earliest_milestone": 5
     },
     {
       "id": "FMT-066",
@@ -4653,7 +5650,8 @@
       "enabled": true,
       "isolatable": false,
       "check": "mechanical",
-      "enforced_at": "pre-commit"
+      "enforced_at": "pre-commit",
+      "earliest_milestone": 5
     },
     {
       "id": "FMT-067",
@@ -4664,7 +5662,8 @@
       "enabled": true,
       "isolatable": false,
       "check": "mechanical",
-      "enforced_at": "pre-commit"
+      "enforced_at": "pre-commit",
+      "earliest_milestone": 5
     },
     {
       "id": "FMT-068",
@@ -4675,7 +5674,8 @@
       "enabled": true,
       "isolatable": true,
       "check": "mechanical",
-      "enforced_at": "code-review"
+      "enforced_at": "code-review",
+      "earliest_milestone": 5
     },
     {
       "id": "FMT-069",
@@ -4686,7 +5686,8 @@
       "enabled": true,
       "isolatable": true,
       "check": "mechanical",
-      "enforced_at": "pre-commit"
+      "enforced_at": "pre-commit",
+      "earliest_milestone": 5
     },
     {
       "id": "FMT-070",
@@ -4697,7 +5698,8 @@
       "enabled": true,
       "isolatable": true,
       "check": "mechanical",
-      "enforced_at": "pre-commit"
+      "enforced_at": "pre-commit",
+      "earliest_milestone": 5
     },
     {
       "id": "FMT-071",
@@ -4708,7 +5710,8 @@
       "enabled": true,
       "isolatable": true,
       "check": "judgment",
-      "enforced_at": "code-review"
+      "enforced_at": "code-review",
+      "earliest_milestone": 5
     },
     {
       "id": "FMT-072",
@@ -4719,7 +5722,8 @@
       "enabled": true,
       "isolatable": false,
       "check": "mechanical",
-      "enforced_at": "pre-commit"
+      "enforced_at": "pre-commit",
+      "earliest_milestone": 5
     },
     {
       "id": "FMT-073",
@@ -4730,7 +5734,8 @@
       "enabled": true,
       "isolatable": false,
       "check": "mechanical",
-      "enforced_at": "pre-commit"
+      "enforced_at": "pre-commit",
+      "earliest_milestone": 5
     },
     {
       "id": "FMT-074",
@@ -4741,7 +5746,8 @@
       "enabled": true,
       "isolatable": false,
       "check": "mechanical",
-      "enforced_at": "pre-commit"
+      "enforced_at": "pre-commit",
+      "earliest_milestone": 5
     },
     {
       "id": "FMT-075",
@@ -4752,7 +5758,8 @@
       "enabled": true,
       "isolatable": false,
       "check": "mechanical",
-      "enforced_at": "pre-commit"
+      "enforced_at": "pre-commit",
+      "earliest_milestone": 5
     },
     {
       "id": "FMT-076",
@@ -4763,7 +5770,8 @@
       "enabled": true,
       "isolatable": false,
       "check": "mechanical",
-      "enforced_at": "pre-commit"
+      "enforced_at": "pre-commit",
+      "earliest_milestone": 5
     },
     {
       "id": "FMT-077",
@@ -4774,7 +5782,8 @@
       "enabled": true,
       "isolatable": true,
       "check": "mechanical",
-      "enforced_at": "code-review"
+      "enforced_at": "code-review",
+      "earliest_milestone": 5
     },
     {
       "id": "FMT-078",
@@ -4785,7 +5794,8 @@
       "enabled": true,
       "isolatable": true,
       "check": "judgment",
-      "enforced_at": "code-review"
+      "enforced_at": "code-review",
+      "earliest_milestone": 5
     },
     {
       "id": "FMT-079",
@@ -4796,7 +5806,8 @@
       "enabled": true,
       "isolatable": true,
       "check": "judgment",
-      "enforced_at": "code-review"
+      "enforced_at": "code-review",
+      "earliest_milestone": 5
     },
     {
       "id": "FMT-080",
@@ -4807,7 +5818,8 @@
       "enabled": true,
       "isolatable": true,
       "check": "judgment",
-      "enforced_at": "code-review"
+      "enforced_at": "code-review",
+      "earliest_milestone": 5
     },
     {
       "id": "FMT-081",
@@ -4818,7 +5830,8 @@
       "enabled": true,
       "isolatable": false,
       "check": "mechanical",
-      "enforced_at": "pre-commit"
+      "enforced_at": "pre-commit",
+      "earliest_milestone": 5
     },
     {
       "id": "FMT-082",
@@ -4829,7 +5842,8 @@
       "enabled": true,
       "isolatable": false,
       "check": "mechanical",
-      "enforced_at": "pre-commit"
+      "enforced_at": "pre-commit",
+      "earliest_milestone": 5
     },
     {
       "id": "FMT-083",
@@ -4840,7 +5854,8 @@
       "enabled": true,
       "isolatable": true,
       "check": "judgment",
-      "enforced_at": "code-review"
+      "enforced_at": "code-review",
+      "earliest_milestone": 5
     },
     {
       "id": "FMT-084",
@@ -4851,7 +5866,8 @@
       "enabled": true,
       "isolatable": true,
       "check": "judgment",
-      "enforced_at": "code-review"
+      "enforced_at": "code-review",
+      "earliest_milestone": 5
     },
     {
       "id": "FMT-085",
@@ -4862,7 +5878,8 @@
       "enabled": true,
       "isolatable": true,
       "check": "mechanical",
-      "enforced_at": "pre-commit"
+      "enforced_at": "pre-commit",
+      "earliest_milestone": 5
     },
     {
       "id": "FMT-086",
@@ -4873,7 +5890,8 @@
       "enabled": true,
       "isolatable": true,
       "check": "judgment",
-      "enforced_at": "code-review"
+      "enforced_at": "code-review",
+      "earliest_milestone": 5
     },
     {
       "id": "FMT-087",
@@ -4884,7 +5902,8 @@
       "enabled": true,
       "isolatable": true,
       "check": "judgment",
-      "enforced_at": "code-review"
+      "enforced_at": "code-review",
+      "earliest_milestone": 5
     },
     {
       "id": "FMT-088",
@@ -4895,7 +5914,8 @@
       "enabled": true,
       "isolatable": true,
       "check": "mechanical",
-      "enforced_at": "code-review"
+      "enforced_at": "code-review",
+      "earliest_milestone": 5
     },
     {
       "id": "FMT-089",
@@ -4906,7 +5926,8 @@
       "enabled": true,
       "isolatable": true,
       "check": "judgment",
-      "enforced_at": "code-review"
+      "enforced_at": "code-review",
+      "earliest_milestone": 5
     },
     {
       "id": "FMT-090",
@@ -4917,7 +5938,8 @@
       "enabled": true,
       "isolatable": false,
       "check": "mechanical",
-      "enforced_at": "merge-gate"
+      "enforced_at": "merge-gate",
+      "earliest_milestone": 5
     },
     {
       "id": "FMT-091",
@@ -4928,7 +5950,8 @@
       "enabled": true,
       "isolatable": true,
       "check": "mechanical",
-      "enforced_at": "pre-commit"
+      "enforced_at": "pre-commit",
+      "earliest_milestone": 5
     },
     {
       "id": "FMT-092",
@@ -4939,7 +5962,8 @@
       "enabled": true,
       "isolatable": true,
       "check": "mechanical",
-      "enforced_at": "pre-commit"
+      "enforced_at": "pre-commit",
+      "earliest_milestone": 5
     },
     {
       "id": "FMT-093",
@@ -4950,7 +5974,8 @@
       "enabled": true,
       "isolatable": true,
       "check": "judgment",
-      "enforced_at": "code-review"
+      "enforced_at": "code-review",
+      "earliest_milestone": 5
     },
     {
       "id": "FMT-094",
@@ -4961,7 +5986,8 @@
       "enabled": true,
       "isolatable": true,
       "check": "mechanical",
-      "enforced_at": "pre-commit"
+      "enforced_at": "pre-commit",
+      "earliest_milestone": 5
     },
     {
       "id": "ISO-001",
@@ -4972,7 +5998,8 @@
       "enabled": true,
       "isolatable": false,
       "check": "judgment",
-      "enforced_at": "design-review"
+      "enforced_at": "run-start",
+      "earliest_milestone": 0
     },
     {
       "id": "ISO-002",
@@ -4983,7 +6010,8 @@
       "enabled": true,
       "isolatable": false,
       "check": "judgment",
-      "enforced_at": "merge-gate"
+      "enforced_at": "merge-gate",
+      "earliest_milestone": 5
     },
     {
       "id": "ISO-003",
@@ -4994,7 +6022,8 @@
       "enabled": true,
       "isolatable": true,
       "check": "judgment",
-      "enforced_at": "design-review"
+      "enforced_at": "run-start",
+      "earliest_milestone": 0
     },
     {
       "id": "ISO-004",
@@ -5005,7 +6034,8 @@
       "enabled": true,
       "isolatable": true,
       "check": "judgment",
-      "enforced_at": "design-review"
+      "enforced_at": "run-start",
+      "earliest_milestone": 0
     },
     {
       "id": "ISO-005",
@@ -5016,7 +6046,8 @@
       "enabled": true,
       "isolatable": false,
       "check": "judgment",
-      "enforced_at": "merge-gate"
+      "enforced_at": "merge-gate",
+      "earliest_milestone": 5
     },
     {
       "id": "ISO-006",
@@ -5027,7 +6058,8 @@
       "enabled": true,
       "isolatable": false,
       "check": "judgment",
-      "enforced_at": "merge-gate"
+      "enforced_at": "merge-gate",
+      "earliest_milestone": 5
     },
     {
       "id": "ISO-007",
@@ -5038,7 +6070,8 @@
       "enabled": true,
       "isolatable": true,
       "check": "judgment",
-      "enforced_at": "design-review"
+      "enforced_at": "run-start",
+      "earliest_milestone": 0
     },
     {
       "id": "ISO-008",
@@ -5049,7 +6082,8 @@
       "enabled": true,
       "isolatable": true,
       "check": "judgment",
-      "enforced_at": "merge-gate"
+      "enforced_at": "merge-gate",
+      "earliest_milestone": 5
     },
     {
       "id": "ISO-009",
@@ -5060,7 +6094,8 @@
       "enabled": true,
       "isolatable": true,
       "check": "judgment",
-      "enforced_at": "design-review"
+      "enforced_at": "run-start",
+      "earliest_milestone": 0
     },
     {
       "id": "ISO-010",
@@ -5071,7 +6106,8 @@
       "enabled": true,
       "isolatable": true,
       "check": "judgment",
-      "enforced_at": "merge-gate"
+      "enforced_at": "merge-gate",
+      "earliest_milestone": 5
     },
     {
       "id": "ISO-011",
@@ -5082,7 +6118,8 @@
       "enabled": true,
       "isolatable": true,
       "check": "judgment",
-      "enforced_at": "design-review"
+      "enforced_at": "run-start",
+      "earliest_milestone": 0
     },
     {
       "id": "ISO-012",
@@ -5093,7 +6130,8 @@
       "enabled": true,
       "isolatable": false,
       "check": "judgment",
-      "enforced_at": "merge-gate"
+      "enforced_at": "merge-gate",
+      "earliest_milestone": 5
     },
     {
       "id": "ISO-013",
@@ -5104,7 +6142,8 @@
       "enabled": true,
       "isolatable": false,
       "check": "judgment",
-      "enforced_at": "merge-gate"
+      "enforced_at": "merge-gate",
+      "earliest_milestone": 5
     },
     {
       "id": "ISO-014",
@@ -5115,7 +6154,8 @@
       "enabled": true,
       "isolatable": true,
       "check": "judgment",
-      "enforced_at": "merge-gate"
+      "enforced_at": "merge-gate",
+      "earliest_milestone": 5
     },
     {
       "id": "ISO-015",
@@ -5126,7 +6166,8 @@
       "enabled": true,
       "isolatable": true,
       "check": "judgment",
-      "enforced_at": "merge-gate"
+      "enforced_at": "merge-gate",
+      "earliest_milestone": 5
     },
     {
       "id": "ISO-016",
@@ -5137,7 +6178,8 @@
       "enabled": true,
       "isolatable": true,
       "check": "judgment",
-      "enforced_at": "merge-gate"
+      "enforced_at": "merge-gate",
+      "earliest_milestone": 5
     },
     {
       "id": "ISO-017",
@@ -5148,7 +6190,8 @@
       "enabled": true,
       "isolatable": true,
       "check": "judgment",
-      "enforced_at": "merge-gate"
+      "enforced_at": "merge-gate",
+      "earliest_milestone": 5
     },
     {
       "id": "ISO-018",
@@ -5159,7 +6202,8 @@
       "enabled": true,
       "isolatable": true,
       "check": "judgment",
-      "enforced_at": "merge-gate"
+      "enforced_at": "merge-gate",
+      "earliest_milestone": 5
     },
     {
       "id": "ISO-019",
@@ -5170,7 +6214,8 @@
       "enabled": true,
       "isolatable": true,
       "check": "judgment",
-      "enforced_at": "merge-gate"
+      "enforced_at": "merge-gate",
+      "earliest_milestone": 5
     },
     {
       "id": "ISO-020",
@@ -5181,7 +6226,8 @@
       "enabled": true,
       "isolatable": true,
       "check": "mechanical",
-      "enforced_at": "design-review"
+      "enforced_at": "design-review",
+      "earliest_milestone": 2
     },
     {
       "id": "ISO-021",
@@ -5192,7 +6238,8 @@
       "enabled": true,
       "isolatable": true,
       "check": "judgment",
-      "enforced_at": "merge-gate"
+      "enforced_at": "merge-gate",
+      "earliest_milestone": 5
     },
     {
       "id": "ISO-022",
@@ -5203,7 +6250,8 @@
       "enabled": true,
       "isolatable": true,
       "check": "judgment",
-      "enforced_at": "merge-gate"
+      "enforced_at": "merge-gate",
+      "earliest_milestone": 5
     },
     {
       "id": "ISO-023",
@@ -5214,7 +6262,8 @@
       "enabled": true,
       "isolatable": false,
       "check": "judgment",
-      "enforced_at": "merge-gate"
+      "enforced_at": "merge-gate",
+      "earliest_milestone": 5
     },
     {
       "id": "ISO-024",
@@ -5225,7 +6274,8 @@
       "enabled": true,
       "isolatable": true,
       "check": "judgment",
-      "enforced_at": "merge-gate"
+      "enforced_at": "merge-gate",
+      "earliest_milestone": 5
     },
     {
       "id": "ISO-025",
@@ -5236,7 +6286,8 @@
       "enabled": true,
       "isolatable": true,
       "check": "judgment",
-      "enforced_at": "merge-gate"
+      "enforced_at": "merge-gate",
+      "earliest_milestone": 5
     },
     {
       "id": "ISO-026",
@@ -5247,7 +6298,8 @@
       "enabled": true,
       "isolatable": true,
       "check": "judgment",
-      "enforced_at": "merge-gate"
+      "enforced_at": "merge-gate",
+      "earliest_milestone": 5
     },
     {
       "id": "ISO-027",
@@ -5258,7 +6310,8 @@
       "enabled": true,
       "isolatable": true,
       "check": "judgment",
-      "enforced_at": "merge-gate"
+      "enforced_at": "merge-gate",
+      "earliest_milestone": 5
     },
     {
       "id": "ISO-028",
@@ -5269,7 +6322,8 @@
       "enabled": true,
       "isolatable": true,
       "check": "judgment",
-      "enforced_at": "merge-gate"
+      "enforced_at": "merge-gate",
+      "earliest_milestone": 5
     },
     {
       "id": "ISO-029",
@@ -5280,7 +6334,8 @@
       "enabled": true,
       "isolatable": true,
       "check": "judgment",
-      "enforced_at": "merge-gate"
+      "enforced_at": "merge-gate",
+      "earliest_milestone": 5
     },
     {
       "id": "ISO-030",
@@ -5291,7 +6346,8 @@
       "enabled": true,
       "isolatable": true,
       "check": "judgment",
-      "enforced_at": "design-review"
+      "enforced_at": "design-review",
+      "earliest_milestone": 2
     },
     {
       "id": "ISO-031",
@@ -5302,7 +6358,8 @@
       "enabled": true,
       "isolatable": true,
       "check": "judgment",
-      "enforced_at": "merge-gate"
+      "enforced_at": "merge-gate",
+      "earliest_milestone": 5
     },
     {
       "id": "ISO-032",
@@ -5313,7 +6370,8 @@
       "enabled": true,
       "isolatable": true,
       "check": "judgment",
-      "enforced_at": "merge-gate"
+      "enforced_at": "merge-gate",
+      "earliest_milestone": 5
     },
     {
       "id": "ISO-033",
@@ -5324,7 +6382,8 @@
       "enabled": true,
       "isolatable": true,
       "check": "judgment",
-      "enforced_at": "merge-gate"
+      "enforced_at": "merge-gate",
+      "earliest_milestone": 5
     },
     {
       "id": "ISO-034",
@@ -5335,7 +6394,8 @@
       "enabled": true,
       "isolatable": true,
       "check": "judgment",
-      "enforced_at": "merge-gate"
+      "enforced_at": "merge-gate",
+      "earliest_milestone": 5
     },
     {
       "id": "ISO-035",
@@ -5346,7 +6406,8 @@
       "enabled": true,
       "isolatable": true,
       "check": "judgment",
-      "enforced_at": "merge-gate"
+      "enforced_at": "merge-gate",
+      "earliest_milestone": 5
     },
     {
       "id": "ISO-036",
@@ -5357,7 +6418,8 @@
       "enabled": true,
       "isolatable": true,
       "check": "judgment",
-      "enforced_at": "merge-gate"
+      "enforced_at": "merge-gate",
+      "earliest_milestone": 5
     },
     {
       "id": "ISO-037",
@@ -5368,7 +6430,8 @@
       "enabled": true,
       "isolatable": true,
       "check": "mechanical",
-      "enforced_at": "merge-gate"
+      "enforced_at": "merge-gate",
+      "earliest_milestone": 5
     },
     {
       "id": "ISO-038",
@@ -5379,7 +6442,8 @@
       "enabled": true,
       "isolatable": true,
       "check": "judgment",
-      "enforced_at": "design-review"
+      "enforced_at": "run-start",
+      "earliest_milestone": 0
     },
     {
       "id": "ISO-039",
@@ -5390,7 +6454,8 @@
       "enabled": true,
       "isolatable": true,
       "check": "judgment",
-      "enforced_at": "merge-gate"
+      "enforced_at": "merge-gate",
+      "earliest_milestone": 5
     },
     {
       "id": "ISO-040",
@@ -5401,7 +6466,8 @@
       "enabled": true,
       "isolatable": true,
       "check": "judgment",
-      "enforced_at": "merge-gate"
+      "enforced_at": "merge-gate",
+      "earliest_milestone": 5
     },
     {
       "id": "ISO-041",
@@ -5412,7 +6478,8 @@
       "enabled": true,
       "isolatable": true,
       "check": "judgment",
-      "enforced_at": "merge-gate"
+      "enforced_at": "merge-gate",
+      "earliest_milestone": 5
     },
     {
       "id": "ISO-042",
@@ -5423,7 +6490,8 @@
       "enabled": true,
       "isolatable": true,
       "check": "judgment",
-      "enforced_at": "design-review"
+      "enforced_at": "design-review",
+      "earliest_milestone": 2
     },
     {
       "id": "ISO-043",
@@ -5434,7 +6502,8 @@
       "enabled": true,
       "isolatable": true,
       "check": "judgment",
-      "enforced_at": "merge-gate"
+      "enforced_at": "merge-gate",
+      "earliest_milestone": 5
     },
     {
       "id": "ISO-044",
@@ -5445,7 +6514,8 @@
       "enabled": true,
       "isolatable": true,
       "check": "judgment",
-      "enforced_at": "design-review"
+      "enforced_at": "design-review",
+      "earliest_milestone": 2
     },
     {
       "id": "ISO-045",
@@ -5456,7 +6526,8 @@
       "enabled": true,
       "isolatable": true,
       "check": "judgment",
-      "enforced_at": "merge-gate"
+      "enforced_at": "merge-gate",
+      "earliest_milestone": 5
     },
     {
       "id": "ISO-046",
@@ -5467,7 +6538,8 @@
       "enabled": true,
       "isolatable": true,
       "check": "judgment",
-      "enforced_at": "merge-gate"
+      "enforced_at": "merge-gate",
+      "earliest_milestone": 5
     },
     {
       "id": "ISO-047",
@@ -5478,7 +6550,8 @@
       "enabled": true,
       "isolatable": true,
       "check": "judgment",
-      "enforced_at": "merge-gate"
+      "enforced_at": "merge-gate",
+      "earliest_milestone": 5
     },
     {
       "id": "ISO-048",
@@ -5489,7 +6562,8 @@
       "enabled": true,
       "isolatable": true,
       "check": "judgment",
-      "enforced_at": "merge-gate"
+      "enforced_at": "merge-gate",
+      "earliest_milestone": 5
     },
     {
       "id": "ISO-049",
@@ -5500,7 +6574,8 @@
       "enabled": true,
       "isolatable": true,
       "check": "judgment",
-      "enforced_at": "design-review"
+      "enforced_at": "design-review",
+      "earliest_milestone": 2
     },
     {
       "id": "ISO-050",
@@ -5511,7 +6586,8 @@
       "enabled": true,
       "isolatable": true,
       "check": "judgment",
-      "enforced_at": "design-review"
+      "enforced_at": "run-start",
+      "earliest_milestone": 0
     },
     {
       "id": "ISO-051",
@@ -5522,7 +6598,8 @@
       "enabled": true,
       "isolatable": true,
       "check": "mechanical",
-      "enforced_at": "design-review"
+      "enforced_at": "run-start",
+      "earliest_milestone": 0
     },
     {
       "id": "ISO-052",
@@ -5533,7 +6610,8 @@
       "enabled": true,
       "isolatable": true,
       "check": "judgment",
-      "enforced_at": "merge-gate"
+      "enforced_at": "merge-gate",
+      "earliest_milestone": 5
     },
     {
       "id": "ISO-053",
@@ -5544,7 +6622,8 @@
       "enabled": true,
       "isolatable": true,
       "check": "judgment",
-      "enforced_at": "design-review"
+      "enforced_at": "run-start",
+      "earliest_milestone": 0
     },
     {
       "id": "ISO-054",
@@ -5555,7 +6634,8 @@
       "enabled": true,
       "isolatable": true,
       "check": "judgment",
-      "enforced_at": "design-review"
+      "enforced_at": "run-start",
+      "earliest_milestone": 0
     },
     {
       "id": "ISO-055",
@@ -5566,7 +6646,8 @@
       "enabled": true,
       "isolatable": true,
       "check": "judgment",
-      "enforced_at": "design-review"
+      "enforced_at": "run-start",
+      "earliest_milestone": 0
     },
     {
       "id": "ISO-056",
@@ -5577,7 +6658,8 @@
       "enabled": true,
       "isolatable": true,
       "check": "judgment",
-      "enforced_at": "design-review"
+      "enforced_at": "run-start",
+      "earliest_milestone": 0
     },
     {
       "id": "ISO-057",
@@ -5588,7 +6670,8 @@
       "enabled": true,
       "isolatable": false,
       "check": "judgment",
-      "enforced_at": "design-review"
+      "enforced_at": "framework-release",
+      "earliest_milestone": "framework"
     },
     {
       "id": "ISO-058",
@@ -5599,7 +6682,8 @@
       "enabled": true,
       "isolatable": true,
       "check": "judgment",
-      "enforced_at": "merge-gate"
+      "enforced_at": "merge-gate",
+      "earliest_milestone": 5
     },
     {
       "id": "ISO-059",
@@ -5610,7 +6694,8 @@
       "enabled": true,
       "isolatable": true,
       "check": "judgment",
-      "enforced_at": "design-review"
+      "enforced_at": "run-start",
+      "earliest_milestone": 0
     },
     {
       "id": "ISO-060",
@@ -5621,7 +6706,8 @@
       "enabled": true,
       "isolatable": false,
       "check": "judgment",
-      "enforced_at": "design-review"
+      "enforced_at": "run-start",
+      "earliest_milestone": 0
     },
     {
       "id": "ISO-061",
@@ -5632,7 +6718,8 @@
       "enabled": true,
       "isolatable": false,
       "check": "judgment",
-      "enforced_at": "merge-gate"
+      "enforced_at": "merge-gate",
+      "earliest_milestone": 5
     },
     {
       "id": "ISO-062",
@@ -5643,7 +6730,8 @@
       "enabled": true,
       "isolatable": true,
       "check": "judgment",
-      "enforced_at": "design-review"
+      "enforced_at": "run-start",
+      "earliest_milestone": 0
     },
     {
       "id": "ISO-063",
@@ -5654,7 +6742,8 @@
       "enabled": true,
       "isolatable": true,
       "check": "judgment",
-      "enforced_at": "design-review"
+      "enforced_at": "run-start",
+      "earliest_milestone": 0
     },
     {
       "id": "ISO-064",
@@ -5665,7 +6754,8 @@
       "enabled": true,
       "isolatable": true,
       "check": "judgment",
-      "enforced_at": "design-review"
+      "enforced_at": "run-start",
+      "earliest_milestone": 0
     },
     {
       "id": "ISO-065",
@@ -5676,7 +6766,8 @@
       "enabled": true,
       "isolatable": true,
       "check": "judgment",
-      "enforced_at": "design-review"
+      "enforced_at": "run-start",
+      "earliest_milestone": 0
     },
     {
       "id": "ISO-066",
@@ -5687,7 +6778,8 @@
       "enabled": true,
       "isolatable": true,
       "check": "judgment",
-      "enforced_at": "design-review"
+      "enforced_at": "run-start",
+      "earliest_milestone": 0
     },
     {
       "id": "ISO-067",
@@ -5698,7 +6790,8 @@
       "enabled": true,
       "isolatable": false,
       "check": "judgment",
-      "enforced_at": "design-review"
+      "enforced_at": "run-start",
+      "earliest_milestone": 0
     },
     {
       "id": "ISO-068",
@@ -5709,7 +6802,8 @@
       "enabled": true,
       "isolatable": false,
       "check": "judgment",
-      "enforced_at": "merge-gate"
+      "enforced_at": "merge-gate",
+      "earliest_milestone": 5
     },
     {
       "id": "ISO-069",
@@ -5720,7 +6814,8 @@
       "enabled": true,
       "isolatable": true,
       "check": "judgment",
-      "enforced_at": "design-review"
+      "enforced_at": "run-start",
+      "earliest_milestone": 0
     },
     {
       "id": "ISO-070",
@@ -5731,7 +6826,8 @@
       "enabled": true,
       "isolatable": true,
       "check": "judgment",
-      "enforced_at": "merge-gate"
+      "enforced_at": "merge-gate",
+      "earliest_milestone": 5
     },
     {
       "id": "ISO-071",
@@ -5742,7 +6838,8 @@
       "enabled": true,
       "isolatable": true,
       "check": "judgment",
-      "enforced_at": "design-review"
+      "enforced_at": "run-start",
+      "earliest_milestone": 0
     },
     {
       "id": "ISO-072",
@@ -5753,7 +6850,8 @@
       "enabled": true,
       "isolatable": false,
       "check": "judgment",
-      "enforced_at": "design-review"
+      "enforced_at": "run-start",
+      "earliest_milestone": 0
     }
   ]
 }

@@ -1,0 +1,5 @@
+#!/bin/sh
+# Pipeline git hook (CI-FR-11): feedback only, CI is the authority. Written by 'pipeline githooks install'.
+"$(git rev-parse --show-toplevel)/.pipeline/bin/pipeline" githook pre-commit "$@" || exit $?
+previous="$(git rev-parse --git-common-dir)/hooks/pre-commit"
+if [ -x "$previous" ]; then exec "$previous" "$@"; fi
