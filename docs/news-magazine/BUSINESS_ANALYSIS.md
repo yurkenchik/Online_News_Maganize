@@ -35,7 +35,7 @@ OWNER-STATED 2026-12-15 — a coursework task, not a commercial product. It is s
 
 OWNER-STATED 2026-12-15 — establish the main functionality first; **monetisation (M4) comes last**, because a subscription system cannot be designed before what it gates is known.
 
-ASSUMED ⏳ — order in which the module workspaces are analysed: M1 News feed → M2 Personalisation → M3 User profile → M5 Notifications → M4 Subscriptions. Rationale: each module consumes the one before it (personalisation ranks the feed; the profile holds the preferences; notifications deliver feed content to profiles; subscriptions gate all of them).
+Superseded by the build order in §0.6 (NEWS-DEC-33), after the module map grew to nine modules.
 
 ### 0.4 Module map (system scope)
 
@@ -53,15 +53,15 @@ The assignment's grouping (§0.1) is the starting point. The owner moved functio
 | M8 | Accounts | signing up, holding and combining roles, appointing staff, blocking, deleting an account | OWNER-STATED 2026-12-16 |
 | M9 | Advertising | advertisers' ads entered by the Administrator, and showing them to readers whose access level includes ads | OWNER-STATED 2026-12-16 |
 
-ASSUMED ⏳ — the M1 / M7 boundary: Editorial owns every decision about *whether and when* an article is published (including corrections and taking it down); News feed owns *how* published articles are presented (lead stories, breaking news, sections).
+OWNER-STATED 2026-12-16 — the M1 / M7 boundary: Editorial owns every decision about *whether and when* an article is published (including corrections and taking it down); News feed owns *how* published articles are presented (lead stories, breaking news, sections).
 
 How the modules communicate is a Design question (PARK-003); what one module must know from another is listed in §0.5.
 
 ### 0.5 Module dependencies (what a module must know, not how)
 
-**Accounts is the foundation:** every module depends on it, because no module can work without knowing who a person is and which roles they hold — OWNER-STATED 2026-12-16. ASSUMED ⏳ — Accounts itself depends on no other module.
+**Accounts is the foundation:** every module depends on it, because no module can work without knowing who a person is and which roles they hold — OWNER-STATED 2026-12-16. Accounts itself depends on no other module: it only tells the others what changed — OWNER-STATED 2026-12-16.
 
-ASSUMED ⏳ — the other dependencies, awaiting the owner's confirmation:
+OWNER-STATED 2026-12-16 — the other dependencies:
 
 | Module | Needs to know | From |
 |--------|---------------|------|
@@ -76,7 +76,13 @@ ASSUMED ⏳ — the other dependencies, awaiting the owner's confirmation:
 | Advertising | whether a reader's access level includes ads | Subscriptions |
 | User profile | that a saved article still exists | News feed |
 
-How the modules communicate is a Design question (PARK-003).
+How the modules communicate is a Design question (PARK-003, PARK-004). Each module's own run describes its responsibilities in more detail.
+
+### 0.6 First usable version and build order
+
+**Anchor — the first usable version: Accounts → Editorial → News feed** (OWNER-STATED 2026-12-16). With these three the core chain works end to end: an Author writes, an Editor approves, a reader finds and reads the article. Every later module is built on this anchor.
+
+ASSUMED ⏳ — after the anchor: Engagement, User profile, Personalisation, Notifications; then Subscriptions and Advertising together, last (ads only make sense next to what removes them; money comes last, NEWS-DEC-03).
 
 ## 1. Actors, roles and access levels
 
@@ -191,7 +197,8 @@ Pending.
 
 ## 6. Scope boundaries
 
-- **In scope:** the five modules M1–M5 of §0.1 and the general requirements of §0.1 — VERIFIED (assignment).
+- **In scope:** the nine modules of §0.4 (the assignment's five, regrouped, plus Engagement, Editorial, Accounts and Advertising) and the general requirements of §0.1 — VERIFIED (assignment) · OWNER-STATED 2026-12-16.
+- **Minimum slice:** Accounts → Editorial → News feed (§0.6).
 - **Out of scope:** real payment processing — ASSUMED ⏳ (coursework; to be confirmed at M4) · a self-service area for advertisers: they are actors without a role, and their ads are entered by the Administrator — OWNER-STATED 2026-12-15.
 - **Deferred:**
   - **Cross-module rules** (see `CONTEXT.md`) — OWNER-STATED 2026-12-16: shaped when the module runs start, not here. Topics known so far, so the module runs agree on them: *a reader deletes their account* (touches M3, M4, M5, M6) · *an article is taken down* (touches M1, M2, M3 saved articles, M5, M6).

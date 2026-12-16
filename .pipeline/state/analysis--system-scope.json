@@ -76,6 +76,17 @@
       "status": "parked",
       "resolution": null,
       "resolvedOn": null
+    },
+    {
+      "id": "PARK-004",
+      "raisedIn": "requirements",
+      "belongsTo": "design",
+      "item": "Accounts acts as a publisher: it announces changes (new account, role change, blocking, deletion) and other modules react; it never asks other modules for anything (NEWS-DEC-31)",
+      "raisedBy": "agent",
+      "date": "2026-12-16T08:58:19.030Z",
+      "status": "parked",
+      "resolution": null,
+      "resolvedOn": null
     }
   ],
   "slices": [],
@@ -151,6 +162,18 @@
       "status": "resolved",
       "resolution": "engine-written park record (PARK-002), hook false positive",
       "resolvedOn": "2026-12-16T07:36:13.221Z"
+    },
+    {
+      "id": "VIO-007",
+      "at": "2026-12-16T08:58:19.334Z",
+      "path": ".pipeline/state/analysis--system-scope.json",
+      "room": "requirements",
+      "mode": null,
+      "command": ".pipeline/bin/pipeline park \"Accounts acts as a publisher: it announces changes (new account, role change, blocking, deletion) and other modules react; it never asks other modules for anything (NEWS-DEC-31)\" --for design --by agent",
+      "reason": "pipeline state, attestations, run records and gate reports are written by the engine or the human only",
+      "status": "open",
+      "resolution": null,
+      "resolvedOn": null
     }
   ],
   "alignments": [],
@@ -238,6 +261,16 @@
       "at": "2026-12-16T08:39:33.056Z",
       "event": "park",
       "detail": "PARK-003 for Design: How modules communicate (who asks whom, waiting for an answer or being told later, what happens when the other side is unavailable) for the dependencies listed in docs/news-magazine/BUSINESS_ANALYSIS.md module map"
+    },
+    {
+      "at": "2026-12-16T08:58:19.030Z",
+      "event": "park",
+      "detail": "PARK-004 for Design: Accounts acts as a publisher: it announces changes (new account, role change, blocking, deletion) and other modules react; it never asks other modules for anything (NEWS-DEC-31)"
+    },
+    {
+      "at": "2026-12-16T08:58:19.334Z",
+      "event": "violation",
+      "detail": "VIO-007 .pipeline/state/analysis--system-scope.json"
     }
   ]
 }
