@@ -26,6 +26,7 @@ This is the **system-scope** workspace: the module map, shared actors, cross-mod
 
 ## History
 
+- 2026-12-16: iteration round 6 — Accounts is the foundation of every module; views belong to the News feed (NEWS-DEC-29..30); draft dependency map added.
 - 2026-12-16: iteration round 5 — added Editorial, Accounts and Advertising modules; favourite authors owned by Personalisation (NEWS-DEC-25..28). Module communication parked for Design (PARK-003).
 - 2026-12-16: iteration round 4 — no role switching, Authors are staff with no billing, ratings and likes are separate reactions in Engagement (NEWS-DEC-22..24, BRU-10..11). No open questions left.
 - 2026-12-16: iteration round 3 — Authors act on others' articles as Readers (role combination, NEWS-DEC-21); opened NEWS-Q-13, NEWS-Q-14.

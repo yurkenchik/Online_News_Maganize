@@ -43,7 +43,7 @@ The assignment's grouping (§0.1) is the starting point. The owner moved functio
 
 | # | Module | Owns | Source |
 |---|--------|------|--------|
-| M1 | News feed | what readers see of published articles: the home page and its lead stories, breaking-news marking, sections, search, the archive | VERIFIED (assignment p. 8) |
+| M1 | News feed | what readers see of published articles: the home page and its lead stories, breaking-news marking, sections, search, the archive, and **views** (which articles a reader opened) | VERIFIED (assignment p. 8) |
 | M2 | Content personalisation | a reader's preferences (favourite topics, sections and **authors**), recommendations | VERIFIED (assignment p. 8) · favourite authors OWNER-STATED 2026-12-16 |
 | M3 | User profile | the reader's profile, saved articles | VERIFIED (assignment p. 8) · narrowed (OWNER-STATED 2026-12-16) |
 | M4 | Subscription system | access levels, packages, paying, the subscription owner | VERIFIED (assignment p. 8) |
@@ -56,6 +56,27 @@ The assignment's grouping (§0.1) is the starting point. The owner moved functio
 ASSUMED ⏳ — the M1 / M7 boundary: Editorial owns every decision about *whether and when* an article is published (including corrections and taking it down); News feed owns *how* published articles are presented (lead stories, breaking news, sections).
 
 How the modules communicate is a Design question (PARK-003); what one module must know from another is listed in §0.5.
+
+### 0.5 Module dependencies (what a module must know, not how)
+
+**Accounts is the foundation:** every module depends on it, because no module can work without knowing who a person is and which roles they hold — OWNER-STATED 2026-12-16. ASSUMED ⏳ — Accounts itself depends on no other module.
+
+ASSUMED ⏳ — the other dependencies, awaiting the owner's confirmation:
+
+| Module | Needs to know | From |
+|--------|---------------|------|
+| News feed | which articles are published, and which were taken down | Editorial |
+| News feed | whether a reader may open an exclusive article | Subscriptions |
+| Personalisation | published articles; what a reader viewed | News feed |
+| Personalisation | a reader's likes and ratings | Engagement |
+| Engagement | that an article is published; whether the person wrote it | Editorial |
+| Notifications | new and breaking articles | Editorial, News feed |
+| Notifications | favourite authors and topics | Personalisation |
+| Notifications | how many active Editors there are | Accounts |
+| Advertising | whether a reader's access level includes ads | Subscriptions |
+| User profile | that a saved article still exists | News feed |
+
+How the modules communicate is a Design question (PARK-003).
 
 ## 1. Actors, roles and access levels
 
