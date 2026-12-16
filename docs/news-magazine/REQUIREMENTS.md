@@ -119,30 +119,22 @@ Nobody switches between roles (BRU-10). On their own article a person acts as it
 - **Linked to:** `NEWS-DEC-21`, `NEWS-DEC-22`
 - **Re-validation:** R1 ⏳ · R2 ⏳
 
-### NEWS-BR-08: Access levels and plans exist only for Readers
-What someone may read and whether they see ads is decided by an access level, which only the Reader role has (BRU-03, BRU-11). Staff see what their work needs; Authors never pay to write.
-- **Owner:** yurkenchik
-- **Beneficiary:** Reader (a clear offer); staff (never billed)
-- **Invariant:** every access level and every plan belongs to a Reader role.
-- **Acceptance:**
-  - Given a person with only staff roles, When their access is checked, Then they have no access level and are never offered a plan.
-  - Given a staff member who is also a Reader, When they read another author's article, Then their Reader access level applies.
-- **Predicted outcome:** metric: number of access levels or plans held by a role other than Reader · baseline: none, new system (ASSUMED ⏳) · target: 0 · window: the first 30 days with Subscriptions · attribution: every access level is counted · instrument: NEWS-FR-04 · falsifier: one access level or plan attached to a staff role.
-- **Tests:** `NEWS-BR-08-E2E-TST-01` (staff without access level), `NEWS-BR-08-E2E-TST-02` (staff reading as Reader)
-- **Linked to:** `NEWS-DEC-07`, `NEWS-DEC-23`
-- **Re-validation:** R1 ⏳ · R2 ⏳
+### NEWS-BR-08: Access levels and plans exist only for Readers — merged into NEWS-BR-09
+Merged in Round 1 (NEWS-DEC-34): on its own it changed no actor's behaviour, its second acceptance repeated NEWS-BR-07, and it states the same rule (BRU-03) as NEWS-BR-09. The ID is not reused; its tests are not reserved.
+- **Re-validation:** R1 ❌ (merged into NEWS-BR-09)
 
-### NEWS-BR-09: Every new Reader starts at the Free access level
-Signing up never requires paying (BRU-03): a new Reader gets free access with ads.
+### NEWS-BR-09: Access levels exist only for Readers, and every new Reader starts at Free
+What someone may read and whether they see ads is decided by an access level, which only the Reader role has (BRU-03, BRU-11). Signing up never requires paying: a new Reader gets free access with ads. Staff see what their work needs; Authors never pay to write.
 - **Owner:** yurkenchik
-- **Beneficiary:** Visitor becoming a Reader (no payment barrier)
-- **Invariant:** a Reader without an active paid plan is at Free.
+- **Beneficiary:** Visitor becoming a Reader (no payment barrier); staff (never billed)
+- **Invariant:** every access level and every plan belongs to a Reader role; a Reader without an active paid plan is at Free.
 - **Acceptance:**
   - Given a Visitor, When they sign up, Then they are a Reader at the Free access level, without paying.
   - Given a Reader whose paid plan ends, When their access is checked, Then they are at Free.
-- **Predicted outcome:** metric: share of new Readers at Free right after signing up · baseline: none, new system (ASSUMED ⏳) · target: 100% · window: the first 30 days of the first usable version · attribution: every sign-up is counted · instrument: NEWS-FR-04 · falsifier: one new Reader without an access level, or asked to pay at sign-up.
-- **Tests:** `NEWS-BR-09-E2E-TST-01` (sign-up gives Free), `NEWS-BR-09-E2E-TST-02` (ended plan falls back to Free)
-- **Linked to:** `NEWS-DEC-07`
+  - Given a person with only staff roles, When their access is checked, Then they have no access level and are never offered a plan.
+- **Predicted outcome:** metric: share of new Readers at Free right after signing up, and number of access levels or plans held by a role other than Reader · baseline: none, new system (ASSUMED ⏳) · target: 100% and 0 · window: the first 30 days of the first usable version · attribution: every sign-up and every access level is counted · instrument: NEWS-FR-04 · falsifier: one new Reader without an access level or asked to pay at sign-up, or one access level or plan attached to a staff role.
+- **Tests:** `NEWS-BR-09-E2E-TST-01` (sign-up gives Free), `NEWS-BR-09-E2E-TST-02` (ended plan falls back to Free), `NEWS-BR-09-E2E-TST-03` (staff without access level)
+- **Linked to:** `NEWS-DEC-07`, `NEWS-DEC-23`, `NEWS-DEC-34`
 - **Re-validation:** R1 ⏳ · R2 ⏳
 
 ### NEWS-BR-10: Only a Corporate subscription's owner adds or removes its members, within its member limit
@@ -156,8 +148,8 @@ The person who pays for a Corporate subscription decides who gets access through
   - Given a member who is not the owner, When they try to add or remove members, Then the action is refused.
 - **Predicted outcome:** metric: number of Corporate subscriptions above their member limit, and member changes made by non-owners · baseline: none, new system (ASSUMED ⏳) · target: 0 and 0 · window: the first 30 days with Subscriptions · attribution: every member change is counted · instrument: NEWS-FR-04 · falsifier: either count above 0.
 - **Tests:** `NEWS-BR-10-E2E-TST-01` (owner adds within limit), `NEWS-BR-10-E2E-TST-02` (limit enforced), `NEWS-BR-10-E2E-TST-03` (non-owner refused)
-- **Linked to:** `NEWS-DEC-07`
-- **Re-validation:** R1 ⏳ · R2 ⏳
+- **Linked to:** `NEWS-DEC-07`, `NEWS-Q-15`
+- **Re-validation:** R1 ⏳ (on hold: NEWS-Q-15, next iteration) · R2 ⏳
 
 ### NEWS-BR-11: The Editor hides a comment; the Administrator blocks the person
 A comment is content and a person is an account (BRU-08): each decision belongs to the role that acts on it.
@@ -167,9 +159,9 @@ A comment is content and a person is an account (BRU-08): each decision belongs 
 - **Acceptance:**
   - Given a comment that breaks the magazine's rules, When an Editor hides it, Then readers no longer see it.
   - Given a Reader who keeps breaking the rules, When the Administrator blocks them, Then they can no longer comment, rate or like.
-  - Given an Editor, When they try to block a person, Then the action is refused; Given the Administrator, When they try to hide a comment, Then the action is refused.
+  - Given an Editor, When they try to block a person, Then the action is refused. (The Administrator hiding a comment is refused under NEWS-BR-04.)
 - **Predicted outcome:** metric: number of comment hides not done by an Editor, and blocks not done by the Administrator · baseline: none, new system (ASSUMED ⏳) · target: 0 and 0 · window: the first 30 days with Engagement · attribution: every moderation action is counted · instrument: NEWS-FR-04 · falsifier: either count above 0.
-- **Tests:** `NEWS-BR-11-E2E-TST-01` (Editor hides a comment), `NEWS-BR-11-E2E-TST-02` (Administrator blocks a person), `NEWS-BR-11-E2E-TST-03` (each refused the other's action)
+- **Tests:** `NEWS-BR-11-E2E-TST-01` (Editor hides a comment), `NEWS-BR-11-E2E-TST-02` (Administrator blocks a person), `NEWS-BR-11-E2E-TST-03` (Editor refused a block)
 - **Linked to:** `NEWS-DEC-09`
 - **Re-validation:** R1 ⏳ · R2 ⏳
 
@@ -349,7 +341,7 @@ The predicted outcomes of NEWS-BR-01…11 can only be measured if each of these 
 - **Acceptance:** for every approval, publication, publication without review, return with remarks, text change, role assignment, block, comment hide, rating and member change, a record exists naming the actor, the action, its subject and the time.
 - **Predicted property:** 100% of these actions have a record; 0 records without an actor · falsifier: one action without a record, or one record without an actor.
 - **Tests:** `NEWS-FR-04-INT-TST-01`
-- **Linked to:** `NEWS-BR-01`, `NEWS-BR-02`, `NEWS-BR-03`, `NEWS-BR-04`, `NEWS-BR-05`, `NEWS-BR-06`, `NEWS-BR-07`, `NEWS-BR-08`, `NEWS-BR-09`, `NEWS-BR-10`, `NEWS-BR-11`
+- **Linked to:** `NEWS-BR-01`, `NEWS-BR-02`, `NEWS-BR-03`, `NEWS-BR-04`, `NEWS-BR-05`, `NEWS-BR-06`, `NEWS-BR-07`, `NEWS-BR-09`, `NEWS-BR-10`, `NEWS-BR-11`
 - **Re-validation:** R1 ⏳ · R2 ⏳
 
 ### NEWS-FR-05: The anchor modules work without any later module
@@ -386,7 +378,7 @@ None logged at system scope. Items for later rooms are parked: PARK-001 (keep wo
 | `NEWS-BR-05` | ⏳ | — | — | Drafted |
 | `NEWS-BR-06` | ⏳ | — | — | Drafted |
 | `NEWS-BR-07` | ⏳ | — | — | Drafted |
-| `NEWS-BR-08` | ⏳ | — | — | Drafted |
+| `NEWS-BR-08` | ❌ | — | — | Merged into `NEWS-BR-09` (NEWS-DEC-34) |
 | `NEWS-BR-09` | ⏳ | — | — | Drafted |
 | `NEWS-BR-10` | ⏳ | — | — | Drafted |
 | `NEWS-BR-11` | ⏳ | — | — | Drafted |

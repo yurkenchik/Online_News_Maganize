@@ -171,9 +171,9 @@
       "mode": null,
       "command": ".pipeline/bin/pipeline park \"Accounts acts as a publisher: it announces changes (new account, role change, blocking, deletion) and other modules react; it never asks other modules for anything (NEWS-DEC-31)\" --for design --by agent",
       "reason": "pipeline state, attestations, run records and gate reports are written by the engine or the human only",
-      "status": "open",
-      "resolution": null,
-      "resolvedOn": null
+      "status": "resolved",
+      "resolution": "engine-written park record (PARK-004), hook false positive",
+      "resolvedOn": "2026-12-16T09:03:13.844Z"
     }
   ],
   "alignments": [],
@@ -271,6 +271,11 @@
       "at": "2026-12-16T08:58:19.334Z",
       "event": "violation",
       "detail": "VIO-007 .pipeline/state/analysis--system-scope.json"
+    },
+    {
+      "at": "2026-12-16T09:03:13.844Z",
+      "event": "violation-resolve",
+      "detail": "VIO-007: engine-written park record (PARK-004), hook false positive"
     }
   ]
 }

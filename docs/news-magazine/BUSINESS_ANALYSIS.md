@@ -180,7 +180,7 @@ System level only: the backbone use case of each module and the use cases that c
 | UC-07 | Personalise the magazine | Reader | a Reader chooses favourites | they get recommendations | NEWS-BR-17 |
 | UC-08 | Save an article for later | Reader | a Reader saves an article | it is in their saved articles | NEWS-BR-18 |
 | UC-09 | Get notified | Reader | something the Reader chose happens | they get the notification | NEWS-BR-19 |
-| UC-10 | Upgrade access | Reader | a Reader takes a paid access level | no ads, exclusive articles | NEWS-BR-08, NEWS-BR-20 |
+| UC-10 | Upgrade access | Reader | a Reader takes a paid access level | no ads, exclusive articles | NEWS-BR-09, NEWS-BR-20 |
 | UC-11 | Give a group access | Corporate client | the owner manages members | members read at the Corporate level | NEWS-BR-10 |
 | UC-12 | Show ads | Administrator | an advertiser's ad is entered | readers whose level includes ads see it | NEWS-BR-21 |
 
