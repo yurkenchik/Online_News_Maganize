@@ -124,7 +124,7 @@ Merged in Round 1 (NEWS-DEC-34): on its own it changed no actor's behaviour, its
 - **Re-validation:** R1 ❌ (merged into NEWS-BR-09)
 
 ### NEWS-BR-09: Access levels exist only for Readers, and every new Reader starts at Free
-What someone may read and whether they see ads is decided by an access level, which only the Reader role has (BRU-03, BRU-11). Signing up never requires paying: a new Reader gets free access with ads. Staff see what their work needs; Authors never pay to write.
+What someone may read and whether they see ads is decided by an access level, which only the Reader role has (BRU-03, BRU-11). Signing up never requires paying: a new Reader gets free access with ads. Staff see what their work needs; Authors never pay to write. Access levels exist only once the Subscription module exists; before that there is no gradation at all (BRU-13).
 - **Owner:** yurkenchik
 - **Beneficiary:** Visitor becoming a Reader (no payment barrier); staff (never billed)
 - **Invariant:** every access level and every plan belongs to a Reader role; a Reader without an active paid plan is at Free.
@@ -132,9 +132,9 @@ What someone may read and whether they see ads is decided by an access level, wh
   - Given a Visitor, When they sign up, Then they are a Reader at the Free access level, without paying.
   - Given a Reader whose paid plan ends, When their access is checked, Then they are at Free.
   - Given a person with only staff roles, When their access is checked, Then they have no access level and are never offered a plan.
-- **Predicted outcome:** metric: share of new Readers at Free right after signing up, and number of access levels or plans held by a role other than Reader · baseline: none, new system (ASSUMED ⏳) · target: 100% and 0 · window: one run of the demo scenarios on the first usable version · attribution: every sign-up and every access level is counted · instrument: NEWS-FR-04 · falsifier: one new Reader without an access level or asked to pay at sign-up, or one access level or plan attached to a staff role.
+- **Predicted outcome:** metric: share of new Readers at Free right after signing up, and number of access levels or plans held by a role other than Reader · baseline: none, new system (ASSUMED ⏳) · target: 100% and 0 · window: one run of the demo scenarios with Subscriptions · attribution: every sign-up and every access level is counted · instrument: NEWS-FR-04 · falsifier: one new Reader without an access level or asked to pay at sign-up, or one access level or plan attached to a staff role.
 - **Tests:** `NEWS-BR-09-E2E-TST-01` (sign-up gives Free), `NEWS-BR-09-E2E-TST-02` (ended plan falls back to Free), `NEWS-BR-09-E2E-TST-03` (staff without access level)
-- **Linked to:** `NEWS-DEC-07`, `NEWS-DEC-23`, `NEWS-DEC-34`
+- **Linked to:** `NEWS-DEC-07`, `NEWS-DEC-23`, `NEWS-DEC-34`, `NEWS-DEC-42`
 - **Re-validation:** R1 ✅ · R2 ⏳
 
 ### NEWS-BR-10: Only a Corporate subscription's owner adds or removes its members, within its member limit
@@ -172,10 +172,10 @@ With only Accounts, Editorial and News feed, an Author writes an article, an Edi
 - **Invariant:** the core chain never depends on a module outside the anchor.
 - **Acceptance:**
   - Given only Accounts, Editorial and News feed exist, When an Author writes and submits an article and an Editor approves it, Then a Visitor finds it on the home page, in its section and by search, and can read it.
-  - Given only Accounts, Editorial and News feed exist, When anyone opens any published article, Then it opens: no article is exclusive until the Subscription module exists (BRU-13).
+  - Given only Accounts, Editorial and News feed exist, When anyone opens any published article, Then it opens: no article is exclusive and Readers have no access levels until the Subscription module exists (BRU-13).
 - **Predicted outcome:** metric: share of approved articles that readers can find and open at their publication time · baseline: none, new system (ASSUMED ⏳) · target: 100% · window: one run of the demo scenarios on the first usable version · attribution: every approved article is counted · instrument: NEWS-FR-04 · falsifier: one approved article that readers cannot find after its publication time.
 - **Tests:** `NEWS-BR-12-E2E-TST-01` (the core chain with only the anchor modules), `NEWS-BR-12-E2E-TST-02` (no exclusive articles without Subscriptions)
-- **Linked to:** `NEWS-DEC-33`, `NEWS-DEC-41`
+- **Linked to:** `NEWS-DEC-33`, `NEWS-DEC-41`, `NEWS-DEC-42`
 - **Re-validation:** R1 ✅ · R2 ⏳
 
 ### NEWS-BR-22: An Editor decides on a submitted article within 48 hours
@@ -186,9 +186,11 @@ An Author should not wait long for an answer, and readers should get news while 
 - **Acceptance:**
   - Given an Author submits an article, When an Editor approves it or returns it with remarks within 48 hours, Then the deadline is met.
   - Given an Author submits an article, When 48 hours pass without an Editor's decision, Then the miss is recorded, and the Editor who missed it faces sanctions or an individual review (what these are, and who is held responsible, is NEWS-Q-17).
+  - Given no active Editor, When an article waits in review, Then its 48 hours are paused, and they resume when an active Editor exists again (NEWS-BR-03).
+  - Whether the 48 hours restart when a returned article is resubmitted is decided in the Editorial run (NEWS-Q-18).
 - **Predicted outcome:** metric: share of submitted articles decided within 48 hours · baseline: none, new system (ASSUMED ⏳) · target: 100% · window: one run of the demo scenarios on the first usable version · attribution: every submission is counted · instrument: NEWS-FR-04 · falsifier: one article undecided after 48 hours with no miss recorded.
-- **Tests:** `NEWS-BR-22-E2E-TST-01` (decision within 48 hours), `NEWS-BR-22-E2E-TST-02` (miss recorded after 48 hours)
-- **Linked to:** `NEWS-DEC-37`, `NEWS-Q-17`
+- **Tests:** `NEWS-BR-22-E2E-TST-01` (decision within 48 hours), `NEWS-BR-22-E2E-TST-02` (miss recorded after 48 hours), `NEWS-BR-22-E2E-TST-03` (clock paused with no active Editor)
+- **Linked to:** `NEWS-DEC-37`, `NEWS-DEC-43`, `NEWS-Q-17`, `NEWS-Q-18`, PARK-005
 - **Re-validation:** R1 ✅ · R2 ⏳
 
 ### 1.2 Module backbone
@@ -324,13 +326,15 @@ Ads are entered by the Administrator (NEWS-DEC-27). Details are decided in the A
 
 ## 2. Technical / Functional Requirements (`NEWS-FR-NN`)
 
-### NEWS-FR-01: Every function lives in the one module the module map assigns it to
-The responsibilities in `BUSINESS_ANALYSIS.md` §0.4 are a property of the system: each function is implemented in exactly one module, the one that owns it.
+### NEWS-FR-01: Every function lives in the one module the module map assigns it to, in that module's own language
+The responsibilities in `BUSINESS_ANALYSIS.md` §0.4 are a property of the system: each function is implemented in exactly one module, the one that owns it, and named in the terms of `CONTEXT.md` (ubiquitous language). A mechanical check sees only where code sits; whether the split still matches the business takes a review (NEWS-DEC-44).
 - **Owner:** yurkenchik
-- **Acceptance:** an automated architecture check finds no function implemented outside its owning module and none implemented in two modules.
-- **Predicted property:** 0 ownership violations reported by the architecture check on every build · falsifier: one violation.
-- **Tests:** `NEWS-FR-01-UNIT-TST-01`
-- **Linked to:** `NEWS-DEC-25`, `NEWS-DEC-26`, `NEWS-DEC-27`, `NEWS-DEC-32`, `NEWS-BR-12`
+- **Acceptance:**
+  - Mechanical: an automated architecture check finds no code that belongs to no module or to two modules.
+  - Judgment: at the end of each module's run, a review against the module map (§0.4) and the glossary (`CONTEXT.md`) finds every function of that module in it, none implemented elsewhere, and its code using the glossary's terms.
+- **Predicted property:** 0 violations from the check on every build, and 0 findings from each module's review · falsifier: one violation, or one function found outside its owning module or named in terms the glossary does not define.
+- **Tests:** `NEWS-FR-01-UNIT-TST-01` (mechanical check); the review is recorded in each module's run
+- **Linked to:** `NEWS-DEC-25`, `NEWS-DEC-26`, `NEWS-DEC-27`, `NEWS-DEC-32`, `NEWS-DEC-44`, `NEWS-BR-12`
 - **Re-validation:** R1 ✅ · R2 ⏳
 
 ### NEWS-FR-02: Accounts depends on no other module

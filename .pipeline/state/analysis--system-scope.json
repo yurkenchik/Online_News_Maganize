@@ -87,6 +87,17 @@
       "status": "parked",
       "resolution": null,
       "resolvedOn": null
+    },
+    {
+      "id": "PARK-005",
+      "raisedIn": "requirements",
+      "belongsTo": "roadmap",
+      "item": "Submitted articles are assigned at random to one concrete active Editor for review (owner's future requirement; also answers who is responsible for a missed 48-hour decision, NEWS-Q-17) — for the Editorial module run",
+      "raisedBy": "agent",
+      "date": "2026-12-16T19:32:50.453Z",
+      "status": "parked",
+      "resolution": null,
+      "resolvedOn": null
     }
   ],
   "slices": [],
@@ -174,6 +185,18 @@
       "status": "resolved",
       "resolution": "engine-written park record (PARK-004), hook false positive",
       "resolvedOn": "2026-12-16T09:03:13.844Z"
+    },
+    {
+      "id": "VIO-008",
+      "at": "2026-12-16T19:32:50.767Z",
+      "path": ".pipeline/state/analysis--system-scope.json",
+      "room": "requirements",
+      "mode": null,
+      "command": ".pipeline/bin/pipeline park \"Submitted articles are assigned at random to one concrete active Editor for review (owner's future requirement; also answers who is responsible for a missed 48-hour decision, NEWS-Q-17) — for the Editorial module run\" --for roadmap --by agent",
+      "reason": "pipeline state, attestations, run records and gate reports are written by the engine or the human only",
+      "status": "open",
+      "resolution": null,
+      "resolvedOn": null
     }
   ],
   "alignments": [],
@@ -276,6 +299,16 @@
       "at": "2026-12-16T09:03:13.844Z",
       "event": "violation-resolve",
       "detail": "VIO-007: engine-written park record (PARK-004), hook false positive"
+    },
+    {
+      "at": "2026-12-16T19:32:50.453Z",
+      "event": "park",
+      "detail": "PARK-005 for the roadmap: Submitted articles are assigned at random to one concrete active Editor for review (owner's future requirement; also answers who is responsible for a missed 48-hour decision, NEWS-Q-17) — for the Editorial module run"
+    },
+    {
+      "at": "2026-12-16T19:32:50.767Z",
+      "event": "violation",
+      "detail": "VIO-008 .pipeline/state/analysis--system-scope.json"
     }
   ]
 }

@@ -27,6 +27,7 @@ This is the **system-scope** workspace: the module map, shared actors, cross-mod
 
 ## History
 
+- 2026-12-16: Round 2 (Feasibility) started — no gradation before Subscriptions (NEWS-DEC-42), 48-hour clock paused with no active Editor (NEWS-DEC-43), NEWS-FR-01 checked mechanically and by review (NEWS-DEC-44); NEWS-Q-18 deferred to Editorial; random Editor assignment parked (PARK-005).
 - 2026-12-16: Round 1 (Value) passed on NEWS-BR-13..21 and NEWS-FR-01..05 — the profile's purpose set (NEWS-DEC-39), NEWS-FR-02 kept apart from NEWS-FR-03 (NEWS-DEC-40), no exclusive articles before Subscriptions (NEWS-DEC-41, BRU-13). Round 1 done except NEWS-BR-10 (NEWS-Q-15).
 - 2026-12-16: with no active Editor, the Author is told as well as the Administrator (NEWS-DEC-38); NEWS-BR-03 Round 1 re-confirmed.
 - 2026-12-16: Round 1 (Value) passed on NEWS-BR-01..07, 09, 11, 12 — outcomes measured over a demo-scenario run (NEWS-DEC-35), post-publication review within 48 hours (NEWS-DEC-36), new NEWS-BR-22: an Editor decides within 48 hours (NEWS-DEC-37, BRU-12). Opened NEWS-Q-16, NEWS-Q-17.
