@@ -54,6 +54,17 @@
       "status": "parked",
       "resolution": null,
       "resolvedOn": null
+    },
+    {
+      "id": "PARK-002",
+      "raisedIn": "requirements",
+      "belongsTo": "design",
+      "item": "User profile shows a 'Notifications' section that gathers the reader's notification settings (owned by the Notifications module, NEWS-DEC-20)",
+      "raisedBy": "agent",
+      "date": "2026-12-16T07:32:25.384Z",
+      "status": "parked",
+      "resolution": null,
+      "resolvedOn": null
     }
   ],
   "slices": [],
@@ -184,6 +195,11 @@
       "at": "2026-12-15T17:38:36.449Z",
       "event": "park",
       "detail": "PARK-001 for Design: The system must keep working (no crash, no inconsistent state) when the number of Editors drops to 1 or 0, e.g. after accounts are removed or blocked"
+    },
+    {
+      "at": "2026-12-16T07:32:25.384Z",
+      "event": "park",
+      "detail": "PARK-002 for Design: User profile shows a 'Notifications' section that gathers the reader's notification settings (owned by the Notifications module, NEWS-DEC-20)"
     }
   ]
 }

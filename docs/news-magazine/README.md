@@ -26,6 +26,7 @@ This is the **system-scope** workspace: the module map, shared actors, cross-mod
 
 ## History
 
+- 2026-12-16: iteration round 2 — module rule vs cross-module rule; M6 named Engagement; Notifications owns notification settings (NEWS-DEC-18..20); NEWS-Q-10 moved to round 3.
 - 2026-12-16: iteration round 1 — comments and ratings become a sixth module; newsletter and push sign-up move to Notifications; web UI in this repo; cross-module rules deferred to module runs (NEWS-DEC-14..17).
 - 2026-12-15: review of Editors' own articles decided by the number of active Editors (NEWS-DEC-13, BRU-09).
 - 2026-12-15: Editor role confirmed; Administrator vs Editor split; role combinations, review with remarks and sections ownership decided (NEWS-DEC-09..12, BRU-06..08).

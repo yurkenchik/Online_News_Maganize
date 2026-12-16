@@ -1,5 +1,5 @@
 > **Status:** living glossary · **Feature:** NEWS · **Fragment:** CONTEXT.
-> **Created:** 2026-12-15 · **Last updated at:** 2026-12-15 · **Last updated by:** yurkenchik
+> **Created:** 2026-12-15 · **Last updated at:** 2026-12-16 · **Last updated by:** yurkenchik
 
 # Online News Magazine — Ubiquitous Language
 
@@ -17,3 +17,6 @@
 | **Section** | A topical part of the magazine (politics, economy, culture, sport, technology, …). Which sections exist is the Editor's decision. (VERIFIED: assignment p. 8 · owner OWNER-STATED 2026-12-15) |
 | **Active Editor** | A person who holds the Editor role and is not blocked. Whether they are online has nothing to do with it. The count of active Editors decides how Editors' own articles are reviewed (BRU-09). (OWNER-STATED 2026-12-15) |
 | **Review after publication** | The review of an article that was published without review because the magazine had only one active Editor. It happens once a second active Editor exists. (OWNER-STATED 2026-12-15) |
+| **Module rule** | A rule, a function or a scope that belongs to one module, e.g. *an article is reviewed by an Editor before it is published*. Shaped in that module's own run. Not a **Cross-module rule**. (OWNER-STATED 2026-12-16) |
+| **Cross-module rule** | A rule no single module can own because it changes several modules at once, e.g. *a reader deletes their account*, *an article is taken down*. Each module run that it touches must agree on it. Not a **Module rule**. (OWNER-STATED 2026-12-16) |
+| **Engagement** | The module of readers' comments and ratings on existing articles (M6). (OWNER-STATED 2026-12-16) |

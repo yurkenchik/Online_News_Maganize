@@ -47,8 +47,8 @@ The assignment's grouping (§0.1) is the starting point; the owner moved two thi
 | M2 | Content personalisation | favourite topics and sections, recommendations | VERIFIED (assignment p. 8) |
 | M3 | User profile | the reader's profile, saved articles | VERIFIED (assignment p. 8) · comments, ratings and notification sign-up moved out (OWNER-STATED 2026-12-16) |
 | M4 | Subscription system | access levels, packages, paying | VERIFIED (assignment p. 8) |
-| M5 | Notifications | breaking news, the daily digest, new articles from favourite authors, **newsletter and push sign-up** | VERIFIED (assignment p. 8) · sign-up moved in (OWNER-STATED 2026-12-16) |
-| M6 | *Engagement* (name open, NEWS-Q-09) | comments and ratings on existing articles | OWNER-STATED 2026-12-16 |
+| M5 | Notifications | breaking news, the daily digest, new articles from favourite authors, **newsletter and push sign-up, and all notification settings** | VERIFIED (assignment p. 8) · sign-up moved in (OWNER-STATED 2026-12-16) |
+| M6 | Engagement | comments and ratings on existing articles | OWNER-STATED 2026-12-16 |
 
 ASSUMED ⏳ — M6 is analysed right after M1: it works on M1's articles, and M2's recommendations use its likes.
 
@@ -143,7 +143,7 @@ Pending — only for use cases that cross modules; module-internal criteria live
 
 ## 4. Business rules
 
-Only rules that hold across modules.
+Only rules that are not a single module's (see `CONTEXT.md`: Module rule vs Cross-module rule).
 
 | ID | Rule | Source |
 |----|------|--------|
@@ -166,6 +166,6 @@ Pending.
 - **In scope:** the five modules M1–M5 of §0.1 and the general requirements of §0.1 — VERIFIED (assignment).
 - **Out of scope:** real payment processing — ASSUMED ⏳ (coursework; to be confirmed at M4) · a self-service area for advertisers: they are actors without a role, and their ads are entered by the Administrator — OWNER-STATED 2026-12-15.
 - **Deferred:**
-  - **Rules that span several modules** (account deletion, taken-down content) — OWNER-STATED 2026-12-16: shaped when the module runs start, not here. Topics known so far, so the module runs agree on them: *a reader deletes their account* (touches M3, M4, M5, M6) · *an article is taken down* (touches M1, M2, M3 saved articles, M5, M6).
+  - **Cross-module rules** (see `CONTEXT.md`) — OWNER-STATED 2026-12-16: shaped when the module runs start, not here. Topics known so far, so the module runs agree on them: *a reader deletes their account* (touches M3, M4, M5, M6) · *an article is taken down* (touches M1, M2, M3 saved articles, M5, M6).
   - **Target audience / positioning** — OWNER-STATED 2026-12-15: the first hypothesis (former print-magazine readers who reject algorithmic feeds; professionals who research trends) was rejected by the owner. Comes back when the module walk shows whose value each feature serves.
   - **Subscription tiers** — sketch kept, not adopted (ASSUMED ⏳): Free with ads (news + a monthly allowance of analysis pieces) · Premium (no ads, analysis and exclusives, full archive) · Student (Premium at a discount, eligibility checked) · Corporate (team seats managed by the subscription owner, §1.5). Owner agreed with the direction. Trigger: M4, after M1–M3 and M5 are settled.
