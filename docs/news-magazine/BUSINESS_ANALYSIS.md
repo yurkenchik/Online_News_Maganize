@@ -171,7 +171,7 @@ System level only: the backbone use case of each module and the use cases that c
 
 | ID | Use case | Primary actor | Trigger | Outcome | Requirement(s) |
 |----|----------|---------------|---------|---------|----------------|
-| UC-01 | Publish an article | Author, Editor | an Author submits an article | readers can find and read it after an Editor approves it | NEWS-BR-01, NEWS-BR-02, NEWS-BR-03, NEWS-BR-12, NEWS-BR-14 |
+| UC-01 | Publish an article | Author, Editor | an Author submits an article | readers can find and read it after an Editor approves it | NEWS-BR-01, NEWS-BR-02, NEWS-BR-03, NEWS-BR-12, NEWS-BR-14, NEWS-BR-22 |
 | UC-02 | Staff the magazine | Administrator | a person joins or leaves the staff | they can or can no longer act as Author or Editor | NEWS-BR-04, NEWS-BR-05, NEWS-BR-13 |
 | UC-03 | Sign up | Visitor | a Visitor wants to take part | they become a Reader at Free | NEWS-BR-06, NEWS-BR-09, NEWS-BR-13 |
 | UC-04 | Find and read articles | Visitor, Reader | a reader opens the magazine | they read published articles | NEWS-BR-12, NEWS-BR-15 |
@@ -202,9 +202,10 @@ Only rules that are not a single module's (see `CONTEXT.md`: Module rule vs Cros
 | BRU-06 | The Administrator role is never held together with Editor or Author by one person. Editor + Author, and any role + Reader, are allowed. | OWNER-STATED 2026-12-15 |
 | BRU-07 | An Editor never changes an author's text. They return it with a list of remarks; the author revises and resubmits, as in a common review. | OWNER-STATED 2026-12-15 |
 | BRU-08 | Hiding a comment is the Editor's decision; blocking the reader who wrote it is the Administrator's. | OWNER-STATED 2026-12-15 |
-| BRU-09 | How an Editor's own article is reviewed depends on how many **active Editors** the magazine has. **Two or more:** Editors review each other's articles. **Exactly one:** that Editor's own articles are published without review, marked as such, and reviewed after publication once a second Editor exists. **None:** articles wait in review, and the Administrator is told that the magazine has no Editor. Why: a magazine with one Editor is at launch and must still be able to publish, but nothing may escape review for good. | OWNER-STATED 2026-12-15 |
+| BRU-09 | How an Editor's own article is reviewed depends on how many **active Editors** the magazine has. **Two or more:** Editors review each other's articles. **Exactly one:** that Editor's own articles are published without review, marked as such, and reviewed after publication, within 48 hours, once a second Editor exists (OWNER-STATED 2026-12-16; what happens when that is missed is NEWS-Q-16). **None:** articles wait in review, and the Administrator is told that the magazine has no Editor. Why: a magazine with one Editor is at launch and must still be able to publish, but nothing may escape review for good. | OWNER-STATED 2026-12-15 |
 | BRU-10 | A person holding several roles never switches between them: all their roles apply at once, and the article decides which one counts. On their own article a person acts as its Author; on anyone else's, as a Reader. An Author may comment on their own article but may not rate it. | OWNER-STATED 2026-12-16 |
 | BRU-11 | Authors are the magazine's own staff, appointed by the Administrator. They never pay to write; plans and access levels exist only for Readers. | OWNER-STATED 2026-12-16 |
+| BRU-12 | An Editor decides on a submitted article — approves it or returns it with remarks — within 48 hours of its submission. A missed deadline is recorded, and the Editor faces sanctions or an individual review (details: NEWS-Q-17). Why: the Author should not wait long, and readers should get news while it is fresh. | OWNER-STATED 2026-12-16 |
 
 ## 5. Non-functional requirements
 

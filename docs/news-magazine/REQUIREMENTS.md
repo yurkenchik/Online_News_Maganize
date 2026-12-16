@@ -14,7 +14,7 @@
 
 The online news magazine (coursework variant 10) is built as nine modules (`BUSINESS_ANALYSIS.md` §0.4), with Accounts as the foundation and **Accounts → Editorial → News feed** as the first usable version. This document is the **backbone** of the project: the rules that no single module owns (who may do what across the magazine, how an article reaches readers), one small requirement per module stating only what that module gives its actor (§1.2), and the structural properties the module map implies. Every detail inside a module is required in that module's own workspace.
 
-**About the predicted outcomes.** This is coursework with simulated business intent (NEWS-DEC-04). There is no live magazine, so there is no baseline yet: every outcome below is ASSUMED ⏳, measured over the demo data of the first usable version, and each one names the result that would prove it failed.
+**About the predicted outcomes.** This is coursework with simulated business intent (NEWS-DEC-04). There is no live magazine, so there is no baseline yet: every outcome below is ASSUMED ⏳, measured over one run of the demo scenarios on artificially populated data (NEWS-DEC-35), and each one names the result that would prove it failed.
 
 ---
 
@@ -31,10 +31,10 @@ Readers can rely on every published article having been checked by a second pers
   - Given an Author submits an article, When no Editor has approved it, Then neither a Visitor nor a Reader can find or open it.
   - Given an Editor approves an Author's article, When its publication time comes, Then readers can find and open it.
   - Given a magazine with two or more active Editors, When an Editor tries to approve their own article, Then the approval is refused and the article stays in review.
-- **Predicted outcome:** metric: share of published articles approved by someone other than their author, not counting those marked as published without review · baseline: none, new system (ASSUMED ⏳) · target: 100% · window: the first 30 days of the first usable version, over its demo data · attribution: every publication is counted, none sampled · instrument: NEWS-FR-04 · falsifier: one published article approved by its own author without the NEWS-BR-03 mark.
+- **Predicted outcome:** metric: share of published articles approved by someone other than their author, not counting those marked as published without review · baseline: none, new system (ASSUMED ⏳) · target: 100% · window: one run of the demo scenarios on the first usable version · attribution: every publication is counted, none sampled · instrument: NEWS-FR-04 · falsifier: one published article approved by its own author without the NEWS-BR-03 mark.
 - **Tests:** `NEWS-BR-01-E2E-TST-01` (unapproved article invisible), `NEWS-BR-01-E2E-TST-02` (approved article visible at its publication time), `NEWS-BR-01-E2E-TST-03` (self-approval refused)
 - **Linked to:** `NEWS-DEC-08`, `NEWS-DEC-10`, `NEWS-DEC-13`
-- **Re-validation:** R1 ⏳ · R2 ⏳
+- **Re-validation:** R1 ✅ · R2 ⏳
 
 ### NEWS-BR-02: An Editor returns an article with a list of remarks and never changes its text
 The author stays accountable for every word published under their name (BRU-07). Review works like a common review: remarks go back, the author revises and resubmits.
@@ -45,10 +45,10 @@ The author stays accountable for every word published under their name (BRU-07).
   - Given an article in review, When the Editor returns it, Then the author receives it with one or more remarks and can revise and resubmit it.
   - Given an article in review, When an Editor tries to change its text, Then the change is refused.
   - Given an article returned with remarks, When the author resubmits it, Then it is back in review with the previous remarks still visible to the author and the Editor.
-- **Predicted outcome:** metric: share of published articles whose text was changed by anyone but their author · baseline: none, new system (ASSUMED ⏳) · target: 0% · window: the first 30 days of the first usable version · attribution: every published article is counted · instrument: NEWS-FR-04 · falsifier: one published article with a text change made by someone other than its author.
+- **Predicted outcome:** metric: share of published articles whose text was changed by anyone but their author · baseline: none, new system (ASSUMED ⏳) · target: 0% · window: one run of the demo scenarios on the first usable version · attribution: every published article is counted · instrument: NEWS-FR-04 · falsifier: one published article with a text change made by someone other than its author.
 - **Tests:** `NEWS-BR-02-E2E-TST-01` (return with remarks), `NEWS-BR-02-E2E-TST-02` (Editor text change refused), `NEWS-BR-02-E2E-TST-03` (resubmission keeps remarks)
 - **Linked to:** `NEWS-DEC-11`
-- **Re-validation:** R1 ⏳ · R2 ⏳
+- **Re-validation:** R1 ✅ · R2 ⏳
 
 ### NEWS-BR-03: A magazine with one active Editor can still publish that Editor's articles, but never unchecked for good
 A magazine at launch may have a single Editor; it must still be able to publish (BRU-09). An active Editor holds the role and is not blocked.
@@ -57,13 +57,13 @@ A magazine at launch may have a single Editor; it must still be able to publish 
 - **Invariant:** every article published without review carries that mark until a second active Editor has reviewed it.
 - **Acceptance:**
   - Given exactly one active Editor, When that Editor publishes their own article, Then it is published and marked as published without review.
-  - Given articles marked as published without review, When a second active Editor exists, Then those articles go to the second Editor for review after publication.
+  - Given articles marked as published without review, When a second active Editor exists, Then those articles go to the second Editor for review after publication, to be reviewed within 48 hours. What happens when that deadline is missed is NEWS-Q-16.
   - Given no active Editor, When an Author submits an article, Then it waits in review, and the Administrator is told that the magazine has no Editor.
   - Given a blocked Editor, When active Editors are counted, Then the blocked Editor does not count.
-- **Predicted outcome:** metric: share of articles marked as published without review that are reviewed within 7 days of a second active Editor existing · baseline: none, new system (ASSUMED ⏳) · target: 100% · window: the first 30 days after a second Editor is appointed in the demo data · attribution: every marked article is counted · instrument: NEWS-FR-04 · falsifier: one marked article still unreviewed 7 days after a second active Editor exists.
+- **Predicted outcome:** metric: share of articles marked as published without review that are reviewed within 48 hours of a second active Editor existing · baseline: none, new system (ASSUMED ⏳) · target: 100% · window: one run of the demo scenarios in which a second Editor is appointed · attribution: every marked article is counted · instrument: NEWS-FR-04 · falsifier: one marked article still unreviewed 48 hours after a second active Editor exists.
 - **Tests:** `NEWS-BR-03-E2E-TST-01` (lone Editor publishes, marked), `NEWS-BR-03-E2E-TST-02` (review after publication once a second Editor exists), `NEWS-BR-03-E2E-TST-03` (no Editor: article waits, Administrator told), `NEWS-BR-03-E2E-TST-04` (blocked Editor not counted)
-- **Linked to:** `NEWS-DEC-13`
-- **Re-validation:** R1 ⏳ · R2 ⏳
+- **Linked to:** `NEWS-DEC-13`, `NEWS-DEC-36`, `NEWS-Q-16`
+- **Re-validation:** R1 ✅ · R2 ⏳
 
 ### NEWS-BR-04: The Administrator never touches content
 The person who controls access never controls content (BRU-02): the Administrator does not create, change, approve, publish or moderate articles, sections or comments.
@@ -73,10 +73,10 @@ The person who controls access never controls content (BRU-02): the Administrato
 - **Acceptance:**
   - Given the Administrator, When they try to create, change, approve, publish or take down an article, Then the action is refused.
   - Given the Administrator, When they try to create or remove a section, or hide a comment, Then the action is refused.
-- **Predicted outcome:** metric: number of content actions performed by an Administrator · baseline: none, new system (ASSUMED ⏳) · target: 0 · window: the first 30 days of the first usable version · attribution: every content action is counted · instrument: NEWS-FR-04 · falsifier: one content action recorded with the Administrator as actor.
+- **Predicted outcome:** metric: number of content actions performed by an Administrator · baseline: none, new system (ASSUMED ⏳) · target: 0 · window: one run of the demo scenarios on the first usable version · attribution: every content action is counted · instrument: NEWS-FR-04 · falsifier: one content action recorded with the Administrator as actor.
 - **Tests:** `NEWS-BR-04-E2E-TST-01` (article actions refused), `NEWS-BR-04-E2E-TST-02` (section and comment actions refused)
 - **Linked to:** `NEWS-DEC-09`, `NEWS-DEC-12`
-- **Re-validation:** R1 ⏳ · R2 ⏳
+- **Re-validation:** R1 ✅ · R2 ⏳
 
 ### NEWS-BR-05: The Administrator role is never combined with Editor or Author
 One person cannot both hand out roles and produce or approve content (BRU-06). Editor + Author is allowed, and any role may be combined with Reader.
@@ -87,10 +87,10 @@ One person cannot both hand out roles and produce or approve content (BRU-06). E
   - Given a person who holds Administrator, When they are given Editor or Author, Then the assignment is refused.
   - Given a person who holds Editor or Author, When they are given Administrator, Then the assignment is refused.
   - Given an Editor, When they are given Author, or any staff member is given Reader, Then the assignment succeeds.
-- **Predicted outcome:** metric: number of people holding Administrator together with Editor or Author · baseline: none, new system (ASSUMED ⏳) · target: 0 · window: the first 30 days of the first usable version · attribution: every role assignment is counted · instrument: NEWS-FR-04 · falsifier: one such person at any time.
+- **Predicted outcome:** metric: number of people holding Administrator together with Editor or Author · baseline: none, new system (ASSUMED ⏳) · target: 0 · window: one run of the demo scenarios on the first usable version · attribution: every role assignment is counted · instrument: NEWS-FR-04 · falsifier: one such person at any time.
 - **Tests:** `NEWS-BR-05-E2E-TST-01` (Administrator + content role refused, both directions), `NEWS-BR-05-E2E-TST-02` (allowed combinations succeed)
 - **Linked to:** `NEWS-DEC-10`
-- **Re-validation:** R1 ⏳ · R2 ⏳
+- **Re-validation:** R1 ✅ · R2 ⏳
 
 ### NEWS-BR-06: A Visitor reads freely; taking part needs an account
 Anyone can read freely available content, browse sections and the archive, and search, without signing up. Commenting, rating, liking, saving articles, setting preferences and receiving personal notifications need an account (Reader).
@@ -100,10 +100,10 @@ Anyone can read freely available content, browse sections and the archive, and s
 - **Acceptance:**
   - Given a Visitor, When they open freely available content, browse a section or the archive, or search, Then it works without signing up.
   - Given a Visitor, When they try to comment, rate, like, save an article, set a preference or sign up for notifications, Then they are asked to sign up or sign in, and nothing is recorded.
-- **Predicted outcome:** metric: number of comments, ratings, likes, saved articles, preferences and notification sign-ups recorded without a Reader account · baseline: none, new system (ASSUMED ⏳) · target: 0 · window: the first 30 days with Engagement · attribution: every such record is counted · instrument: NEWS-FR-04 · falsifier: one such record without a Reader account.
+- **Predicted outcome:** metric: number of comments, ratings, likes, saved articles, preferences and notification sign-ups recorded without a Reader account · baseline: none, new system (ASSUMED ⏳) · target: 0 · window: one run of the demo scenarios with Engagement · attribution: every such record is counted · instrument: NEWS-FR-04 · falsifier: one such record without a Reader account.
 - **Tests:** `NEWS-BR-06-E2E-TST-01` (Visitor reading works), `NEWS-BR-06-E2E-TST-02` (Visitor participation asks to sign up, records nothing)
 - **Linked to:** `NEWS-DEC-07`
-- **Re-validation:** R1 ⏳ · R2 ⏳
+- **Re-validation:** R1 ✅ · R2 ⏳
 
 ### NEWS-BR-07: A person's roles all apply at once, and the article decides which one counts
 Nobody switches between roles (BRU-10). On their own article a person acts as its Author; on anyone else's, as a Reader. An Author may comment on their own article but may not rate it.
@@ -114,10 +114,10 @@ Nobody switches between roles (BRU-10). On their own article a person acts as it
   - Given an Author who is also a Reader, When they open another author's article, Then they can comment, rate and like it as any Reader at their own access level.
   - Given an Author, When they comment on their own article, Then the comment is posted.
   - Given an Author, When they try to rate their own article, Then the rating is refused.
-- **Predicted outcome:** metric: number of ratings given by an article's own author · baseline: none, new system (ASSUMED ⏳) · target: 0 · window: the first 30 days with Engagement · attribution: every rating is counted · instrument: NEWS-FR-04 · falsifier: one self-rating recorded.
+- **Predicted outcome:** metric: number of ratings given by an article's own author · baseline: none, new system (ASSUMED ⏳) · target: 0 · window: one run of the demo scenarios with Engagement · attribution: every rating is counted · instrument: NEWS-FR-04 · falsifier: one self-rating recorded.
 - **Tests:** `NEWS-BR-07-E2E-TST-01` (Author acts as Reader on others' articles), `NEWS-BR-07-E2E-TST-02` (comment on own article allowed), `NEWS-BR-07-E2E-TST-03` (rating own article refused)
 - **Linked to:** `NEWS-DEC-21`, `NEWS-DEC-22`
-- **Re-validation:** R1 ⏳ · R2 ⏳
+- **Re-validation:** R1 ✅ · R2 ⏳
 
 ### NEWS-BR-08: Access levels and plans exist only for Readers — merged into NEWS-BR-09
 Merged in Round 1 (NEWS-DEC-34): on its own it changed no actor's behaviour, its second acceptance repeated NEWS-BR-07, and it states the same rule (BRU-03) as NEWS-BR-09. The ID is not reused; its tests are not reserved.
@@ -132,10 +132,10 @@ What someone may read and whether they see ads is decided by an access level, wh
   - Given a Visitor, When they sign up, Then they are a Reader at the Free access level, without paying.
   - Given a Reader whose paid plan ends, When their access is checked, Then they are at Free.
   - Given a person with only staff roles, When their access is checked, Then they have no access level and are never offered a plan.
-- **Predicted outcome:** metric: share of new Readers at Free right after signing up, and number of access levels or plans held by a role other than Reader · baseline: none, new system (ASSUMED ⏳) · target: 100% and 0 · window: the first 30 days of the first usable version · attribution: every sign-up and every access level is counted · instrument: NEWS-FR-04 · falsifier: one new Reader without an access level or asked to pay at sign-up, or one access level or plan attached to a staff role.
+- **Predicted outcome:** metric: share of new Readers at Free right after signing up, and number of access levels or plans held by a role other than Reader · baseline: none, new system (ASSUMED ⏳) · target: 100% and 0 · window: one run of the demo scenarios on the first usable version · attribution: every sign-up and every access level is counted · instrument: NEWS-FR-04 · falsifier: one new Reader without an access level or asked to pay at sign-up, or one access level or plan attached to a staff role.
 - **Tests:** `NEWS-BR-09-E2E-TST-01` (sign-up gives Free), `NEWS-BR-09-E2E-TST-02` (ended plan falls back to Free), `NEWS-BR-09-E2E-TST-03` (staff without access level)
 - **Linked to:** `NEWS-DEC-07`, `NEWS-DEC-23`, `NEWS-DEC-34`
-- **Re-validation:** R1 ⏳ · R2 ⏳
+- **Re-validation:** R1 ✅ · R2 ⏳
 
 ### NEWS-BR-10: Only a Corporate subscription's owner adds or removes its members, within its member limit
 The person who pays for a Corporate subscription decides who gets access through it (BRU-05). Every member is a Reader at the Corporate access level.
@@ -146,7 +146,7 @@ The person who pays for a Corporate subscription decides who gets access through
   - Given the owner of a Corporate subscription below its limit, When they add a member, Then that person becomes a Reader at the Corporate access level.
   - Given a Corporate subscription at its limit, When the owner adds another member, Then the addition is refused.
   - Given a member who is not the owner, When they try to add or remove members, Then the action is refused.
-- **Predicted outcome:** metric: number of Corporate subscriptions above their member limit, and member changes made by non-owners · baseline: none, new system (ASSUMED ⏳) · target: 0 and 0 · window: the first 30 days with Subscriptions · attribution: every member change is counted · instrument: NEWS-FR-04 · falsifier: either count above 0.
+- **Predicted outcome:** metric: number of Corporate subscriptions above their member limit, and member changes made by non-owners · baseline: none, new system (ASSUMED ⏳) · target: 0 and 0 · window: one run of the demo scenarios with Subscriptions · attribution: every member change is counted · instrument: NEWS-FR-04 · falsifier: either count above 0.
 - **Tests:** `NEWS-BR-10-E2E-TST-01` (owner adds within limit), `NEWS-BR-10-E2E-TST-02` (limit enforced), `NEWS-BR-10-E2E-TST-03` (non-owner refused)
 - **Linked to:** `NEWS-DEC-07`, `NEWS-Q-15`
 - **Re-validation:** R1 ⏳ (on hold: NEWS-Q-15, next iteration) · R2 ⏳
@@ -160,10 +160,10 @@ A comment is content and a person is an account (BRU-08): each decision belongs 
   - Given a comment that breaks the magazine's rules, When an Editor hides it, Then readers no longer see it.
   - Given a Reader who keeps breaking the rules, When the Administrator blocks them, Then they can no longer comment, rate or like.
   - Given an Editor, When they try to block a person, Then the action is refused. (The Administrator hiding a comment is refused under NEWS-BR-04.)
-- **Predicted outcome:** metric: number of comment hides not done by an Editor, and blocks not done by the Administrator · baseline: none, new system (ASSUMED ⏳) · target: 0 and 0 · window: the first 30 days with Engagement · attribution: every moderation action is counted · instrument: NEWS-FR-04 · falsifier: either count above 0.
+- **Predicted outcome:** metric: number of comment hides not done by an Editor, and blocks not done by the Administrator · baseline: none, new system (ASSUMED ⏳) · target: 0 and 0 · window: one run of the demo scenarios with Engagement · attribution: every moderation action is counted · instrument: NEWS-FR-04 · falsifier: either count above 0.
 - **Tests:** `NEWS-BR-11-E2E-TST-01` (Editor hides a comment), `NEWS-BR-11-E2E-TST-02` (Administrator blocks a person), `NEWS-BR-11-E2E-TST-03` (Editor refused a block)
 - **Linked to:** `NEWS-DEC-09`
-- **Re-validation:** R1 ⏳ · R2 ⏳
+- **Re-validation:** R1 ✅ · R2 ⏳
 
 ### NEWS-BR-12: The first usable version delivers the core chain end to end
 With only Accounts, Editorial and News feed, an Author writes an article, an Editor approves it, and a reader finds and reads it.
@@ -172,10 +172,23 @@ With only Accounts, Editorial and News feed, an Author writes an article, an Edi
 - **Invariant:** the core chain never depends on a module outside the anchor.
 - **Acceptance:**
   - Given only Accounts, Editorial and News feed exist, When an Author writes and submits an article and an Editor approves it, Then a Visitor finds it on the home page, in its section and by search, and can read it.
-- **Predicted outcome:** metric: share of approved articles that readers can find and open at their publication time · baseline: none, new system (ASSUMED ⏳) · target: 100% · window: the first 30 days of the first usable version · attribution: every approved article is counted · instrument: NEWS-FR-04 · falsifier: one approved article that readers cannot find after its publication time.
+- **Predicted outcome:** metric: share of approved articles that readers can find and open at their publication time · baseline: none, new system (ASSUMED ⏳) · target: 100% · window: one run of the demo scenarios on the first usable version · attribution: every approved article is counted · instrument: NEWS-FR-04 · falsifier: one approved article that readers cannot find after its publication time.
 - **Tests:** `NEWS-BR-12-E2E-TST-01` (the core chain with only the anchor modules)
 - **Linked to:** `NEWS-DEC-33`
-- **Re-validation:** R1 ⏳ · R2 ⏳
+- **Re-validation:** R1 ✅ · R2 ⏳
+
+### NEWS-BR-22: An Editor decides on a submitted article within 48 hours
+An Author should not wait long for an answer, and readers should get news while it is fresh. A decision is an approval (for now or a later time) or a return with remarks (NEWS-BR-02).
+- **Owner:** yurkenchik
+- **Beneficiary:** Author (a timely answer); Reader (fresh news)
+- **Invariant:** every submitted article gets an Editor's decision within 48 hours of its submission, or the miss is recorded.
+- **Acceptance:**
+  - Given an Author submits an article, When an Editor approves it or returns it with remarks within 48 hours, Then the deadline is met.
+  - Given an Author submits an article, When 48 hours pass without an Editor's decision, Then the miss is recorded, and the Editor who missed it faces sanctions or an individual review (what these are, and who is held responsible, is NEWS-Q-17).
+- **Predicted outcome:** metric: share of submitted articles decided within 48 hours · baseline: none, new system (ASSUMED ⏳) · target: 100% · window: one run of the demo scenarios on the first usable version · attribution: every submission is counted · instrument: NEWS-FR-04 · falsifier: one article undecided after 48 hours with no miss recorded.
+- **Tests:** `NEWS-BR-22-E2E-TST-01` (decision within 48 hours), `NEWS-BR-22-E2E-TST-02` (miss recorded after 48 hours)
+- **Linked to:** `NEWS-DEC-37`, `NEWS-Q-17`
+- **Re-validation:** R1 ✅ · R2 ⏳
 
 ### 1.2 Module backbone
 
@@ -338,10 +351,10 @@ A module uses another only where `BUSINESS_ANALYSIS.md` §0.5 says it needs to k
 ### NEWS-FR-04: Every publication, role change and moderation action is recorded with who did it and when
 The predicted outcomes of NEWS-BR-01…11 can only be measured if each of these actions leaves a record of its actor and time.
 - **Owner:** yurkenchik
-- **Acceptance:** for every approval, publication, publication without review, return with remarks, text change, role assignment, block, comment hide, rating and member change, a record exists naming the actor, the action, its subject and the time.
+- **Acceptance:** for every submission, approval, publication, missed review deadline, publication without review, return with remarks, text change, role assignment, block, comment hide, rating and member change, a record exists naming the actor, the action, its subject and the time.
 - **Predicted property:** 100% of these actions have a record; 0 records without an actor · falsifier: one action without a record, or one record without an actor.
 - **Tests:** `NEWS-FR-04-INT-TST-01`
-- **Linked to:** `NEWS-BR-01`, `NEWS-BR-02`, `NEWS-BR-03`, `NEWS-BR-04`, `NEWS-BR-05`, `NEWS-BR-06`, `NEWS-BR-07`, `NEWS-BR-09`, `NEWS-BR-10`, `NEWS-BR-11`
+- **Linked to:** `NEWS-BR-01`, `NEWS-BR-02`, `NEWS-BR-03`, `NEWS-BR-04`, `NEWS-BR-05`, `NEWS-BR-06`, `NEWS-BR-07`, `NEWS-BR-09`, `NEWS-BR-10`, `NEWS-BR-11`, `NEWS-BR-22`
 - **Re-validation:** R1 ⏳ · R2 ⏳
 
 ### NEWS-FR-05: The anchor modules work without any later module
@@ -371,18 +384,19 @@ None logged at system scope. Items for later rooms are parked: PARK-001 (keep wo
 
 | Requirement | R1 Value | R2 Feasibility | R3 Adversarial | State |
 |-------------|:--------:|:--------------:|:--------------:|-------|
-| `NEWS-BR-01` | ⏳ | — | — | Drafted |
-| `NEWS-BR-02` | ⏳ | — | — | Drafted |
-| `NEWS-BR-03` | ⏳ | — | — | Drafted |
-| `NEWS-BR-04` | ⏳ | — | — | Drafted |
-| `NEWS-BR-05` | ⏳ | — | — | Drafted |
-| `NEWS-BR-06` | ⏳ | — | — | Drafted |
-| `NEWS-BR-07` | ⏳ | — | — | Drafted |
+| `NEWS-BR-01` | ✅ | ⏳ | — | In R2 |
+| `NEWS-BR-02` | ✅ | ⏳ | — | In R2 |
+| `NEWS-BR-03` | ✅ | ⏳ | — | In R2 |
+| `NEWS-BR-04` | ✅ | ⏳ | — | In R2 |
+| `NEWS-BR-05` | ✅ | ⏳ | — | In R2 |
+| `NEWS-BR-06` | ✅ | ⏳ | — | In R2 |
+| `NEWS-BR-07` | ✅ | ⏳ | — | In R2 |
 | `NEWS-BR-08` | ❌ | — | — | Merged into `NEWS-BR-09` (NEWS-DEC-34) |
-| `NEWS-BR-09` | ⏳ | — | — | Drafted |
-| `NEWS-BR-10` | ⏳ | — | — | Drafted |
-| `NEWS-BR-11` | ⏳ | — | — | Drafted |
-| `NEWS-BR-12` | ⏳ | — | — | Drafted |
+| `NEWS-BR-09` | ✅ | ⏳ | — | In R2 |
+| `NEWS-BR-10` | ⏳ | — | — | R1 on hold (NEWS-Q-15) |
+| `NEWS-BR-11` | ✅ | ⏳ | — | In R2 |
+| `NEWS-BR-12` | ✅ | ⏳ | — | In R2 |
+| `NEWS-BR-22` | ✅ | ⏳ | — | In R2 |
 | `NEWS-BR-13` | ⏳ | — | — | Drafted |
 | `NEWS-BR-14` | ⏳ | — | — | Drafted |
 | `NEWS-BR-15` | ⏳ | — | — | Drafted |

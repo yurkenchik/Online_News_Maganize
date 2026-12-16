@@ -27,6 +27,7 @@ This is the **system-scope** workspace: the module map, shared actors, cross-mod
 
 ## History
 
+- 2026-12-16: Round 1 (Value) passed on NEWS-BR-01..07, 09, 11, 12 — outcomes measured over a demo-scenario run (NEWS-DEC-35), post-publication review within 48 hours (NEWS-DEC-36), new NEWS-BR-22: an Editor decides within 48 hours (NEWS-DEC-37, BRU-12). Opened NEWS-Q-16, NEWS-Q-17.
 - 2026-12-16: Round 1 (Value) on NEWS-BR-01..12 started — NEWS-BR-08 merged into NEWS-BR-09 (NEWS-DEC-34), duplicate check trimmed from NEWS-BR-11, NEWS-BR-10 held for the next iteration (NEWS-Q-15).
 - 2026-12-16: requirements reshaped as the project's backbone: NEWS-BR-06 outcome made a compliance check, one backbone requirement per module (NEWS-BR-13..21), system use cases listed, no system-scope NFRs.
 - 2026-12-16: drafted system-scope requirements: NEWS-BR-01..12 from the cross-module rules and the first usable version, NEWS-FR-01..05 from the module map; re-validation not started.
