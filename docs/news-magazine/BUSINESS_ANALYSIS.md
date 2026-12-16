@@ -39,18 +39,23 @@ ASSUMED ⏳ — order in which the module workspaces are analysed: M1 News feed 
 
 ### 0.4 Module map (system scope)
 
-The assignment's grouping (§0.1) is the starting point; the owner moved two things across modules (NEWS-DEC-14, NEWS-DEC-15).
+The assignment's grouping (§0.1) is the starting point. The owner moved functions between modules and added modules for work that had no owner (NEWS-DEC-14, -15, -25..28).
 
 | # | Module | Owns | Source |
 |---|--------|------|--------|
-| M1 | News feed | the home page, sections, search, the archive | VERIFIED (assignment p. 8) |
-| M2 | Content personalisation | favourite topics and sections, recommendations | VERIFIED (assignment p. 8) |
-| M3 | User profile | the reader's profile, saved articles | VERIFIED (assignment p. 8) · comments, ratings and notification sign-up moved out (OWNER-STATED 2026-12-16) |
-| M4 | Subscription system | access levels, packages, paying | VERIFIED (assignment p. 8) |
-| M5 | Notifications | breaking news, the daily digest, new articles from favourite authors, **newsletter and push sign-up, and all notification settings** | VERIFIED (assignment p. 8) · sign-up moved in (OWNER-STATED 2026-12-16) |
-| M6 | Engagement | comments, ratings and likes on existing articles (ratings and likes are two separate reactions) | OWNER-STATED 2026-12-16 |
+| M1 | News feed | what readers see of published articles: the home page and its lead stories, breaking-news marking, sections, search, the archive | VERIFIED (assignment p. 8) |
+| M2 | Content personalisation | a reader's preferences (favourite topics, sections and **authors**), recommendations | VERIFIED (assignment p. 8) · favourite authors OWNER-STATED 2026-12-16 |
+| M3 | User profile | the reader's profile, saved articles | VERIFIED (assignment p. 8) · narrowed (OWNER-STATED 2026-12-16) |
+| M4 | Subscription system | access levels, packages, paying, the subscription owner | VERIFIED (assignment p. 8) |
+| M5 | Notifications | newsletter and push sign-up, every notification setting, breaking news, the daily digest, new articles from favourite authors, alerts to staff (BRU-09) | VERIFIED (assignment p. 8) · OWNER-STATED 2026-12-16 |
+| M6 | Engagement | comments, ratings and likes on published articles | OWNER-STATED 2026-12-16 |
+| M7 | Editorial | everything before readers see an article: drafts, submitting, review with remarks, approval, scheduling, corrections, taking an article down | OWNER-STATED 2026-12-16 |
+| M8 | Accounts | signing up, holding and combining roles, appointing staff, blocking, deleting an account | OWNER-STATED 2026-12-16 |
+| M9 | Advertising | advertisers' ads entered by the Administrator, and showing them to readers whose access level includes ads | OWNER-STATED 2026-12-16 |
 
-ASSUMED ⏳ — M6 is analysed right after M1: it works on M1's articles, and M2's recommendations use its likes.
+ASSUMED ⏳ — the M1 / M7 boundary: Editorial owns every decision about *whether and when* an article is published (including corrections and taking it down); News feed owns *how* published articles are presented (lead stories, breaking news, sections).
+
+How the modules communicate is a Design question (PARK-003); what one module must know from another is listed in §0.5.
 
 ## 1. Actors, roles and access levels
 

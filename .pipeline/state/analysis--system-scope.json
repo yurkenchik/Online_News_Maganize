@@ -65,6 +65,17 @@
       "status": "parked",
       "resolution": null,
       "resolvedOn": null
+    },
+    {
+      "id": "PARK-003",
+      "raisedIn": "requirements",
+      "belongsTo": "design",
+      "item": "How modules communicate (who asks whom, waiting for an answer or being told later, what happens when the other side is unavailable) for the dependencies listed in docs/news-magazine/BUSINESS_ANALYSIS.md module map",
+      "raisedBy": "agent",
+      "date": "2026-12-16T08:39:33.056Z",
+      "status": "parked",
+      "resolution": null,
+      "resolvedOn": null
     }
   ],
   "slices": [],
@@ -128,6 +139,18 @@
       "status": "resolved",
       "resolution": "engine-written gate report from pipeline gate, flagged by hook false positive",
       "resolvedOn": "2026-12-15T12:57:44.844Z"
+    },
+    {
+      "id": "VIO-006",
+      "at": "2026-12-16T07:32:26.249Z",
+      "path": ".pipeline/state/analysis--system-scope.json",
+      "room": "requirements",
+      "mode": null,
+      "command": ".pipeline/bin/pipeline park \"User profile shows a 'Notifications' section that gathers the reader's notification settings (owned by the Notifications module, NEWS-DEC-20)\" --for design --by agent && cd docs/news-magazine && python3 - <<'EOF'\nD=\"2026-12-16\"\np='CONTEXT.md'; s=open(p).read()\ns=s.rstrip(\"\\n\")+\"\\n\"+\"\\n\".join([\nf\"| **Module rule** | A rule, a function or a scope that belongs to one module, e.g. *an article is reviewed by an Editor before it is published*. Shaped in that module's own run. Not a **Cross-module rule**. (OWNER-STATED {D}) |\",\nf\"| **Cross-module rule** | A rule no single module can own because it changes several modules at once, e.g. *a reader deletes their account*, *an article is taken down*. Each module run that it touches must agree on it. Not a **Module rule**. (OWNER-STATED {D}) |\",\nf\"| **Engagement** | The module of readers' comments and ratings on existing articles (M6). (OWNER-STATED {D}) |\",\n])+\"\\n\"\ns=s.replace(\"**Last updated at:** 2026-12-15\",f\"**Last updated at:** {D}\",1)\nopen(p,'w').write(s)\n\np='BUSINESS_ANALYSIS.md'; s=open(p).read()\nfor a,b in [(\"| M6 | *Engagement* (name open, NEWS-Q-09) |\",\"| M6 | Engagement |\"),\n            (\"  - **Rules that span several modules** (account deletion, taken-down content)\",\"  - **Cross-module rules** (see `CONTEXT.md`)\"),\n            (\"Only rules that hold across modules.\",\"Only rules that are not a single module's (see `CONTEXT.md`: Module rule vs Cross-module rule).\")]:\n    assert a in s, a; s=s.replace(a,b)\ns=s.replace(\"| M5 | Notifications | breaking news, the daily digest, new articles from favourite authors, **newsletter and push sign-up** |\",\"| M5 | Notifications | breaking news, the daily digest, new articles from favourite authors, **newsletter and push sign-up, and all notification settings** |\")\nopen(p,'w').write(s)\n\np='DECISIONS.md'; s=open(p).read()\nrows=[\nf\"| NEWS-DEC-18 | {D} | The comments-and-ratings module is named **Engagement** | It names what readers do with articles | M6 renamed | Reputation (suggests scoring people), Feedback (suggests messages to the magazine) | resolves NEWS-Q-09 | OWNER-STATED | — |\",\nf\"| NEWS-DEC-19 | {D} | Rules split into **module rules** (belong to one module) and **cross-module rules** (change several modules at once, e.g. account deletion, taken-down article) | Cross-module rules decided module by module could contradict each other | Terms added to `CONTEXT.md`; cross-module topics listed in `BUSINESS_ANALYSIS.md` §6 | — | NEWS-DEC-17 | OWNER-STATED | — |\",\nf\"| NEWS-DEC-20 | {D} | The Notifications module owns every notification setting; how readers reach those settings is a screen question for Design (PARK-002) | The module that sends notifications decides who gets them, without checking another module | Settings not owned by User profile | User profile owning the settings | resolves NEWS-Q-11 | OWNER-STATED | — |\",\n]\nlines=s.split(\"\\n\"); i=max(k for k,l in enumerate(lines) if l.startswith(\"| NEWS-DEC-\")); lines[i+1:i+1]=rows\nfor k,l in enumerate(lines):\n    if l.startswith(\"| NEWS-Q-09 \") and l.endswith(\"| open |\"): lines[k]=l[:-8]+f\"| resolved {D} — NEWS-DEC-18 |\"\n    if l.startswith(\"| NEWS-Q-11 \") and l.endswith(\"| open |\"): lines[k]=l[:-8]+f\"| resolved {D} — NEWS-DEC-20 |\"\n    if l.startswith(\"| NEWS-Q-10 \") and l.endswith(\"| open |\"): lines[k]=l[:-8]+f\"| open — moved to round 3 ({D}): the owner disputes the Author part; an Author must also be able to act on other authors' articles as a reader does |\"\nopen(p,'w').write(\"\\n\".join(lines))\n\np='README.md'; s=open(p).read()\ns=s.replace(\"## History\\n\\n\",f\"## History\\n\\n- {D}: iteration round 2 — module rule vs cross-module rule; M6 named Engagement; Notifications owns notification settings (NEWS-DEC-18..20); NEWS-Q-10 moved to round 3.\\n\",1)\nopen(p,'w').write(s)\nEOF\ncd ../.. && git add docs/news-magazine .pipeline/state .pipeline/runs .pipeline/evidence && git commit -q -F - <<'EOF'\nNamed the Engagement module and split module from cross-module rules\n\nIteration round 2: M6 is Engagement, rules are module rules or\ncross-module rules, and Notifications owns notification settings\n(NEWS-DEC-18..20). Parked the profile's Notifications section for\nDesign (PARK-002). NEWS-Q-10 moves to round 3.\n\nDocs-Impact: README.md, BUSINESS_ANALYSIS.md, CONTEXT.md, DECISIONS.md\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nEOF\ngit log --oneline -1",
+      "reason": "pipeline state, attestations, run records and gate reports are written by the engine or the human only",
+      "status": "resolved",
+      "resolution": "engine-written park record (PARK-002), hook false positive",
+      "resolvedOn": "2026-12-16T07:36:13.221Z"
     }
   ],
   "alignments": [],
@@ -200,6 +223,21 @@
       "at": "2026-12-16T07:32:25.384Z",
       "event": "park",
       "detail": "PARK-002 for Design: User profile shows a 'Notifications' section that gathers the reader's notification settings (owned by the Notifications module, NEWS-DEC-20)"
+    },
+    {
+      "at": "2026-12-16T07:32:26.249Z",
+      "event": "violation",
+      "detail": "VIO-006 .pipeline/state/analysis--system-scope.json"
+    },
+    {
+      "at": "2026-12-16T07:36:13.221Z",
+      "event": "violation-resolve",
+      "detail": "VIO-006: engine-written park record (PARK-002), hook false positive"
+    },
+    {
+      "at": "2026-12-16T08:39:33.056Z",
+      "event": "park",
+      "detail": "PARK-003 for Design: How modules communicate (who asks whom, waiting for an answer or being told later, what happens when the other side is unavailable) for the dependencies listed in docs/news-magazine/BUSINESS_ANALYSIS.md module map"
     }
   ]
 }

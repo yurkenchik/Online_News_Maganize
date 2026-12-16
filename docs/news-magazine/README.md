@@ -26,6 +26,7 @@ This is the **system-scope** workspace: the module map, shared actors, cross-mod
 
 ## History
 
+- 2026-12-16: iteration round 5 — added Editorial, Accounts and Advertising modules; favourite authors owned by Personalisation (NEWS-DEC-25..28). Module communication parked for Design (PARK-003).
 - 2026-12-16: iteration round 4 — no role switching, Authors are staff with no billing, ratings and likes are separate reactions in Engagement (NEWS-DEC-22..24, BRU-10..11). No open questions left.
 - 2026-12-16: iteration round 3 — Authors act on others' articles as Readers (role combination, NEWS-DEC-21); opened NEWS-Q-13, NEWS-Q-14.
 - 2026-12-16: iteration round 2 — module rule vs cross-module rule; M6 named Engagement; Notifications owns notification settings (NEWS-DEC-18..20); NEWS-Q-10 moved to round 3.

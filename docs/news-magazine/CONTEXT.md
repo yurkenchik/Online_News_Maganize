@@ -20,3 +20,6 @@
 | **Module rule** | A rule, a function or a scope that belongs to one module, e.g. *an article is reviewed by an Editor before it is published*. Shaped in that module's own run. Not a **Cross-module rule**. (OWNER-STATED 2026-12-16) |
 | **Cross-module rule** | A rule no single module can own because it changes several modules at once, e.g. *a reader deletes their account*, *an article is taken down*. Each module run that it touches must agree on it. Not a **Module rule**. (OWNER-STATED 2026-12-16) |
 | **Engagement** | The module of readers' comments, ratings and likes on existing articles (M6). Ratings and likes are two separate reactions in this one module. (OWNER-STATED 2026-12-16) |
+| **Editorial** | The module of everything that happens to an article before readers see it, and of the decision to publish or take it down (M7). Not the **News feed**, which presents published articles. (OWNER-STATED 2026-12-16) |
+| **Accounts** | The module of a person's account: signing up, roles, blocking, deletion (M8). Not the **User profile**, which is what the person shows and keeps (profile, saved articles). (OWNER-STATED 2026-12-16) |
+| **Advertising** | The module of advertisers' ads and of showing them to readers whose access level includes ads (M9). (OWNER-STATED 2026-12-16) |
