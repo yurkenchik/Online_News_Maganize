@@ -172,9 +172,10 @@ With only Accounts, Editorial and News feed, an Author writes an article, an Edi
 - **Invariant:** the core chain never depends on a module outside the anchor.
 - **Acceptance:**
   - Given only Accounts, Editorial and News feed exist, When an Author writes and submits an article and an Editor approves it, Then a Visitor finds it on the home page, in its section and by search, and can read it.
+  - Given only Accounts, Editorial and News feed exist, When anyone opens any published article, Then it opens: no article is exclusive until the Subscription module exists (BRU-13).
 - **Predicted outcome:** metric: share of approved articles that readers can find and open at their publication time · baseline: none, new system (ASSUMED ⏳) · target: 100% · window: one run of the demo scenarios on the first usable version · attribution: every approved article is counted · instrument: NEWS-FR-04 · falsifier: one approved article that readers cannot find after its publication time.
-- **Tests:** `NEWS-BR-12-E2E-TST-01` (the core chain with only the anchor modules)
-- **Linked to:** `NEWS-DEC-33`
+- **Tests:** `NEWS-BR-12-E2E-TST-01` (the core chain with only the anchor modules), `NEWS-BR-12-E2E-TST-02` (no exclusive articles without Subscriptions)
+- **Linked to:** `NEWS-DEC-33`, `NEWS-DEC-41`
 - **Re-validation:** R1 ✅ · R2 ⏳
 
 ### NEWS-BR-22: An Editor decides on a submitted article within 48 hours
@@ -206,7 +207,7 @@ Every module needs to know who a person is and which roles they hold (NEWS-DEC-2
 - **Predicted outcome:** metric: share of the functions listed for Accounts in `BUSINESS_ANALYSIS.md` §0.4 (signing up, roles, appointing staff, blocking, deleting an account) that are available to their actor · baseline: 0%, nothing built yet · target: 100% · window: the end of the Accounts run · attribution: each listed function checked one by one · instrument: the Accounts run's own requirements and tests · falsifier: one listed function missing when the run ends.
 - **Tests:** `NEWS-BR-13-E2E-TST-01`, `NEWS-BR-13-E2E-TST-02`
 - **Linked to:** `NEWS-DEC-26`, `NEWS-DEC-29`, `NEWS-DEC-31`
-- **Re-validation:** R1 ⏳ · R2 ⏳
+- **Re-validation:** R1 ✅ · R2 ⏳
 
 ### NEWS-BR-14: An article goes from draft to published through the Editorial module
 Authors write and submit; Editors publish now or at a chosen time, take articles down and approve corrections (NEWS-DEC-25). The review rules are NEWS-BR-01…03; details are decided in the Editorial run.
@@ -221,7 +222,7 @@ Authors write and submit; Editors publish now or at a chosen time, take articles
 - **Predicted outcome:** metric: share of the functions listed for Editorial in `BUSINESS_ANALYSIS.md` §0.4 that are available to their actor · baseline: 0%, nothing built yet · target: 100% · window: the end of the Editorial run · attribution: each listed function checked one by one · instrument: the Editorial run's own requirements and tests · falsifier: one listed function missing when the run ends.
 - **Tests:** `NEWS-BR-14-E2E-TST-01`, `NEWS-BR-14-E2E-TST-02`, `NEWS-BR-14-E2E-TST-03`
 - **Linked to:** `NEWS-DEC-25`, `NEWS-DEC-32`
-- **Re-validation:** R1 ⏳ · R2 ⏳
+- **Re-validation:** R1 ✅ · R2 ⏳
 
 ### NEWS-BR-15: Readers find published articles on the home page, by section, by search and in the archive
 The assignment's news feed (§0.1, M1). Editors choose the lead stories and mark breaking news. Details are decided in the News feed run.
@@ -235,7 +236,7 @@ The assignment's news feed (§0.1, M1). Editors choose the lead stories and mark
 - **Predicted outcome:** metric: share of the functions the assignment lists for the news feed (§0.1, M1) plus views (§0.4) that are available to their actor · baseline: 0%, nothing built yet · target: 100% · window: the end of the News feed run · attribution: each listed function checked one by one · instrument: the News feed run's own requirements and tests · falsifier: one listed function missing when the run ends.
 - **Tests:** `NEWS-BR-15-E2E-TST-01`, `NEWS-BR-15-E2E-TST-02`
 - **Linked to:** `NEWS-DEC-30`, `NEWS-DEC-32`
-- **Re-validation:** R1 ⏳ · R2 ⏳
+- **Re-validation:** R1 ✅ · R2 ⏳
 
 ### NEWS-BR-16: Readers comment on, rate and like published articles
 The assignment's commenting and rating (§0.1), in their own module (NEWS-DEC-14, NEWS-DEC-24). Details are decided in the Engagement run.
@@ -248,7 +249,7 @@ The assignment's commenting and rating (§0.1), in their own module (NEWS-DEC-14
 - **Predicted outcome:** metric: share of the functions listed for Engagement in `BUSINESS_ANALYSIS.md` §0.4 that are available to their actor · baseline: 0%, nothing built yet · target: 100% · window: the end of the Engagement run · attribution: each listed function checked one by one · instrument: the Engagement run's own requirements and tests · falsifier: one listed function missing when the run ends.
 - **Tests:** `NEWS-BR-16-E2E-TST-01`
 - **Linked to:** `NEWS-DEC-14`, `NEWS-DEC-18`, `NEWS-DEC-24`
-- **Re-validation:** R1 ⏳ · R2 ⏳
+- **Re-validation:** R1 ✅ · R2 ⏳
 
 ### NEWS-BR-17: A Reader chooses favourite topics, sections and authors, and gets recommendations
 The assignment's personalisation (§0.1, M2): recommendations are based on views and likes. Details are decided in the Personalisation run.
@@ -262,20 +263,22 @@ The assignment's personalisation (§0.1, M2): recommendations are based on views
 - **Predicted outcome:** metric: share of the functions the assignment lists for personalisation (§0.1, M2) that are available to their actor · baseline: 0%, nothing built yet · target: 100% · window: the end of the Content personalisation run · attribution: each listed function checked one by one · instrument: the Content personalisation run's own requirements and tests · falsifier: one listed function missing when the run ends.
 - **Tests:** `NEWS-BR-17-E2E-TST-01`, `NEWS-BR-17-E2E-TST-02`
 - **Linked to:** `NEWS-DEC-28`, `NEWS-DEC-30`
-- **Re-validation:** R1 ⏳ · R2 ⏳
+- **Re-validation:** R1 ✅ · R2 ⏳
 
-### NEWS-BR-18: A Reader keeps a profile and saves articles to read later
-What the assignment's user profile keeps after comments, ratings and notification sign-up moved out (NEWS-DEC-14, NEWS-DEC-15). Details are decided in the User profile run.
+### NEWS-BR-18: A Reader has a profile that shows who they are, and one place for their settings and saved articles
+What the assignment's user profile keeps after comments, ratings and notification sign-up moved out (NEWS-DEC-14, NEWS-DEC-15), with its purpose set in Round 1 (NEWS-DEC-39): the Reader's public identity, and one page where they see everything they have chosen. Each setting stays owned by its module (NEWS-DEC-20); the profile only shows them together. There is no separate Settings module. Details are decided in the User profile run.
 - **Owner:** yurkenchik
 - **Module:** User profile
-- **Beneficiary:** Reader (comes back to what they saved)
-- **Invariant:** saved articles belong to one Reader.
+- **Beneficiary:** Reader (is recognised in discussions; finds everything they chose and saved in one place)
+- **Invariant:** saved articles belong to one Reader; the profile changes no setting it does not own.
 - **Acceptance:**
   - Given a Reader, When they save a published article, Then they find it among their saved articles later.
+  - Given a Reader with a name and a picture in their profile, When they comment on an article, Then their name and picture are shown with the comment.
+  - Given a Reader, When they open their profile, Then they see their saved articles and every setting they have chosen (notifications, favourite topics, sections and authors) on one page.
 - **Predicted outcome:** metric: share of the functions listed for User profile in `BUSINESS_ANALYSIS.md` §0.4 that are available to their actor · baseline: 0%, nothing built yet · target: 100% · window: the end of the User profile run · attribution: each listed function checked one by one · instrument: the User profile run's own requirements and tests · falsifier: one listed function missing when the run ends.
-- **Tests:** `NEWS-BR-18-E2E-TST-01`
-- **Linked to:** `NEWS-DEC-14`, `NEWS-DEC-15`, `NEWS-DEC-26`
-- **Re-validation:** R1 ⏳ · R2 ⏳
+- **Tests:** `NEWS-BR-18-E2E-TST-01` (saved articles), `NEWS-BR-18-E2E-TST-02` (identity shown with comments), `NEWS-BR-18-E2E-TST-03` (settings and saved articles on one page)
+- **Linked to:** `NEWS-DEC-14`, `NEWS-DEC-15`, `NEWS-DEC-20`, `NEWS-DEC-26`, `NEWS-DEC-39`
+- **Re-validation:** R1 ✅ · R2 ⏳
 
 ### NEWS-BR-19: A Reader chooses which notifications to receive, and gets them
 The assignment's notifications (§0.1, M5) with newsletter and push sign-up and every notification setting (NEWS-DEC-15, NEWS-DEC-20). Details are decided in the Notifications run.
@@ -288,7 +291,7 @@ The assignment's notifications (§0.1, M5) with newsletter and push sign-up and 
 - **Predicted outcome:** metric: share of the functions the assignment lists for notifications (§0.1, M5) plus the newsletter and push sign-up that are available to their actor · baseline: 0%, nothing built yet · target: 100% · window: the end of the Notifications run · attribution: each listed function checked one by one · instrument: the Notifications run's own requirements and tests · falsifier: one listed function missing when the run ends.
 - **Tests:** `NEWS-BR-19-E2E-TST-01`
 - **Linked to:** `NEWS-DEC-15`, `NEWS-DEC-20`, `NEWS-DEC-28`
-- **Re-validation:** R1 ⏳ · R2 ⏳
+- **Re-validation:** R1 ✅ · R2 ⏳
 
 ### NEWS-BR-20: A Reader can move from Free to a paid access level
 The assignment's subscription system (§0.1, M4): paid access without ads and with exclusive articles, plus special packages (Student, Corporate). Money comes last (NEWS-DEC-03); details are decided in the Subscriptions run.
@@ -301,13 +304,13 @@ The assignment's subscription system (§0.1, M4): paid access without ads and wi
 - **Predicted outcome:** metric: share of the functions the assignment lists for the subscription system (§0.1, M4) that are available to their actor · baseline: 0%, nothing built yet · target: 100% · window: the end of the Subscription system run · attribution: each listed function checked one by one · instrument: the Subscription system run's own requirements and tests · falsifier: one listed function missing when the run ends.
 - **Tests:** `NEWS-BR-20-E2E-TST-01`
 - **Linked to:** `NEWS-DEC-03`, `NEWS-DEC-07`
-- **Re-validation:** R1 ⏳ · R2 ⏳
+- **Re-validation:** R1 ✅ · R2 ⏳
 
 ### NEWS-BR-21: Readers whose access level includes ads see the advertisers' ads; others never do
 Ads are entered by the Administrator (NEWS-DEC-27). Details are decided in the Advertising run.
 - **Owner:** yurkenchik
 - **Module:** Advertising
-- **Beneficiary:** Advertiser (reaches readers); Reader on a paid level (no ads)
+- **Beneficiary:** the magazine (earns from Free readers); Advertiser (reaches readers, through the Administrator); Reader on a paid level (no ads)
 - **Invariant:** no ad is shown to a reader whose access level excludes ads.
 - **Acceptance:**
   - Given an ad entered by the Administrator, When a Visitor or a Reader at Free reads the magazine, Then they can see it.
@@ -315,7 +318,7 @@ Ads are entered by the Administrator (NEWS-DEC-27). Details are decided in the A
 - **Predicted outcome:** metric: share of the functions listed for Advertising in `BUSINESS_ANALYSIS.md` §0.4 that are available to their actor · baseline: 0%, nothing built yet · target: 100% · window: the end of the Advertising run · attribution: each listed function checked one by one · instrument: the Advertising run's own requirements and tests · falsifier: one listed function missing when the run ends.
 - **Tests:** `NEWS-BR-21-E2E-TST-01`, `NEWS-BR-21-E2E-TST-02`
 - **Linked to:** `NEWS-DEC-27`
-- **Re-validation:** R1 ⏳ · R2 ⏳
+- **Re-validation:** R1 ✅ · R2 ⏳
 
 ---
 
@@ -328,7 +331,7 @@ The responsibilities in `BUSINESS_ANALYSIS.md` §0.4 are a property of the syste
 - **Predicted property:** 0 ownership violations reported by the architecture check on every build · falsifier: one violation.
 - **Tests:** `NEWS-FR-01-UNIT-TST-01`
 - **Linked to:** `NEWS-DEC-25`, `NEWS-DEC-26`, `NEWS-DEC-27`, `NEWS-DEC-32`, `NEWS-BR-12`
-- **Re-validation:** R1 ⏳ · R2 ⏳
+- **Re-validation:** R1 ✅ · R2 ⏳
 
 ### NEWS-FR-02: Accounts depends on no other module
 Accounts is the foundation every module depends on, and depends on nothing itself.
@@ -336,8 +339,8 @@ Accounts is the foundation every module depends on, and depends on nothing itsel
 - **Acceptance:** an automated architecture check finds no dependency from Accounts on any other module.
 - **Predicted property:** 0 outgoing module dependencies from Accounts on every build · falsifier: one such dependency.
 - **Tests:** `NEWS-FR-02-UNIT-TST-01`
-- **Linked to:** `NEWS-DEC-29`, `NEWS-DEC-31`, `NEWS-BR-12`
-- **Re-validation:** R1 ⏳ · R2 ⏳
+- **Linked to:** `NEWS-DEC-29`, `NEWS-DEC-31`, `NEWS-DEC-40`, `NEWS-BR-12`
+- **Re-validation:** R1 ✅ · R2 ⏳
 
 ### NEWS-FR-03: Modules depend on each other only as the dependency map allows
 A module uses another only where `BUSINESS_ANALYSIS.md` §0.5 says it needs to know something from it.
@@ -346,7 +349,7 @@ A module uses another only where `BUSINESS_ANALYSIS.md` §0.5 says it needs to k
 - **Predicted property:** 0 undeclared module dependencies on every build · falsifier: one undeclared dependency.
 - **Tests:** `NEWS-FR-03-UNIT-TST-01`
 - **Linked to:** `NEWS-DEC-32`, `NEWS-BR-12`
-- **Re-validation:** R1 ⏳ · R2 ⏳
+- **Re-validation:** R1 ✅ · R2 ⏳
 
 ### NEWS-FR-04: Every publication, role change and moderation action is recorded with who did it and when
 The predicted outcomes of NEWS-BR-01…11 can only be measured if each of these actions leaves a record of its actor and time.
@@ -355,16 +358,16 @@ The predicted outcomes of NEWS-BR-01…11 can only be measured if each of these 
 - **Predicted property:** 100% of these actions have a record; 0 records without an actor · falsifier: one action without a record, or one record without an actor.
 - **Tests:** `NEWS-FR-04-INT-TST-01`
 - **Linked to:** `NEWS-BR-01`, `NEWS-BR-02`, `NEWS-BR-03`, `NEWS-BR-04`, `NEWS-BR-05`, `NEWS-BR-06`, `NEWS-BR-07`, `NEWS-BR-09`, `NEWS-BR-10`, `NEWS-BR-11`, `NEWS-BR-22`
-- **Re-validation:** R1 ⏳ · R2 ⏳
+- **Re-validation:** R1 ✅ · R2 ⏳
 
 ### NEWS-FR-05: The anchor modules work without any later module
 Accounts, Editorial and News feed run and pass their tests while Engagement, User profile, Personalisation, Notifications, Subscriptions and Advertising are absent.
 - **Owner:** yurkenchik
-- **Acceptance:** the anchor modules' full test suite passes in a build that contains only Accounts, Editorial and News feed.
+- **Acceptance:** the anchor modules' full test suite passes in a build that contains only Accounts, Editorial and News feed; in that build News feed treats every published article as open to everyone (BRU-13).
 - **Predicted property:** that build passes 100% of the anchor tests · falsifier: one anchor test fails only because a later module is missing.
 - **Tests:** `NEWS-FR-05-INT-TST-01`
-- **Linked to:** `NEWS-DEC-33`, `NEWS-BR-12`
-- **Re-validation:** R1 ⏳ · R2 ⏳
+- **Linked to:** `NEWS-DEC-33`, `NEWS-DEC-41`, `NEWS-BR-12`
+- **Re-validation:** R1 ✅ · R2 ⏳
 
 ---
 
@@ -397,20 +400,20 @@ None logged at system scope. Items for later rooms are parked: PARK-001 (keep wo
 | `NEWS-BR-11` | ✅ | ⏳ | — | In R2 |
 | `NEWS-BR-12` | ✅ | ⏳ | — | In R2 |
 | `NEWS-BR-22` | ✅ | ⏳ | — | In R2 |
-| `NEWS-BR-13` | ⏳ | — | — | Drafted |
-| `NEWS-BR-14` | ⏳ | — | — | Drafted |
-| `NEWS-BR-15` | ⏳ | — | — | Drafted |
-| `NEWS-BR-16` | ⏳ | — | — | Drafted |
-| `NEWS-BR-17` | ⏳ | — | — | Drafted |
-| `NEWS-BR-18` | ⏳ | — | — | Drafted |
-| `NEWS-BR-19` | ⏳ | — | — | Drafted |
-| `NEWS-BR-20` | ⏳ | — | — | Drafted |
-| `NEWS-BR-21` | ⏳ | — | — | Drafted |
-| `NEWS-FR-01` | ⏳ | — | — | Drafted |
-| `NEWS-FR-02` | ⏳ | — | — | Drafted |
-| `NEWS-FR-03` | ⏳ | — | — | Drafted |
-| `NEWS-FR-04` | ⏳ | — | — | Drafted |
-| `NEWS-FR-05` | ⏳ | — | — | Drafted |
+| `NEWS-BR-13` | ✅ | ⏳ | — | In R2 |
+| `NEWS-BR-14` | ✅ | ⏳ | — | In R2 |
+| `NEWS-BR-15` | ✅ | ⏳ | — | In R2 |
+| `NEWS-BR-16` | ✅ | ⏳ | — | In R2 |
+| `NEWS-BR-17` | ✅ | ⏳ | — | In R2 |
+| `NEWS-BR-18` | ✅ | ⏳ | — | In R2 |
+| `NEWS-BR-19` | ✅ | ⏳ | — | In R2 |
+| `NEWS-BR-20` | ✅ | ⏳ | — | In R2 |
+| `NEWS-BR-21` | ✅ | ⏳ | — | In R2 |
+| `NEWS-FR-01` | ✅ | ⏳ | — | In R2 |
+| `NEWS-FR-02` | ✅ | ⏳ | — | In R2 |
+| `NEWS-FR-03` | ✅ | ⏳ | — | In R2 |
+| `NEWS-FR-04` | ✅ | ⏳ | — | In R2 |
+| `NEWS-FR-05` | ✅ | ⏳ | — | In R2 |
 
 Legend: ✅ passed · ⏳ in progress · ❌ failed · — not yet / N/A.
 

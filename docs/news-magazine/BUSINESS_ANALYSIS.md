@@ -45,7 +45,7 @@ The assignment's grouping (§0.1) is the starting point. The owner moved functio
 |---|--------|------|--------|
 | M1 | News feed | what readers see of published articles: the home page and its lead stories, breaking-news marking, sections, search, the archive, and **views** (which articles a reader opened) | VERIFIED (assignment p. 8) |
 | M2 | Content personalisation | a reader's preferences (favourite topics, sections and **authors**), recommendations | VERIFIED (assignment p. 8) · favourite authors OWNER-STATED 2026-12-16 |
-| M3 | User profile | the reader's profile, saved articles | VERIFIED (assignment p. 8) · narrowed (OWNER-STATED 2026-12-16) |
+| M3 | User profile | the reader's profile: their public identity (name and picture shown with their comments) and one page where they see all their settings and saved articles together; saved articles. Each setting stays owned by its module (NEWS-DEC-20, NEWS-DEC-39) | VERIFIED (assignment p. 8) · narrowed (OWNER-STATED 2026-12-16) |
 | M4 | Subscription system | access levels, packages, paying, the subscription owner | VERIFIED (assignment p. 8) |
 | M5 | Notifications | newsletter and push sign-up, every notification setting, breaking news, the daily digest, new articles from favourite authors, alerts to staff (BRU-09) | VERIFIED (assignment p. 8) · OWNER-STATED 2026-12-16 |
 | M6 | Engagement | comments, ratings and likes on published articles | OWNER-STATED 2026-12-16 |
@@ -66,7 +66,7 @@ OWNER-STATED 2026-12-16 — the other dependencies:
 | Module | Needs to know | From |
 |--------|---------------|------|
 | News feed | which articles are published, and which were taken down | Editorial |
-| News feed | whether a reader may open an exclusive article | Subscriptions |
+| News feed | whether a reader may open an exclusive article — only once Subscriptions exists; until then no article is exclusive (BRU-13) | Subscriptions |
 | Personalisation | published articles; what a reader viewed | News feed |
 | Personalisation | a reader's likes and ratings | Engagement |
 | Engagement | that an article is published; whether the person wrote it | Editorial |
@@ -75,6 +75,9 @@ OWNER-STATED 2026-12-16 — the other dependencies:
 | Notifications | how many active Editors there are | Accounts |
 | Advertising | whether a reader's access level includes ads | Subscriptions |
 | User profile | that a saved article still exists | News feed |
+| User profile | a Reader's notification settings, to show them (NEWS-DEC-39) | Notifications |
+| User profile | a Reader's favourite topics, sections and authors, to show them (NEWS-DEC-39) | Personalisation |
+| Engagement | a Reader's name and picture, shown with their comments (NEWS-DEC-39) | User profile |
 
 How the modules communicate is a Design question (PARK-003, PARK-004). Each module's own run describes its responsibilities in more detail.
 
@@ -206,6 +209,7 @@ Only rules that are not a single module's (see `CONTEXT.md`: Module rule vs Cros
 | BRU-10 | A person holding several roles never switches between them: all their roles apply at once, and the article decides which one counts. On their own article a person acts as its Author; on anyone else's, as a Reader. An Author may comment on their own article but may not rate it. | OWNER-STATED 2026-12-16 |
 | BRU-11 | Authors are the magazine's own staff, appointed by the Administrator. They never pay to write; plans and access levels exist only for Readers. | OWNER-STATED 2026-12-16 |
 | BRU-12 | An Editor decides on a submitted article — approves it or returns it with remarks — within 48 hours of its submission. A missed deadline is recorded, and the Editor faces sanctions or an individual review (details: NEWS-Q-17). Why: the Author should not wait long, and readers should get news while it is fresh. | OWNER-STATED 2026-12-16 |
+| BRU-13 | Until the Subscription module exists, no article is exclusive: every published article is open to everyone. Why: the first usable version (Accounts → Editorial → News feed) has no Subscriptions, so nothing can decide who may open an exclusive article. | OWNER-STATED 2026-12-16 |
 
 ## 5. Non-functional requirements
 
