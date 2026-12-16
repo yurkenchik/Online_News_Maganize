@@ -13,7 +13,7 @@ A web application that works like a modern online newspaper: readers get news ar
 
 This is the **system-scope** workspace: the module map, shared actors, cross-module rules and scope. Each business module — News feed, Content personalisation, User profile, Notifications, Subscription system — gets its own sibling workspace under `docs/` once its analysis starts (NEWS-DEC-06).
 
-**→ New here?** Read in this order: `CONTEXT.md` → `BUSINESS_ANALYSIS.md` → `DECISIONS.md`.
+**→ New here?** Read in this order: `CONTEXT.md` → `BUSINESS_ANALYSIS.md` → `REQUIREMENTS.md` → `DECISIONS.md`.
 
 ## Files
 
@@ -22,10 +22,12 @@ This is the **system-scope** workspace: the module map, shared actors, cross-mod
 | `README.md` | Entry point: status, this file map, History |
 | `CONTEXT.md` | Glossary — terms used strictly across every fragment |
 | `BUSINESS_ANALYSIS.md` | Source assignment, module split, actors, use cases, business rules, scope |
+| `REQUIREMENTS.md` | System-scope requirements (`NEWS-BR-NN`, `NEWS-FR-NN`) and their re-validation ledger |
 | `DECISIONS.md` | Decision log (`NEWS-DEC-NN`) and open questions (`NEWS-Q-NN`) |
 
 ## History
 
+- 2026-12-16: drafted system-scope requirements: NEWS-BR-01..12 from the cross-module rules and the first usable version, NEWS-FR-01..05 from the module map; re-validation not started.
 - 2026-12-16: iteration round 6 closed — Accounts depends on nothing, M1/M7 boundary and dependency map confirmed, first usable version Accounts → Editorial → News feed (NEWS-DEC-31..33). Accounts-as-publisher parked for Design (PARK-004).
 - 2026-12-16: iteration round 6 — Accounts is the foundation of every module; views belong to the News feed (NEWS-DEC-29..30); draft dependency map added.
 - 2026-12-16: iteration round 5 — added Editorial, Accounts and Advertising modules; favourite authors owned by Personalisation (NEWS-DEC-25..28). Module communication parked for Design (PARK-003).
