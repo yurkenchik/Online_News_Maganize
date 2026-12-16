@@ -84,7 +84,7 @@ How the modules communicate is a Design question (PARK-003, PARK-004). Each modu
 
 **Anchor — the first usable version: Accounts → Editorial → News feed** (OWNER-STATED 2026-12-16). With these three the core chain works end to end: an Author writes, an Editor approves, a reader finds and reads the article. Every later module is built on this anchor.
 
-ASSUMED ⏳ — after the anchor: Engagement, User profile, Personalisation, Notifications; then Subscriptions and Advertising together, last (ads only make sense next to what removes them; money comes last, NEWS-DEC-03).
+After the anchor, each module is built only after the modules it depends on (§0.5); Subscriptions and Advertising come last, together (ads only make sense next to what removes them; money comes last, NEWS-DEC-03). The exact order is chosen when the next module run starts — OWNER-STATED 2026-12-16 (NEWS-DEC-46).
 
 ## 1. Actors, roles and access levels
 
