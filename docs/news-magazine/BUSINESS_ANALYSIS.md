@@ -48,7 +48,7 @@ The assignment's grouping (§0.1) is the starting point; the owner moved two thi
 | M3 | User profile | the reader's profile, saved articles | VERIFIED (assignment p. 8) · comments, ratings and notification sign-up moved out (OWNER-STATED 2026-12-16) |
 | M4 | Subscription system | access levels, packages, paying | VERIFIED (assignment p. 8) |
 | M5 | Notifications | breaking news, the daily digest, new articles from favourite authors, **newsletter and push sign-up, and all notification settings** | VERIFIED (assignment p. 8) · sign-up moved in (OWNER-STATED 2026-12-16) |
-| M6 | Engagement | comments and ratings on existing articles | OWNER-STATED 2026-12-16 |
+| M6 | Engagement | comments, ratings and likes on existing articles (ratings and likes are two separate reactions) | OWNER-STATED 2026-12-16 |
 
 ASSUMED ⏳ — M6 is analysed right after M1: it works on M1's articles, and M2's recommendations use its likes.
 
@@ -61,7 +61,7 @@ ASSUMED ⏳ — M6 is analysed right after M1: it works on M1's articles, and M2
 | Actor | Goal | Holds role(s) | Source |
 |-------|------|---------------|--------|
 | Reader (person) | stay informed; follow topics and authors | Visitor (before sign-up) · Reader | VERIFIED (assignment p. 8) |
-| Author | publish their writing under their name | Author | VERIFIED (assignment p. 8, "favourite authors") |
+| Author | publish their writing under their name | Author · may also hold Reader | VERIFIED (assignment p. 8, "favourite authors") · the magazine's own staff, appointed by the Administrator (OWNER-STATED 2026-12-16) |
 | Editor | decide what is published, when, and how it is presented | Editor · may also hold Author | OWNER-STATED 2026-12-15 |
 | Administrator | keep the magazine running as a business and a service | Administrator | VERIFIED (assignment p. 2) |
 | Corporate client | give a group of people paid access | Reader (as the owner of a Corporate subscription) | VERIFIED (assignment p. 8, "corporate package") |
@@ -156,6 +156,8 @@ Only rules that are not a single module's (see `CONTEXT.md`: Module rule vs Cros
 | BRU-07 | An Editor never changes an author's text. They return it with a list of remarks; the author revises and resubmits, as in a common review. | OWNER-STATED 2026-12-15 |
 | BRU-08 | Hiding a comment is the Editor's decision; blocking the reader who wrote it is the Administrator's. | OWNER-STATED 2026-12-15 |
 | BRU-09 | How an Editor's own article is reviewed depends on how many **active Editors** the magazine has. **Two or more:** Editors review each other's articles. **Exactly one:** that Editor's own articles are published without review, marked as such, and reviewed after publication once a second Editor exists. **None:** articles wait in review, and the Administrator is told that the magazine has no Editor. Why: a magazine with one Editor is at launch and must still be able to publish, but nothing may escape review for good. | OWNER-STATED 2026-12-15 |
+| BRU-10 | A person holding several roles never switches between them: all their roles apply at once, and the article decides which one counts. On their own article a person acts as its Author; on anyone else's, as a Reader. An Author may comment on their own article but may not rate it. | OWNER-STATED 2026-12-16 |
+| BRU-11 | Authors are the magazine's own staff, appointed by the Administrator. They never pay to write; plans and access levels exist only for Readers. | OWNER-STATED 2026-12-16 |
 
 ## 5. Non-functional requirements
 

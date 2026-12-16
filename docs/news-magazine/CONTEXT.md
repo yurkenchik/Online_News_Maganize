@@ -19,4 +19,4 @@
 | **Review after publication** | The review of an article that was published without review because the magazine had only one active Editor. It happens once a second active Editor exists. (OWNER-STATED 2026-12-15) |
 | **Module rule** | A rule, a function or a scope that belongs to one module, e.g. *an article is reviewed by an Editor before it is published*. Shaped in that module's own run. Not a **Cross-module rule**. (OWNER-STATED 2026-12-16) |
 | **Cross-module rule** | A rule no single module can own because it changes several modules at once, e.g. *a reader deletes their account*, *an article is taken down*. Each module run that it touches must agree on it. Not a **Module rule**. (OWNER-STATED 2026-12-16) |
-| **Engagement** | The module of readers' comments and ratings on existing articles (M6). (OWNER-STATED 2026-12-16) |
+| **Engagement** | The module of readers' comments, ratings and likes on existing articles (M6). Ratings and likes are two separate reactions in this one module. (OWNER-STATED 2026-12-16) |
