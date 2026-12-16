@@ -34,7 +34,7 @@ Readers can rely on every published article having been checked by a second pers
 - **Predicted outcome:** metric: share of published articles approved by someone other than their author, not counting those marked as published without review · baseline: none, new system (ASSUMED ⏳) · target: 100% · window: one run of the demo scenarios on the first usable version · attribution: every publication is counted, none sampled · instrument: NEWS-FR-04 · falsifier: one published article approved by its own author without the NEWS-BR-03 mark.
 - **Tests:** `NEWS-BR-01-E2E-TST-01` (unapproved article invisible), `NEWS-BR-01-E2E-TST-02` (approved article visible at its publication time), `NEWS-BR-01-E2E-TST-03` (self-approval refused)
 - **Linked to:** `NEWS-DEC-08`, `NEWS-DEC-10`, `NEWS-DEC-13`
-- **Re-validation:** R1 ✅ · R2 ⏳
+- **Re-validation:** R1 ✅ · R2 ✅
 
 ### NEWS-BR-02: An Editor returns an article with a list of remarks and never changes its text
 The author stays accountable for every word published under their name (BRU-07). Review works like a common review: remarks go back, the author revises and resubmits.
@@ -48,7 +48,7 @@ The author stays accountable for every word published under their name (BRU-07).
 - **Predicted outcome:** metric: share of published articles whose text was changed by anyone but their author · baseline: none, new system (ASSUMED ⏳) · target: 0% · window: one run of the demo scenarios on the first usable version · attribution: every published article is counted · instrument: NEWS-FR-04 · falsifier: one published article with a text change made by someone other than its author.
 - **Tests:** `NEWS-BR-02-E2E-TST-01` (return with remarks), `NEWS-BR-02-E2E-TST-02` (Editor text change refused), `NEWS-BR-02-E2E-TST-03` (resubmission keeps remarks)
 - **Linked to:** `NEWS-DEC-11`
-- **Re-validation:** R1 ✅ · R2 ⏳
+- **Re-validation:** R1 ✅ · R2 ✅
 
 ### NEWS-BR-03: A magazine with one active Editor can still publish that Editor's articles, but never unchecked for good
 A magazine at launch may have a single Editor; it must still be able to publish (BRU-09). An active Editor holds the role and is not blocked.
@@ -56,17 +56,17 @@ A magazine at launch may have a single Editor; it must still be able to publish 
 - **Beneficiary:** the magazine at launch (can publish); Reader (nothing stays unreviewed for good)
 - **Invariant:** every article published without review carries that mark until a second active Editor has reviewed it.
 - **Acceptance:**
-  - Given exactly one active Editor, When that Editor publishes their own article, Then it is published and marked as published without review.
+  - Given exactly one active Editor, When that Editor publishes their own article, Then it is published and marked as published without review; the mark is visible to staff only, never to Visitors or Readers.
   - Given articles marked as published without review, When a second active Editor exists, Then those articles go to the second Editor for review after publication, to be reviewed within 48 hours. What happens when that deadline is missed is NEWS-Q-16.
   - Given no active Editor, When an Author submits an article, Then it waits in review, and both the Administrator and the Author are told that the magazine has no active Editor.
   - Given a blocked Editor, When active Editors are counted, Then the blocked Editor does not count.
 - **Predicted outcome:** metric: share of articles marked as published without review that are reviewed within 48 hours of a second active Editor existing · baseline: none, new system (ASSUMED ⏳) · target: 100% · window: one run of the demo scenarios in which a second Editor is appointed · attribution: every marked article is counted · instrument: NEWS-FR-04 · falsifier: one marked article still unreviewed 48 hours after a second active Editor exists.
-- **Tests:** `NEWS-BR-03-E2E-TST-01` (lone Editor publishes, marked), `NEWS-BR-03-E2E-TST-02` (review after publication once a second Editor exists), `NEWS-BR-03-E2E-TST-03` (no Editor: article waits, Administrator and Author told), `NEWS-BR-03-E2E-TST-04` (blocked Editor not counted)
-- **Linked to:** `NEWS-DEC-13`, `NEWS-DEC-36`, `NEWS-DEC-38`, `NEWS-Q-16`
-- **Re-validation:** R1 ✅ · R2 ⏳
+- **Tests:** `NEWS-BR-03-E2E-TST-01` (lone Editor publishes, marked), `NEWS-BR-03-E2E-TST-02` (review after publication once a second Editor exists), `NEWS-BR-03-E2E-TST-03` (no Editor: article waits, Administrator and Author told), `NEWS-BR-03-E2E-TST-04` (blocked Editor not counted), `NEWS-BR-03-E2E-TST-05` (mark hidden from Visitors and Readers)
+- **Linked to:** `NEWS-DEC-13`, `NEWS-DEC-36`, `NEWS-DEC-38`, `NEWS-DEC-49`, `NEWS-Q-16`
+- **Re-validation:** R1 ✅ · R2 ✅
 
 ### NEWS-BR-04: The Administrator never touches content
-The person who controls access never controls content (BRU-02): the Administrator does not create, change, approve, publish or moderate articles, sections or comments.
+The person who controls access never controls content (BRU-02). This holds for both Administrator levels (NEWS-DEC-47): an Administrator does not create, change, approve, publish or moderate articles, sections or comments.
 - **Owner:** yurkenchik
 - **Beneficiary:** the magazine (no single all-powerful account)
 - **Invariant:** no content action is ever recorded with the Administrator as its actor.
@@ -76,10 +76,10 @@ The person who controls access never controls content (BRU-02): the Administrato
 - **Predicted outcome:** metric: number of content actions performed by an Administrator · baseline: none, new system (ASSUMED ⏳) · target: 0 · window: one run of the demo scenarios on the first usable version · attribution: every content action is counted · instrument: NEWS-FR-04 · falsifier: one content action recorded with the Administrator as actor.
 - **Tests:** `NEWS-BR-04-E2E-TST-01` (article actions refused), `NEWS-BR-04-E2E-TST-02` (section and comment actions refused)
 - **Linked to:** `NEWS-DEC-09`, `NEWS-DEC-12`
-- **Re-validation:** R1 ✅ · R2 ⏳
+- **Re-validation:** R1 ✅ · R2 ✅
 
 ### NEWS-BR-05: The Administrator role is never combined with Editor or Author
-One person cannot both hand out roles and produce or approve content (BRU-06). Editor + Author is allowed, and any role may be combined with Reader.
+One person cannot both hand out roles and produce or approve content (BRU-06). "Administrator" here means both levels, Human and System (NEWS-DEC-47). Editor + Author is allowed, and any role may be combined with Reader.
 - **Owner:** yurkenchik
 - **Beneficiary:** the magazine (BRU-02 cannot be bypassed by one person)
 - **Invariant:** no person holds Administrator together with Editor or Author.
@@ -90,7 +90,7 @@ One person cannot both hand out roles and produce or approve content (BRU-06). E
 - **Predicted outcome:** metric: number of people holding Administrator together with Editor or Author · baseline: none, new system (ASSUMED ⏳) · target: 0 · window: one run of the demo scenarios on the first usable version · attribution: every role assignment is counted · instrument: NEWS-FR-04 · falsifier: one such person at any time.
 - **Tests:** `NEWS-BR-05-E2E-TST-01` (Administrator + content role refused, both directions), `NEWS-BR-05-E2E-TST-02` (allowed combinations succeed)
 - **Linked to:** `NEWS-DEC-10`
-- **Re-validation:** R1 ✅ · R2 ⏳
+- **Re-validation:** R1 ✅ · R2 ✅
 
 ### NEWS-BR-06: A Visitor reads freely; taking part needs an account
 Anyone can read freely available content, browse sections and the archive, and search, without signing up. Commenting, rating, liking, saving articles, setting preferences and receiving personal notifications need an account (Reader).
@@ -103,7 +103,7 @@ Anyone can read freely available content, browse sections and the archive, and s
 - **Predicted outcome:** metric: number of comments, ratings, likes, saved articles, preferences and notification sign-ups recorded without a Reader account · baseline: none, new system (ASSUMED ⏳) · target: 0 · window: one run of the demo scenarios with Engagement · attribution: every such record is counted · instrument: NEWS-FR-04 · falsifier: one such record without a Reader account.
 - **Tests:** `NEWS-BR-06-E2E-TST-01` (Visitor reading works), `NEWS-BR-06-E2E-TST-02` (Visitor participation asks to sign up, records nothing)
 - **Linked to:** `NEWS-DEC-07`
-- **Re-validation:** R1 ✅ · R2 ⏳
+- **Re-validation:** R1 ✅ · R2 ✅
 
 ### NEWS-BR-07: A person's roles all apply at once, and the article decides which one counts
 Nobody switches between roles (BRU-10). On their own article a person acts as its Author; on anyone else's, as a Reader. An Author may comment on their own article but may not rate it.
@@ -117,7 +117,7 @@ Nobody switches between roles (BRU-10). On their own article a person acts as it
 - **Predicted outcome:** metric: number of ratings given by an article's own author · baseline: none, new system (ASSUMED ⏳) · target: 0 · window: one run of the demo scenarios with Engagement · attribution: every rating is counted · instrument: NEWS-FR-04 · falsifier: one self-rating recorded.
 - **Tests:** `NEWS-BR-07-E2E-TST-01` (Author acts as Reader on others' articles), `NEWS-BR-07-E2E-TST-02` (comment on own article allowed), `NEWS-BR-07-E2E-TST-03` (rating own article refused)
 - **Linked to:** `NEWS-DEC-21`, `NEWS-DEC-22`
-- **Re-validation:** R1 ✅ · R2 ⏳
+- **Re-validation:** R1 ✅ · R2 ✅
 
 ### NEWS-BR-08: Access levels and plans exist only for Readers — merged into NEWS-BR-09
 Merged in Round 1 (NEWS-DEC-34): on its own it changed no actor's behaviour, its second acceptance repeated NEWS-BR-07, and it states the same rule (BRU-03) as NEWS-BR-09. The ID is not reused; its tests are not reserved.
@@ -135,7 +135,7 @@ What someone may read and whether they see ads is decided by an access level, wh
 - **Predicted outcome:** metric: share of new Readers at Free right after signing up, and number of access levels or plans held by a role other than Reader · baseline: none, new system (ASSUMED ⏳) · target: 100% and 0 · window: one run of the demo scenarios with Subscriptions · attribution: every sign-up and every access level is counted · instrument: NEWS-FR-04 · falsifier: one new Reader without an access level or asked to pay at sign-up, or one access level or plan attached to a staff role.
 - **Tests:** `NEWS-BR-09-E2E-TST-01` (sign-up gives Free), `NEWS-BR-09-E2E-TST-02` (ended plan falls back to Free), `NEWS-BR-09-E2E-TST-03` (staff without access level)
 - **Linked to:** `NEWS-DEC-07`, `NEWS-DEC-23`, `NEWS-DEC-34`, `NEWS-DEC-42`
-- **Re-validation:** R1 ✅ · R2 ⏳
+- **Re-validation:** R1 ✅ · R2 ✅
 
 ### NEWS-BR-10: Only a Corporate subscription's owner adds or removes its members, within its member limit
 The person who pays for a Corporate subscription decides who gets access through it (BRU-05). Every member is a Reader at the Corporate access level.
@@ -151,19 +151,19 @@ The person who pays for a Corporate subscription decides who gets access through
 - **Linked to:** `NEWS-DEC-07`, `NEWS-Q-15`
 - **Re-validation:** R1 ⏳ (on hold: NEWS-Q-15, next iteration) · R2 ⏳
 
-### NEWS-BR-11: The Editor hides a comment; the Administrator blocks the person
-A comment is content and a person is an account (BRU-08): each decision belongs to the role that acts on it.
+### NEWS-BR-11: The Editor hides a comment; an Administrator blocks the person, and a blocked person loses all access
+A comment is content and a person is an account (BRU-08): each decision belongs to the role that acts on it. Blocking is total and has no exceptions: a blocked person has no access to the platform, whatever roles they hold (BRU-15, NEWS-DEC-48).
 - **Owner:** yurkenchik
-- **Beneficiary:** Reader (a readable discussion); the magazine (clear accountability)
-- **Invariant:** every hidden comment was hidden by an Editor; every blocked person was blocked by the Administrator.
+- **Beneficiary:** Reader (a readable discussion); the magazine (clear accountability; a rule-breaker is out at once)
+- **Invariant:** every hidden comment was hidden by an Editor; every blocked person was blocked by an Administrator allowed to block them (NEWS-BR-23); a blocked account can do nothing.
 - **Acceptance:**
   - Given a comment that breaks the magazine's rules, When an Editor hides it, Then readers no longer see it.
-  - Given a Reader who keeps breaking the rules, When the Administrator blocks them, Then they can no longer comment, rate or like.
-  - Given an Editor, When they try to block a person, Then the action is refused. (The Administrator hiding a comment is refused under NEWS-BR-04.)
-- **Predicted outcome:** metric: number of comment hides not done by an Editor, and blocks not done by the Administrator · baseline: none, new system (ASSUMED ⏳) · target: 0 and 0 · window: one run of the demo scenarios with Engagement · attribution: every moderation action is counted · instrument: NEWS-FR-04 · falsifier: either count above 0.
-- **Tests:** `NEWS-BR-11-E2E-TST-01` (Editor hides a comment), `NEWS-BR-11-E2E-TST-02` (Administrator blocks a person), `NEWS-BR-11-E2E-TST-03` (Editor refused a block)
-- **Linked to:** `NEWS-DEC-09`
-- **Re-validation:** R1 ✅ · R2 ⏳
+  - Given a person holding any role — Reader, Author, Editor or Human Administrator — When an Administrator allowed to block them does so, Then they can no longer sign in or do anything with their account.
+  - Given an Editor, When they try to block a person, Then the action is refused. (An Administrator hiding a comment is refused under NEWS-BR-04.)
+- **Predicted outcome:** metric: number of comment hides not done by an Editor, blocks not done by an allowed Administrator, and actions done by a blocked account · baseline: none, new system (ASSUMED ⏳) · target: 0, 0 and 0 · window: one run of the demo scenarios with Engagement · attribution: every moderation action and every action of a blocked account is counted · instrument: NEWS-FR-04 · falsifier: any count above 0.
+- **Tests:** `NEWS-BR-11-E2E-TST-01` (Editor hides a comment), `NEWS-BR-11-E2E-TST-02` (blocked person of any role loses all access), `NEWS-BR-11-E2E-TST-03` (Editor refused a block)
+- **Linked to:** `NEWS-DEC-09`, `NEWS-DEC-48`
+- **Re-validation:** R1 ✅ · R2 ✅
 
 ### NEWS-BR-12: The first usable version delivers the core chain end to end
 With only Accounts, Editorial and News feed, an Author writes an article, an Editor approves it, and a reader finds and reads it.
@@ -176,7 +176,7 @@ With only Accounts, Editorial and News feed, an Author writes an article, an Edi
 - **Predicted outcome:** metric: share of approved articles that readers can find and open at their publication time · baseline: none, new system (ASSUMED ⏳) · target: 100% · window: one run of the demo scenarios on the first usable version · attribution: every approved article is counted · instrument: NEWS-FR-04 · falsifier: one approved article that readers cannot find after its publication time.
 - **Tests:** `NEWS-BR-12-E2E-TST-01` (the core chain with only the anchor modules), `NEWS-BR-12-E2E-TST-02` (no exclusive articles without Subscriptions)
 - **Linked to:** `NEWS-DEC-33`, `NEWS-DEC-41`, `NEWS-DEC-42`
-- **Re-validation:** R1 ✅ · R2 ⏳
+- **Re-validation:** R1 ✅ · R2 ✅
 
 ### NEWS-BR-22: An Editor decides on a submitted article within 48 hours
 An Author should not wait long for an answer, and readers should get news while it is fresh. A decision is an approval (for now or a later time) or a return with remarks (NEWS-BR-02).
@@ -191,7 +191,22 @@ An Author should not wait long for an answer, and readers should get news while 
 - **Predicted outcome:** metric: share of submitted articles decided within 48 hours · baseline: none, new system (ASSUMED ⏳) · target: 100% · window: one run of the demo scenarios on the first usable version · attribution: every submission is counted · instrument: NEWS-FR-04 · falsifier: one article undecided after 48 hours with no miss recorded.
 - **Tests:** `NEWS-BR-22-E2E-TST-01` (decision within 48 hours), `NEWS-BR-22-E2E-TST-02` (miss recorded after 48 hours), `NEWS-BR-22-E2E-TST-03` (clock paused with no active Editor)
 - **Linked to:** `NEWS-DEC-37`, `NEWS-DEC-43`, `NEWS-Q-17`, `NEWS-Q-18`, PARK-005
-- **Re-validation:** R1 ✅ · R2 ⏳
+- **Re-validation:** R1 ✅ · R2 ✅
+
+### NEWS-BR-23: A System Administrator governs the Human Administrators; System Administrators are managed outside the application
+Someone has to stand above the Administrators. The Administrator role has two levels (NEWS-DEC-47): a **Human Administrator** is the Administrator described so far; a **System Administrator** may do everything a Human Administrator may, and also appoint, remove and block Human Administrators. In the first version no one creates, changes, removes or blocks a System Administrator inside the application; that is done outside it (how: PARK-006).
+- **Owner:** yurkenchik
+- **Beneficiary:** the magazine (no Administrator acts unchecked; the top level can never be locked out from inside)
+- **Invariant:** only a System Administrator changes or blocks a Human Administrator; no System Administrator is created, changed, removed or blocked through the application.
+- **Acceptance:**
+  - Given a System Administrator, When they appoint, remove or block a Human Administrator, Then it takes effect.
+  - Given a Human Administrator, When they try to appoint, remove or block any Administrator, Then the action is refused.
+  - Given anyone using the application, When they try to create, change, remove or block a System Administrator, Then the action is refused.
+  - Given a System Administrator, When they do anything a Human Administrator may, Then it works as it does for a Human Administrator.
+- **Predicted outcome:** metric: number of Administrator changes made by anyone other than a System Administrator, and number of System Administrator changes made through the application · baseline: none, new system (ASSUMED ⏳) · target: 0 and 0 · window: one run of the demo scenarios on the first usable version · attribution: every role change is counted · instrument: NEWS-FR-04 · falsifier: either count above 0.
+- **Tests:** `NEWS-BR-23-E2E-TST-01` (System Administrator governs Human Administrators), `NEWS-BR-23-E2E-TST-02` (Human Administrator refused), `NEWS-BR-23-E2E-TST-03` (System Administrator untouchable in the application), `NEWS-BR-23-E2E-TST-04` (System Administrator has every Human Administrator right)
+- **Linked to:** `NEWS-DEC-47`, PARK-006
+- **Re-validation:** R1 ✅ · R2 ✅
 
 ### 1.2 Module backbone
 
@@ -209,7 +224,7 @@ Every module needs to know who a person is and which roles they hold (NEWS-DEC-2
 - **Predicted outcome:** metric: share of the functions listed for Accounts in `BUSINESS_ANALYSIS.md` §0.4 (signing up, roles, appointing staff, blocking, deleting an account) that are available to their actor · baseline: 0%, nothing built yet · target: 100% · window: the end of the Accounts run · attribution: each listed function checked one by one · instrument: the Accounts run's own requirements and tests · falsifier: one listed function missing when the run ends.
 - **Tests:** `NEWS-BR-13-E2E-TST-01`, `NEWS-BR-13-E2E-TST-02`
 - **Linked to:** `NEWS-DEC-26`, `NEWS-DEC-29`, `NEWS-DEC-31`
-- **Re-validation:** R1 ✅ · R2 ⏳
+- **Re-validation:** R1 ✅ · R2 ✅
 
 ### NEWS-BR-14: An article goes from draft to published through the Editorial module
 Authors write and submit; Editors publish now or at a chosen time, take articles down and approve corrections (NEWS-DEC-25). The review rules are NEWS-BR-01…03; details are decided in the Editorial run.
@@ -224,7 +239,7 @@ Authors write and submit; Editors publish now or at a chosen time, take articles
 - **Predicted outcome:** metric: share of the functions listed for Editorial in `BUSINESS_ANALYSIS.md` §0.4 that are available to their actor · baseline: 0%, nothing built yet · target: 100% · window: the end of the Editorial run · attribution: each listed function checked one by one · instrument: the Editorial run's own requirements and tests · falsifier: one listed function missing when the run ends.
 - **Tests:** `NEWS-BR-14-E2E-TST-01`, `NEWS-BR-14-E2E-TST-02`, `NEWS-BR-14-E2E-TST-03`
 - **Linked to:** `NEWS-DEC-25`, `NEWS-DEC-32`
-- **Re-validation:** R1 ✅ · R2 ⏳
+- **Re-validation:** R1 ✅ · R2 ✅
 
 ### NEWS-BR-15: Readers find published articles on the home page, by section, by search and in the archive
 The assignment's news feed (§0.1, M1). Editors choose the lead stories and mark breaking news. Details are decided in the News feed run.
@@ -238,7 +253,7 @@ The assignment's news feed (§0.1, M1). Editors choose the lead stories and mark
 - **Predicted outcome:** metric: share of the functions the assignment lists for the news feed (§0.1, M1) plus views (§0.4) that are available to their actor · baseline: 0%, nothing built yet · target: 100% · window: the end of the News feed run · attribution: each listed function checked one by one · instrument: the News feed run's own requirements and tests · falsifier: one listed function missing when the run ends.
 - **Tests:** `NEWS-BR-15-E2E-TST-01`, `NEWS-BR-15-E2E-TST-02`
 - **Linked to:** `NEWS-DEC-30`, `NEWS-DEC-32`
-- **Re-validation:** R1 ✅ · R2 ⏳
+- **Re-validation:** R1 ✅ · R2 ✅
 
 ### NEWS-BR-16: Readers comment on, rate and like published articles
 The assignment's commenting and rating (§0.1), in their own module (NEWS-DEC-14, NEWS-DEC-24). Details are decided in the Engagement run.
@@ -251,7 +266,7 @@ The assignment's commenting and rating (§0.1), in their own module (NEWS-DEC-14
 - **Predicted outcome:** metric: share of the functions listed for Engagement in `BUSINESS_ANALYSIS.md` §0.4 that are available to their actor · baseline: 0%, nothing built yet · target: 100% · window: the end of the Engagement run · attribution: each listed function checked one by one · instrument: the Engagement run's own requirements and tests · falsifier: one listed function missing when the run ends.
 - **Tests:** `NEWS-BR-16-E2E-TST-01`
 - **Linked to:** `NEWS-DEC-14`, `NEWS-DEC-18`, `NEWS-DEC-24`
-- **Re-validation:** R1 ✅ · R2 ⏳
+- **Re-validation:** R1 ✅ · R2 ✅
 
 ### NEWS-BR-17: A Reader gets recommendations from their favourites, views and likes
 The assignment's personalisation (§0.1, M2). The Reader chooses favourite topics, sections and authors in their profile (NEWS-BR-18, NEWS-DEC-45); this module turns those choices, and what the Reader viewed and liked, into recommendations. Details are decided in the Personalisation run.
@@ -264,7 +279,7 @@ The assignment's personalisation (§0.1, M2). The Reader chooses favourite topic
 - **Predicted outcome:** metric: share of the functions the assignment lists for personalisation (§0.1, M2) that are available to their actor · baseline: 0%, nothing built yet · target: 100% · window: the end of the Content personalisation run · attribution: each listed function checked one by one · instrument: the Content personalisation run's own requirements and tests · falsifier: one listed function missing when the run ends.
 - **Tests:** `NEWS-BR-17-E2E-TST-01` (recommendations from favourites, views and likes)
 - **Linked to:** `NEWS-DEC-30`, `NEWS-DEC-45`
-- **Re-validation:** R1 ✅ · R2 ⏳
+- **Re-validation:** R1 ✅ · R2 ✅
 
 ### NEWS-BR-18: A Reader has a profile that shows who they are and holds every setting they choose and every article they save
 What the assignment's user profile keeps after comments and ratings moved out (NEWS-DEC-14), with its purpose set in Round 1 (NEWS-DEC-39) and its ownership in Round 2 (NEWS-DEC-45): the Reader's public identity, every per-Reader setting (favourite topics, sections and authors; newsletter and push sign-up and which notifications they receive), and saved articles, all on one page. Sign-in details stay with Accounts (NEWS-DEC-31). There is no separate Settings module. Details are decided in the User profile run.
@@ -280,7 +295,7 @@ What the assignment's user profile keeps after comments and ratings moved out (N
 - **Predicted outcome:** metric: share of the functions listed for User profile in `BUSINESS_ANALYSIS.md` §0.4 that are available to their actor · baseline: 0%, nothing built yet · target: 100% · window: the end of the User profile run · attribution: each listed function checked one by one · instrument: the User profile run's own requirements and tests · falsifier: one listed function missing when the run ends.
 - **Tests:** `NEWS-BR-18-E2E-TST-01` (saved articles), `NEWS-BR-18-E2E-TST-02` (identity shown with comments), `NEWS-BR-18-E2E-TST-03` (settings and saved articles on one page), `NEWS-BR-18-E2E-TST-04` (choices followed by Personalisation and Notifications)
 - **Linked to:** `NEWS-DEC-14`, `NEWS-DEC-26`, `NEWS-DEC-39`, `NEWS-DEC-45`
-- **Re-validation:** R1 ✅ · R2 ⏳
+- **Re-validation:** R1 ✅ · R2 ✅
 
 ### NEWS-BR-19: A Reader gets the notifications they chose in their profile
 The assignment's notifications (§0.1, M5). The Reader signs up for the newsletter and push notifications, and chooses which ones they receive, in their profile (NEWS-BR-18, NEWS-DEC-45); this module sends them. Details are decided in the Notifications run.
@@ -293,7 +308,7 @@ The assignment's notifications (§0.1, M5). The Reader signs up for the newslett
 - **Predicted outcome:** metric: share of the functions the assignment lists for notifications (§0.1, M5) plus the newsletter and push sign-up that are available to their actor · baseline: 0%, nothing built yet · target: 100% · window: the end of the Notifications run · attribution: each listed function checked one by one · instrument: the Notifications run's own requirements and tests · falsifier: one listed function missing when the run ends.
 - **Tests:** `NEWS-BR-19-E2E-TST-01`
 - **Linked to:** `NEWS-DEC-15`, `NEWS-DEC-45`
-- **Re-validation:** R1 ✅ · R2 ⏳
+- **Re-validation:** R1 ✅ · R2 ✅
 
 ### NEWS-BR-20: A Reader can move from Free to a paid access level
 The assignment's subscription system (§0.1, M4): paid access without ads and with exclusive articles, plus special packages (Student, Corporate). Money comes last (NEWS-DEC-03); details are decided in the Subscriptions run.
@@ -306,7 +321,7 @@ The assignment's subscription system (§0.1, M4): paid access without ads and wi
 - **Predicted outcome:** metric: share of the functions the assignment lists for the subscription system (§0.1, M4) that are available to their actor · baseline: 0%, nothing built yet · target: 100% · window: the end of the Subscription system run · attribution: each listed function checked one by one · instrument: the Subscription system run's own requirements and tests · falsifier: one listed function missing when the run ends.
 - **Tests:** `NEWS-BR-20-E2E-TST-01`
 - **Linked to:** `NEWS-DEC-03`, `NEWS-DEC-07`
-- **Re-validation:** R1 ✅ · R2 ⏳
+- **Re-validation:** R1 ✅ · R2 ✅
 
 ### NEWS-BR-21: Readers whose access level includes ads see the advertisers' ads; others never do
 Ads are entered by the Administrator (NEWS-DEC-27). Details are decided in the Advertising run.
@@ -320,7 +335,7 @@ Ads are entered by the Administrator (NEWS-DEC-27). Details are decided in the A
 - **Predicted outcome:** metric: share of the functions listed for Advertising in `BUSINESS_ANALYSIS.md` §0.4 that are available to their actor · baseline: 0%, nothing built yet · target: 100% · window: the end of the Advertising run · attribution: each listed function checked one by one · instrument: the Advertising run's own requirements and tests · falsifier: one listed function missing when the run ends.
 - **Tests:** `NEWS-BR-21-E2E-TST-01`, `NEWS-BR-21-E2E-TST-02`
 - **Linked to:** `NEWS-DEC-27`
-- **Re-validation:** R1 ✅ · R2 ⏳
+- **Re-validation:** R1 ✅ · R2 ✅
 
 ---
 
@@ -335,7 +350,7 @@ The responsibilities in `BUSINESS_ANALYSIS.md` §0.4 are a property of the syste
 - **Predicted property:** 0 violations from the check on every build, and 0 findings from each module's review · falsifier: one violation, or one function found outside its owning module or named in terms the glossary does not define.
 - **Tests:** `NEWS-FR-01-UNIT-TST-01` (mechanical check); the review is recorded in each module's run
 - **Linked to:** `NEWS-DEC-25`, `NEWS-DEC-26`, `NEWS-DEC-27`, `NEWS-DEC-32`, `NEWS-DEC-44`, `NEWS-BR-12`
-- **Re-validation:** R1 ✅ · R2 ⏳
+- **Re-validation:** R1 ✅ · R2 ✅
 
 ### NEWS-FR-02: Accounts depends on no other module
 Accounts is the foundation every module depends on, and depends on nothing itself.
@@ -344,7 +359,7 @@ Accounts is the foundation every module depends on, and depends on nothing itsel
 - **Predicted property:** 0 outgoing module dependencies from Accounts on every build · falsifier: one such dependency.
 - **Tests:** `NEWS-FR-02-UNIT-TST-01`
 - **Linked to:** `NEWS-DEC-29`, `NEWS-DEC-31`, `NEWS-DEC-40`, `NEWS-BR-12`
-- **Re-validation:** R1 ✅ · R2 ⏳
+- **Re-validation:** R1 ✅ · R2 ✅
 
 ### NEWS-FR-03: Modules depend on each other only as the dependency map allows
 A module uses another only where `BUSINESS_ANALYSIS.md` §0.5 says it needs to know something from it.
@@ -353,7 +368,7 @@ A module uses another only where `BUSINESS_ANALYSIS.md` §0.5 says it needs to k
 - **Predicted property:** 0 undeclared module dependencies on every build · falsifier: one undeclared dependency.
 - **Tests:** `NEWS-FR-03-UNIT-TST-01`
 - **Linked to:** `NEWS-DEC-32`, `NEWS-BR-12`
-- **Re-validation:** R1 ✅ · R2 ⏳
+- **Re-validation:** R1 ✅ · R2 ✅
 
 ### NEWS-FR-04: Every publication, role change and moderation action is recorded with who did it and when
 The predicted outcomes of NEWS-BR-01…11 can only be measured if each of these actions leaves a record of its actor and time.
@@ -361,8 +376,8 @@ The predicted outcomes of NEWS-BR-01…11 can only be measured if each of these 
 - **Acceptance:** for every submission, approval, publication, missed review deadline, publication without review, return with remarks, text change, role assignment, block, comment hide, rating and member change, a record exists naming the actor, the action, its subject and the time.
 - **Predicted property:** 100% of these actions have a record; 0 records without an actor · falsifier: one action without a record, or one record without an actor.
 - **Tests:** `NEWS-FR-04-INT-TST-01`
-- **Linked to:** `NEWS-BR-01`, `NEWS-BR-02`, `NEWS-BR-03`, `NEWS-BR-04`, `NEWS-BR-05`, `NEWS-BR-06`, `NEWS-BR-07`, `NEWS-BR-09`, `NEWS-BR-10`, `NEWS-BR-11`, `NEWS-BR-22`
-- **Re-validation:** R1 ✅ · R2 ⏳
+- **Linked to:** `NEWS-BR-01`, `NEWS-BR-02`, `NEWS-BR-03`, `NEWS-BR-04`, `NEWS-BR-05`, `NEWS-BR-06`, `NEWS-BR-07`, `NEWS-BR-09`, `NEWS-BR-10`, `NEWS-BR-11`, `NEWS-BR-22`, `NEWS-BR-23`
+- **Re-validation:** R1 ✅ · R2 ✅
 
 ### NEWS-FR-05: The anchor modules work without any later module
 Accounts, Editorial and News feed run and pass their tests while Engagement, User profile, Personalisation, Notifications, Subscriptions and Advertising are absent.
@@ -371,7 +386,7 @@ Accounts, Editorial and News feed run and pass their tests while Engagement, Use
 - **Predicted property:** that build passes 100% of the anchor tests · falsifier: one anchor test fails only because a later module is missing.
 - **Tests:** `NEWS-FR-05-INT-TST-01`
 - **Linked to:** `NEWS-DEC-33`, `NEWS-DEC-41`, `NEWS-BR-12`
-- **Re-validation:** R1 ✅ · R2 ⏳
+- **Re-validation:** R1 ✅ · R2 ✅
 
 ---
 
@@ -383,7 +398,14 @@ The decision log lives in [`DECISIONS.md`](./DECISIONS.md) (`NEWS-DEC-01`…`NEW
 
 ## 4. Bottlenecks & risks (`NEWS-BTL-NN`)
 
-None logged at system scope. Items for later rooms are parked: PARK-001 (keep working when the Editor count drops), PARK-002 (where readers see notification settings), PARK-003 (how modules communicate), PARK-004 (Accounts announces changes).
+A register like the requirements and the decisions (NEWS-DEC-50): every bottleneck, gap or blind spot gets an ID that is never reused, and a row is **never deleted** — a resolved one keeps its row with status `resolved (date)` and how it was resolved.
+
+| ID | Bottleneck | Affects | Logged | Status | Tracked by |
+|----|------------|---------|--------|--------|------------|
+| NEWS-BTL-01 | **Editor capacity.** The 48-hour decision (NEWS-BR-22), the lone-Editor and no-Editor cases (NEWS-BR-03) and review after publication all depend on how many Editors are active; with few Editors, missed deadlines pile up | NEWS-BR-03, NEWS-BR-22 | 2026-12-16 | open | PARK-001, PARK-005, NEWS-Q-16, NEWS-Q-17 |
+| NEWS-BTL-02 | **User profile is a hub.** Since NEWS-DEC-45, Engagement, Personalisation and Notifications depend on it; a change there reaches three modules | NEWS-BR-16..19 | 2026-12-16 | open | NEWS-DEC-45, NEWS-FR-03 |
+
+Items for later rooms are parked: PARK-001 (keep working when the Editor count drops), PARK-002 (where readers see notification settings), PARK-003 (how modules communicate), PARK-004 (Accounts announces changes), PARK-005 (random assignment to one Editor), PARK-006 (managing System Administrators outside the application).
 
 ---
 
@@ -391,33 +413,34 @@ None logged at system scope. Items for later rooms are parked: PARK-001 (keep wo
 
 | Requirement | R1 Value | R2 Feasibility | R3 Adversarial | State |
 |-------------|:--------:|:--------------:|:--------------:|-------|
-| `NEWS-BR-01` | ✅ | ⏳ | — | In R2 |
-| `NEWS-BR-02` | ✅ | ⏳ | — | In R2 |
-| `NEWS-BR-03` | ✅ | ⏳ | — | In R2 |
-| `NEWS-BR-04` | ✅ | ⏳ | — | In R2 |
-| `NEWS-BR-05` | ✅ | ⏳ | — | In R2 |
-| `NEWS-BR-06` | ✅ | ⏳ | — | In R2 |
-| `NEWS-BR-07` | ✅ | ⏳ | — | In R2 |
+| `NEWS-BR-01` | ✅ | ✅ | — | Ready |
+| `NEWS-BR-02` | ✅ | ✅ | — | Ready |
+| `NEWS-BR-03` | ✅ | ✅ | — | Ready |
+| `NEWS-BR-04` | ✅ | ✅ | — | Ready |
+| `NEWS-BR-05` | ✅ | ✅ | — | Ready |
+| `NEWS-BR-06` | ✅ | ✅ | — | Ready |
+| `NEWS-BR-07` | ✅ | ✅ | — | Ready |
 | `NEWS-BR-08` | ❌ | — | — | Merged into `NEWS-BR-09` (NEWS-DEC-34) |
-| `NEWS-BR-09` | ✅ | ⏳ | — | In R2 |
+| `NEWS-BR-09` | ✅ | ✅ | — | Ready |
 | `NEWS-BR-10` | ⏳ | — | — | R1 on hold (NEWS-Q-15) |
-| `NEWS-BR-11` | ✅ | ⏳ | — | In R2 |
-| `NEWS-BR-12` | ✅ | ⏳ | — | In R2 |
-| `NEWS-BR-22` | ✅ | ⏳ | — | In R2 |
-| `NEWS-BR-13` | ✅ | ⏳ | — | In R2 |
-| `NEWS-BR-14` | ✅ | ⏳ | — | In R2 |
-| `NEWS-BR-15` | ✅ | ⏳ | — | In R2 |
-| `NEWS-BR-16` | ✅ | ⏳ | — | In R2 |
-| `NEWS-BR-17` | ✅ | ⏳ | — | In R2 |
-| `NEWS-BR-18` | ✅ | ⏳ | — | In R2 |
-| `NEWS-BR-19` | ✅ | ⏳ | — | In R2 |
-| `NEWS-BR-20` | ✅ | ⏳ | — | In R2 |
-| `NEWS-BR-21` | ✅ | ⏳ | — | In R2 |
-| `NEWS-FR-01` | ✅ | ⏳ | — | In R2 |
-| `NEWS-FR-02` | ✅ | ⏳ | — | In R2 |
-| `NEWS-FR-03` | ✅ | ⏳ | — | In R2 |
-| `NEWS-FR-04` | ✅ | ⏳ | — | In R2 |
-| `NEWS-FR-05` | ✅ | ⏳ | — | In R2 |
+| `NEWS-BR-11` | ✅ | ✅ | — | Ready |
+| `NEWS-BR-12` | ✅ | ✅ | — | Ready |
+| `NEWS-BR-22` | ✅ | ✅ | — | Ready |
+| `NEWS-BR-23` | ✅ | ✅ | — | Ready |
+| `NEWS-BR-13` | ✅ | ✅ | — | Ready |
+| `NEWS-BR-14` | ✅ | ✅ | — | Ready |
+| `NEWS-BR-15` | ✅ | ✅ | — | Ready |
+| `NEWS-BR-16` | ✅ | ✅ | — | Ready |
+| `NEWS-BR-17` | ✅ | ✅ | — | Ready |
+| `NEWS-BR-18` | ✅ | ✅ | — | Ready |
+| `NEWS-BR-19` | ✅ | ✅ | — | Ready |
+| `NEWS-BR-20` | ✅ | ✅ | — | Ready |
+| `NEWS-BR-21` | ✅ | ✅ | — | Ready |
+| `NEWS-FR-01` | ✅ | ✅ | — | Ready |
+| `NEWS-FR-02` | ✅ | ✅ | — | Ready |
+| `NEWS-FR-03` | ✅ | ✅ | — | Ready |
+| `NEWS-FR-04` | ✅ | ✅ | — | Ready |
+| `NEWS-FR-05` | ✅ | ✅ | — | Ready |
 
 Legend: ✅ passed · ⏳ in progress · ❌ failed · — not yet / N/A.
 

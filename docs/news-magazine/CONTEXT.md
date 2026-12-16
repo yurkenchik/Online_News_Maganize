@@ -24,3 +24,7 @@
 | **Accounts** | The module of a person's account: signing up, roles, blocking, deletion (M8). Not the **User profile**, which is what the person shows and keeps (profile, every per-Reader setting, saved articles; NEWS-DEC-45). Sign-in details stay with Accounts. (OWNER-STATED 2026-12-16) |
 | **Advertising** | The module of advertisers' ads and of showing them to readers whose access level includes ads (M9). (OWNER-STATED 2026-12-16) |
 | **View** | A reader opening a published article. Passive, unlike a rating or a like, so it belongs to the News feed, not to **Engagement**. Recommendations use views. (OWNER-STATED 2026-12-16) |
+| **Administrator** | Either level of the Administrator role: a **Human Administrator** or a **System Administrator**. A rule that names "the Administrator" holds for both (BRU-14). (OWNER-STATED 2026-12-16) |
+| **Human Administrator** | The common Administrator: runs the magazine (people, money, settings) but never acts on another Administrator. (OWNER-STATED 2026-12-16) |
+| **System Administrator** | The top Administrator level: may do everything a Human Administrator may, and governs the Human Administrators. A live person, not an **External system**. Managed only outside the application in the first version. (OWNER-STATED 2026-12-16) |
+| **Blocked** | The state of a person who has no access to the platform at all, whatever roles they hold. Total, with no exceptions (BRU-15). (OWNER-STATED 2026-12-16) |

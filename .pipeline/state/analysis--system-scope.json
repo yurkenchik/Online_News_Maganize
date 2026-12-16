@@ -98,6 +98,17 @@
       "status": "parked",
       "resolution": null,
       "resolvedOn": null
+    },
+    {
+      "id": "PARK-006",
+      "raisedIn": "requirements",
+      "belongsTo": "design",
+      "item": "How System Administrators are managed outside the application in the first version (owner's suggestion: directly in the database; later a custom back-office) — NEWS-DEC-47",
+      "raisedBy": "agent",
+      "date": "2026-12-16T19:56:08.624Z",
+      "status": "parked",
+      "resolution": null,
+      "resolvedOn": null
     }
   ],
   "slices": [],
@@ -193,6 +204,18 @@
       "room": "requirements",
       "mode": null,
       "command": ".pipeline/bin/pipeline park \"Submitted articles are assigned at random to one concrete active Editor for review (owner's future requirement; also answers who is responsible for a missed 48-hour decision, NEWS-Q-17) — for the Editorial module run\" --for roadmap --by agent",
+      "reason": "pipeline state, attestations, run records and gate reports are written by the engine or the human only",
+      "status": "resolved",
+      "resolution": "engine-written park record (PARK-005), hook false positive",
+      "resolvedOn": "2026-12-16T19:36:35.294Z"
+    },
+    {
+      "id": "VIO-009",
+      "at": "2026-12-16T19:56:08.907Z",
+      "path": ".pipeline/state/analysis--system-scope.json",
+      "room": "requirements",
+      "mode": null,
+      "command": ".pipeline/bin/pipeline park \"How System Administrators are managed outside the application in the first version (owner's suggestion: directly in the database; later a custom back-office) — NEWS-DEC-47\" --for design --by agent",
       "reason": "pipeline state, attestations, run records and gate reports are written by the engine or the human only",
       "status": "open",
       "resolution": null,
@@ -309,6 +332,21 @@
       "at": "2026-12-16T19:32:50.767Z",
       "event": "violation",
       "detail": "VIO-008 .pipeline/state/analysis--system-scope.json"
+    },
+    {
+      "at": "2026-12-16T19:36:35.294Z",
+      "event": "violation-resolve",
+      "detail": "VIO-008: engine-written park record (PARK-005), hook false positive"
+    },
+    {
+      "at": "2026-12-16T19:56:08.624Z",
+      "event": "park",
+      "detail": "PARK-006 for Design: How System Administrators are managed outside the application in the first version (owner's suggestion: directly in the database; later a custom back-office) — NEWS-DEC-47"
+    },
+    {
+      "at": "2026-12-16T19:56:08.907Z",
+      "event": "violation",
+      "detail": "VIO-009 .pipeline/state/analysis--system-scope.json"
     }
   ]
 }

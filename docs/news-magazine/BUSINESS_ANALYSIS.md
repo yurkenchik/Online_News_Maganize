@@ -97,7 +97,7 @@ After the anchor, each module is built only after the modules it depends on (§0
 | Reader (person) | stay informed; follow topics and authors | Visitor (before sign-up) · Reader | VERIFIED (assignment p. 8) |
 | Author | publish their writing under their name | Author · may also hold Reader | VERIFIED (assignment p. 8, "favourite authors") · the magazine's own staff, appointed by the Administrator (OWNER-STATED 2026-12-16) |
 | Editor | decide what is published, when, and how it is presented | Editor · may also hold Author | OWNER-STATED 2026-12-15 |
-| Administrator | keep the magazine running as a business and a service | Administrator | VERIFIED (assignment p. 2) |
+| Administrator | keep the magazine running as a business and a service | Human Administrator or System Administrator | VERIFIED (assignment p. 2) · two levels OWNER-STATED 2026-12-16 (NEWS-DEC-47) |
 | Corporate client | give a group of people paid access | Reader (as the owner of a Corporate subscription) | VERIFIED (assignment p. 8, "corporate package") |
 | Advertiser | show ads to free readers | **no role**: their ads are entered by the Administrator | OWNER-STATED 2026-12-15 |
 
@@ -120,7 +120,8 @@ OWNER-STATED 2026-12-15.
 | **Reader** | their own reading and their own contributions | everything a Visitor may · comment and rate articles · save articles for later · choose favourite topics, sections and authors · choose which notifications to receive · hold an access level (§1.4) | write or publish articles |
 | **Author** | the content of their own articles | write and revise their own articles · submit them for review · revise them against the Editor's remarks and resubmit · see the status of their own articles | publish anything, including their own article (BRU-01) |
 | **Editor** | what readers see, and when | see §1.3.1 | manage people, roles, settings, access levels or ads · change an author's text (BRU-07) · approve their own article (BRU-01) |
-| **Administrator** | the running of the magazine | manage people and their roles · block a reader who keeps breaking the rules · manage the magazine's settings · enter and manage ads · manage access levels | create, change, approve, publish or moderate content, sections included (BRU-02) |
+| **Human Administrator** | the running of the magazine | manage people and their roles (except Administrators) · block a person who keeps breaking the rules · manage the magazine's settings · enter and manage ads · manage access levels | create, change, approve, publish or moderate content, sections included (BRU-02) · appoint, remove or block any Administrator (BRU-14) |
+| **System Administrator** | the Administrators | everything a Human Administrator may · appoint, remove and block Human Administrators | the same content limits (BRU-02) · be created, changed, removed or blocked through the application: that is done outside it (BRU-14) |
 
 OWNER-STATED 2026-12-15, except where §1.3.1 says otherwise.
 
@@ -174,7 +175,7 @@ System level only: the backbone use case of each module and the use cases that c
 | ID | Use case | Primary actor | Trigger | Outcome | Requirement(s) |
 |----|----------|---------------|---------|---------|----------------|
 | UC-01 | Publish an article | Author, Editor | an Author submits an article | readers can find and read it after an Editor approves it | NEWS-BR-01, NEWS-BR-02, NEWS-BR-03, NEWS-BR-12, NEWS-BR-14, NEWS-BR-22 |
-| UC-02 | Staff the magazine | Administrator | a person joins or leaves the staff | they can or can no longer act as Author or Editor | NEWS-BR-04, NEWS-BR-05, NEWS-BR-13 |
+| UC-02 | Staff the magazine | Administrator | a person joins or leaves the staff | they can or can no longer act as Author, Editor or Human Administrator | NEWS-BR-04, NEWS-BR-05, NEWS-BR-13, NEWS-BR-23 |
 | UC-03 | Sign up | Visitor | a Visitor wants to take part | they become a Reader at Free | NEWS-BR-06, NEWS-BR-09, NEWS-BR-13 |
 | UC-04 | Find and read articles | Visitor, Reader | a reader opens the magazine | they read published articles | NEWS-BR-12, NEWS-BR-15 |
 | UC-05 | Take part in a discussion | Reader | a Reader reacts to an article | their comment, rating or like is recorded | NEWS-BR-07, NEWS-BR-16 |
@@ -209,6 +210,9 @@ Only rules that are not a single module's (see `CONTEXT.md`: Module rule vs Cros
 | BRU-11 | Authors are the magazine's own staff, appointed by the Administrator. They never pay to write; plans and access levels exist only for Readers. | OWNER-STATED 2026-12-16 |
 | BRU-12 | An Editor decides on a submitted article — approves it or returns it with remarks — within 48 hours of its submission. A missed deadline is recorded, and the Editor faces sanctions or an individual review (details: NEWS-Q-17). The 48 hours are paused while the magazine has no active Editor. Why: the Author should not wait long, and readers should get news while it is fresh. | OWNER-STATED 2026-12-16 |
 | BRU-13 | Until the Subscription module exists, no article is exclusive and there is no gradation: Readers have no access levels, and every published article is open to everyone. Why: the first usable version (Accounts → Editorial → News feed) has no Subscriptions, so nothing can decide who may open an exclusive article. | OWNER-STATED 2026-12-16 |
+| BRU-14 | The Administrator role has two levels. A **System Administrator** may do everything a **Human Administrator** may, and also appoint, remove and block Human Administrators; a Human Administrator never acts on any Administrator. No System Administrator is created, changed, removed or blocked through the application in the first version. Every rule about "the Administrator" (BRU-02, BRU-06) holds for both levels. | OWNER-STATED 2026-12-16 |
+| BRU-15 | Blocking is total, with no exceptions: a blocked person has no access to the platform, whatever roles they hold — Reader, Author, Editor or Administrator. | OWNER-STATED 2026-12-16 |
+| BRU-16 | The "published without review" mark (BRU-09) is visible to staff only, never to Visitors or Readers: readers are not told about the magazine's internal processes. | OWNER-STATED 2026-12-16 |
 
 ## 5. Non-functional requirements
 

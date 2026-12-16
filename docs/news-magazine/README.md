@@ -27,6 +27,7 @@ This is the **system-scope** workspace: the module map, shared actors, cross-mod
 
 ## History
 
+- 2026-12-16: Round 2 (Feasibility) passed on every requirement except NEWS-BR-10 — Administrator levels (NEWS-DEC-47, new NEWS-BR-23), total blocking (NEWS-DEC-48), staff-only review mark (NEWS-DEC-49), bottleneck register NEWS-BTL-01..02 (NEWS-DEC-50); managing System Administrators parked for Design (PARK-006).
 - 2026-12-16: first usable version unchanged; after it, modules follow their dependencies, Subscriptions and Advertising last (NEWS-DEC-46); sign-in details stay with Accounts.
 - 2026-12-16: User profile owns every per-Reader setting (NEWS-DEC-45, supersedes NEWS-DEC-20 and NEWS-DEC-28); Personalisation and Notifications read the Reader's choices from it.
 - 2026-12-16: Round 2 (Feasibility) started — no gradation before Subscriptions (NEWS-DEC-42), 48-hour clock paused with no active Editor (NEWS-DEC-43), NEWS-FR-01 checked mechanically and by review (NEWS-DEC-44); NEWS-Q-18 deferred to Editorial; random Editor assignment parked (PARK-005).
