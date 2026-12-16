@@ -253,46 +253,46 @@ The assignment's commenting and rating (§0.1), in their own module (NEWS-DEC-14
 - **Linked to:** `NEWS-DEC-14`, `NEWS-DEC-18`, `NEWS-DEC-24`
 - **Re-validation:** R1 ✅ · R2 ⏳
 
-### NEWS-BR-17: A Reader chooses favourite topics, sections and authors, and gets recommendations
-The assignment's personalisation (§0.1, M2): recommendations are based on views and likes. Details are decided in the Personalisation run.
+### NEWS-BR-17: A Reader gets recommendations from their favourites, views and likes
+The assignment's personalisation (§0.1, M2). The Reader chooses favourite topics, sections and authors in their profile (NEWS-BR-18, NEWS-DEC-45); this module turns those choices, and what the Reader viewed and liked, into recommendations. Details are decided in the Personalisation run.
 - **Owner:** yurkenchik
 - **Module:** Content personalisation
 - **Beneficiary:** Reader (reads more of what interests them)
 - **Invariant:** recommendations are made only from published articles.
 - **Acceptance:**
-  - Given a Reader, When they choose favourite topics, sections or authors, Then their choices are kept.
-  - Given a Reader who has viewed or liked articles, When they ask for recommendations, Then they get published articles related to what they viewed and liked.
+  - Given a Reader who chose favourites in their profile, or has viewed or liked articles, When they ask for recommendations, Then they get published articles related to those favourites, views and likes.
 - **Predicted outcome:** metric: share of the functions the assignment lists for personalisation (§0.1, M2) that are available to their actor · baseline: 0%, nothing built yet · target: 100% · window: the end of the Content personalisation run · attribution: each listed function checked one by one · instrument: the Content personalisation run's own requirements and tests · falsifier: one listed function missing when the run ends.
-- **Tests:** `NEWS-BR-17-E2E-TST-01`, `NEWS-BR-17-E2E-TST-02`
-- **Linked to:** `NEWS-DEC-28`, `NEWS-DEC-30`
+- **Tests:** `NEWS-BR-17-E2E-TST-01` (recommendations from favourites, views and likes)
+- **Linked to:** `NEWS-DEC-30`, `NEWS-DEC-45`
 - **Re-validation:** R1 ✅ · R2 ⏳
 
-### NEWS-BR-18: A Reader has a profile that shows who they are, and one place for their settings and saved articles
-What the assignment's user profile keeps after comments, ratings and notification sign-up moved out (NEWS-DEC-14, NEWS-DEC-15), with its purpose set in Round 1 (NEWS-DEC-39): the Reader's public identity, and one page where they see everything they have chosen. Each setting stays owned by its module (NEWS-DEC-20); the profile only shows them together. There is no separate Settings module. Details are decided in the User profile run.
+### NEWS-BR-18: A Reader has a profile that shows who they are and holds every setting they choose and every article they save
+What the assignment's user profile keeps after comments and ratings moved out (NEWS-DEC-14), with its purpose set in Round 1 (NEWS-DEC-39) and its ownership in Round 2 (NEWS-DEC-45): the Reader's public identity, every per-Reader setting (favourite topics, sections and authors; newsletter and push sign-up and which notifications they receive), and saved articles, all on one page. Sign-in details stay with Accounts (NEWS-DEC-31). There is no separate Settings module. Details are decided in the User profile run.
 - **Owner:** yurkenchik
 - **Module:** User profile
-- **Beneficiary:** Reader (is recognised in discussions; finds everything they chose and saved in one place)
-- **Invariant:** saved articles belong to one Reader; the profile changes no setting it does not own.
+- **Beneficiary:** Reader (is recognised in discussions; chooses and finds everything in one place)
+- **Invariant:** every per-Reader setting and every saved article belongs to exactly one Reader's profile.
 - **Acceptance:**
   - Given a Reader, When they save a published article, Then they find it among their saved articles later.
   - Given a Reader with a name and a picture in their profile, When they comment on an article, Then their name and picture are shown with the comment.
-  - Given a Reader, When they open their profile, Then they see their saved articles and every setting they have chosen (notifications, favourite topics, sections and authors) on one page.
+  - Given a Reader, When they choose favourites or notifications in their profile, Then their choices are kept, and the modules that use them (Personalisation, Notifications) follow them.
+  - Given a Reader, When they open their profile, Then they see their saved articles and every setting they have chosen on one page.
 - **Predicted outcome:** metric: share of the functions listed for User profile in `BUSINESS_ANALYSIS.md` §0.4 that are available to their actor · baseline: 0%, nothing built yet · target: 100% · window: the end of the User profile run · attribution: each listed function checked one by one · instrument: the User profile run's own requirements and tests · falsifier: one listed function missing when the run ends.
-- **Tests:** `NEWS-BR-18-E2E-TST-01` (saved articles), `NEWS-BR-18-E2E-TST-02` (identity shown with comments), `NEWS-BR-18-E2E-TST-03` (settings and saved articles on one page)
-- **Linked to:** `NEWS-DEC-14`, `NEWS-DEC-15`, `NEWS-DEC-20`, `NEWS-DEC-26`, `NEWS-DEC-39`
+- **Tests:** `NEWS-BR-18-E2E-TST-01` (saved articles), `NEWS-BR-18-E2E-TST-02` (identity shown with comments), `NEWS-BR-18-E2E-TST-03` (settings and saved articles on one page), `NEWS-BR-18-E2E-TST-04` (choices followed by Personalisation and Notifications)
+- **Linked to:** `NEWS-DEC-14`, `NEWS-DEC-26`, `NEWS-DEC-39`, `NEWS-DEC-45`
 - **Re-validation:** R1 ✅ · R2 ⏳
 
-### NEWS-BR-19: A Reader chooses which notifications to receive, and gets them
-The assignment's notifications (§0.1, M5) with newsletter and push sign-up and every notification setting (NEWS-DEC-15, NEWS-DEC-20). Details are decided in the Notifications run.
+### NEWS-BR-19: A Reader gets the notifications they chose in their profile
+The assignment's notifications (§0.1, M5). The Reader signs up for the newsletter and push notifications, and chooses which ones they receive, in their profile (NEWS-BR-18, NEWS-DEC-45); this module sends them. Details are decided in the Notifications run.
 - **Owner:** yurkenchik
 - **Module:** Notifications
 - **Beneficiary:** Reader (hears about what matters to them); staff (told when the magazine has no Editor)
 - **Invariant:** a Reader receives only the notifications they chose.
 - **Acceptance:**
-  - Given a Reader, When they sign up for the newsletter or push notifications and choose which ones, Then they receive breaking news, the daily digest and new articles from favourite authors as they chose, and nothing they did not choose.
+  - Given a Reader who signed up for the newsletter or push notifications in their profile and chose which ones, When something they chose happens, Then they receive breaking news, the daily digest and new articles from favourite authors as they chose, and nothing they did not choose.
 - **Predicted outcome:** metric: share of the functions the assignment lists for notifications (§0.1, M5) plus the newsletter and push sign-up that are available to their actor · baseline: 0%, nothing built yet · target: 100% · window: the end of the Notifications run · attribution: each listed function checked one by one · instrument: the Notifications run's own requirements and tests · falsifier: one listed function missing when the run ends.
 - **Tests:** `NEWS-BR-19-E2E-TST-01`
-- **Linked to:** `NEWS-DEC-15`, `NEWS-DEC-20`, `NEWS-DEC-28`
+- **Linked to:** `NEWS-DEC-15`, `NEWS-DEC-45`
 - **Re-validation:** R1 ✅ · R2 ⏳
 
 ### NEWS-BR-20: A Reader can move from Free to a paid access level

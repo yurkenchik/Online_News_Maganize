@@ -44,10 +44,10 @@ The assignment's grouping (§0.1) is the starting point. The owner moved functio
 | # | Module | Owns | Source |
 |---|--------|------|--------|
 | M1 | News feed | what readers see of published articles: the home page and its lead stories, breaking-news marking, sections, search, the archive, and **views** (which articles a reader opened) | VERIFIED (assignment p. 8) |
-| M2 | Content personalisation | a reader's preferences (favourite topics, sections and **authors**), recommendations | VERIFIED (assignment p. 8) · favourite authors OWNER-STATED 2026-12-16 |
-| M3 | User profile | the reader's profile: their public identity (name and picture shown with their comments) and one page where they see all their settings and saved articles together; saved articles. Each setting stays owned by its module (NEWS-DEC-20, NEWS-DEC-39) | VERIFIED (assignment p. 8) · narrowed (OWNER-STATED 2026-12-16) |
+| M2 | Content personalisation | recommendations, made from the Reader's favourites (kept in User profile, NEWS-DEC-45) and from their views and likes | VERIFIED (assignment p. 8) · narrowed (OWNER-STATED 2026-12-16) |
+| M3 | User profile | the reader's profile: their public identity (name and picture shown with their comments); **every per-Reader setting** — favourite topics, sections and authors, newsletter and push sign-up and which notifications they receive — and the one page where the Reader sees them all; saved articles. Sign-in details stay with Accounts (NEWS-DEC-31) | VERIFIED (assignment p. 8) · OWNER-STATED 2026-12-16 (NEWS-DEC-39, NEWS-DEC-45) |
 | M4 | Subscription system | access levels, packages, paying, the subscription owner | VERIFIED (assignment p. 8) |
-| M5 | Notifications | newsletter and push sign-up, every notification setting, breaking news, the daily digest, new articles from favourite authors, alerts to staff (BRU-09) | VERIFIED (assignment p. 8) · OWNER-STATED 2026-12-16 |
+| M5 | Notifications | sending breaking news, the daily digest, new articles from favourite authors and alerts to staff (BRU-09), as each Reader chose in their profile; magazine-wide notification settings (e.g. when the digest is sent) | VERIFIED (assignment p. 8) · OWNER-STATED 2026-12-16 (NEWS-DEC-45) |
 | M6 | Engagement | comments, ratings and likes on published articles | OWNER-STATED 2026-12-16 |
 | M7 | Editorial | everything before readers see an article: drafts, submitting, review with remarks, approval, scheduling, corrections, taking an article down | OWNER-STATED 2026-12-16 |
 | M8 | Accounts | signing up, holding and combining roles, appointing staff, blocking, deleting an account | OWNER-STATED 2026-12-16 |
@@ -71,12 +71,11 @@ OWNER-STATED 2026-12-16 — the other dependencies:
 | Personalisation | a reader's likes and ratings | Engagement |
 | Engagement | that an article is published; whether the person wrote it | Editorial |
 | Notifications | new and breaking articles | Editorial, News feed |
-| Notifications | favourite authors and topics | Personalisation |
+| Notifications | which notifications a Reader chose; their favourite authors and topics (NEWS-DEC-45) | User profile |
 | Notifications | how many active Editors there are | Accounts |
 | Advertising | whether a reader's access level includes ads | Subscriptions |
 | User profile | that a saved article still exists | News feed |
-| User profile | a Reader's notification settings, to show them (NEWS-DEC-39) | Notifications |
-| User profile | a Reader's favourite topics, sections and authors, to show them (NEWS-DEC-39) | Personalisation |
+| Personalisation | a Reader's favourite topics, sections and authors (NEWS-DEC-45) | User profile |
 | Engagement | a Reader's name and picture, shown with their comments (NEWS-DEC-39) | User profile |
 
 How the modules communicate is a Design question (PARK-003, PARK-004). Each module's own run describes its responsibilities in more detail.
