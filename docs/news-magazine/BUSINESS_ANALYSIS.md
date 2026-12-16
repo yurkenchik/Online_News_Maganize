@@ -1,5 +1,5 @@
 > **Status:** draft · **Feature:** NEWS · **Fragment:** BUSINESS_ANALYSIS.
-> **Created:** 2026-12-15 · **Last updated at:** 2026-12-15 · **Last updated by:** yurkenchik
+> **Created:** 2026-12-15 · **Last updated at:** 2026-12-16 · **Last updated by:** yurkenchik
 
 # Online News Magazine — Business Analysis (system scope)
 
@@ -36,6 +36,21 @@ OWNER-STATED 2026-12-15 — a coursework task, not a commercial product. It is s
 OWNER-STATED 2026-12-15 — establish the main functionality first; **monetisation (M4) comes last**, because a subscription system cannot be designed before what it gates is known.
 
 ASSUMED ⏳ — order in which the module workspaces are analysed: M1 News feed → M2 Personalisation → M3 User profile → M5 Notifications → M4 Subscriptions. Rationale: each module consumes the one before it (personalisation ranks the feed; the profile holds the preferences; notifications deliver feed content to profiles; subscriptions gate all of them).
+
+### 0.4 Module map (system scope)
+
+The assignment's grouping (§0.1) is the starting point; the owner moved two things across modules (NEWS-DEC-14, NEWS-DEC-15).
+
+| # | Module | Owns | Source |
+|---|--------|------|--------|
+| M1 | News feed | the home page, sections, search, the archive | VERIFIED (assignment p. 8) |
+| M2 | Content personalisation | favourite topics and sections, recommendations | VERIFIED (assignment p. 8) |
+| M3 | User profile | the reader's profile, saved articles | VERIFIED (assignment p. 8) · comments, ratings and notification sign-up moved out (OWNER-STATED 2026-12-16) |
+| M4 | Subscription system | access levels, packages, paying | VERIFIED (assignment p. 8) |
+| M5 | Notifications | breaking news, the daily digest, new articles from favourite authors, **newsletter and push sign-up** | VERIFIED (assignment p. 8) · sign-up moved in (OWNER-STATED 2026-12-16) |
+| M6 | *Engagement* (name open, NEWS-Q-09) | comments and ratings on existing articles | OWNER-STATED 2026-12-16 |
+
+ASSUMED ⏳ — M6 is analysed right after M1: it works on M1's articles, and M2's recommendations use its likes.
 
 ## 1. Actors, roles and access levels
 
@@ -151,5 +166,6 @@ Pending.
 - **In scope:** the five modules M1–M5 of §0.1 and the general requirements of §0.1 — VERIFIED (assignment).
 - **Out of scope:** real payment processing — ASSUMED ⏳ (coursework; to be confirmed at M4) · a self-service area for advertisers: they are actors without a role, and their ads are entered by the Administrator — OWNER-STATED 2026-12-15.
 - **Deferred:**
+  - **Rules that span several modules** (account deletion, taken-down content) — OWNER-STATED 2026-12-16: shaped when the module runs start, not here. Topics known so far, so the module runs agree on them: *a reader deletes their account* (touches M3, M4, M5, M6) · *an article is taken down* (touches M1, M2, M3 saved articles, M5, M6).
   - **Target audience / positioning** — OWNER-STATED 2026-12-15: the first hypothesis (former print-magazine readers who reject algorithmic feeds; professionals who research trends) was rejected by the owner. Comes back when the module walk shows whose value each feature serves.
   - **Subscription tiers** — sketch kept, not adopted (ASSUMED ⏳): Free with ads (news + a monthly allowance of analysis pieces) · Premium (no ads, analysis and exclusives, full archive) · Student (Premium at a discount, eligibility checked) · Corporate (team seats managed by the subscription owner, §1.5). Owner agreed with the direction. Trigger: M4, after M1–M3 and M5 are settled.

@@ -5,7 +5,7 @@
 | **Status** | designing — 2026-12-15 |
 | **Feature code** | `NEWS` |
 | **Owning repo(s)** | `online-news-magazine` (this repo) |
-| **Last updated at** | 2026-12-15 |
+| **Last updated at** | 2026-12-16 |
 
 ## What this capability is
 
@@ -26,6 +26,7 @@ This is the **system-scope** workspace: the module map, shared actors, cross-mod
 
 ## History
 
+- 2026-12-16: iteration round 1 — comments and ratings become a sixth module; newsletter and push sign-up move to Notifications; web UI in this repo; cross-module rules deferred to module runs (NEWS-DEC-14..17).
 - 2026-12-15: review of Editors' own articles decided by the number of active Editors (NEWS-DEC-13, BRU-09).
 - 2026-12-15: Editor role confirmed; Administrator vs Editor split; role combinations, review with remarks and sections ownership decided (NEWS-DEC-09..12, BRU-06..08).
 - 2026-12-15: people model agreed: actors, external systems, roles, access levels, subscription owner; cross-module business rules BRU-01..05 (NEWS-DEC-07, NEWS-DEC-08).
