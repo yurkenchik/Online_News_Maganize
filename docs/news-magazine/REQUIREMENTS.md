@@ -58,11 +58,11 @@ A magazine at launch may have a single Editor; it must still be able to publish 
 - **Acceptance:**
   - Given exactly one active Editor, When that Editor publishes their own article, Then it is published and marked as published without review.
   - Given articles marked as published without review, When a second active Editor exists, Then those articles go to the second Editor for review after publication, to be reviewed within 48 hours. What happens when that deadline is missed is NEWS-Q-16.
-  - Given no active Editor, When an Author submits an article, Then it waits in review, and the Administrator is told that the magazine has no Editor.
+  - Given no active Editor, When an Author submits an article, Then it waits in review, and both the Administrator and the Author are told that the magazine has no active Editor.
   - Given a blocked Editor, When active Editors are counted, Then the blocked Editor does not count.
 - **Predicted outcome:** metric: share of articles marked as published without review that are reviewed within 48 hours of a second active Editor existing · baseline: none, new system (ASSUMED ⏳) · target: 100% · window: one run of the demo scenarios in which a second Editor is appointed · attribution: every marked article is counted · instrument: NEWS-FR-04 · falsifier: one marked article still unreviewed 48 hours after a second active Editor exists.
-- **Tests:** `NEWS-BR-03-E2E-TST-01` (lone Editor publishes, marked), `NEWS-BR-03-E2E-TST-02` (review after publication once a second Editor exists), `NEWS-BR-03-E2E-TST-03` (no Editor: article waits, Administrator told), `NEWS-BR-03-E2E-TST-04` (blocked Editor not counted)
-- **Linked to:** `NEWS-DEC-13`, `NEWS-DEC-36`, `NEWS-Q-16`
+- **Tests:** `NEWS-BR-03-E2E-TST-01` (lone Editor publishes, marked), `NEWS-BR-03-E2E-TST-02` (review after publication once a second Editor exists), `NEWS-BR-03-E2E-TST-03` (no Editor: article waits, Administrator and Author told), `NEWS-BR-03-E2E-TST-04` (blocked Editor not counted)
+- **Linked to:** `NEWS-DEC-13`, `NEWS-DEC-36`, `NEWS-DEC-38`, `NEWS-Q-16`
 - **Re-validation:** R1 ✅ · R2 ⏳
 
 ### NEWS-BR-04: The Administrator never touches content
