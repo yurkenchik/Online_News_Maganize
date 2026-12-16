@@ -167,11 +167,26 @@ The **subscription owner** is a relation between one person and one subscription
 
 ## 2. Use cases
 
-Pending — system level only: one line per module naming its primary use cases, each detailed in the module's own workspace.
+System level only: the backbone use case of each module and the use cases that cross modules. Each module's run details its own.
+
+| ID | Use case | Primary actor | Trigger | Outcome | Requirement(s) |
+|----|----------|---------------|---------|---------|----------------|
+| UC-01 | Publish an article | Author, Editor | an Author submits an article | readers can find and read it after an Editor approves it | NEWS-BR-01, NEWS-BR-02, NEWS-BR-03, NEWS-BR-12, NEWS-BR-14 |
+| UC-02 | Staff the magazine | Administrator | a person joins or leaves the staff | they can or can no longer act as Author or Editor | NEWS-BR-04, NEWS-BR-05, NEWS-BR-13 |
+| UC-03 | Sign up | Visitor | a Visitor wants to take part | they become a Reader at Free | NEWS-BR-06, NEWS-BR-09, NEWS-BR-13 |
+| UC-04 | Find and read articles | Visitor, Reader | a reader opens the magazine | they read published articles | NEWS-BR-12, NEWS-BR-15 |
+| UC-05 | Take part in a discussion | Reader | a Reader reacts to an article | their comment, rating or like is recorded | NEWS-BR-07, NEWS-BR-16 |
+| UC-06 | Moderate | Editor, Administrator | a comment or a person breaks the rules | the comment is hidden, or the person blocked | NEWS-BR-11 |
+| UC-07 | Personalise the magazine | Reader | a Reader chooses favourites | they get recommendations | NEWS-BR-17 |
+| UC-08 | Save an article for later | Reader | a Reader saves an article | it is in their saved articles | NEWS-BR-18 |
+| UC-09 | Get notified | Reader | something the Reader chose happens | they get the notification | NEWS-BR-19 |
+| UC-10 | Upgrade access | Reader | a Reader takes a paid access level | no ads, exclusive articles | NEWS-BR-08, NEWS-BR-20 |
+| UC-11 | Give a group access | Corporate client | the owner manages members | members read at the Corporate level | NEWS-BR-10 |
+| UC-12 | Show ads | Administrator | an advertiser's ad is entered | readers whose level includes ads see it | NEWS-BR-21 |
 
 ## 3. Acceptance criteria (Given / When / Then)
 
-Pending — only for use cases that cross modules; module-internal criteria live in the module workspace.
+The Given / When / Then criteria of each use case are those of the requirements it lists in §2, written once in `REQUIREMENTS.md`, so they have a single source. Module-internal criteria live in each module's workspace.
 
 ## 4. Business rules
 
@@ -193,7 +208,7 @@ Only rules that are not a single module's (see `CONTEXT.md`: Module rule vs Cros
 
 ## 5. Non-functional requirements
 
-Pending.
+None at system scope — OWNER-STATED 2026-12-16. This run establishes the backbone (modules, responsibilities, how they depend on each other, the anchor); each module sets its own quality targets in its own run. The system's resilience when the Editor count drops is parked for Design (PARK-001).
 
 ## 6. Scope boundaries
 

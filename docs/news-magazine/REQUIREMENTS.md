@@ -12,13 +12,15 @@
 
 ## 0. Summary
 
-The online news magazine (coursework variant 10) is built as nine modules (`BUSINESS_ANALYSIS.md` §0.4), with Accounts as the foundation and **Accounts → Editorial → News feed** as the first usable version. This document holds only the **system-scope** requirements: the rules that no single module owns (who may do what across the magazine, how an article reaches readers) and the structural properties the module map implies. Everything inside one module is required in that module's own workspace.
+The online news magazine (coursework variant 10) is built as nine modules (`BUSINESS_ANALYSIS.md` §0.4), with Accounts as the foundation and **Accounts → Editorial → News feed** as the first usable version. This document is the **backbone** of the project: the rules that no single module owns (who may do what across the magazine, how an article reaches readers), one small requirement per module stating only what that module gives its actor (§1.2), and the structural properties the module map implies. Every detail inside a module is required in that module's own workspace.
 
 **About the predicted outcomes.** This is coursework with simulated business intent (NEWS-DEC-04). There is no live magazine, so there is no baseline yet: every outcome below is ASSUMED ⏳, measured over the demo data of the first usable version, and each one names the result that would prove it failed.
 
 ---
 
 ## 1. Business Requirements (`NEWS-BR-NN`)
+
+### 1.1 Cross-module rules
 
 ### NEWS-BR-01: An article reaches readers only after someone other than its author approves it
 Readers can rely on every published article having been checked by a second person. An Author's article is approved by an Editor; an Editor's own article by another Editor (BRU-01). The single exception is NEWS-BR-03.
@@ -98,7 +100,7 @@ Anyone can read freely available content, browse sections and the archive, and s
 - **Acceptance:**
   - Given a Visitor, When they open freely available content, browse a section or the archive, or search, Then it works without signing up.
   - Given a Visitor, When they try to comment, rate, like, save an article, set a preference or sign up for notifications, Then they are asked to sign up or sign in, and nothing is recorded.
-- **Predicted outcome:** metric: share of Visitors who sign up after being asked to, when trying to take part · baseline: none, new system (ASSUMED ⏳) · target: at least 20% · window: the first 30 days of the first usable version with Engagement, over demo sessions · attribution: sign-ups that directly follow a refused action · instrument: NEWS-FR-04 · falsifier: under 5%, meaning the line between Visitor and Reader does not motivate signing up.
+- **Predicted outcome:** metric: number of comments, ratings, likes, saved articles, preferences and notification sign-ups recorded without a Reader account · baseline: none, new system (ASSUMED ⏳) · target: 0 · window: the first 30 days with Engagement · attribution: every such record is counted · instrument: NEWS-FR-04 · falsifier: one such record without a Reader account.
 - **Tests:** `NEWS-BR-06-E2E-TST-01` (Visitor reading works), `NEWS-BR-06-E2E-TST-02` (Visitor participation asks to sign up, records nothing)
 - **Linked to:** `NEWS-DEC-07`
 - **Re-validation:** R1 ⏳ · R2 ⏳
@@ -183,6 +185,133 @@ With only Accounts, Editorial and News feed, an Author writes an article, an Edi
 - **Linked to:** `NEWS-DEC-33`
 - **Re-validation:** R1 ⏳ · R2 ⏳
 
+### 1.2 Module backbone
+
+One requirement per module, stating only what the module gives its actor; each is detailed in the module's own run. Their outcome is a compliance check: every function listed for the module is available to its actor when the module's run ends.
+
+### NEWS-BR-13: A person can have an account, and the Administrator decides who is staff
+Every module needs to know who a person is and which roles they hold (NEWS-DEC-29). Details are decided in the Accounts run.
+- **Owner:** yurkenchik
+- **Module:** Accounts
+- **Beneficiary:** every person (to be recognised); the Administrator (to staff the magazine)
+- **Invariant:** every role is held by an account.
+- **Acceptance:**
+  - Given a Visitor, When they sign up, Then they have an account and can sign in to it.
+  - Given the Administrator, When they appoint a person as Author or Editor, Then that person can act in that role; When they take the role away, Then the person can no longer act in it.
+- **Predicted outcome:** metric: share of the functions listed for Accounts in `BUSINESS_ANALYSIS.md` §0.4 (signing up, roles, appointing staff, blocking, deleting an account) that are available to their actor · baseline: 0%, nothing built yet · target: 100% · window: the end of the Accounts run · attribution: each listed function checked one by one · instrument: the Accounts run's own requirements and tests · falsifier: one listed function missing when the run ends.
+- **Tests:** `NEWS-BR-13-E2E-TST-01`, `NEWS-BR-13-E2E-TST-02`
+- **Linked to:** `NEWS-DEC-26`, `NEWS-DEC-29`, `NEWS-DEC-31`
+- **Re-validation:** R1 ⏳ · R2 ⏳
+
+### NEWS-BR-14: An article goes from draft to published through the Editorial module
+Authors write and submit; Editors publish now or at a chosen time, take articles down and approve corrections (NEWS-DEC-25). The review rules are NEWS-BR-01…03; details are decided in the Editorial run.
+- **Owner:** yurkenchik
+- **Module:** Editorial
+- **Beneficiary:** Author (gets their work published); Editor (controls what is published and when)
+- **Invariant:** an article is visible to readers only between its publication and its take-down.
+- **Acceptance:**
+  - Given an approved article with a publication time in the future, When that time comes, Then readers can find it, and not before.
+  - Given a published article, When an Editor takes it down, Then readers can no longer find or open it.
+  - Given a published article, When an Editor approves its author's correction, Then readers see the corrected article.
+- **Predicted outcome:** metric: share of the functions listed for Editorial in `BUSINESS_ANALYSIS.md` §0.4 that are available to their actor · baseline: 0%, nothing built yet · target: 100% · window: the end of the Editorial run · attribution: each listed function checked one by one · instrument: the Editorial run's own requirements and tests · falsifier: one listed function missing when the run ends.
+- **Tests:** `NEWS-BR-14-E2E-TST-01`, `NEWS-BR-14-E2E-TST-02`, `NEWS-BR-14-E2E-TST-03`
+- **Linked to:** `NEWS-DEC-25`, `NEWS-DEC-32`
+- **Re-validation:** R1 ⏳ · R2 ⏳
+
+### NEWS-BR-15: Readers find published articles on the home page, by section, by search and in the archive
+The assignment's news feed (§0.1, M1). Editors choose the lead stories and mark breaking news. Details are decided in the News feed run.
+- **Owner:** yurkenchik
+- **Module:** News feed
+- **Beneficiary:** Visitor and Reader (find what to read); Editor (presents the magazine)
+- **Invariant:** only published articles are shown.
+- **Acceptance:**
+  - Given published articles, When a reader opens the home page, Then they see the latest publications, led by the stories the Editor chose.
+  - Given published articles, When a reader opens a section, searches by keyword, author or date, or opens the archive, Then they find the matching articles.
+- **Predicted outcome:** metric: share of the functions the assignment lists for the news feed (§0.1, M1) plus views (§0.4) that are available to their actor · baseline: 0%, nothing built yet · target: 100% · window: the end of the News feed run · attribution: each listed function checked one by one · instrument: the News feed run's own requirements and tests · falsifier: one listed function missing when the run ends.
+- **Tests:** `NEWS-BR-15-E2E-TST-01`, `NEWS-BR-15-E2E-TST-02`
+- **Linked to:** `NEWS-DEC-30`, `NEWS-DEC-32`
+- **Re-validation:** R1 ⏳ · R2 ⏳
+
+### NEWS-BR-16: Readers comment on, rate and like published articles
+The assignment's commenting and rating (§0.1), in their own module (NEWS-DEC-14, NEWS-DEC-24). Details are decided in the Engagement run.
+- **Owner:** yurkenchik
+- **Module:** Engagement
+- **Beneficiary:** Reader (takes part); the magazine (learns what readers value)
+- **Invariant:** comments, ratings and likes exist only on published articles.
+- **Acceptance:**
+  - Given a Reader and a published article, When they comment, rate or like it, Then the comment is shown with the article and the rating and like are counted.
+- **Predicted outcome:** metric: share of the functions listed for Engagement in `BUSINESS_ANALYSIS.md` §0.4 that are available to their actor · baseline: 0%, nothing built yet · target: 100% · window: the end of the Engagement run · attribution: each listed function checked one by one · instrument: the Engagement run's own requirements and tests · falsifier: one listed function missing when the run ends.
+- **Tests:** `NEWS-BR-16-E2E-TST-01`
+- **Linked to:** `NEWS-DEC-14`, `NEWS-DEC-18`, `NEWS-DEC-24`
+- **Re-validation:** R1 ⏳ · R2 ⏳
+
+### NEWS-BR-17: A Reader chooses favourite topics, sections and authors, and gets recommendations
+The assignment's personalisation (§0.1, M2): recommendations are based on views and likes. Details are decided in the Personalisation run.
+- **Owner:** yurkenchik
+- **Module:** Content personalisation
+- **Beneficiary:** Reader (reads more of what interests them)
+- **Invariant:** recommendations are made only from published articles.
+- **Acceptance:**
+  - Given a Reader, When they choose favourite topics, sections or authors, Then their choices are kept.
+  - Given a Reader who has viewed or liked articles, When they ask for recommendations, Then they get published articles related to what they viewed and liked.
+- **Predicted outcome:** metric: share of the functions the assignment lists for personalisation (§0.1, M2) that are available to their actor · baseline: 0%, nothing built yet · target: 100% · window: the end of the Content personalisation run · attribution: each listed function checked one by one · instrument: the Content personalisation run's own requirements and tests · falsifier: one listed function missing when the run ends.
+- **Tests:** `NEWS-BR-17-E2E-TST-01`, `NEWS-BR-17-E2E-TST-02`
+- **Linked to:** `NEWS-DEC-28`, `NEWS-DEC-30`
+- **Re-validation:** R1 ⏳ · R2 ⏳
+
+### NEWS-BR-18: A Reader keeps a profile and saves articles to read later
+What the assignment's user profile keeps after comments, ratings and notification sign-up moved out (NEWS-DEC-14, NEWS-DEC-15). Details are decided in the User profile run.
+- **Owner:** yurkenchik
+- **Module:** User profile
+- **Beneficiary:** Reader (comes back to what they saved)
+- **Invariant:** saved articles belong to one Reader.
+- **Acceptance:**
+  - Given a Reader, When they save a published article, Then they find it among their saved articles later.
+- **Predicted outcome:** metric: share of the functions listed for User profile in `BUSINESS_ANALYSIS.md` §0.4 that are available to their actor · baseline: 0%, nothing built yet · target: 100% · window: the end of the User profile run · attribution: each listed function checked one by one · instrument: the User profile run's own requirements and tests · falsifier: one listed function missing when the run ends.
+- **Tests:** `NEWS-BR-18-E2E-TST-01`
+- **Linked to:** `NEWS-DEC-14`, `NEWS-DEC-15`, `NEWS-DEC-26`
+- **Re-validation:** R1 ⏳ · R2 ⏳
+
+### NEWS-BR-19: A Reader chooses which notifications to receive, and gets them
+The assignment's notifications (§0.1, M5) with newsletter and push sign-up and every notification setting (NEWS-DEC-15, NEWS-DEC-20). Details are decided in the Notifications run.
+- **Owner:** yurkenchik
+- **Module:** Notifications
+- **Beneficiary:** Reader (hears about what matters to them); staff (told when the magazine has no Editor)
+- **Invariant:** a Reader receives only the notifications they chose.
+- **Acceptance:**
+  - Given a Reader, When they sign up for the newsletter or push notifications and choose which ones, Then they receive breaking news, the daily digest and new articles from favourite authors as they chose, and nothing they did not choose.
+- **Predicted outcome:** metric: share of the functions the assignment lists for notifications (§0.1, M5) plus the newsletter and push sign-up that are available to their actor · baseline: 0%, nothing built yet · target: 100% · window: the end of the Notifications run · attribution: each listed function checked one by one · instrument: the Notifications run's own requirements and tests · falsifier: one listed function missing when the run ends.
+- **Tests:** `NEWS-BR-19-E2E-TST-01`
+- **Linked to:** `NEWS-DEC-15`, `NEWS-DEC-20`, `NEWS-DEC-28`
+- **Re-validation:** R1 ⏳ · R2 ⏳
+
+### NEWS-BR-20: A Reader can move from Free to a paid access level
+The assignment's subscription system (§0.1, M4): paid access without ads and with exclusive articles, plus special packages (Student, Corporate). Money comes last (NEWS-DEC-03); details are decided in the Subscriptions run.
+- **Owner:** yurkenchik
+- **Module:** Subscription system
+- **Beneficiary:** Reader (pays for a better magazine); the magazine (earns)
+- **Invariant:** a Reader holds exactly one access level at a time.
+- **Acceptance:**
+  - Given a Reader at Free, When they take a paid access level, Then they see no ads and can open exclusive articles for as long as it lasts.
+- **Predicted outcome:** metric: share of the functions the assignment lists for the subscription system (§0.1, M4) that are available to their actor · baseline: 0%, nothing built yet · target: 100% · window: the end of the Subscription system run · attribution: each listed function checked one by one · instrument: the Subscription system run's own requirements and tests · falsifier: one listed function missing when the run ends.
+- **Tests:** `NEWS-BR-20-E2E-TST-01`
+- **Linked to:** `NEWS-DEC-03`, `NEWS-DEC-07`
+- **Re-validation:** R1 ⏳ · R2 ⏳
+
+### NEWS-BR-21: Readers whose access level includes ads see the advertisers' ads; others never do
+Ads are entered by the Administrator (NEWS-DEC-27). Details are decided in the Advertising run.
+- **Owner:** yurkenchik
+- **Module:** Advertising
+- **Beneficiary:** Advertiser (reaches readers); Reader on a paid level (no ads)
+- **Invariant:** no ad is shown to a reader whose access level excludes ads.
+- **Acceptance:**
+  - Given an ad entered by the Administrator, When a Visitor or a Reader at Free reads the magazine, Then they can see it.
+  - Given a Reader whose access level excludes ads, When they read the magazine, Then they see no ads.
+- **Predicted outcome:** metric: share of the functions listed for Advertising in `BUSINESS_ANALYSIS.md` §0.4 that are available to their actor · baseline: 0%, nothing built yet · target: 100% · window: the end of the Advertising run · attribution: each listed function checked one by one · instrument: the Advertising run's own requirements and tests · falsifier: one listed function missing when the run ends.
+- **Tests:** `NEWS-BR-21-E2E-TST-01`, `NEWS-BR-21-E2E-TST-02`
+- **Linked to:** `NEWS-DEC-27`
+- **Re-validation:** R1 ⏳ · R2 ⏳
+
 ---
 
 ## 2. Technical / Functional Requirements (`NEWS-FR-NN`)
@@ -262,6 +391,15 @@ None logged at system scope. Items for later rooms are parked: PARK-001 (keep wo
 | `NEWS-BR-10` | ⏳ | — | — | Drafted |
 | `NEWS-BR-11` | ⏳ | — | — | Drafted |
 | `NEWS-BR-12` | ⏳ | — | — | Drafted |
+| `NEWS-BR-13` | ⏳ | — | — | Drafted |
+| `NEWS-BR-14` | ⏳ | — | — | Drafted |
+| `NEWS-BR-15` | ⏳ | — | — | Drafted |
+| `NEWS-BR-16` | ⏳ | — | — | Drafted |
+| `NEWS-BR-17` | ⏳ | — | — | Drafted |
+| `NEWS-BR-18` | ⏳ | — | — | Drafted |
+| `NEWS-BR-19` | ⏳ | — | — | Drafted |
+| `NEWS-BR-20` | ⏳ | — | — | Drafted |
+| `NEWS-BR-21` | ⏳ | — | — | Drafted |
 | `NEWS-FR-01` | ⏳ | — | — | Drafted |
 | `NEWS-FR-02` | ⏳ | — | — | Drafted |
 | `NEWS-FR-03` | ⏳ | — | — | Drafted |

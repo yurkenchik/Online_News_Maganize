@@ -27,6 +27,7 @@ This is the **system-scope** workspace: the module map, shared actors, cross-mod
 
 ## History
 
+- 2026-12-16: requirements reshaped as the project's backbone: NEWS-BR-06 outcome made a compliance check, one backbone requirement per module (NEWS-BR-13..21), system use cases listed, no system-scope NFRs.
 - 2026-12-16: drafted system-scope requirements: NEWS-BR-01..12 from the cross-module rules and the first usable version, NEWS-FR-01..05 from the module map; re-validation not started.
 - 2026-12-16: iteration round 6 closed — Accounts depends on nothing, M1/M7 boundary and dependency map confirmed, first usable version Accounts → Editorial → News feed (NEWS-DEC-31..33). Accounts-as-publisher parked for Design (PARK-004).
 - 2026-12-16: iteration round 6 — Accounts is the foundation of every module; views belong to the News feed (NEWS-DEC-29..30); draft dependency map added.
