@@ -8,11 +8,11 @@
     "final"
   ],
   "ladderOverrideReason": null,
-  "room": "requirements",
+  "room": "design",
   "mode": null,
   "slice": null,
   "startedAt": "2026-12-15T12:54:17.965Z",
-  "roomEnteredAt": "2026-12-15T12:57:45.094Z",
+  "roomEnteredAt": "2026-12-17T14:40:50.420Z",
   "completed": false,
   "opened": true,
   "profileFingerprint": "00fe815eb9ee3dac70cad2d1338b407d1d1d779cc4671189731132d15cd45e66",
@@ -88,6 +88,26 @@
       "report": ".pipeline/runs/analysis--system-scope/2026-12-17T14-38-09.331Z-DocumentationMaintenance.txt",
       "kind": "documentation",
       "at": "2026-12-17T14:38:09.331Z"
+    },
+    {
+      "gate": "RequirementsCompliance",
+      "room": "requirements",
+      "verdict": "GatePassed",
+      "summary": "ValidationRun::RequirementsCompliance passed",
+      "openItems": [],
+      "report": ".pipeline/runs/analysis--system-scope/2026-12-17T14-40-49.719Z-RequirementsCompliance.txt",
+      "kind": "gate",
+      "at": "2026-12-17T14:40:49.721Z"
+    },
+    {
+      "gate": "DocumentationMaintenance",
+      "room": "requirements",
+      "verdict": "GatePassed",
+      "summary": "ValidationRun::DocumentationMaintenance passed",
+      "openItems": [],
+      "report": ".pipeline/runs/analysis--system-scope/2026-12-17T14-40-50.420Z-DocumentationMaintenance.txt",
+      "kind": "documentation",
+      "at": "2026-12-17T14:40:50.420Z"
     }
   ],
   "parked": [
@@ -504,6 +524,66 @@
       "status": "resolved",
       "resolution": "engine-written run state during advance; hook false positive",
       "resolvedOn": "2026-12-17T14:40:35.293Z"
+    },
+    {
+      "id": "VIO-027",
+      "at": "2026-12-17T14:40:50.827Z",
+      "path": ".pipeline/runs/analysis--system-scope/2026-12-17T14-40-49.719Z-RequirementsCompliance.json",
+      "room": "design",
+      "mode": null,
+      "command": ".pipeline/bin/pipeline advance 2>&1 | cut -c1-300",
+      "reason": "pipeline state, attestations, run records and gate reports are written by the engine or the human only",
+      "status": "open",
+      "resolution": null,
+      "resolvedOn": null
+    },
+    {
+      "id": "VIO-028",
+      "at": "2026-12-17T14:40:50.827Z",
+      "path": ".pipeline/runs/analysis--system-scope/2026-12-17T14-40-49.719Z-RequirementsCompliance.txt",
+      "room": "design",
+      "mode": null,
+      "command": ".pipeline/bin/pipeline advance 2>&1 | cut -c1-300",
+      "reason": "pipeline state, attestations, run records and gate reports are written by the engine or the human only",
+      "status": "open",
+      "resolution": null,
+      "resolvedOn": null
+    },
+    {
+      "id": "VIO-029",
+      "at": "2026-12-17T14:40:50.827Z",
+      "path": ".pipeline/runs/analysis--system-scope/2026-12-17T14-40-50.420Z-DocumentationMaintenance.json",
+      "room": "design",
+      "mode": null,
+      "command": ".pipeline/bin/pipeline advance 2>&1 | cut -c1-300",
+      "reason": "pipeline state, attestations, run records and gate reports are written by the engine or the human only",
+      "status": "open",
+      "resolution": null,
+      "resolvedOn": null
+    },
+    {
+      "id": "VIO-030",
+      "at": "2026-12-17T14:40:50.827Z",
+      "path": ".pipeline/runs/analysis--system-scope/2026-12-17T14-40-50.420Z-DocumentationMaintenance.txt",
+      "room": "design",
+      "mode": null,
+      "command": ".pipeline/bin/pipeline advance 2>&1 | cut -c1-300",
+      "reason": "pipeline state, attestations, run records and gate reports are written by the engine or the human only",
+      "status": "open",
+      "resolution": null,
+      "resolvedOn": null
+    },
+    {
+      "id": "VIO-031",
+      "at": "2026-12-17T14:40:50.827Z",
+      "path": ".pipeline/state/analysis--system-scope.json",
+      "room": "design",
+      "mode": null,
+      "command": ".pipeline/bin/pipeline advance 2>&1 | cut -c1-300",
+      "reason": "pipeline state, attestations, run records and gate reports are written by the engine or the human only",
+      "status": "open",
+      "resolution": null,
+      "resolvedOn": null
     }
   ],
   "alignments": [],
@@ -786,6 +866,28 @@
       "at": "2026-12-17T14:40:35.293Z",
       "event": "violation-resolve",
       "detail": "VIO-026: engine-written run state during advance; hook false positive"
+    },
+    {
+      "at": "2026-12-17T14:40:49.721Z",
+      "event": "gate",
+      "detail": "Requirements · GatePassed"
+    },
+    {
+      "at": "2026-12-17T14:40:50.420Z",
+      "event": "documentation",
+      "detail": "Requirements · GatePassed"
+    },
+    {
+      "at": "2026-12-17T14:40:50.420Z",
+      "event": "advance",
+      "detail": "entered Design",
+      "head": "bb4ebe8382e30131ce8d2aab4b3869b217674131",
+      "room": "design"
+    },
+    {
+      "at": "2026-12-17T14:40:50.827Z",
+      "event": "violation",
+      "detail": "VIO-027 .pipeline/runs/analysis--system-scope/2026-12-17T14-40-49.719Z-RequirementsCompliance.json, VIO-028 .pipeline/runs/analysis--system-scope/2026-12-17T14-40-49.719Z-RequirementsCompliance.txt, VIO-029 .pipeline/runs/analysis--system-scope/2026-12-17T14-40-50.420Z-DocumentationMaintenance.json, VIO-030 .pipeline/runs/analysis--system-scope/2026-12-17T14-40-50.420Z-DocumentationMaintenance.txt, VIO-031 .pipeline/state/analysis--system-scope.json"
     }
   ]
 }

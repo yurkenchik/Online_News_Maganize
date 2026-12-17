@@ -1,0 +1,139 @@
+{
+  "gate": "DocumentationMaintenance",
+  "branch": "analysis/system-scope",
+  "stage": "Documentation after Requirements",
+  "at": "2026-12-17T14:40:50.420Z",
+  "results": [
+    {
+      "id": "DM-01",
+      "title": "The workspace has a complete, current README",
+      "severity": "Blocking",
+      "kinds": [
+        "mechanical"
+      ],
+      "layer": "2 (CI) · 1 (the agent is refused creating a fragment without adding its `## Files` row in the same change — validator to build)",
+      "verdict": "GatePassed",
+      "detail": ""
+    },
+    {
+      "id": "DM-02",
+      "title": "No iteration folders or versioned copies",
+      "severity": "Blocking",
+      "kinds": [
+        "mechanical"
+      ],
+      "layer": "2 · 1 (write refused on such paths)",
+      "verdict": "GatePassed",
+      "detail": ""
+    },
+    {
+      "id": "DM-03",
+      "title": "Decision logs are append-only",
+      "severity": "Blocking",
+      "kinds": [
+        "mechanical"
+      ],
+      "layer": "2 (validator to build)",
+      "verdict": "GatePassed",
+      "detail": ""
+    },
+    {
+      "id": "DM-04",
+      "title": "Every claim carries a provenance mark",
+      "severity": "Blocking",
+      "kinds": [
+        "mechanical",
+        "judgment"
+      ],
+      "layer": "2 (signal) · 3/4 — backstopped by the human resolution (FW-DEC-06)",
+      "verdict": "GatePassed",
+      "detail": ""
+    },
+    {
+      "id": "DM-05",
+      "title": "Docs move with the work",
+      "severity": "Blocking",
+      "kinds": [
+        "mechanical"
+      ],
+      "layer": "1 (the engine will not close a milestone with fragments due) · 2 (change-set declaration check in CI — validator to build)",
+      "verdict": "GatePassed",
+      "detail": ""
+    },
+    {
+      "id": "DM-06",
+      "title": "As-built reconciliation before production-ready (full run only)",
+      "severity": "Blocking",
+      "kinds": [
+        "evidence",
+        "judgment"
+      ],
+      "layer": "2 (record present and complete) · 3/4 (contradictions) — backstopped by the human resolution (FW-DEC-06)",
+      "verdict": "n/a",
+      "detail": "full run only"
+    },
+    {
+      "id": "DM-07",
+      "title": "Workspace structure: one workspace per capability, UPPER-CASE fixed slots and kebab-case otherwise, no loose files, a metadata header on every fragment",
+      "severity": "Should-fix",
+      "kinds": [
+        "mechanical",
+        "judgment"
+      ],
+      "layer": "",
+      "verdict": "GatePassed",
+      "detail": ""
+    },
+    {
+      "id": "DM-08",
+      "title": "Each slot keeps its shape: glossary-only CONTEXT, business analysis with actors / use cases / Given-When-Then / rules / NFRs / scope, complete decision entries, indexed ADRs, owned blockers, present-tense as-built, frozen reviews",
+      "severity": "Should-fix",
+      "kinds": [
+        "mechanical",
+        "judgment"
+      ],
+      "layer": "",
+      "verdict": "GatePassed",
+      "detail": ""
+    },
+    {
+      "id": "DM-09",
+      "title": "Provenance quality: VERIFIED cites evidence, every other mark its source or trigger, wrong docs fixed or flagged",
+      "severity": "Should-fix",
+      "kinds": [
+        "judgment"
+      ],
+      "layer": "",
+      "verdict": "GatePassed",
+      "detail": ""
+    },
+    {
+      "id": "DM-10",
+      "title": "Currency: read before write, lines not files, a History line per change, current last-updated dates, README agrees with fragments, code citations resolve, superseded docs archived with a tombstone, a routing pass at task end, one declared docs home",
+      "severity": "Should-fix",
+      "kinds": [
+        "mechanical",
+        "judgment"
+      ],
+      "layer": "",
+      "verdict": "GatePassed",
+      "detail": ""
+    },
+    {
+      "id": "DM-11",
+      "title": "Hardening set (advisory): ticket IDs out of filenames, ROADMAP only for programs, one concern per fragment, standing warnings for known gaps, periodic drift sweep, knowledge kept apart from machinery",
+      "severity": "Hardening",
+      "kinds": [
+        "mechanical",
+        "judgment"
+      ],
+      "layer": "",
+      "verdict": "NeedsConsideration",
+      "detail": "mechanical validator not built (G6)"
+    }
+  ],
+  "verdict": "GatePassed",
+  "failedBlocking": 0,
+  "failedShouldFix": 0,
+  "openItems": []
+}
