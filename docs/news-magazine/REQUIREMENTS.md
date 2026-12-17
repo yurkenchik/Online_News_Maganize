@@ -433,6 +433,7 @@ The full decision log — why, impact, alternatives, provenance — lives in [`D
 | `NEWS-DEC-54` | 2026-12-17 | Checked against the owner's narration and kept unchanged | in force |
 | `NEWS-DEC-55` | 2026-12-17 | A blocked person sees only the reason for the block, which the Administrator must give | in force |
 | `NEWS-DEC-56` | 2026-12-17 | `REQUIREMENTS.md` brought into the gate's shape; NEWS-BR-08 and NEWS-BR-10 cut, IDs retired | in force |
+| `NEWS-DEC-57` | 2026-12-17 | Risk review: NEWS-BTL-01 and NEWS-BTL-02 closed as not real risks; NEWS-BTL-03 resolved in the Accounts run, with sign-up | in force |
 
 ---
 
@@ -442,9 +443,9 @@ A register like the requirements and the decisions (NEWS-DEC-50): every bottlene
 
 | ID | Bottleneck | Affects | Logged | Status | Tracked by |
 |----|------------|---------|--------|--------|------------|
-| NEWS-BTL-01 | **Editor capacity.** The 48-hour decision (NEWS-BR-22), the lone-Editor and no-Editor cases (NEWS-BR-03) and review after publication all depend on how many Editors are active; with few Editors, missed deadlines pile up | NEWS-BR-03, NEWS-BR-22 | 2026-12-16 | open | PARK-001, PARK-005, NEWS-Q-16, NEWS-Q-17 |
-| NEWS-BTL-02 | **User profile is a hub.** Since NEWS-DEC-45, Engagement, Personalisation and Notifications depend on it; a change there reaches three modules | NEWS-BR-16..19 | 2026-12-16 | open | NEWS-DEC-45, NEWS-FR-03 |
-| NEWS-BTL-03 | **A blocked person can still read from another browser or device.** Once signed out, a person is recognised only by their browser; a new browser, private mode, another device or a VPN makes them an ordinary Visitor again | NEWS-BR-11 | 2026-12-17 | open — accepted limit | NEWS-DEC-55, PARK-008 |
+| NEWS-BTL-01 | **Editor capacity.** The 48-hour decision (NEWS-BR-22), the lone-Editor and no-Editor cases (NEWS-BR-03) and review after publication all depend on how many Editors are active; with few Editors, missed deadlines pile up | NEWS-BR-03, NEWS-BR-22 | 2026-12-16 | closed 2026-12-17 — the owner judged it not a real risk (NEWS-DEC-57); row kept | PARK-001, PARK-005, NEWS-Q-16, NEWS-Q-17 |
+| NEWS-BTL-02 | **User profile is a hub.** Since NEWS-DEC-45, Engagement, Personalisation and Notifications depend on it; a change there reaches three modules | NEWS-BR-16..19 | 2026-12-16 | closed 2026-12-17 — the owner judged it not a real risk (NEWS-DEC-57); row kept | NEWS-DEC-45, NEWS-FR-03 |
+| NEWS-BTL-03 | **A blocked person can still read from another browser or device.** Once signed out, a person is recognised only by their browser; a new browser, private mode, another device or a VPN makes them an ordinary Visitor again | NEWS-BR-11 | 2026-12-17 | open — to be resolved in the Accounts run, with sign-up (NEWS-DEC-57) | NEWS-DEC-55, PARK-008 |
 
 Items for later rooms are parked: PARK-001 (keep working when the Editor count drops), PARK-002 (where readers see notification settings), PARK-003 (how modules communicate), PARK-004 (Accounts announces changes), PARK-005 (random assignment to one Editor), PARK-006 (managing System Administrators outside the application), PARK-007 (Administrator people page and violation system — good-to-have, roadmap), PARK-008 (how a signed-out blocked person's browser is recognised), PARK-009 (support message form to the Human Administrators — good-to-have, roadmap).
 

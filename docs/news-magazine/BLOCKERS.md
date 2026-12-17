@@ -11,13 +11,13 @@ None open on 2026-12-17: nothing stops the Design room from starting. OWNER-STAT
 
 ## 2. Risks
 
-OWNER-STATED 2026-12-16..17 — logged during the Feasibility round and the narration check.
+OWNER-STATED 2026-12-16..17 — logged during the Feasibility round and the narration check; reviewed by the owner 2026-12-17 (NEWS-DEC-57).
 
 | ID | Risk | Likelihood · impact | Mitigation / next step | Owner | Status | Provenance |
 |----|------|---------------------|------------------------|-------|--------|------------|
-| NEWS-BTL-01 | **Editor capacity:** the 48-hour decision (NEWS-BR-22), the lone-Editor and no-Editor cases (NEWS-BR-03) and review after publication all depend on how many Editors are active; with few Editors, missed deadlines pile up | high · medium | The clock pauses with no active Editor (NEWS-DEC-43); a lone Editor can still publish (NEWS-BR-03); keeping work moving when the Editor count drops is designed in the Design room (PARK-001), random assignment to one Editor later (PARK-005); sanctions in the Editorial run (NEWS-Q-17) | yurkenchik | open | OWNER-STATED |
-| NEWS-BTL-02 | **User profile is a hub:** Engagement, Personalisation and Notifications depend on it (NEWS-DEC-45); a change there reaches three modules | medium · medium | The dependency map is checked on every build (NEWS-FR-03); how modules communicate is settled in the Design room (PARK-003) | yurkenchik | open | OWNER-STATED |
-| NEWS-BTL-03 | **A blocked person can still read from another browser or device:** once signed out, a person is recognised only by their browser | medium · low | Accepted limit (NEWS-DEC-55); how the browser is recognised is designed in the Design room (PARK-008) | yurkenchik | open — accepted limit | OWNER-STATED |
+| NEWS-BTL-01 | **Editor capacity:** the 48-hour decision (NEWS-BR-22), the lone-Editor and no-Editor cases (NEWS-BR-03) and review after publication all depend on how many Editors are active; with few Editors, missed deadlines pile up | high · medium | The clock pauses with no active Editor (NEWS-DEC-43); a lone Editor can still publish (NEWS-BR-03); keeping work moving when the Editor count drops is designed in the Design room (PARK-001), random assignment to one Editor later (PARK-005); sanctions in the Editorial run (NEWS-Q-17) | yurkenchik | closed 2026-12-17 — the owner judged it not a real risk (NEWS-DEC-57); row kept | OWNER-STATED |
+| NEWS-BTL-02 | **User profile is a hub:** Engagement, Personalisation and Notifications depend on it (NEWS-DEC-45); a change there reaches three modules | medium · medium | The dependency map is checked on every build (NEWS-FR-03); how modules communicate is settled in the Design room (PARK-003) | yurkenchik | closed 2026-12-17 — the owner judged it not a real risk (NEWS-DEC-57); row kept | OWNER-STATED |
+| NEWS-BTL-03 | **A blocked person can still read from another browser or device:** once signed out, a person is recognised only by their browser | medium · low | Accepted limit (NEWS-DEC-55); the owner resolves it in the Accounts run, when sign-up is analysed; how the browser is recognised is designed in the Design room (PARK-008) | yurkenchik | open — to be resolved in the Accounts run, with sign-up (NEWS-DEC-57) | OWNER-STATED |
 
 ## 3. Open questions
 

@@ -28,6 +28,7 @@ This is the **system-scope** workspace: the module map, shared actors, cross-mod
 
 ## History
 
+- 2026-12-17: owner's risk review — NEWS-BTL-01 and NEWS-BTL-02 closed as not real risks, NEWS-BTL-03 to the Accounts run with sign-up (NEWS-DEC-57).
 - 2026-12-17: Requirements gate passed; documentation pass fixes — `BLOCKERS.md` created (NEWS-BTL-01..03, NEWS-Q-15..18 with owners and next steps), a Given / When / Then per use case in `BUSINESS_ANALYSIS.md` §3, provenance on §2 sections.
 - 2026-12-17: owner confirmed NEWS-DEC-56 and re-confirmed both rounds of every requirement; Re-validation lines recorded again.
 - 2026-12-17: `REQUIREMENTS.md` reshaped for the gate's parser — Acceptance lines name their cases, §3 indexes the decisions, NEWS-BR-08 and NEWS-BR-10 cut (NEWS-DEC-56); every requirement's rounds to be recorded again.
