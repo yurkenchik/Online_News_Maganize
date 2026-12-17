@@ -1,0 +1,32 @@
+{
+  "RC-16": {
+    "constraintId": "RC-16",
+    "as": "tradeoff",
+    "reason": "BR-08 merged into BR-09 (DEC-34) and BR-10 deferred (DEC-52), cut by owner decision DEC-56; reasons recorded in REQUIREMENTS.md §5 and \n  DECISIONS.md",
+    "at": "2026-12-17T14:26:41.074Z"
+  },
+  "RC-05": {
+    "constraintId": "RC-05",
+    "as": "tradeoff",
+    "reason": "BR-17 'related' is sharpened in the Personalisation run",
+    "at": "2026-12-17T14:26:41.303Z"
+  },
+  "RC-15": {
+    "constraintId": "RC-15",
+    "as": "passed",
+    "reason": "backbone outcomes measure delivery by design; value outcomes belong to each module run",
+    "at": "2026-12-17T14:26:41.573Z"
+  },
+  "RC-17": {
+    "constraintId": "RC-17",
+    "as": "passed",
+    "reason": "advisory; outcome hardening added in the module runs",
+    "at": "2026-12-17T14:26:41.803Z"
+  },
+  "RC-12": {
+    "constraintId": "RC-12",
+    "as": "tradeoff",
+    "reason": "comment hiding and blocking kept together as one moderation rule (BRU-08)",
+    "at": "2026-12-17T14:26:42.034Z"
+  }
+}

@@ -1,0 +1,20 @@
+ValidationRun::RequirementsCompliance   branch=analysis/system-scope   stage=Requirements
+ RC-01  One source of truth for the requirement c…mechanical   L2      GatePassed
+ RC-02  Every requirement is identified, and no I…mechanical   L2      GatePassed
+ RC-03  Exactly one classification                mechanical+judgment L2      GatePassed
+ RC-04  Every requirement has Acceptance and Testsmechanical   L2      GatePassed
+ RC-05  Acceptance is testable                    judgment     L3/4    TradeOffApplied     trade-off: BR-17 'related' is sharpened in the Personalisation run
+ RC-06  No contradiction or open question left un…evidence     L2      GatePassed          18 question(s), all dispositioned
+ RC-07  The human narrated the major scenarios un…attestation  L1+L2   GatePassed
+ RC-08  Shared understanding is confirmed, and st…attestation  L1+L2   GatePassed
+ RC-09  At least two re-validation rounds, reset …mechanical+evidence L2      GatePassed
+ RC-10  New scope enters as a new requirement     mechanical+judgment L2      NeedsConsideration  docs/news-magazine/REQUIREMENTS.md:25 NEWS-BR-01: Acceptance changed after Round 1 — a clarification, or new scope that needs a new requirement?; docs/news-magazine/REQUIREMENTS.md:39 NEWS-BR-02: Acceptance changed after Round 1 — a clarification, or new scope that needs a new requirement?; docs/news-magazine/REQUIREMENTS.md:53 NEWS-BR-03: Acceptance changed after Round 1 — a clarification, or new scope that needs a new requirement?; docs/news-magazine/REQUIREMENTS.md:68 NEWS-BR-04: Acceptance changed after Round 1 — a clarification, or new scope that needs a new requirement?; docs/news-magazine/REQUIREMENTS.md:81 NEWS-BR-05: Acceptance changed after Round 1 — a clarification, or new scope that needs a new requirement?; docs/news-magazine/REQUIREMENTS.md:95 NEWS-BR-06: Acceptance changed after Round 1 — a clarification, or new scope that needs a new requirement?; docs/news-magazine/REQUIREMENTS.md:108 NEWS-BR-07: Acceptance changed after Round 1 — a clarification, or new scope that needs a new requirement?; docs/news-magazine/REQUIREMENTS.md:122 NEWS-BR-09: Acceptance changed after Round 1 — a clarification, or new scope that needs a new requirement?; docs/news-magazine/REQUIREMENTS.md:136 NEWS-BR-11: Acceptance changed after Round 1 — a clarification, or new scope that needs a new requirement?; docs/news-magazine/REQUIREMENTS.md:152 NEWS-BR-12: Acceptance changed after Round 1 — a clarification, or new scope that needs a new requirement?; docs/news-magazine/REQUIREMENTS.md:165 NEWS-BR-22: Acceptance changed after Round 1 — a clarification, or new scope that needs a new requirement?; docs/news-magazine/REQUIREMENTS.md:180 NEWS-BR-23: Acceptance changed after Round 1 — a clarification, or new scope that needs a new requirement?; … and 10 more
+ RC-11  Each requirement is complete: owner, valu…mechanical+judgment         GatePassed
+ RC-12  Each requirement is well-formed: outcomes…judgment             TradeOffApplied     trade-off: comment hiding and blocking kept together as one moderation rule (BRU-08)
+ RC-13  Negotiation was a real stress test        judgment             GatePassed
+ RC-14  Re-validation had distinct lenses, was re…evidence+judgment         GatePassed
+ RC-15  Every business requirement predicts a mea…evidence+judgment         GatePassed          resolved by the human: backbone outcomes measure delivery by design; value outcomes belong to each module run
+ RC-16  Scope and lifecycle are explicit: decisio…mechanical+judgment         TradeOffApplied     trade-off: BR-08 merged into BR-09 (DEC-34) and BR-10 deferred (DEC-52), cut by owner decision DEC-56; reasons recorded in REQUIREMENTS.md §5 and 
+  DECISIONS.md
+ RC-17  Hardening set (advisory)                  mechanical+judgment         GatePassed          resolved by the human: advisory; outcome hardening added in the module runs
+VERDICT: NeedsConsideration · 1 open  →  stage stays at Requirements

@@ -286,9 +286,9 @@
       "mode": null,
       "command": "git add docs/news-magazine .pipeline/state .pipeline/runs .pipeline/evidence && git add .pipeline/attestations/analysis--system-scope/requirements-compliance/narration.md && git commit -q -F - <<'EOF'\nRecorded every requirement's rounds again after the reshaping\n\nThe owner confirmed NEWS-DEC-56 (BR-08 and BR-10 cut) and re-confirmed\nboth rounds of every requirement; the Re-validation lines and ledger now\nrecord that in a commit after the text change, as RC-09 reads it. Also\ncommitted the owner's narration and the engine's gate records.\n\nDocs-Impact: REQUIREMENTS.md Re-validation lines, §3, §5; DECISIONS.md NEWS-DEC-56; README.md History\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nEOF\ngit log --oneline -1; git status --short",
       "reason": "pipeline state, attestations, run records and gate reports are written by the engine or the human only",
-      "status": "open",
-      "resolution": null,
-      "resolvedOn": null
+      "status": "resolved",
+      "resolution": "owner saved shared-understanding.md during an agent git commit; agent did not write it",
+      "resolvedOn": "2026-12-17T14:26:40.141Z"
     },
     {
       "id": "VIO-013",
@@ -298,9 +298,9 @@
       "mode": null,
       "command": ".pipeline/bin/pipeline gate 2>&1 | cut -c1-500",
       "reason": "pipeline state, attestations, run records and gate reports are written by the engine or the human only",
-      "status": "open",
-      "resolution": null,
-      "resolvedOn": null
+      "status": "resolved",
+      "resolution": "engine-written gate report; hook false positive",
+      "resolvedOn": "2026-12-17T14:26:40.370Z"
     },
     {
       "id": "VIO-014",
@@ -309,6 +309,30 @@
       "room": "requirements",
       "mode": null,
       "command": ".pipeline/bin/pipeline gate 2>&1 | cut -c1-500",
+      "reason": "pipeline state, attestations, run records and gate reports are written by the engine or the human only",
+      "status": "resolved",
+      "resolution": "engine-written gate report; hook false positive",
+      "resolvedOn": "2026-12-17T14:26:40.602Z"
+    },
+    {
+      "id": "VIO-015",
+      "at": "2026-12-17T14:28:10.746Z",
+      "path": ".pipeline/runs/analysis--system-scope/2026-12-17T14-28-10.423Z-RequirementsCompliance.json",
+      "room": "requirements",
+      "mode": null,
+      "command": ".pipeline/bin/pipeline gate 2>&1 | cut -c1-300",
+      "reason": "pipeline state, attestations, run records and gate reports are written by the engine or the human only",
+      "status": "open",
+      "resolution": null,
+      "resolvedOn": null
+    },
+    {
+      "id": "VIO-016",
+      "at": "2026-12-17T14:28:10.746Z",
+      "path": ".pipeline/runs/analysis--system-scope/2026-12-17T14-28-10.423Z-RequirementsCompliance.txt",
+      "room": "requirements",
+      "mode": null,
+      "command": ".pipeline/bin/pipeline gate 2>&1 | cut -c1-300",
       "reason": "pipeline state, attestations, run records and gate reports are written by the engine or the human only",
       "status": "open",
       "resolution": null,
@@ -485,6 +509,26 @@
       "at": "2026-12-17T14:22:44.845Z",
       "event": "violation",
       "detail": "VIO-013 .pipeline/runs/analysis--system-scope/2026-12-17T14-22-44.526Z-RequirementsCompliance.json, VIO-014 .pipeline/runs/analysis--system-scope/2026-12-17T14-22-44.526Z-RequirementsCompliance.txt"
+    },
+    {
+      "at": "2026-12-17T14:26:40.141Z",
+      "event": "violation-resolve",
+      "detail": "VIO-012: owner saved shared-understanding.md during an agent git commit; agent did not write it"
+    },
+    {
+      "at": "2026-12-17T14:26:40.370Z",
+      "event": "violation-resolve",
+      "detail": "VIO-013: engine-written gate report; hook false positive"
+    },
+    {
+      "at": "2026-12-17T14:26:40.602Z",
+      "event": "violation-resolve",
+      "detail": "VIO-014: engine-written gate report; hook false positive"
+    },
+    {
+      "at": "2026-12-17T14:28:10.746Z",
+      "event": "violation",
+      "detail": "VIO-015 .pipeline/runs/analysis--system-scope/2026-12-17T14-28-10.423Z-RequirementsCompliance.json, VIO-016 .pipeline/runs/analysis--system-scope/2026-12-17T14-28-10.423Z-RequirementsCompliance.txt"
     }
   ]
 }
