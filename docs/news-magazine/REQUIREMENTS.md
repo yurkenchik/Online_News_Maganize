@@ -137,7 +137,9 @@ What someone may read and whether they see ads is decided by an access level, wh
 - **Linked to:** `NEWS-DEC-07`, `NEWS-DEC-23`, `NEWS-DEC-34`, `NEWS-DEC-42`
 - **Re-validation:** R1 ✅ · R2 ✅
 
-### NEWS-BR-10: Only a Corporate subscription's owner adds or removes its members, within its member limit
+### NEWS-BR-10: Only a Corporate subscription's owner adds or removes its members, within its member limit — deferred to a later run
+> **Deferred (yurkenchik, 2026-12-17, NEWS-DEC-52):** the Corporate owner's work reaches beyond the Subscriptions module (NEWS-Q-15), so it is settled in a later run, not in this system-scope run. The text below is kept as the starting point and is not part of this gate.
+
 The person who pays for a Corporate subscription decides who gets access through it (BRU-05). Every member is a Reader at the Corporate access level.
 - **Owner:** yurkenchik
 - **Beneficiary:** Corporate client (controls who their payment covers)
@@ -148,8 +150,8 @@ The person who pays for a Corporate subscription decides who gets access through
   - Given a member who is not the owner, When they try to add or remove members, Then the action is refused.
 - **Predicted outcome:** metric: number of Corporate subscriptions above their member limit, and member changes made by non-owners · baseline: none, new system (ASSUMED ⏳) · target: 0 and 0 · window: one run of the demo scenarios with Subscriptions · attribution: every member change is counted · instrument: NEWS-FR-04 · falsifier: either count above 0.
 - **Tests:** `NEWS-BR-10-E2E-TST-01` (owner adds within limit), `NEWS-BR-10-E2E-TST-02` (limit enforced), `NEWS-BR-10-E2E-TST-03` (non-owner refused)
-- **Linked to:** `NEWS-DEC-07`, `NEWS-Q-15`
-- **Re-validation:** R1 ⏳ (on hold: NEWS-Q-15, next iteration) · R2 ⏳
+- **Linked to:** `NEWS-DEC-07`, `NEWS-Q-15`, `NEWS-DEC-52`
+- **Re-validation:** not run — deferred to a later run (NEWS-DEC-52)
 
 ### NEWS-BR-11: The Editor hides a comment; an Administrator blocks the person, and a blocked person loses all access
 A comment is content and a person is an account (BRU-08): each decision belongs to the role that acts on it. Blocking is total and has no exceptions: a blocked person has no access to the platform, whatever roles they hold (BRU-15, NEWS-DEC-48).
@@ -327,15 +329,16 @@ The assignment's subscription system (§0.1, M4): paid access without ads and wi
 Ads are entered by the Administrator (NEWS-DEC-27). Details are decided in the Advertising run.
 - **Owner:** yurkenchik
 - **Module:** Advertising
-- **Beneficiary:** the magazine (earns from Free readers); Advertiser (reaches readers, through the Administrator); Reader on a paid level (no ads)
-- **Invariant:** no ad is shown to a reader whose access level excludes ads.
+- **Beneficiary:** the magazine (earns from Visitors and Free readers); Advertiser (reaches readers, through the Administrator); Reader on a paid level and staff (no ads)
+- **Invariant:** no ad is shown to a reader whose access level excludes ads, nor to anyone holding a staff role (BRU-17).
 - **Acceptance:**
   - Given an ad entered by the Administrator, When a Visitor or a Reader at Free reads the magazine, Then they can see it.
   - Given a Reader whose access level excludes ads, When they read the magazine, Then they see no ads.
+  - Given a person holding a staff role (Author, Editor or Administrator), When they read the magazine, Then they see no ads, even if they are also a Reader at Free.
 - **Predicted outcome:** metric: share of the functions listed for Advertising in `BUSINESS_ANALYSIS.md` §0.4 that are available to their actor · baseline: 0%, nothing built yet · target: 100% · window: the end of the Advertising run · attribution: each listed function checked one by one · instrument: the Advertising run's own requirements and tests · falsifier: one listed function missing when the run ends.
-- **Tests:** `NEWS-BR-21-E2E-TST-01`, `NEWS-BR-21-E2E-TST-02`
-- **Linked to:** `NEWS-DEC-27`
-- **Re-validation:** R1 ✅ · R2 ✅
+- **Tests:** `NEWS-BR-21-E2E-TST-01` (Visitor and Free Reader see ads), `NEWS-BR-21-E2E-TST-02` (paid level sees none), `NEWS-BR-21-E2E-TST-03` (staff see none)
+- **Linked to:** `NEWS-DEC-27`, `NEWS-DEC-51`
+- **Re-validation:** R1 ✅ · R2 ✅ (re-confirmed by the owner 2026-12-17, NEWS-DEC-51)
 
 ---
 
@@ -392,7 +395,7 @@ Accounts, Editorial and News feed run and pass their tests while Engagement, Use
 
 ## 3. Decisions (`NEWS-DEC-NN`)
 
-The decision log lives in [`DECISIONS.md`](./DECISIONS.md) (`NEWS-DEC-01`…`NEWS-DEC-33`); it is not repeated here, so there is one source of truth.
+The decision log lives in [`DECISIONS.md`](./DECISIONS.md) (`NEWS-DEC-01`…`NEWS-DEC-54`); it is not repeated here, so there is one source of truth.
 
 ---
 
@@ -405,7 +408,7 @@ A register like the requirements and the decisions (NEWS-DEC-50): every bottlene
 | NEWS-BTL-01 | **Editor capacity.** The 48-hour decision (NEWS-BR-22), the lone-Editor and no-Editor cases (NEWS-BR-03) and review after publication all depend on how many Editors are active; with few Editors, missed deadlines pile up | NEWS-BR-03, NEWS-BR-22 | 2026-12-16 | open | PARK-001, PARK-005, NEWS-Q-16, NEWS-Q-17 |
 | NEWS-BTL-02 | **User profile is a hub.** Since NEWS-DEC-45, Engagement, Personalisation and Notifications depend on it; a change there reaches three modules | NEWS-BR-16..19 | 2026-12-16 | open | NEWS-DEC-45, NEWS-FR-03 |
 
-Items for later rooms are parked: PARK-001 (keep working when the Editor count drops), PARK-002 (where readers see notification settings), PARK-003 (how modules communicate), PARK-004 (Accounts announces changes), PARK-005 (random assignment to one Editor), PARK-006 (managing System Administrators outside the application).
+Items for later rooms are parked: PARK-001 (keep working when the Editor count drops), PARK-002 (where readers see notification settings), PARK-003 (how modules communicate), PARK-004 (Accounts announces changes), PARK-005 (random assignment to one Editor), PARK-006 (managing System Administrators outside the application), PARK-007 (Administrator people page and violation system — good-to-have, roadmap).
 
 ---
 
@@ -422,7 +425,7 @@ Items for later rooms are parked: PARK-001 (keep working when the Editor count d
 | `NEWS-BR-07` | ✅ | ✅ | — | Ready |
 | `NEWS-BR-08` | ❌ | — | — | Merged into `NEWS-BR-09` (NEWS-DEC-34) |
 | `NEWS-BR-09` | ✅ | ✅ | — | Ready |
-| `NEWS-BR-10` | ⏳ | — | — | R1 on hold (NEWS-Q-15) |
+| `NEWS-BR-10` | — | — | — | Deferred to a later run (NEWS-Q-15, NEWS-DEC-52) — not part of this gate |
 | `NEWS-BR-11` | ✅ | ✅ | — | Ready |
 | `NEWS-BR-12` | ✅ | ✅ | — | Ready |
 | `NEWS-BR-22` | ✅ | ✅ | — | Ready |
@@ -435,7 +438,7 @@ Items for later rooms are parked: PARK-001 (keep working when the Editor count d
 | `NEWS-BR-18` | ✅ | ✅ | — | Ready |
 | `NEWS-BR-19` | ✅ | ✅ | — | Ready |
 | `NEWS-BR-20` | ✅ | ✅ | — | Ready |
-| `NEWS-BR-21` | ✅ | ✅ | — | Ready |
+| `NEWS-BR-21` | ✅ | ✅ | — | Ready — re-confirmed 2026-12-17 (NEWS-DEC-51) |
 | `NEWS-FR-01` | ✅ | ✅ | — | Ready |
 | `NEWS-FR-02` | ✅ | ✅ | — | Ready |
 | `NEWS-FR-03` | ✅ | ✅ | — | Ready |

@@ -153,7 +153,7 @@ Why two roles: the Administrator hands out roles. If they could also publish, on
 
 ### 1.4 Access levels
 
-Access levels apply **only to the Reader role** (OWNER-STATED 2026-12-15). Visitors have none; what they may do is fixed by their role. Staff roles (Author, Editor, Administrator) have none either: they see what their work needs. A person who is also a Reader has an access level through that Reader role.
+Access levels apply **only to the Reader role** (OWNER-STATED 2026-12-15). Visitors have none; what they may do is fixed by their role. Staff roles (Author, Editor, Administrator) have none either: they see what their work needs. A person who is also a Reader has an access level through that Reader role, but staff never see ads, whatever that level (BRU-17). Subscriptions deals only with Readers' access levels, never with staff roles (NEWS-DEC-51).
 
 | Access level | Meaning (at this stage) |
 |--------------|-------------------------|
@@ -213,6 +213,7 @@ Only rules that are not a single module's (see `CONTEXT.md`: Module rule vs Cros
 | BRU-14 | The Administrator role has two levels. A **System Administrator** may do everything a **Human Administrator** may, and also appoint, remove and block Human Administrators; a Human Administrator never acts on any Administrator. No System Administrator is created, changed, removed or blocked through the application in the first version. Every rule about "the Administrator" (BRU-02, BRU-06) holds for both levels. | OWNER-STATED 2026-12-16 |
 | BRU-15 | Blocking is total, with no exceptions: a blocked person has no access to the platform, whatever roles they hold — Reader, Author, Editor or Administrator. | OWNER-STATED 2026-12-16 |
 | BRU-16 | The "published without review" mark (BRU-09) is visible to staff only, never to Visitors or Readers: readers are not told about the magazine's internal processes. | OWNER-STATED 2026-12-16 |
+| BRU-17 | Visitors see ads, like Readers at Free. Anyone holding a staff role (Author, Editor or Administrator) never sees ads, even if they are also a Reader at Free. | OWNER-STATED 2026-12-17 (narration; NEWS-DEC-51) |
 
 ## 5. Non-functional requirements
 
@@ -223,6 +224,7 @@ None at system scope — OWNER-STATED 2026-12-16. This run establishes the backb
 - **In scope:** the nine modules of §0.4 (the assignment's five, regrouped, plus Engagement, Editorial, Accounts and Advertising) and the general requirements of §0.1 — VERIFIED (assignment) · OWNER-STATED 2026-12-16.
 - **Minimum slice:** Accounts → Editorial → News feed (§0.6).
 - **Out of scope:** real payment processing — ASSUMED ⏳ (coursework; to be confirmed at M4) · a self-service area for advertisers: they are actors without a role, and their ads are entered by the Administrator — OWNER-STATED 2026-12-15.
+- **Good-to-have** — OWNER-STATED 2026-12-17 (NEWS-DEC-53): an **Administrator page for managing people** and a **violation system** (recording rule violations, acting on them). Not required; built only if the planned flow is finished with time to spare. Parked for the roadmap (PARK-007).
 - **Deferred:**
   - **Cross-module rules** (see `CONTEXT.md`) — OWNER-STATED 2026-12-16: shaped when the module runs start, not here. Topics known so far, so the module runs agree on them: *a reader deletes their account* (touches M3, M4, M5, M6) · *an article is taken down* (touches M1, M2, M3 saved articles, M5, M6).
   - **Target audience / positioning** — OWNER-STATED 2026-12-15: the first hypothesis (former print-magazine readers who reject algorithmic feeds; professionals who research trends) was rejected by the owner. Comes back when the module walk shows whose value each feature serves.
