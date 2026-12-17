@@ -120,6 +120,28 @@
       "status": "parked",
       "resolution": null,
       "resolvedOn": null
+    },
+    {
+      "id": "PARK-008",
+      "raisedIn": "requirements",
+      "belongsTo": "design",
+      "item": "How a signed-out blocked person's browser is recognised so they keep seeing only the block reason (NEWS-BR-11, NEWS-DEC-55)",
+      "raisedBy": "agent",
+      "date": "2026-12-17T14:12:42.036Z",
+      "status": "parked",
+      "resolution": null,
+      "resolvedOn": null
+    },
+    {
+      "id": "PARK-009",
+      "raisedIn": "requirements",
+      "belongsTo": "roadmap",
+      "item": "Support message form through which a blocked person writes to the Human Administrators (good-to-have, NEWS-DEC-55)",
+      "raisedBy": "agent",
+      "date": "2026-12-17T14:12:44.430Z",
+      "status": "parked",
+      "resolution": null,
+      "resolvedOn": null
     }
   ],
   "slices": [],
@@ -368,6 +390,16 @@
       "at": "2026-12-17T14:09:25.856Z",
       "event": "park",
       "detail": "PARK-007 for the roadmap: Administrator page for managing people and a violation system (good-to-have, NEWS-DEC-53): build only if the planned flow is finished with time to spare"
+    },
+    {
+      "at": "2026-12-17T14:12:42.036Z",
+      "event": "park",
+      "detail": "PARK-008 for Design: How a signed-out blocked person's browser is recognised so they keep seeing only the block reason (NEWS-BR-11, NEWS-DEC-55)"
+    },
+    {
+      "at": "2026-12-17T14:12:44.430Z",
+      "event": "park",
+      "detail": "PARK-009 for the roadmap: Support message form through which a blocked person writes to the Human Administrators (good-to-have, NEWS-DEC-55)"
     }
   ]
 }

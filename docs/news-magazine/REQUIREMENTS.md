@@ -154,18 +154,20 @@ The person who pays for a Corporate subscription decides who gets access through
 - **Re-validation:** not run — deferred to a later run (NEWS-DEC-52)
 
 ### NEWS-BR-11: The Editor hides a comment; an Administrator blocks the person, and a blocked person loses all access
-A comment is content and a person is an account (BRU-08): each decision belongs to the role that acts on it. Blocking is total and has no exceptions: a blocked person has no access to the platform, whatever roles they hold (BRU-15, NEWS-DEC-48).
+A comment is content and a person is an account (BRU-08): each decision belongs to the role that acts on it. Blocking is total and has no exceptions: a blocked person has no access to the platform, whatever roles they hold (BRU-15, NEWS-DEC-48). All they see is the reason they were blocked, and signing out does not turn them back into a Visitor in the same browser (NEWS-DEC-55). A different browser or device cannot be stopped (NEWS-BTL-03).
 - **Owner:** yurkenchik
 - **Beneficiary:** Reader (a readable discussion); the magazine (clear accountability; a rule-breaker is out at once)
-- **Invariant:** every hidden comment was hidden by an Editor; every blocked person was blocked by an Administrator allowed to block them (NEWS-BR-23); a blocked account can do nothing.
+- **Invariant:** every hidden comment was hidden by an Editor; every blocked person was blocked by an Administrator allowed to block them (NEWS-BR-23); a blocked account can do nothing; every block carries a reason.
 - **Acceptance:**
   - Given a comment that breaks the magazine's rules, When an Editor hides it, Then readers no longer see it.
-  - Given a person holding any role — Reader, Author, Editor or Human Administrator — When an Administrator allowed to block them does so, Then they can no longer sign in or do anything with their account.
+  - Given a person holding any role — Reader, Author, Editor or Human Administrator — When an Administrator allowed to block them does so, giving a reason, Then they can do nothing with their account, and signing in shows them only the reason for the block.
+  - Given a blocked person who signs out, When they open the magazine again in the same browser, Then they still see only the reason for the block and cannot read any article.
+  - Given an Administrator blocking a person, When they give no reason, Then the block is refused.
   - Given an Editor, When they try to block a person, Then the action is refused. (An Administrator hiding a comment is refused under NEWS-BR-04.)
 - **Predicted outcome:** metric: number of comment hides not done by an Editor, blocks not done by an allowed Administrator, and actions done by a blocked account · baseline: none, new system (ASSUMED ⏳) · target: 0, 0 and 0 · window: one run of the demo scenarios with Engagement · attribution: every moderation action and every action of a blocked account is counted · instrument: NEWS-FR-04 · falsifier: any count above 0.
-- **Tests:** `NEWS-BR-11-E2E-TST-01` (Editor hides a comment), `NEWS-BR-11-E2E-TST-02` (blocked person of any role loses all access), `NEWS-BR-11-E2E-TST-03` (Editor refused a block)
-- **Linked to:** `NEWS-DEC-09`, `NEWS-DEC-48`
-- **Re-validation:** R1 ✅ · R2 ✅
+- **Tests:** `NEWS-BR-11-E2E-TST-01` (Editor hides a comment), `NEWS-BR-11-E2E-TST-02` (blocked person of any role loses all access), `NEWS-BR-11-E2E-TST-03` (Editor refused a block), `NEWS-BR-11-E2E-TST-04` (signed-in blocked person sees only the reason), `NEWS-BR-11-E2E-TST-05` (signed out, same browser: still only the reason), `NEWS-BR-11-E2E-TST-06` (block without a reason refused)
+- **Linked to:** `NEWS-DEC-09`, `NEWS-DEC-48`, `NEWS-DEC-55`, `NEWS-BTL-03`
+- **Re-validation:** R1 ✅ · R2 ✅ (re-confirmed by the owner 2026-12-17, NEWS-DEC-55)
 
 ### NEWS-BR-12: The first usable version delivers the core chain end to end
 With only Accounts, Editorial and News feed, an Author writes an article, an Editor approves it, and a reader finds and reads it.
@@ -395,7 +397,7 @@ Accounts, Editorial and News feed run and pass their tests while Engagement, Use
 
 ## 3. Decisions (`NEWS-DEC-NN`)
 
-The decision log lives in [`DECISIONS.md`](./DECISIONS.md) (`NEWS-DEC-01`…`NEWS-DEC-54`); it is not repeated here, so there is one source of truth.
+The decision log lives in [`DECISIONS.md`](./DECISIONS.md) (`NEWS-DEC-01`…`NEWS-DEC-55`); it is not repeated here, so there is one source of truth.
 
 ---
 
@@ -407,8 +409,9 @@ A register like the requirements and the decisions (NEWS-DEC-50): every bottlene
 |----|------------|---------|--------|--------|------------|
 | NEWS-BTL-01 | **Editor capacity.** The 48-hour decision (NEWS-BR-22), the lone-Editor and no-Editor cases (NEWS-BR-03) and review after publication all depend on how many Editors are active; with few Editors, missed deadlines pile up | NEWS-BR-03, NEWS-BR-22 | 2026-12-16 | open | PARK-001, PARK-005, NEWS-Q-16, NEWS-Q-17 |
 | NEWS-BTL-02 | **User profile is a hub.** Since NEWS-DEC-45, Engagement, Personalisation and Notifications depend on it; a change there reaches three modules | NEWS-BR-16..19 | 2026-12-16 | open | NEWS-DEC-45, NEWS-FR-03 |
+| NEWS-BTL-03 | **A blocked person can still read from another browser or device.** Once signed out, a person is recognised only by their browser; a new browser, private mode, another device or a VPN makes them an ordinary Visitor again | NEWS-BR-11 | 2026-12-17 | open — accepted limit | NEWS-DEC-55, PARK-008 |
 
-Items for later rooms are parked: PARK-001 (keep working when the Editor count drops), PARK-002 (where readers see notification settings), PARK-003 (how modules communicate), PARK-004 (Accounts announces changes), PARK-005 (random assignment to one Editor), PARK-006 (managing System Administrators outside the application), PARK-007 (Administrator people page and violation system — good-to-have, roadmap).
+Items for later rooms are parked: PARK-001 (keep working when the Editor count drops), PARK-002 (where readers see notification settings), PARK-003 (how modules communicate), PARK-004 (Accounts announces changes), PARK-005 (random assignment to one Editor), PARK-006 (managing System Administrators outside the application), PARK-007 (Administrator people page and violation system — good-to-have, roadmap), PARK-008 (how a signed-out blocked person's browser is recognised), PARK-009 (support message form to the Human Administrators — good-to-have, roadmap).
 
 ---
 
@@ -426,7 +429,7 @@ Items for later rooms are parked: PARK-001 (keep working when the Editor count d
 | `NEWS-BR-08` | ❌ | — | — | Merged into `NEWS-BR-09` (NEWS-DEC-34) |
 | `NEWS-BR-09` | ✅ | ✅ | — | Ready |
 | `NEWS-BR-10` | — | — | — | Deferred to a later run (NEWS-Q-15, NEWS-DEC-52) — not part of this gate |
-| `NEWS-BR-11` | ✅ | ✅ | — | Ready |
+| `NEWS-BR-11` | ✅ | ✅ | — | Ready — re-confirmed 2026-12-17 (NEWS-DEC-55) |
 | `NEWS-BR-12` | ✅ | ✅ | — | Ready |
 | `NEWS-BR-22` | ✅ | ✅ | — | Ready |
 | `NEWS-BR-23` | ✅ | ✅ | — | Ready |
