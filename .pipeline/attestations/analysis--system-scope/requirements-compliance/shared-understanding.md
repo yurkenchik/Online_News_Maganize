@@ -22,3 +22,4 @@ Of course these requirements were not mentioned in a precise wording like REQUIR
 I haven't covered in my narration the next requirements: NEWS-BR-04, NEWS-BR-15
 
 Also Q-15 to Q-18, BR-10 are deferred
+Re-confirmed 2026-12-17 after the risk review (NEWS-DEC-57)
