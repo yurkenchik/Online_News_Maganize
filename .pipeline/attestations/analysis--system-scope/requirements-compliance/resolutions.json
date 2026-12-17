@@ -28,5 +28,11 @@
     "as": "tradeoff",
     "reason": "comment hiding and blocking kept together as one moderation rule (BRU-08)",
     "at": "2026-12-17T14:26:42.034Z"
+  },
+  "RC-10": {
+    "constraintId": "RC-10",
+    "as": "passed",
+    "reason": "Acceptance changes after Round 1 are clarifications: lines reworded to name their cases (DEC-56); BR-03, BR-11, BR-21 refined by owner decisions\n  DEC-49, DEC-55, DEC-51 within their stated scope",
+    "at": "2026-12-17T14:29:19.311Z"
   }
 }
