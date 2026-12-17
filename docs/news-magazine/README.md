@@ -5,7 +5,7 @@
 | **Status** | designing — 2026-12-15 |
 | **Feature code** | `NEWS` |
 | **Owning repo(s)** | `online-news-magazine` (this repo) |
-| **Last updated at** | 2026-12-16 |
+| **Last updated at** | 2026-12-17 |
 
 ## What this capability is
 
@@ -13,7 +13,7 @@ A web application that works like a modern online newspaper: readers get news ar
 
 This is the **system-scope** workspace: the module map, shared actors, cross-module rules and scope. Each business module — News feed, Content personalisation, User profile, Notifications, Subscription system — gets its own sibling workspace under `docs/` once its analysis starts (NEWS-DEC-06).
 
-**→ New here?** Read in this order: `CONTEXT.md` → `BUSINESS_ANALYSIS.md` → `REQUIREMENTS.md` → `DECISIONS.md`.
+**→ New here?** Read in this order: `CONTEXT.md` → `BUSINESS_ANALYSIS.md` → `REQUIREMENTS.md` → `DECISIONS.md` → `BLOCKERS.md`.
 
 ## Files
 
@@ -24,9 +24,11 @@ This is the **system-scope** workspace: the module map, shared actors, cross-mod
 | `BUSINESS_ANALYSIS.md` | Source assignment, module split, actors, use cases, business rules, scope |
 | `REQUIREMENTS.md` | System-scope requirements (`NEWS-BR-NN`, `NEWS-FR-NN`) and their re-validation ledger |
 | `DECISIONS.md` | Decision log (`NEWS-DEC-NN`) and open questions (`NEWS-Q-NN`) |
+| `BLOCKERS.md` | Blockers, risks (`NEWS-BTL-NN`) and open questions, each with its owner and next step |
 
 ## History
 
+- 2026-12-17: Requirements gate passed; documentation pass fixes — `BLOCKERS.md` created (NEWS-BTL-01..03, NEWS-Q-15..18 with owners and next steps), a Given / When / Then per use case in `BUSINESS_ANALYSIS.md` §3, provenance on §2 sections.
 - 2026-12-17: owner confirmed NEWS-DEC-56 and re-confirmed both rounds of every requirement; Re-validation lines recorded again.
 - 2026-12-17: `REQUIREMENTS.md` reshaped for the gate's parser — Acceptance lines name their cases, §3 indexes the decisions, NEWS-BR-08 and NEWS-BR-10 cut (NEWS-DEC-56); every requirement's rounds to be recorded again.
 - 2026-12-17: blocking refined — a blocked person sees only the reason, also signed out in the same browser (NEWS-DEC-55, NEWS-BR-11 re-confirmed); other browsers logged as NEWS-BTL-03; support form good-to-have (PARK-009).

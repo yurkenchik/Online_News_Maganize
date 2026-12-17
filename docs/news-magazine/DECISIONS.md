@@ -1,5 +1,5 @@
 > **Status:** living log — append only, never rewrite history.
-> **Created:** 2026-12-15 · **Last updated at:** 2026-12-16 · **Last updated by:** yurkenchik · **Feature:** NEWS · **Fragment:** DECISIONS.
+> **Created:** 2026-12-15 · **Last updated at:** 2026-12-17 · **Last updated by:** yurkenchik · **Feature:** NEWS · **Fragment:** DECISIONS.
 
 # Online News Magazine — Decisions
 
@@ -67,6 +67,8 @@
 | NEWS-DEC-56 | 2026-12-17 | `REQUIREMENTS.md` is brought into the shape the gate reads: each `Acceptance` line names its cases, the §1 subsection headings become one orientation paragraph, §3 indexes every decision, and NEWS-BR-08 (merged) and NEWS-BR-10 (deferred) are **cut** from the document, their IDs retired. No requirement's meaning changes | The engine reads only the text on the `Acceptance` line, counts every `###` in §1 as a requirement, resolves `Linked to` decisions only in §3, and demands two passed rounds from every requirement left in the document — a merged or deferred one included | Every requirement's text changed, so each needs its rounds recorded again (RC-09); the cut IDs show as removed (RC-16, Should-fix) | Keeping BR-08 and BR-10 as stubs (fail RC-09 for good); a §3 that only points to `DECISIONS.md` | `REQUIREMENTS.md` §1, §2, §3, §5 · `BUSINESS_ANALYSIS.md` §6 | OWNER-STATED 2026-12-17 (proposed by the AI, confirmed by the owner, who also re-confirmed every requirement's two rounds) | — |
 
 ## 2. Open questions
+
+OWNER-STATED — every question was put to the owner, and each status is the owner's answer. Owners and next steps of the open and deferred ones are in `BLOCKERS.md` §3.
 
 | ID | Question | Recommendation | Owner | Status |
 |----|----------|----------------|-------|--------|

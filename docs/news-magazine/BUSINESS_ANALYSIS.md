@@ -1,5 +1,5 @@
 > **Status:** draft · **Feature:** NEWS · **Fragment:** BUSINESS_ANALYSIS.
-> **Created:** 2026-12-15 · **Last updated at:** 2026-12-16 · **Last updated by:** yurkenchik
+> **Created:** 2026-12-15 · **Last updated at:** 2026-12-17 · **Last updated by:** yurkenchik
 
 # Online News Magazine — Business Analysis (system scope)
 
@@ -170,7 +170,7 @@ The **subscription owner** is a relation between one person and one subscription
 
 ## 2. Use cases
 
-System level only: the backbone use case of each module and the use cases that cross modules. Each module's run details its own.
+System level only: the backbone use case of each module and the use cases that cross modules. Each module's run details its own. OWNER-STATED 2026-12-16 (the module walk and Round 1).
 
 | ID | Use case | Primary actor | Trigger | Outcome | Requirement(s) |
 |----|----------|---------------|---------|---------|----------------|
@@ -189,7 +189,43 @@ System level only: the backbone use case of each module and the use cases that c
 
 ## 3. Acceptance criteria (Given / When / Then)
 
-The Given / When / Then criteria of each use case are those of the requirements it lists in §2, written once in `REQUIREMENTS.md`, so they have a single source. Module-internal criteria live in each module's workspace.
+OWNER-STATED 2026-12-16..17 — each use case's main scenario, taken from the requirements it lists in §2. The full criteria, edge cases included, are written once in `REQUIREMENTS.md`; module-internal criteria live in each module's workspace.
+
+### UC-01 Publish an article
+Given an Author submits an article, When an Editor approves it within 48 hours, Then readers can find and read it at its publication time (NEWS-BR-01, NEWS-BR-22).
+
+### UC-02 Staff the magazine
+Given a person with an account, When the Administrator appoints them as Author or Editor, or a System Administrator appoints them as Human Administrator, Then they can act in that role, and never as Administrator together with Editor or Author (NEWS-BR-05, NEWS-BR-13, NEWS-BR-23).
+
+### UC-03 Sign up
+Given a Visitor, When they sign up, Then they have an account and are a Reader at Free, without paying (NEWS-BR-09, NEWS-BR-13).
+
+### UC-04 Find and read articles
+Given published articles, When a reader opens the home page, a section, the archive or a search, Then they find and read the matching articles (NEWS-BR-15).
+
+### UC-05 Take part in a discussion
+Given a Reader and a published article by someone else, When they comment, rate or like it, Then the comment is shown and the rating and like are counted (NEWS-BR-07, NEWS-BR-16).
+
+### UC-06 Moderate
+Given a comment or a person breaking the rules, When an Editor hides the comment, or an allowed Administrator blocks the person with a reason, Then readers no longer see the comment, or the person sees only the reason for the block (NEWS-BR-11).
+
+### UC-07 Personalise the magazine
+Given a Reader who chose favourites in their profile, When they ask for recommendations, Then they get published articles related to their favourites, views and likes (NEWS-BR-17).
+
+### UC-08 Save an article for later
+Given a Reader, When they save a published article, Then they find it among their saved articles in their profile (NEWS-BR-18).
+
+### UC-09 Get notified
+Given a Reader who chose notifications in their profile, When something they chose happens, Then they receive it, and nothing they did not choose (NEWS-BR-19).
+
+### UC-10 Upgrade access
+Given a Reader at Free, When they take a paid access level, Then they see no ads and can open exclusive articles while it lasts (NEWS-BR-20).
+
+### UC-11 Give a group access (deferred, NEWS-DEC-52)
+Given the owner of a Corporate subscription below its member limit, When they add a member, Then that person reads at the Corporate access level — draft only, settled in a later run (NEWS-Q-15).
+
+### UC-12 Show ads
+Given an ad entered by the Administrator, When a Visitor or a Reader at Free reads the magazine, Then they can see it, while staff and paid Readers never do (NEWS-BR-21).
 
 ## 4. Business rules
 

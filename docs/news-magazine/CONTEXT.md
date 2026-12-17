@@ -1,5 +1,5 @@
 > **Status:** living glossary · **Feature:** NEWS · **Fragment:** CONTEXT.
-> **Created:** 2026-12-15 · **Last updated at:** 2026-12-16 · **Last updated by:** yurkenchik
+> **Created:** 2026-12-15 · **Last updated at:** 2026-12-17 · **Last updated by:** yurkenchik
 
 # Online News Magazine — Ubiquitous Language
 
