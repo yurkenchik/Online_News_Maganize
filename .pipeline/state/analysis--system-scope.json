@@ -253,6 +253,30 @@
       "status": "resolved",
       "resolution": "engine-written park record (PARK-006), hook false positive",
       "resolvedOn": "2026-12-16T19:58:50.596Z"
+    },
+    {
+      "id": "VIO-010",
+      "at": "2026-12-17T14:15:24.690Z",
+      "path": ".pipeline/runs/analysis--system-scope/2026-12-17T14-15-24.368Z-RequirementsCompliance.json",
+      "room": "requirements",
+      "mode": null,
+      "command": "sed -i '' 's/| NEWS-BR-08 and NEWS-BR-10 cut, IDs retired | in force |/| NEWS-BR-08 and NEWS-BR-10 cut, IDs retired | proposed — awaiting the owner |/' REQUIREMENTS.md && grep -n \"NEWS-DEC-56\" REQUIREMENTS.md | cut -c1-120; cd ../.. && .pipeline/bin/pipeline gate 2>&1 | cut -c1-600",
+      "reason": "pipeline state, attestations, run records and gate reports are written by the engine or the human only",
+      "status": "open",
+      "resolution": null,
+      "resolvedOn": null
+    },
+    {
+      "id": "VIO-011",
+      "at": "2026-12-17T14:15:24.690Z",
+      "path": ".pipeline/runs/analysis--system-scope/2026-12-17T14-15-24.368Z-RequirementsCompliance.txt",
+      "room": "requirements",
+      "mode": null,
+      "command": "sed -i '' 's/| NEWS-BR-08 and NEWS-BR-10 cut, IDs retired | in force |/| NEWS-BR-08 and NEWS-BR-10 cut, IDs retired | proposed — awaiting the owner |/' REQUIREMENTS.md && grep -n \"NEWS-DEC-56\" REQUIREMENTS.md | cut -c1-120; cd ../.. && .pipeline/bin/pipeline gate 2>&1 | cut -c1-600",
+      "reason": "pipeline state, attestations, run records and gate reports are written by the engine or the human only",
+      "status": "open",
+      "resolution": null,
+      "resolvedOn": null
     }
   ],
   "alignments": [],
@@ -400,6 +424,11 @@
       "at": "2026-12-17T14:12:44.430Z",
       "event": "park",
       "detail": "PARK-009 for the roadmap: Support message form through which a blocked person writes to the Human Administrators (good-to-have, NEWS-DEC-55)"
+    },
+    {
+      "at": "2026-12-17T14:15:24.690Z",
+      "event": "violation",
+      "detail": "VIO-010 .pipeline/runs/analysis--system-scope/2026-12-17T14-15-24.368Z-RequirementsCompliance.json, VIO-011 .pipeline/runs/analysis--system-scope/2026-12-17T14-15-24.368Z-RequirementsCompliance.txt"
     }
   ]
 }

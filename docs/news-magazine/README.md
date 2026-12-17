@@ -27,6 +27,7 @@ This is the **system-scope** workspace: the module map, shared actors, cross-mod
 
 ## History
 
+- 2026-12-17: `REQUIREMENTS.md` reshaped for the gate's parser — Acceptance lines name their cases, §3 indexes the decisions, NEWS-BR-08 and NEWS-BR-10 cut (NEWS-DEC-56); every requirement's rounds to be recorded again.
 - 2026-12-17: blocking refined — a blocked person sees only the reason, also signed out in the same browser (NEWS-DEC-55, NEWS-BR-11 re-confirmed); other browsers logged as NEWS-BTL-03; support form good-to-have (PARK-009).
 - 2026-12-17: owner's narration checked against the requirements — Visitors see ads, staff never do (NEWS-DEC-51, BRU-17, NEWS-BR-21 re-confirmed); NEWS-Q-15 and NEWS-BR-10 deferred to a later run (NEWS-DEC-52); Administrator people page and violation system good-to-have (NEWS-DEC-53, PARK-007); option B, ratings and build order kept (NEWS-DEC-54).
 - 2026-12-16: NEWS-Q-17 (sanctions) deferred to the Editorial run; NEWS-Q-16 and NEWS-Q-18 deferrals dated.

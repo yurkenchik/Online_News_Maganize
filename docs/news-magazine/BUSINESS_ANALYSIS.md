@@ -184,7 +184,7 @@ System level only: the backbone use case of each module and the use cases that c
 | UC-08 | Save an article for later | Reader | a Reader saves an article | it is in their saved articles | NEWS-BR-18 |
 | UC-09 | Get notified | Reader | something the Reader chose happens | they get the notification | NEWS-BR-19 |
 | UC-10 | Upgrade access | Reader | a Reader takes a paid access level | no ads, exclusive articles | NEWS-BR-09, NEWS-BR-20 |
-| UC-11 | Give a group access | Corporate client | the owner manages members | members read at the Corporate level | NEWS-BR-10 |
+| UC-11 | Give a group access | Corporate client | the owner manages members | members read at the Corporate level | NEWS-BR-10 (deferred, NEWS-DEC-52) |
 | UC-12 | Show ads | Administrator | an advertiser's ad is entered | readers whose level includes ads see it | NEWS-BR-21 |
 
 ## 3. Acceptance criteria (Given / When / Then)
@@ -227,6 +227,7 @@ None at system scope — OWNER-STATED 2026-12-16. This run establishes the backb
 - **Good-to-have** — OWNER-STATED 2026-12-17 (NEWS-DEC-53): an **Administrator page for managing people** and a **violation system** (recording rule violations, acting on them). Not required; built only if the planned flow is finished with time to spare. Parked for the roadmap (PARK-007).
 - **Good-to-have** — OWNER-STATED 2026-12-17 (NEWS-DEC-55): a **support message form** through which a blocked person writes to the Human Administrators. Built only if the planned flow is finished with time to spare; until then the block screen shows only the reason. Parked for the roadmap (PARK-009).
 - **Deferred:**
+  - **NEWS-BR-10, the Corporate owner's work** — OWNER-STATED 2026-12-17 (NEWS-DEC-52, NEWS-Q-15): deferred to a later run because it reaches beyond Subscriptions. Draft kept for that run: *only a Corporate subscription's owner adds or removes its members, within its member limit; every member is a Reader at the Corporate access level; a non-owner's change and an addition beyond the limit are refused.*
   - **Cross-module rules** (see `CONTEXT.md`) — OWNER-STATED 2026-12-16: shaped when the module runs start, not here. Topics known so far, so the module runs agree on them: *a reader deletes their account* (touches M3, M4, M5, M6) · *an article is taken down* (touches M1, M2, M3 saved articles, M5, M6).
   - **Target audience / positioning** — OWNER-STATED 2026-12-15: the first hypothesis (former print-magazine readers who reject algorithmic feeds; professionals who research trends) was rejected by the owner. Comes back when the module walk shows whose value each feature serves.
   - **Subscription tiers** — sketch kept, not adopted (ASSUMED ⏳): Free with ads (news + a monthly allowance of analysis pieces) · Premium (no ads, analysis and exclusives, full archive) · Student (Premium at a discount, eligibility checked) · Corporate (team seats managed by the subscription owner, §1.5). Owner agreed with the direction. Trigger: M4, after M1–M3 and M5 are settled.

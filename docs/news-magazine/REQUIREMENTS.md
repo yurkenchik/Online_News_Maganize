@@ -1,12 +1,12 @@
 > **Status:** draft · **Feature:** NEWS · **Fragment:** REQUIREMENTS.
-> **Created:** 2026-12-16 · **Last updated at:** 2026-12-16 · **Last updated by:** yurkenchik
+> **Created:** 2026-12-16 · **Last updated at:** 2026-12-17 · **Last updated by:** yurkenchik
 
 # Online News Magazine — Requirements (system scope)
 
 - **Feature Code:** `NEWS` (system scope; each module will declare its own code in its own workspace)
 - **Author / owner:** yurkenchik
 - **Status:** draft
-- **Last updated at:** 2026-12-16
+- **Last updated at:** 2026-12-17
 
 ---
 
@@ -20,14 +20,14 @@ The online news magazine (coursework variant 10) is built as nine modules (`BUSI
 
 ## 1. Business Requirements (`NEWS-BR-NN`)
 
-### 1.1 Cross-module rules
+Two groups, in this order: **cross-module rules** (NEWS-BR-01…07, 09, 11, 12, 22, 23) — rules no single module owns; then the **module backbone** (NEWS-BR-13…21) — one requirement per module, stating only what the module gives its actor; each is detailed in the module's own run, and its outcome is a compliance check: every function listed for the module is available to its actor when the module's run ends.
 
 ### NEWS-BR-01: An article reaches readers only after someone other than its author approves it
 Readers can rely on every published article having been checked by a second person. An Author's article is approved by an Editor; an Editor's own article by another Editor (BRU-01). The single exception is NEWS-BR-03.
 - **Owner:** yurkenchik
 - **Beneficiary:** Reader (trust in what they read); the magazine (no unchecked publication)
 - **Invariant:** for every published article, the approver is not its author, unless it is marked as published without review (NEWS-BR-03).
-- **Acceptance:**
+- **Acceptance:** each case below, as Given / When / Then:
   - Given an Author submits an article, When no Editor has approved it, Then neither a Visitor nor a Reader can find or open it.
   - Given an Editor approves an Author's article, When its publication time comes, Then readers can find and open it.
   - Given a magazine with two or more active Editors, When an Editor tries to approve their own article, Then the approval is refused and the article stays in review.
@@ -41,7 +41,7 @@ The author stays accountable for every word published under their name (BRU-07).
 - **Owner:** yurkenchik
 - **Beneficiary:** Author (keeps authorship); Reader (the byline is true)
 - **Invariant:** the published text of an article is only ever written by its author.
-- **Acceptance:**
+- **Acceptance:** each case below, as Given / When / Then:
   - Given an article in review, When the Editor returns it, Then the author receives it with one or more remarks and can revise and resubmit it.
   - Given an article in review, When an Editor tries to change its text, Then the change is refused.
   - Given an article returned with remarks, When the author resubmits it, Then it is back in review with the previous remarks still visible to the author and the Editor.
@@ -55,7 +55,7 @@ A magazine at launch may have a single Editor; it must still be able to publish 
 - **Owner:** yurkenchik
 - **Beneficiary:** the magazine at launch (can publish); Reader (nothing stays unreviewed for good)
 - **Invariant:** every article published without review carries that mark until a second active Editor has reviewed it.
-- **Acceptance:**
+- **Acceptance:** each case below, as Given / When / Then:
   - Given exactly one active Editor, When that Editor publishes their own article, Then it is published and marked as published without review; the mark is visible to staff only, never to Visitors or Readers.
   - Given articles marked as published without review, When a second active Editor exists, Then those articles go to the second Editor for review after publication, to be reviewed within 48 hours. What happens when that deadline is missed is NEWS-Q-16.
   - Given no active Editor, When an Author submits an article, Then it waits in review, and both the Administrator and the Author are told that the magazine has no active Editor.
@@ -70,7 +70,7 @@ The person who controls access never controls content (BRU-02). This holds for b
 - **Owner:** yurkenchik
 - **Beneficiary:** the magazine (no single all-powerful account)
 - **Invariant:** no content action is ever recorded with the Administrator as its actor.
-- **Acceptance:**
+- **Acceptance:** each case below, as Given / When / Then:
   - Given the Administrator, When they try to create, change, approve, publish or take down an article, Then the action is refused.
   - Given the Administrator, When they try to create or remove a section, or hide a comment, Then the action is refused.
 - **Predicted outcome:** metric: number of content actions performed by an Administrator · baseline: none, new system (ASSUMED ⏳) · target: 0 · window: one run of the demo scenarios on the first usable version · attribution: every content action is counted · instrument: NEWS-FR-04 · falsifier: one content action recorded with the Administrator as actor.
@@ -83,7 +83,7 @@ One person cannot both hand out roles and produce or approve content (BRU-06). "
 - **Owner:** yurkenchik
 - **Beneficiary:** the magazine (BRU-02 cannot be bypassed by one person)
 - **Invariant:** no person holds Administrator together with Editor or Author.
-- **Acceptance:**
+- **Acceptance:** each case below, as Given / When / Then:
   - Given a person who holds Administrator, When they are given Editor or Author, Then the assignment is refused.
   - Given a person who holds Editor or Author, When they are given Administrator, Then the assignment is refused.
   - Given an Editor, When they are given Author, or any staff member is given Reader, Then the assignment succeeds.
@@ -97,7 +97,7 @@ Anyone can read freely available content, browse sections and the archive, and s
 - **Owner:** yurkenchik
 - **Beneficiary:** Visitor (reads without friction); the magazine (a reason to sign up)
 - **Invariant:** every comment, rating, like, saved article, preference and notification subscription belongs to a Reader account.
-- **Acceptance:**
+- **Acceptance:** each case below, as Given / When / Then:
   - Given a Visitor, When they open freely available content, browse a section or the archive, or search, Then it works without signing up.
   - Given a Visitor, When they try to comment, rate, like, save an article, set a preference or sign up for notifications, Then they are asked to sign up or sign in, and nothing is recorded.
 - **Predicted outcome:** metric: number of comments, ratings, likes, saved articles, preferences and notification sign-ups recorded without a Reader account · baseline: none, new system (ASSUMED ⏳) · target: 0 · window: one run of the demo scenarios with Engagement · attribution: every such record is counted · instrument: NEWS-FR-04 · falsifier: one such record without a Reader account.
@@ -110,7 +110,7 @@ Nobody switches between roles (BRU-10). On their own article a person acts as it
 - **Owner:** yurkenchik
 - **Beneficiary:** staff who also read (one account, no modes); Reader (ratings are not inflated by authors)
 - **Invariant:** no article carries a rating from its own author.
-- **Acceptance:**
+- **Acceptance:** each case below, as Given / When / Then:
   - Given an Author who is also a Reader, When they open another author's article, Then they can comment, rate and like it as any Reader at their own access level.
   - Given an Author, When they comment on their own article, Then the comment is posted.
   - Given an Author, When they try to rate their own article, Then the rating is refused.
@@ -119,16 +119,12 @@ Nobody switches between roles (BRU-10). On their own article a person acts as it
 - **Linked to:** `NEWS-DEC-21`, `NEWS-DEC-22`
 - **Re-validation:** R1 ✅ · R2 ✅
 
-### NEWS-BR-08: Access levels and plans exist only for Readers — merged into NEWS-BR-09
-Merged in Round 1 (NEWS-DEC-34): on its own it changed no actor's behaviour, its second acceptance repeated NEWS-BR-07, and it states the same rule (BRU-03) as NEWS-BR-09. The ID is not reused; its tests are not reserved.
-- **Re-validation:** R1 ❌ (merged into NEWS-BR-09)
-
 ### NEWS-BR-09: Access levels exist only for Readers, and every new Reader starts at Free
 What someone may read and whether they see ads is decided by an access level, which only the Reader role has (BRU-03, BRU-11). Signing up never requires paying: a new Reader gets free access with ads. Staff see what their work needs; Authors never pay to write. Access levels exist only once the Subscription module exists; before that there is no gradation at all (BRU-13).
 - **Owner:** yurkenchik
 - **Beneficiary:** Visitor becoming a Reader (no payment barrier); staff (never billed)
 - **Invariant:** every access level and every plan belongs to a Reader role; a Reader without an active paid plan is at Free.
-- **Acceptance:**
+- **Acceptance:** each case below, as Given / When / Then:
   - Given a Visitor, When they sign up, Then they are a Reader at the Free access level, without paying.
   - Given a Reader whose paid plan ends, When their access is checked, Then they are at Free.
   - Given a person with only staff roles, When their access is checked, Then they have no access level and are never offered a plan.
@@ -137,28 +133,12 @@ What someone may read and whether they see ads is decided by an access level, wh
 - **Linked to:** `NEWS-DEC-07`, `NEWS-DEC-23`, `NEWS-DEC-34`, `NEWS-DEC-42`
 - **Re-validation:** R1 ✅ · R2 ✅
 
-### NEWS-BR-10: Only a Corporate subscription's owner adds or removes its members, within its member limit — deferred to a later run
-> **Deferred (yurkenchik, 2026-12-17, NEWS-DEC-52):** the Corporate owner's work reaches beyond the Subscriptions module (NEWS-Q-15), so it is settled in a later run, not in this system-scope run. The text below is kept as the starting point and is not part of this gate.
-
-The person who pays for a Corporate subscription decides who gets access through it (BRU-05). Every member is a Reader at the Corporate access level.
-- **Owner:** yurkenchik
-- **Beneficiary:** Corporate client (controls who their payment covers)
-- **Invariant:** the number of members never exceeds the subscription's member limit.
-- **Acceptance:**
-  - Given the owner of a Corporate subscription below its limit, When they add a member, Then that person becomes a Reader at the Corporate access level.
-  - Given a Corporate subscription at its limit, When the owner adds another member, Then the addition is refused.
-  - Given a member who is not the owner, When they try to add or remove members, Then the action is refused.
-- **Predicted outcome:** metric: number of Corporate subscriptions above their member limit, and member changes made by non-owners · baseline: none, new system (ASSUMED ⏳) · target: 0 and 0 · window: one run of the demo scenarios with Subscriptions · attribution: every member change is counted · instrument: NEWS-FR-04 · falsifier: either count above 0.
-- **Tests:** `NEWS-BR-10-E2E-TST-01` (owner adds within limit), `NEWS-BR-10-E2E-TST-02` (limit enforced), `NEWS-BR-10-E2E-TST-03` (non-owner refused)
-- **Linked to:** `NEWS-DEC-07`, `NEWS-Q-15`, `NEWS-DEC-52`
-- **Re-validation:** not run — deferred to a later run (NEWS-DEC-52)
-
 ### NEWS-BR-11: The Editor hides a comment; an Administrator blocks the person, and a blocked person loses all access
 A comment is content and a person is an account (BRU-08): each decision belongs to the role that acts on it. Blocking is total and has no exceptions: a blocked person has no access to the platform, whatever roles they hold (BRU-15, NEWS-DEC-48). All they see is the reason they were blocked, and signing out does not turn them back into a Visitor in the same browser (NEWS-DEC-55). A different browser or device cannot be stopped (NEWS-BTL-03).
 - **Owner:** yurkenchik
 - **Beneficiary:** Reader (a readable discussion); the magazine (clear accountability; a rule-breaker is out at once)
 - **Invariant:** every hidden comment was hidden by an Editor; every blocked person was blocked by an Administrator allowed to block them (NEWS-BR-23); a blocked account can do nothing; every block carries a reason.
-- **Acceptance:**
+- **Acceptance:** each case below, as Given / When / Then:
   - Given a comment that breaks the magazine's rules, When an Editor hides it, Then readers no longer see it.
   - Given a person holding any role — Reader, Author, Editor or Human Administrator — When an Administrator allowed to block them does so, giving a reason, Then they can do nothing with their account, and signing in shows them only the reason for the block.
   - Given a blocked person who signs out, When they open the magazine again in the same browser, Then they still see only the reason for the block and cannot read any article.
@@ -174,7 +154,7 @@ With only Accounts, Editorial and News feed, an Author writes an article, an Edi
 - **Owner:** yurkenchik
 - **Beneficiary:** every actor: this is the magazine's core value, and the anchor every later module builds on
 - **Invariant:** the core chain never depends on a module outside the anchor.
-- **Acceptance:**
+- **Acceptance:** each case below, as Given / When / Then:
   - Given only Accounts, Editorial and News feed exist, When an Author writes and submits an article and an Editor approves it, Then a Visitor finds it on the home page, in its section and by search, and can read it.
   - Given only Accounts, Editorial and News feed exist, When anyone opens any published article, Then it opens: no article is exclusive and Readers have no access levels until the Subscription module exists (BRU-13).
 - **Predicted outcome:** metric: share of approved articles that readers can find and open at their publication time · baseline: none, new system (ASSUMED ⏳) · target: 100% · window: one run of the demo scenarios on the first usable version · attribution: every approved article is counted · instrument: NEWS-FR-04 · falsifier: one approved article that readers cannot find after its publication time.
@@ -187,7 +167,7 @@ An Author should not wait long for an answer, and readers should get news while 
 - **Owner:** yurkenchik
 - **Beneficiary:** Author (a timely answer); Reader (fresh news)
 - **Invariant:** every submitted article gets an Editor's decision within 48 hours of its submission, or the miss is recorded.
-- **Acceptance:**
+- **Acceptance:** each case below, as Given / When / Then:
   - Given an Author submits an article, When an Editor approves it or returns it with remarks within 48 hours, Then the deadline is met.
   - Given an Author submits an article, When 48 hours pass without an Editor's decision, Then the miss is recorded, and the Editor who missed it faces sanctions or an individual review (what these are, and who is held responsible, is NEWS-Q-17).
   - Given no active Editor, When an article waits in review, Then its 48 hours are paused, and they resume when an active Editor exists again (NEWS-BR-03).
@@ -202,7 +182,7 @@ Someone has to stand above the Administrators. The Administrator role has two le
 - **Owner:** yurkenchik
 - **Beneficiary:** the magazine (no Administrator acts unchecked; the top level can never be locked out from inside)
 - **Invariant:** only a System Administrator changes or blocks a Human Administrator; no System Administrator is created, changed, removed or blocked through the application.
-- **Acceptance:**
+- **Acceptance:** each case below, as Given / When / Then:
   - Given a System Administrator, When they appoint, remove or block a Human Administrator, Then it takes effect.
   - Given a Human Administrator, When they try to appoint, remove or block any Administrator, Then the action is refused.
   - Given anyone using the application, When they try to create, change, remove or block a System Administrator, Then the action is refused.
@@ -212,17 +192,13 @@ Someone has to stand above the Administrators. The Administrator role has two le
 - **Linked to:** `NEWS-DEC-47`, PARK-006
 - **Re-validation:** R1 ✅ · R2 ✅
 
-### 1.2 Module backbone
-
-One requirement per module, stating only what the module gives its actor; each is detailed in the module's own run. Their outcome is a compliance check: every function listed for the module is available to its actor when the module's run ends.
-
 ### NEWS-BR-13: A person can have an account, and the Administrator decides who is staff
 Every module needs to know who a person is and which roles they hold (NEWS-DEC-29). Details are decided in the Accounts run.
 - **Owner:** yurkenchik
 - **Module:** Accounts
 - **Beneficiary:** every person (to be recognised); the Administrator (to staff the magazine)
 - **Invariant:** every role is held by an account.
-- **Acceptance:**
+- **Acceptance:** each case below, as Given / When / Then:
   - Given a Visitor, When they sign up, Then they have an account and can sign in to it.
   - Given the Administrator, When they appoint a person as Author or Editor, Then that person can act in that role; When they take the role away, Then the person can no longer act in it.
 - **Predicted outcome:** metric: share of the functions listed for Accounts in `BUSINESS_ANALYSIS.md` §0.4 (signing up, roles, appointing staff, blocking, deleting an account) that are available to their actor · baseline: 0%, nothing built yet · target: 100% · window: the end of the Accounts run · attribution: each listed function checked one by one · instrument: the Accounts run's own requirements and tests · falsifier: one listed function missing when the run ends.
@@ -236,7 +212,7 @@ Authors write and submit; Editors publish now or at a chosen time, take articles
 - **Module:** Editorial
 - **Beneficiary:** Author (gets their work published); Editor (controls what is published and when)
 - **Invariant:** an article is visible to readers only between its publication and its take-down.
-- **Acceptance:**
+- **Acceptance:** each case below, as Given / When / Then:
   - Given an approved article with a publication time in the future, When that time comes, Then readers can find it, and not before.
   - Given a published article, When an Editor takes it down, Then readers can no longer find or open it.
   - Given a published article, When an Editor approves its author's correction, Then readers see the corrected article.
@@ -251,7 +227,7 @@ The assignment's news feed (§0.1, M1). Editors choose the lead stories and mark
 - **Module:** News feed
 - **Beneficiary:** Visitor and Reader (find what to read); Editor (presents the magazine)
 - **Invariant:** only published articles are shown.
-- **Acceptance:**
+- **Acceptance:** each case below, as Given / When / Then:
   - Given published articles, When a reader opens the home page, Then they see the latest publications, led by the stories the Editor chose.
   - Given published articles, When a reader opens a section, searches by keyword, author or date, or opens the archive, Then they find the matching articles.
 - **Predicted outcome:** metric: share of the functions the assignment lists for the news feed (§0.1, M1) plus views (§0.4) that are available to their actor · baseline: 0%, nothing built yet · target: 100% · window: the end of the News feed run · attribution: each listed function checked one by one · instrument: the News feed run's own requirements and tests · falsifier: one listed function missing when the run ends.
@@ -265,7 +241,7 @@ The assignment's commenting and rating (§0.1), in their own module (NEWS-DEC-14
 - **Module:** Engagement
 - **Beneficiary:** Reader (takes part); the magazine (learns what readers value)
 - **Invariant:** comments, ratings and likes exist only on published articles.
-- **Acceptance:**
+- **Acceptance:** each case below, as Given / When / Then:
   - Given a Reader and a published article, When they comment, rate or like it, Then the comment is shown with the article and the rating and like are counted.
 - **Predicted outcome:** metric: share of the functions listed for Engagement in `BUSINESS_ANALYSIS.md` §0.4 that are available to their actor · baseline: 0%, nothing built yet · target: 100% · window: the end of the Engagement run · attribution: each listed function checked one by one · instrument: the Engagement run's own requirements and tests · falsifier: one listed function missing when the run ends.
 - **Tests:** `NEWS-BR-16-E2E-TST-01`
@@ -278,7 +254,7 @@ The assignment's personalisation (§0.1, M2). The Reader chooses favourite topic
 - **Module:** Content personalisation
 - **Beneficiary:** Reader (reads more of what interests them)
 - **Invariant:** recommendations are made only from published articles.
-- **Acceptance:**
+- **Acceptance:** each case below, as Given / When / Then:
   - Given a Reader who chose favourites in their profile, or has viewed or liked articles, When they ask for recommendations, Then they get published articles related to those favourites, views and likes.
 - **Predicted outcome:** metric: share of the functions the assignment lists for personalisation (§0.1, M2) that are available to their actor · baseline: 0%, nothing built yet · target: 100% · window: the end of the Content personalisation run · attribution: each listed function checked one by one · instrument: the Content personalisation run's own requirements and tests · falsifier: one listed function missing when the run ends.
 - **Tests:** `NEWS-BR-17-E2E-TST-01` (recommendations from favourites, views and likes)
@@ -291,7 +267,7 @@ What the assignment's user profile keeps after comments and ratings moved out (N
 - **Module:** User profile
 - **Beneficiary:** Reader (is recognised in discussions; chooses and finds everything in one place)
 - **Invariant:** every per-Reader setting and every saved article belongs to exactly one Reader's profile.
-- **Acceptance:**
+- **Acceptance:** each case below, as Given / When / Then:
   - Given a Reader, When they save a published article, Then they find it among their saved articles later.
   - Given a Reader with a name and a picture in their profile, When they comment on an article, Then their name and picture are shown with the comment.
   - Given a Reader, When they choose favourites or notifications in their profile, Then their choices are kept, and the modules that use them (Personalisation, Notifications) follow them.
@@ -307,7 +283,7 @@ The assignment's notifications (§0.1, M5). The Reader signs up for the newslett
 - **Module:** Notifications
 - **Beneficiary:** Reader (hears about what matters to them); staff (told when the magazine has no Editor)
 - **Invariant:** a Reader receives only the notifications they chose.
-- **Acceptance:**
+- **Acceptance:** each case below, as Given / When / Then:
   - Given a Reader who signed up for the newsletter or push notifications in their profile and chose which ones, When something they chose happens, Then they receive breaking news, the daily digest and new articles from favourite authors as they chose, and nothing they did not choose.
 - **Predicted outcome:** metric: share of the functions the assignment lists for notifications (§0.1, M5) plus the newsletter and push sign-up that are available to their actor · baseline: 0%, nothing built yet · target: 100% · window: the end of the Notifications run · attribution: each listed function checked one by one · instrument: the Notifications run's own requirements and tests · falsifier: one listed function missing when the run ends.
 - **Tests:** `NEWS-BR-19-E2E-TST-01`
@@ -320,7 +296,7 @@ The assignment's subscription system (§0.1, M4): paid access without ads and wi
 - **Module:** Subscription system
 - **Beneficiary:** Reader (pays for a better magazine); the magazine (earns)
 - **Invariant:** a Reader holds exactly one access level at a time.
-- **Acceptance:**
+- **Acceptance:** each case below, as Given / When / Then:
   - Given a Reader at Free, When they take a paid access level, Then they see no ads and can open exclusive articles for as long as it lasts.
 - **Predicted outcome:** metric: share of the functions the assignment lists for the subscription system (§0.1, M4) that are available to their actor · baseline: 0%, nothing built yet · target: 100% · window: the end of the Subscription system run · attribution: each listed function checked one by one · instrument: the Subscription system run's own requirements and tests · falsifier: one listed function missing when the run ends.
 - **Tests:** `NEWS-BR-20-E2E-TST-01`
@@ -333,7 +309,7 @@ Ads are entered by the Administrator (NEWS-DEC-27). Details are decided in the A
 - **Module:** Advertising
 - **Beneficiary:** the magazine (earns from Visitors and Free readers); Advertiser (reaches readers, through the Administrator); Reader on a paid level and staff (no ads)
 - **Invariant:** no ad is shown to a reader whose access level excludes ads, nor to anyone holding a staff role (BRU-17).
-- **Acceptance:**
+- **Acceptance:** each case below, as Given / When / Then:
   - Given an ad entered by the Administrator, When a Visitor or a Reader at Free reads the magazine, Then they can see it.
   - Given a Reader whose access level excludes ads, When they read the magazine, Then they see no ads.
   - Given a person holding a staff role (Author, Editor or Administrator), When they read the magazine, Then they see no ads, even if they are also a Reader at Free.
@@ -349,7 +325,7 @@ Ads are entered by the Administrator (NEWS-DEC-27). Details are decided in the A
 ### NEWS-FR-01: Every function lives in the one module the module map assigns it to, in that module's own language
 The responsibilities in `BUSINESS_ANALYSIS.md` §0.4 are a property of the system: each function is implemented in exactly one module, the one that owns it, and named in the terms of `CONTEXT.md` (ubiquitous language). A mechanical check sees only where code sits; whether the split still matches the business takes a review (NEWS-DEC-44).
 - **Owner:** yurkenchik
-- **Acceptance:**
+- **Acceptance:** each case below, as Given / When / Then:
   - Mechanical: an automated architecture check finds no code that belongs to no module or to two modules.
   - Judgment: at the end of each module's run, a review against the module map (§0.4) and the glossary (`CONTEXT.md`) finds every function of that module in it, none implemented elsewhere, and its code using the glossary's terms.
 - **Predicted property:** 0 violations from the check on every build, and 0 findings from each module's review · falsifier: one violation, or one function found outside its owning module or named in terms the glossary does not define.
@@ -381,7 +357,7 @@ The predicted outcomes of NEWS-BR-01…11 can only be measured if each of these 
 - **Acceptance:** for every submission, approval, publication, missed review deadline, publication without review, return with remarks, text change, role assignment, block, comment hide, rating and member change, a record exists naming the actor, the action, its subject and the time.
 - **Predicted property:** 100% of these actions have a record; 0 records without an actor · falsifier: one action without a record, or one record without an actor.
 - **Tests:** `NEWS-FR-04-INT-TST-01`
-- **Linked to:** `NEWS-BR-01`, `NEWS-BR-02`, `NEWS-BR-03`, `NEWS-BR-04`, `NEWS-BR-05`, `NEWS-BR-06`, `NEWS-BR-07`, `NEWS-BR-09`, `NEWS-BR-10`, `NEWS-BR-11`, `NEWS-BR-22`, `NEWS-BR-23`
+- **Linked to:** `NEWS-BR-01`, `NEWS-BR-02`, `NEWS-BR-03`, `NEWS-BR-04`, `NEWS-BR-05`, `NEWS-BR-06`, `NEWS-BR-07`, `NEWS-BR-09`, `NEWS-BR-11`, `NEWS-BR-22`, `NEWS-BR-23`
 - **Re-validation:** R1 ✅ · R2 ✅
 
 ### NEWS-FR-05: The anchor modules work without any later module
@@ -397,7 +373,66 @@ Accounts, Editorial and News feed run and pass their tests while Engagement, Use
 
 ## 3. Decisions (`NEWS-DEC-NN`)
 
-The decision log lives in [`DECISIONS.md`](./DECISIONS.md) (`NEWS-DEC-01`…`NEWS-DEC-55`); it is not repeated here, so there is one source of truth.
+The full decision log — why, impact, alternatives, provenance — lives in [`DECISIONS.md`](./DECISIONS.md) and is the source of truth. This table is its index, so each requirement's `Linked to` resolves here; a new decision adds a row to both, and no row is ever removed.
+
+| ID | Date | Decision (short; full row in `DECISIONS.md`) | Status |
+|----|------|----------------------------------------------|--------|
+| `NEWS-DEC-01` | 2026-12-15 | The product scope is coursework variant 10 (online news magazine) plus the assignment's general requirements | in force |
+| `NEWS-DEC-02` | 2026-12-15 | The analysis is split into the assignment's five business modules | in force |
+| `NEWS-DEC-03` | 2026-12-15 | Main functionality first | in force |
+| `NEWS-DEC-04` | 2026-12-15 | Features carry simulated business intent — no feature without an actor and a reason | in force |
+| `NEWS-DEC-05` | 2026-12-15 | The first target-audience hypothesis is rejected; positioning is deferred | in force |
+| `NEWS-DEC-06` | 2026-12-15 | `docs/news-magazine/` is the system-scope workspace | in force |
+| `NEWS-DEC-07` | 2026-12-15 | The people model | in force |
+| `NEWS-DEC-08` | 2026-12-15 | Keep a separate Editor role, on condition that the owner accepts its responsibilities (`BUSINESS_ANALYSIS.md` §1.3.1) | condition superseded by NEWS-DEC-09 |
+| `NEWS-DEC-09` | 2026-12-15 | The Editor role is confirmed with three responsibilities | in force |
+| `NEWS-DEC-10` | 2026-12-15 | Role combinations | in force |
+| `NEWS-DEC-11` | 2026-12-15 | The Editor never changes an author's text | in force |
+| `NEWS-DEC-12` | 2026-12-15 | The Editor decides which sections exist | in force |
+| `NEWS-DEC-13` | 2026-12-15 | Editors' own articles | part superseded by NEWS-DEC-38 |
+| `NEWS-DEC-14` | 2026-12-16 | Comments and ratings leave the User profile module and form a sixth module that works on existing articles (working name Engagement) | in force |
+| `NEWS-DEC-15` | 2026-12-16 | Newsletter and push sign-up belong to the Notifications module, with its own extended push settings | part superseded by NEWS-DEC-45 |
+| `NEWS-DEC-16` | 2026-12-16 | The web UI lives in this repository | in force |
+| `NEWS-DEC-17` | 2026-12-16 | Rules that span several modules (account deletion, taken-down content) are shaped in the module runs, not in the system scope | in force |
+| `NEWS-DEC-18` | 2026-12-16 | The comments-and-ratings module is named Engagement | in force |
+| `NEWS-DEC-19` | 2026-12-16 | Rules split into module rules (belong to one module) and cross-module rules (change several modules at once, e.g | in force |
+| `NEWS-DEC-20` | 2026-12-16 | The Notifications module owns every notification setting | superseded by NEWS-DEC-45 |
+| `NEWS-DEC-21` | 2026-12-16 | An Author acts on other authors' articles by also holding the Reader role (role combination), not because the Author role includes a Reader's rights | in force |
+| `NEWS-DEC-22` | 2026-12-16 | No switching between roles | in force |
+| `NEWS-DEC-23` | 2026-12-16 | Authors are the magazine's own staff, appointed by the Administrator | in force |
+| `NEWS-DEC-24` | 2026-12-16 | Ratings and likes are two separate reactions, both in the Engagement module | in force |
+| `NEWS-DEC-25` | 2026-12-16 | Writing and reviewing articles form a separate Editorial module (M7) | in force |
+| `NEWS-DEC-26` | 2026-12-16 | Accounts (M8) is a module separate from User profile (M3) | in force |
+| `NEWS-DEC-27` | 2026-12-16 | Advertising is a module of its own (M9) | in force |
+| `NEWS-DEC-28` | 2026-12-16 | Favourite authors are a preference owned by Content personalisation | superseded by NEWS-DEC-45 |
+| `NEWS-DEC-29` | 2026-12-16 | Accounts is the foundation every module depends on | in force |
+| `NEWS-DEC-30` | 2026-12-16 | Views (a reader opening an article) belong to the News feed, not to Engagement | in force |
+| `NEWS-DEC-31` | 2026-12-16 | Accounts depends on no other module | in force |
+| `NEWS-DEC-32` | 2026-12-16 | The M1 / M7 boundary and the module dependency map are confirmed | in force |
+| `NEWS-DEC-33` | 2026-12-16 | The first usable version, and the anchor of the build order, is Accounts → Editorial → News feed | refined by NEWS-DEC-46 |
+| `NEWS-DEC-34` | 2026-12-16 | NEWS-BR-08 is merged into NEWS-BR-09 | in force |
+| `NEWS-DEC-35` | 2026-12-16 | Every predicted outcome is measured over one run of the demo scenarios on artificially populated data, not over "the first 30 days" | in force |
+| `NEWS-DEC-36` | 2026-12-16 | Articles published without review (one active Editor) are reviewed within 48 hours of a second active Editor existing | in force |
+| `NEWS-DEC-37` | 2026-12-16 | An Editor decides on a submitted article (approve or return with remarks) within 48 hours | in force |
+| `NEWS-DEC-38` | 2026-12-16 | With no active Editor, the Author of a waiting article is told so, as well as the Administrator | in force |
+| `NEWS-DEC-39` | 2026-12-16 | The User profile gives the Reader their public identity (name and picture shown with their comments) and one page where they see all their… | in force |
+| `NEWS-DEC-40` | 2026-12-16 | NEWS-FR-02 (Accounts depends on nothing) stays a requirement of its own, apart from NEWS-FR-03 (the dependency map) | in force |
+| `NEWS-DEC-41` | 2026-12-16 | Until the Subscription module exists, no article is exclusive | in force |
+| `NEWS-DEC-42` | 2026-12-16 | Until the Subscription module exists there is no gradation at all | in force |
+| `NEWS-DEC-43` | 2026-12-16 | The 48-hour decision clock (NEWS-BR-22) is paused while the magazine has no active Editor, and resumes when one exists | in force |
+| `NEWS-DEC-44` | 2026-12-16 | NEWS-FR-01 is checked two ways | in force |
+| `NEWS-DEC-45` | 2026-12-16 | User profile owns every per-Reader setting | in force |
+| `NEWS-DEC-46` | 2026-12-16 | The first usable version stays Accounts → Editorial → News feed, unchanged | in force |
+| `NEWS-DEC-47` | 2026-12-16 | The Administrator role has two levels | in force |
+| `NEWS-DEC-48` | 2026-12-16 | Blocking is total | refined by NEWS-DEC-55 |
+| `NEWS-DEC-49` | 2026-12-16 | The "published without review" mark is visible to staff only | in force |
+| `NEWS-DEC-50` | 2026-12-16 | Bottlenecks, gaps and blind spots are kept in a register like the requirements and the decisions | in force |
+| `NEWS-DEC-51` | 2026-12-17 | Visitors see ads like Readers at Free | in force |
+| `NEWS-DEC-52` | 2026-12-17 | NEWS-Q-15 (the Corporate owner's work) is deferred to a later run | in force |
+| `NEWS-DEC-53` | 2026-12-17 | An Administrator page for managing people and a violation system are good-to-have | in force |
+| `NEWS-DEC-54` | 2026-12-17 | Checked against the owner's narration and kept unchanged | in force |
+| `NEWS-DEC-55` | 2026-12-17 | A blocked person sees only the reason for the block, which the Administrator must give | in force |
+| `NEWS-DEC-56` | 2026-12-17 | `REQUIREMENTS.md` brought into the gate's shape; NEWS-BR-08 and NEWS-BR-10 cut, IDs retired | in force |
 
 ---
 
@@ -426,9 +461,7 @@ Items for later rooms are parked: PARK-001 (keep working when the Editor count d
 | `NEWS-BR-05` | ✅ | ✅ | — | Ready |
 | `NEWS-BR-06` | ✅ | ✅ | — | Ready |
 | `NEWS-BR-07` | ✅ | ✅ | — | Ready |
-| `NEWS-BR-08` | ❌ | — | — | Merged into `NEWS-BR-09` (NEWS-DEC-34) |
 | `NEWS-BR-09` | ✅ | ✅ | — | Ready |
-| `NEWS-BR-10` | — | — | — | Deferred to a later run (NEWS-Q-15, NEWS-DEC-52) — not part of this gate |
 | `NEWS-BR-11` | ✅ | ✅ | — | Ready — re-confirmed 2026-12-17 (NEWS-DEC-55) |
 | `NEWS-BR-12` | ✅ | ✅ | — | Ready |
 | `NEWS-BR-22` | ✅ | ✅ | — | Ready |
@@ -449,6 +482,8 @@ Items for later rooms are parked: PARK-001 (keep working when the Editor count d
 | `NEWS-FR-05` | ✅ | ✅ | — | Ready |
 
 Legend: ✅ passed · ⏳ in progress · ❌ failed · — not yet / N/A.
+
+Cut from this document (NEWS-DEC-56), their IDs retired and never reused: **NEWS-BR-08** — failed Round 1 and was merged into NEWS-BR-09 (NEWS-DEC-34); **NEWS-BR-10** — the Corporate owner's work, deferred to a later run (NEWS-DEC-52), its draft kept in `BUSINESS_ANALYSIS.md` §6.
 
 ---
 
