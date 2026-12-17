@@ -533,9 +533,9 @@
       "mode": null,
       "command": ".pipeline/bin/pipeline advance 2>&1 | cut -c1-300",
       "reason": "pipeline state, attestations, run records and gate reports are written by the engine or the human only",
-      "status": "open",
-      "resolution": null,
-      "resolvedOn": null
+      "status": "resolved",
+      "resolution": "engine-written gate report during advance; hook false positive",
+      "resolvedOn": "2026-12-17T14:41:47.841Z"
     },
     {
       "id": "VIO-028",
@@ -545,9 +545,9 @@
       "mode": null,
       "command": ".pipeline/bin/pipeline advance 2>&1 | cut -c1-300",
       "reason": "pipeline state, attestations, run records and gate reports are written by the engine or the human only",
-      "status": "open",
-      "resolution": null,
-      "resolvedOn": null
+      "status": "resolved",
+      "resolution": "engine-written gate report during advance; hook false positive",
+      "resolvedOn": "2026-12-17T14:41:48.072Z"
     },
     {
       "id": "VIO-029",
@@ -557,9 +557,9 @@
       "mode": null,
       "command": ".pipeline/bin/pipeline advance 2>&1 | cut -c1-300",
       "reason": "pipeline state, attestations, run records and gate reports are written by the engine or the human only",
-      "status": "open",
-      "resolution": null,
-      "resolvedOn": null
+      "status": "resolved",
+      "resolution": "engine-written documentation report during advance; hook false positive",
+      "resolvedOn": "2026-12-17T14:41:48.309Z"
     },
     {
       "id": "VIO-030",
@@ -569,9 +569,9 @@
       "mode": null,
       "command": ".pipeline/bin/pipeline advance 2>&1 | cut -c1-300",
       "reason": "pipeline state, attestations, run records and gate reports are written by the engine or the human only",
-      "status": "open",
-      "resolution": null,
-      "resolvedOn": null
+      "status": "resolved",
+      "resolution": "engine-written documentation report during advance; hook false positive",
+      "resolvedOn": "2026-12-17T14:41:48.540Z"
     },
     {
       "id": "VIO-031",
@@ -581,9 +581,9 @@
       "mode": null,
       "command": ".pipeline/bin/pipeline advance 2>&1 | cut -c1-300",
       "reason": "pipeline state, attestations, run records and gate reports are written by the engine or the human only",
-      "status": "open",
-      "resolution": null,
-      "resolvedOn": null
+      "status": "resolved",
+      "resolution": "engine-written run state during advance; hook false positive",
+      "resolvedOn": "2026-12-17T14:41:48.775Z"
     }
   ],
   "alignments": [],
@@ -888,6 +888,31 @@
       "at": "2026-12-17T14:40:50.827Z",
       "event": "violation",
       "detail": "VIO-027 .pipeline/runs/analysis--system-scope/2026-12-17T14-40-49.719Z-RequirementsCompliance.json, VIO-028 .pipeline/runs/analysis--system-scope/2026-12-17T14-40-49.719Z-RequirementsCompliance.txt, VIO-029 .pipeline/runs/analysis--system-scope/2026-12-17T14-40-50.420Z-DocumentationMaintenance.json, VIO-030 .pipeline/runs/analysis--system-scope/2026-12-17T14-40-50.420Z-DocumentationMaintenance.txt, VIO-031 .pipeline/state/analysis--system-scope.json"
+    },
+    {
+      "at": "2026-12-17T14:41:47.841Z",
+      "event": "violation-resolve",
+      "detail": "VIO-027: engine-written gate report during advance; hook false positive"
+    },
+    {
+      "at": "2026-12-17T14:41:48.072Z",
+      "event": "violation-resolve",
+      "detail": "VIO-028: engine-written gate report during advance; hook false positive"
+    },
+    {
+      "at": "2026-12-17T14:41:48.309Z",
+      "event": "violation-resolve",
+      "detail": "VIO-029: engine-written documentation report during advance; hook false positive"
+    },
+    {
+      "at": "2026-12-17T14:41:48.540Z",
+      "event": "violation-resolve",
+      "detail": "VIO-030: engine-written documentation report during advance; hook false positive"
+    },
+    {
+      "at": "2026-12-17T14:41:48.775Z",
+      "event": "violation-resolve",
+      "detail": "VIO-031: engine-written run state during advance; hook false positive"
     }
   ]
 }
