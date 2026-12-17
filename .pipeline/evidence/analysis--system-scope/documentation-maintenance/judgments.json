@@ -22,5 +22,17 @@
     "verdict": "pass",
     "concern": null,
     "at": "2026-12-17T14:30:51.049Z"
+  },
+  "DM-08": {
+    "constraintId": "DM-08",
+    "verdict": "pass",
+    "concern": null,
+    "at": "2026-12-17T14:38:16.546Z"
+  },
+  "DM-10": {
+    "constraintId": "DM-10",
+    "verdict": "pass",
+    "concern": null,
+    "at": "2026-12-17T14:38:17.357Z"
   }
 }
