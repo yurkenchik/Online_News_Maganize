@@ -262,9 +262,9 @@
       "mode": null,
       "command": "sed -i '' 's/| NEWS-BR-08 and NEWS-BR-10 cut, IDs retired | in force |/| NEWS-BR-08 and NEWS-BR-10 cut, IDs retired | proposed — awaiting the owner |/' REQUIREMENTS.md && grep -n \"NEWS-DEC-56\" REQUIREMENTS.md | cut -c1-120; cd ../.. && .pipeline/bin/pipeline gate 2>&1 | cut -c1-600",
       "reason": "pipeline state, attestations, run records and gate reports are written by the engine or the human only",
-      "status": "open",
-      "resolution": null,
-      "resolvedOn": null
+      "status": "resolved",
+      "resolution": "engine-written gate report; hook false positive from a chained command",
+      "resolvedOn": "2026-12-17T14:19:02.894Z"
     },
     {
       "id": "VIO-011",
@@ -274,9 +274,9 @@
       "mode": null,
       "command": "sed -i '' 's/| NEWS-BR-08 and NEWS-BR-10 cut, IDs retired | in force |/| NEWS-BR-08 and NEWS-BR-10 cut, IDs retired | proposed — awaiting the owner |/' REQUIREMENTS.md && grep -n \"NEWS-DEC-56\" REQUIREMENTS.md | cut -c1-120; cd ../.. && .pipeline/bin/pipeline gate 2>&1 | cut -c1-600",
       "reason": "pipeline state, attestations, run records and gate reports are written by the engine or the human only",
-      "status": "open",
-      "resolution": null,
-      "resolvedOn": null
+      "status": "resolved",
+      "resolution": "engine-written gate report; hook false positive from a chained command",
+      "resolvedOn": "2026-12-17T14:19:09.741Z"
     }
   ],
   "alignments": [],
@@ -429,6 +429,16 @@
       "at": "2026-12-17T14:15:24.690Z",
       "event": "violation",
       "detail": "VIO-010 .pipeline/runs/analysis--system-scope/2026-12-17T14-15-24.368Z-RequirementsCompliance.json, VIO-011 .pipeline/runs/analysis--system-scope/2026-12-17T14-15-24.368Z-RequirementsCompliance.txt"
+    },
+    {
+      "at": "2026-12-17T14:19:02.894Z",
+      "event": "violation-resolve",
+      "detail": "VIO-010: engine-written gate report; hook false positive from a chained command"
+    },
+    {
+      "at": "2026-12-17T14:19:09.741Z",
+      "event": "violation-resolve",
+      "detail": "VIO-011: engine-written gate report; hook false positive from a chained command"
     }
   ]
 }
