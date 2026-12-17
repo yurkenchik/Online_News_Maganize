@@ -1,0 +1,26 @@
+{
+  "DM-04": {
+    "constraintId": "DM-04",
+    "verdict": "pass",
+    "concern": null,
+    "at": "2026-12-17T14:30:48.833Z"
+  },
+  "DM-07": {
+    "constraintId": "DM-07",
+    "verdict": "pass",
+    "concern": null,
+    "at": "2026-12-17T14:30:49.582Z"
+  },
+  "DM-09": {
+    "constraintId": "DM-09",
+    "verdict": "pass",
+    "concern": null,
+    "at": "2026-12-17T14:30:50.305Z"
+  },
+  "DM-11": {
+    "constraintId": "DM-11",
+    "verdict": "pass",
+    "concern": null,
+    "at": "2026-12-17T14:30:51.049Z"
+  }
+}
