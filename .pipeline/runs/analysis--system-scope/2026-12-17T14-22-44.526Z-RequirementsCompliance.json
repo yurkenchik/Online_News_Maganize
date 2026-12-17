@@ -1,0 +1,216 @@
+{
+  "gate": "RequirementsCompliance",
+  "branch": "analysis/system-scope",
+  "stage": "Requirements",
+  "at": "2026-12-17T14:22:44.526Z",
+  "results": [
+    {
+      "id": "RC-01",
+      "title": "One source of truth for the requirement catalogue",
+      "severity": "Blocking",
+      "kinds": [
+        "mechanical"
+      ],
+      "layer": "2 (CI) · 1 (refuse creating a second definition of an existing ID)",
+      "verdict": "GatePassed",
+      "detail": ""
+    },
+    {
+      "id": "RC-02",
+      "title": "Every requirement is identified, and no ID is ever reused",
+      "severity": "Blocking",
+      "kinds": [
+        "mechanical"
+      ],
+      "layer": "2",
+      "verdict": "GatePassed",
+      "detail": ""
+    },
+    {
+      "id": "RC-03",
+      "title": "Exactly one classification",
+      "severity": "Blocking",
+      "kinds": [
+        "mechanical",
+        "judgment"
+      ],
+      "layer": "2 · 3/4 for the judgment part",
+      "verdict": "NeedsConsideration",
+      "detail": "not judged (pipeline judge)"
+    },
+    {
+      "id": "RC-04",
+      "title": "Every requirement has Acceptance and Tests",
+      "severity": "Blocking",
+      "kinds": [
+        "mechanical"
+      ],
+      "layer": "2",
+      "verdict": "GatePassed",
+      "detail": ""
+    },
+    {
+      "id": "RC-05",
+      "title": "Acceptance is testable",
+      "severity": "Blocking",
+      "kinds": [
+        "judgment"
+      ],
+      "layer": "3/4 — backstopped by the human resolution (FW-DEC-06)",
+      "verdict": "NeedsConsideration",
+      "detail": "not judged (pipeline judge)"
+    },
+    {
+      "id": "RC-06",
+      "title": "No contradiction or open question left unresolved",
+      "severity": "Blocking",
+      "kinds": [
+        "evidence"
+      ],
+      "layer": "2",
+      "verdict": "GatePassed",
+      "detail": "18 question(s), all dispositioned"
+    },
+    {
+      "id": "RC-07",
+      "title": "The human narrated the major scenarios unaided",
+      "severity": "Blocking",
+      "kinds": [
+        "attestation"
+      ],
+      "layer": "1 (agent cannot write it) + 2 (CI checks it exists)",
+      "verdict": "GatePassed",
+      "detail": ""
+    },
+    {
+      "id": "RC-08",
+      "title": "Shared understanding is confirmed, and still current",
+      "severity": "Blocking",
+      "kinds": [
+        "attestation"
+      ],
+      "layer": "1 + 2",
+      "verdict": "GatePassed",
+      "detail": ""
+    },
+    {
+      "id": "RC-09",
+      "title": "At least two re-validation rounds, reset on change",
+      "severity": "Blocking",
+      "kinds": [
+        "mechanical",
+        "evidence"
+      ],
+      "layer": "2",
+      "verdict": "GatePassed",
+      "detail": ""
+    },
+    {
+      "id": "RC-10",
+      "title": "New scope enters as a new requirement",
+      "severity": "Blocking",
+      "kinds": [
+        "mechanical",
+        "judgment"
+      ],
+      "layer": "2 (signal) · 3/4 (judgment)",
+      "verdict": "NeedsConsideration",
+      "detail": "docs/news-magazine/REQUIREMENTS.md:25 NEWS-BR-01: Acceptance changed after Round 1 — a clarification, or new scope that needs a new requirement?; docs/news-magazine/REQUIREMENTS.md:39 NEWS-BR-02: Acceptance changed after Round 1 — a clarification, or new scope that needs a new requirement?; docs/news-magazine/REQUIREMENTS.md:53 NEWS-BR-03: Acceptance changed after Round 1 — a clarification, or new scope that needs a new requirement?; docs/news-magazine/REQUIREMENTS.md:68 NEWS-BR-04: Acceptance changed after Round 1 — a clarification, or new scope that needs a new requirement?; docs/news-magazine/REQUIREMENTS.md:81 NEWS-BR-05: Acceptance changed after Round 1 — a clarification, or new scope that needs a new requirement?; docs/news-magazine/REQUIREMENTS.md:95 NEWS-BR-06: Acceptance changed after Round 1 — a clarification, or new scope that needs a new requirement?; docs/news-magazine/REQUIREMENTS.md:108 NEWS-BR-07: Acceptance changed after Round 1 — a clarification, or new scope that needs a new requirement?; docs/news-magazine/REQUIREMENTS.md:122 NEWS-BR-09: Acceptance changed after Round 1 — a clarification, or new scope that needs a new requirement?; docs/news-magazine/REQUIREMENTS.md:136 NEWS-BR-11: Acceptance changed after Round 1 — a clarification, or new scope that needs a new requirement?; docs/news-magazine/REQUIREMENTS.md:152 NEWS-BR-12: Acceptance changed after Round 1 — a clarification, or new scope that needs a new requirement?; docs/news-magazine/REQUIREMENTS.md:165 NEWS-BR-22: Acceptance changed after Round 1 — a clarification, or new scope that needs a new requirement?; docs/news-magazine/REQUIREMENTS.md:180 NEWS-BR-23: Acceptance changed after Round 1 — a clarification, or new scope that needs a new requirement?; … and 10 more; not judged (pipeline judge)"
+    },
+    {
+      "id": "RC-11",
+      "title": "Each requirement is complete: owner, value, status, linked decisions, invariants, derived test IDs",
+      "severity": "Should-fix",
+      "kinds": [
+        "mechanical",
+        "judgment"
+      ],
+      "layer": "",
+      "verdict": "NeedsConsideration",
+      "detail": "not judged (pipeline judge)"
+    },
+    {
+      "id": "RC-12",
+      "title": "Each requirement is well-formed: outcomes not mechanisms, one assertion, no paths/code, FR traces to a business outcome",
+      "severity": "Should-fix",
+      "kinds": [
+        "judgment"
+      ],
+      "layer": "",
+      "verdict": "NeedsConsideration",
+      "detail": "not judged (pipeline judge)"
+    },
+    {
+      "id": "RC-13",
+      "title": "Negotiation was a real stress test",
+      "severity": "Should-fix",
+      "kinds": [
+        "judgment"
+      ],
+      "layer": "",
+      "verdict": "NeedsConsideration",
+      "detail": "not judged (pipeline judge)"
+    },
+    {
+      "id": "RC-14",
+      "title": "Re-validation had distinct lenses, was recorded, re-confirmed value, tracked assumptions, involved the owner",
+      "severity": "Should-fix",
+      "kinds": [
+        "evidence",
+        "judgment"
+      ],
+      "layer": "",
+      "verdict": "NeedsConsideration",
+      "detail": "not judged (pipeline judge)"
+    },
+    {
+      "id": "RC-15",
+      "title": "Every business requirement predicts a measurable outcome with a baseline",
+      "severity": "Should-fix",
+      "kinds": [
+        "evidence",
+        "judgment"
+      ],
+      "layer": "",
+      "verdict": "NeedsConsideration",
+      "detail": "not judged (pipeline judge)"
+    },
+    {
+      "id": "RC-16",
+      "title": "Scope and lifecycle are explicit: decisions have their own IDs, out-of-scope stated, minimum slice named, dependencies declared, versioned append-only",
+      "severity": "Should-fix",
+      "kinds": [
+        "mechanical",
+        "judgment"
+      ],
+      "layer": "",
+      "verdict": "GateFailed",
+      "detail": "docs/news-magazine/REQUIREMENTS.md: NEWS-BR-08 was removed — decisions and requirements are append-only; supersede instead; docs/news-magazine/REQUIREMENTS.md: NEWS-BR-10 was removed — decisions and requirements are append-only; supersede instead"
+    },
+    {
+      "id": "RC-17",
+      "title": "Hardening set (advisory)",
+      "severity": "Hardening",
+      "kinds": [
+        "mechanical",
+        "judgment"
+      ],
+      "layer": "",
+      "verdict": "NeedsConsideration",
+      "detail": "mechanical validator not built (G6); not judged (pipeline judge)"
+    }
+  ],
+  "verdict": "GateFailed",
+  "failedBlocking": 0,
+  "failedShouldFix": 1,
+  "openItems": [
+    "RC-03",
+    "RC-05",
+    "RC-10",
+    "RC-11",
+    "RC-12",
+    "RC-13",
+    "RC-14",
+    "RC-15"
+  ]
+}
