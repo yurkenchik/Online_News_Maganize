@@ -231,6 +231,17 @@
       "status": "parked",
       "resolution": null,
       "resolvedOn": null
+    },
+    {
+      "id": "PARK-012",
+      "raisedIn": "design",
+      "belongsTo": "architecture",
+      "item": "Where the per-request account check sits and how it reads status and roles through the Accounts query without the presentation layer reaching a database directly, see system-design.md Q-D10",
+      "raisedBy": "agent",
+      "date": "2026-12-18T08:53:26.345Z",
+      "status": "parked",
+      "resolution": null,
+      "resolvedOn": null
     }
   ],
   "slices": [],
@@ -967,6 +978,11 @@
       "at": "2026-12-18T08:49:56.354Z",
       "event": "park",
       "detail": "PARK-011 for the roadmap: User profile run requirement: every person has a User profile whatever their roles, staff included, for identity and personal settings such as light or dark mode. NEWS-BR-18 today frames the profile for Readers only"
+    },
+    {
+      "at": "2026-12-18T08:53:26.345Z",
+      "event": "park",
+      "detail": "PARK-012 for Architecture: Where the per-request account check sits and how it reads status and roles through the Accounts query without the presentation layer reaching a database directly, see system-design.md Q-D10"
     }
   ]
 }
