@@ -29,6 +29,7 @@ This is the **system-scope** workspace: the module map, shared actors, cross-mod
 
 ## History
 
+- 2026-12-18: an account is active or blocked, nothing else; the token lives 24 hours.
 - 2026-12-18: status and roles read from Accounts on every request, never trusted from the token (Q-D10); where the check sits carried forward to Architecture (PARK-012).
 - 2026-12-18: the JWT carries identity, account status and roles; email and password sign-in; every person has a User profile whatever their roles (PARK-011).
 - 2026-12-18: signing in uses one JWT, no refresh token; per-request block and role check proposed (Q-D8).
