@@ -1,0 +1,8 @@
+{
+  "DM-04": {
+    "constraintId": "DM-04",
+    "as": "passed",
+    "reason": "system-design.md §8 restates obligations from marked decisions and §9 is the open-points log - no unmarked claims",
+    "at": "2026-12-18T23:40:52.379Z"
+  }
+}
