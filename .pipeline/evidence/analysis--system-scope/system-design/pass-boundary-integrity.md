@@ -2,7 +2,7 @@
 
 - **Pass:** boundary-integrity
 - **Design:** docs/news-magazine/system-design.md · **Run at:** 2026-12-19
-- **Verdict:** SOUND-WITH-CONDITIONS
+- **Verdict:** SOUND
 
 ## Findings
 
@@ -13,7 +13,7 @@
 - **Cost:** none. One row; it reuses a decided rule.
 - **Verdict-if-ignored:** SOUND-WITH-CONDITIONS
 
-Status: awaiting the owner's decision.
+Resolution (owner, 2026-12-19): accepted as proposed. Applied in system-design.md §2.
 
 Checked otherwise:
 - client ↔ server: trust, validation, idempotency and rate limit;

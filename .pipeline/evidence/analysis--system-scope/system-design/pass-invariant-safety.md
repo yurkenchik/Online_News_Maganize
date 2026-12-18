@@ -2,7 +2,7 @@
 
 - **Pass:** invariant-safety
 - **Design:** docs/news-magazine/system-design.md · **Run at:** 2026-12-19
-- **Verdict:** SOUND-WITH-CONDITIONS
+- **Verdict:** SOUND
 
 ## Findings
 
@@ -13,7 +13,7 @@
 - **Cost:** none. The I-13 guard text changes.
 - **Verdict-if-ignored:** UNSOUND
 
-Status: awaiting the owner's decision.
+Resolution (owner, 2026-12-19): accepted with a different fix. Accounts raises `accounts.created` after saving, and User profile creates the profile, identified by the account ID (NEWS-DEC-60, revises Q-D7). Applied in system-design.md §1, §3 row 5, §4 I-13, §5.
 
 Checked otherwise:
 - I-1 to I-12 and I-14 to I-16 hold on every path, including with Subscriptions or Advertising switched off (§2 Features);

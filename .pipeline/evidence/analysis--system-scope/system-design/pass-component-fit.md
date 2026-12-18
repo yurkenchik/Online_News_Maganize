@@ -2,7 +2,7 @@
 
 - **Pass:** component-fit
 - **Design:** docs/news-magazine/system-design.md · **Run at:** 2026-12-19
-- **Verdict:** SOUND-WITH-CONDITIONS
+- **Verdict:** SOUND
 
 ## Findings
 
@@ -13,4 +13,4 @@
 - **Cost:** none. Two more in-process events in §5. Nothing is built yet.
 - **Verdict-if-ignored:** SOUND-WITH-CONDITIONS
 
-Status: awaiting the owner's decision.
+Resolution (owner, 2026-12-19): accepted. Editorial demands the alert and Notifications completes it; each keeps its own responsibility (NEWS-DEC-60). Applied in system-design.md §1, §3 row 4, §5.
