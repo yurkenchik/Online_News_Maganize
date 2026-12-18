@@ -29,6 +29,7 @@ This is the **system-scope** workspace: the module map, shared actors, cross-mod
 
 ## History
 
+- 2026-12-18: design answers — staff accounts created only by an Administrator (NEWS-DEC-58, PARK-010); rate limit per client; documents in AWS S3 with LocalStack locally; in-process events.
 - 2026-12-18: Design room started — `system-design.md` drafted from the owner's answers: one HTTP(S) server, PostgreSQL + MongoDB, idempotency keys, global rate limit, JSON/camelCase contracts, `/{module}/v{N}/` addressing, schedulers, partial events, error messages, logging; Accounts design begun; open points Q-D1..D6.
 - 2026-12-17: owner's risk review — NEWS-BTL-01 and NEWS-BTL-02 closed as not real risks, NEWS-BTL-03 to the Accounts run with sign-up (NEWS-DEC-57).
 - 2026-12-17: Requirements gate passed; documentation pass fixes — `BLOCKERS.md` created (NEWS-BTL-01..03, NEWS-Q-15..18 with owners and next steps), a Given / When / Then per use case in `BUSINESS_ANALYSIS.md` §3, provenance on §2 sections.

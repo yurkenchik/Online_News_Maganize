@@ -21,7 +21,7 @@ The components are the nine modules of `BUSINESS_ANALYSIS.md` §0.4, served by *
 | Subscription system | open | open | new | — |
 | Advertising | open | open | new | — |
 
-**Accounts — how an account comes to exist** (OWNER-STATED 2026-12-18): an account is created when a person **signs up**, or by an **Administrator** when the person belongs to the magazine's staff. *(The second path is not in `NEWS-BR-13` yet — see §9 Q-D1.)*
+**Accounts — how an account comes to exist** (OWNER-STATED 2026-12-18): a Visitor **signs up** and becomes a Reader; a **staff account (Author, Editor) is created only by an Administrator** — Authors and Editors never sign up on their own (NEWS-DEC-58). The detailed rule is required in the Accounts run (PARK-010).
 
 ## 2. Boundaries, dependencies and features — SD-01, SD-05
 
@@ -32,7 +32,7 @@ The components are the nine modules of `BUSINESS_ANALYSIS.md` §0.4, served by *
 | Client ↔ server | web client ↔ the server | transport · trust | HTTP in local development, HTTPS in every other environment; JSON in and out; every input validated; each request carries an idempotency key where it changes state (§7) and is rate-limited (§7) | OWNER-STATED |
 | Server ↔ relational store | modules holding people data ↔ PostgreSQL | ownership | open | OWNER-STATED (store chosen) |
 | Server ↔ document store | modules holding content and activity ↔ MongoDB | ownership | open | OWNER-STATED (store chosen) |
-| Server ↔ file storage | documents such as contracts and certificates ↔ PostgreSQL or a cloud bucket (e.g. S3) | ownership · trust | open — which of the two (§9 Q-D5) | OWNER-STATED |
+| Server ↔ file storage | documents such as contracts and certificates ↔ an AWS S3 bucket (LocalStack in local development) | ownership · trust | open — access control and what PostgreSQL keeps about each file | OWNER-STATED |
 
 **External dependencies**
 
@@ -40,7 +40,7 @@ The components are the nine modules of `BUSINESS_ANALYSIS.md` §0.4, served by *
 |------------|-----------------------|---------------|------------|
 | PostgreSQL | Accounts, User profile (account, user and settings data) | open | OWNER-STATED |
 | MongoDB | Editorial, Engagement and others (articles, reviews, interactions, blocks, other actions) | open | OWNER-STATED |
-| File storage (bucket) | open (contracts, certificates) | open | OWNER-STATED |
+| AWS S3 (LocalStack locally) | the modules that keep documents (contracts, certificates) | open | OWNER-STATED |
 
 **Features:** open — one flag per feature and its disabled path are set per module.
 
@@ -51,7 +51,7 @@ The components are the nine modules of `BUSINESS_ANALYSIS.md` §0.4, served by *
 | 1 | web client | server | every request and response, as JSON over HTTP(S) | sync | OWNER-STATED |
 | 2 | Editorial | Notifications | an article was published, so readers who follow that kind of article are told | async (event) | OWNER-STATED |
 
-The system is **partly event-driven**: some modules learn of changes through events, the rest through direct requests (OWNER-STATED). Which flows are which is open (PARK-003, PARK-004).
+The system is **partly event-driven**: some modules learn of changes through in-process events, the rest through direct requests (OWNER-STATED). Which flows are which, and what happens when a receiver fails, is open (PARK-003, PARK-004).
 
 ## 4. Invariants and their guardians — SD-01
 
@@ -82,14 +82,14 @@ Nothing is built yet, so "Seen at" is empty for every row.
 | Runtime | One long-running server, not serverless functions: the magazine's work is many small, split interactions (requests, reviews, comments), not heavy one-off computations | — | OWNER-STATED |
 | Transport | HTTP locally, HTTPS in every other environment, for client ↔ server | — | OWNER-STATED |
 | Persistence | Two stores by kind of data: **PostgreSQL** for people data (users, accounts, settings), where safety of personal and sensitive data matters more than speed; **MongoDB** for content and activity (articles, reviews, interactions, blocks, other actions), where speed matters | — | OWNER-STATED |
-| Documents | Contracts, certificates and similar files in PostgreSQL or a cloud bucket (e.g. S3) — open | — | OWNER-STATED |
+| Documents | Contracts, certificates and similar files in an **AWS S3 bucket**; **LocalStack** stands in for AWS in local development | — | OWNER-STATED |
 | Idempotency | Every state-changing request carries an `Idempotency-Key` header; the same request sent twice (e.g. a Reader taps "send comment" again after a freeze) takes effect once | — | OWNER-STATED |
-| Rate limiting | One rate limit applied globally in the first version | — | OWNER-STATED |
+| Rate limiting | One limit **per client**, shared across every endpoint, in the first version | — | OWNER-STATED |
 | Data contracts | JSON in and out; field names in camelCase on server and client; each response uses the fitting HTTP status code | — | OWNER-STATED |
 | API addressing | `{baseUrl}/{module}/v{N}/…` — the module first, then its version (e.g. `/accounts/v1/…`, `/subscriptions/v1/…`, `/engagement/v1/…`); no verbs in paths | — | OWNER-STATED |
 | Headers | Custom headers in one naming format — open (§9 Q-D3) | — | OWNER-STATED |
 | Scheduling | System schedulers enforce time windows (e.g. 48 hours to review) | — | OWNER-STATED |
-| Events | Partly event-driven: e.g. a published article triggers notifications to readers who follow its kind | — | OWNER-STATED |
+| Events | Partly event-driven, **inside the one server** through the language's own event mechanism (an in-process event emitter) — no message broker; e.g. a published article triggers notifications to readers who follow its kind. What happens when a receiving module fails is designed later (PARK-003) | — | OWNER-STATED |
 | Errors | Every failure — input validation, external services, and the rest — returns an explicit message the requester's kind of user understands | — | OWNER-STATED |
 | Logging & tracing | Every part of the server is traceable through logs; status changes of records are traceable too; levels INFO, WARNING, ERROR and more, with outputs configured by the infrastructure; no sensitive data in logs; each entry has a short text title plus a JSON body; every entry carries the request ID | — | OWNER-STATED |
 | Scaling | Not designed: out of scope for a one-week build | — | OWNER-STATED |
@@ -102,9 +102,9 @@ Nothing is built yet, so "Seen at" is empty for every row.
 
 | ID | Open point | Raised | Status |
 |----|-----------|--------|--------|
-| Q-D1 | An Administrator creating a staff member's account is not in `NEWS-BR-13` (it has the Administrator *appointing* an existing account). Requirement for the Accounts run, or an Escape to Requirements now? | 2026-12-18 | open |
+| Q-D1 | An Administrator creating a staff member's account is not in `NEWS-BR-13` (it has the Administrator *appointing* an existing account). Requirement for the Accounts run, or an Escape to Requirements now? | 2026-12-18 | resolved 2026-12-18 — staff accounts are created only by an Administrator (NEWS-DEC-58); required in the Accounts run (PARK-010) |
 | Q-D2 | Blocks are an Accounts concern (`NEWS-BR-11`, a person is an account), yet listed for MongoDB with activity data. Which store holds a block? | 2026-12-18 | open |
 | Q-D3 | Header naming: the `X-` prefix vs. plain names such as `Idempotency-Key` | 2026-12-18 | open |
-| Q-D4 | "Global" rate limit: one limit per client applied to every endpoint, or one shared limit for all clients? | 2026-12-18 | open |
-| Q-D5 | Contracts and certificates: PostgreSQL or a bucket? | 2026-12-18 | open |
-| Q-D6 | Events: carried inside the one server, or through a message broker; and what happens when the receiving module is down (PARK-003) | 2026-12-18 | open |
+| Q-D4 | "Global" rate limit: one limit per client applied to every endpoint, or one shared limit for all clients? | 2026-12-18 | resolved 2026-12-18 — one limit per client, shared across endpoints |
+| Q-D5 | Contracts and certificates: PostgreSQL or a bucket? | 2026-12-18 | resolved 2026-12-18 — AWS S3, LocalStack locally |
+| Q-D6 | Events: carried inside the one server, or through a message broker; and what happens when the receiving module is down (PARK-003) | 2026-12-18 | resolved 2026-12-18 — in-process events; receiver failures designed later (PARK-003 stays open) |
