@@ -220,6 +220,17 @@
       "status": "parked",
       "resolution": null,
       "resolvedOn": null
+    },
+    {
+      "id": "PARK-011",
+      "raisedIn": "design",
+      "belongsTo": "roadmap",
+      "item": "User profile run requirement: every person has a User profile whatever their roles, staff included, for identity and personal settings such as light or dark mode. NEWS-BR-18 today frames the profile for Readers only",
+      "raisedBy": "agent",
+      "date": "2026-12-18T08:49:56.354Z",
+      "status": "parked",
+      "resolution": null,
+      "resolvedOn": null
     }
   ],
   "slices": [],
@@ -951,6 +962,11 @@
       "at": "2026-12-18T08:39:35.849Z",
       "event": "park-drop",
       "detail": "PARK-004: Owner decided Accounts announces nothing. Modules read its current data when they need it, see system-design.md Q-D7"
+    },
+    {
+      "at": "2026-12-18T08:49:56.354Z",
+      "event": "park",
+      "detail": "PARK-011 for the roadmap: User profile run requirement: every person has a User profile whatever their roles, staff included, for identity and personal settings such as light or dark mode. NEWS-BR-18 today frames the profile for Readers only"
     }
   ]
 }

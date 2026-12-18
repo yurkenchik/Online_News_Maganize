@@ -29,6 +29,7 @@ This is the **system-scope** workspace: the module map, shared actors, cross-mod
 
 ## History
 
+- 2026-12-18: the JWT carries identity, account status and roles; email and password sign-in; every person has a User profile whatever their roles (PARK-011).
 - 2026-12-18: signing in uses one JWT, no refresh token; per-request block and role check proposed (Q-D8).
 - 2026-12-18: Accounts is a neutral provider that is only read, never announces changes (Q-D7); PARK-004 dropped.
 - 2026-12-18: design answers — request ID and idempotency key both kept, CloudWatch-readable JSON logs, reviews in MongoDB, scheduled jobs for windows (no retention rules), no Reader-to-staff promotion in the first version.
