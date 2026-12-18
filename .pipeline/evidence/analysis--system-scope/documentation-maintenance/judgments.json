@@ -34,5 +34,11 @@
     "verdict": "pass",
     "concern": null,
     "at": "2026-12-17T14:38:17.357Z"
+  },
+  "DM-06": {
+    "constraintId": "DM-06",
+    "verdict": "pass",
+    "concern": null,
+    "at": "2026-12-18T23:41:51.859Z"
   }
 }

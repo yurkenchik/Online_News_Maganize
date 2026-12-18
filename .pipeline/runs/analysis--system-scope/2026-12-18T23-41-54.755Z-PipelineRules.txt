@@ -1,0 +1,42 @@
+ValidationRun::PipelineRules   branch=analysis/system-scope   stage=Final check
+ RC-01  One source of truth for the requirement c…mechanical   L2      GatePassed
+ RC-02  Every requirement is identified, and no I…mechanical   L2      GatePassed
+ RC-03  Exactly one classification                mechanical+judgment L2      GatePassed
+ RC-04  Every requirement has Acceptance and Testsmechanical   L2      GatePassed
+ RC-05  Acceptance is testable                    judgment     L3/4    TradeOffApplied     trade-off: BR-17 'related' is sharpened in the Personalisation run
+ RC-06  No contradiction or open question left un…evidence     L2      GatePassed          18 question(s), all dispositioned
+ RC-07  The human narrated the major scenarios un…attestation  L1+L2   GatePassed
+ RC-08  Shared understanding is confirmed, and st…attestation  L1+L2   GatePassed
+ RC-09  At least two re-validation rounds, reset …mechanical+evidence L2      GatePassed
+ RC-10  New scope enters as a new requirement     mechanical+judgment L2      GatePassed          resolved by the human: Acceptance changes after Round 1 are clarifications: lines reworded to name their cases (DEC-56); BR-03, BR-11, BR-21 refined by owner decisions
+  DEC-49, DEC-55, DEC-51 within their stated scope
+ RC-11  Each requirement is complete: owner, valu…mechanical+judgment         GatePassed
+ RC-12  Each requirement is well-formed: outcomes…judgment             TradeOffApplied     trade-off: comment hiding and blocking kept together as one moderation rule (BRU-08)
+ RC-13  Negotiation was a real stress test        judgment             GatePassed
+ RC-14  Re-validation had distinct lenses, was re…evidence+judgment         GatePassed
+ RC-15  Every business requirement predicts a mea…evidence+judgment         GatePassed          resolved by the human: backbone outcomes measure delivery by design; value outcomes belong to each module run
+ RC-16  Scope and lifecycle are explicit: decisio…mechanical+judgment         TradeOffApplied     trade-off: BR-08 merged into BR-09 (DEC-34) and BR-10 deferred (DEC-52), cut by owner decision DEC-56; reasons recorded in REQUIREMENTS.md §5 and 
+  DECISIONS.md
+ RC-17  Hardening set (advisory)                  mechanical+judgment         GatePassed          resolved by the human: advisory; outcome hardening added in the module runs
+ SD-01  Design preconditions are on paper         evidence+judgment L2      GatePassed
+ SD-02  The design is the human's                 attestation  L1+L2   GatePassed
+ SD-03  The design is validated, and every correc…evidence+judgment L2      GatePassed
+ SD-04  A breaking contract change is designed to…judgment     L3/4    GatePassed
+ SD-05  Features have explicit boundaries, declar…mechanical+evidence         GatePassed
+ SD-06  The seams under test are written down bef…evidence             GatePassed
+ SD-07  Modules and vendors: extract at the secon…judgment             GatePassed
+ SD-08  Effects and events: explicit effect order…evidence+judgment         GatePassed
+ SD-09  Inventory entries carry provenance; corre…evidence+judgment         GatePassed
+ SD-10  Hardening set (advisory)                  mechanical+judgment         NeedsConsideration  mechanical validator not built (G6)
+ DM-01  The workspace has a complete, current REA…mechanical   L2      GatePassed
+ DM-02  No iteration folders or versioned copies  mechanical   L2      GatePassed
+ DM-03  Decision logs are append-only             mechanical   L2      GatePassed
+ DM-04  Every claim carries a provenance mark     mechanical+judgment L2      GatePassed          resolved by the human: system-design.md §8 restates obligations from marked decisions and §9 is the open-points log - no unmarked claims
+ DM-05  Docs move with the work                   mechanical   L1      GatePassed
+ DM-06  As-built reconciliation before production…evidence+judgment L2      GatePassed
+ DM-07  Workspace structure: one workspace per ca…mechanical+judgment         GatePassed
+ DM-08  Each slot keeps its shape: glossary-only …mechanical+judgment         GatePassed
+ DM-09  Provenance quality: VERIFIED cites eviden…judgment             GatePassed
+ DM-10  Currency: read before write, lines not fi…mechanical+judgment         GatePassed
+ DM-11  Hardening set (advisory): ticket IDs out …mechanical+judgment         NeedsConsideration  mechanical validator not built (G6)
+VERDICT: GatePassed  →  Final check gate passed
