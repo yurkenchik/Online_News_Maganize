@@ -195,9 +195,9 @@
       "item": "How a signed-out blocked person's browser is recognised so they keep seeing only the block reason (NEWS-BR-11, NEWS-DEC-55)",
       "raisedBy": "agent",
       "date": "2026-12-17T14:12:42.036Z",
-      "status": "parked",
-      "resolution": null,
-      "resolvedOn": null
+      "status": "dropped",
+      "resolution": "Settled in the design, a long-lived blocked mark in the browser keeps the block screen after the token is gone. Owner chose option A, see system-design.md Q-D12",
+      "resolvedOn": "2026-12-18T10:05:40.993Z"
     },
     {
       "id": "PARK-009",
@@ -998,6 +998,11 @@
       "at": "2026-12-18T09:58:16.800Z",
       "event": "park-drop",
       "detail": "PARK-002: Obsolete, it rests on NEWS-DEC-20 which NEWS-DEC-45 superseded. The User profile owns the notification settings itself, owner decision"
+    },
+    {
+      "at": "2026-12-18T10:05:40.993Z",
+      "event": "park-drop",
+      "detail": "PARK-008: Settled in the design, a long-lived blocked mark in the browser keeps the block screen after the token is gone. Owner chose option A, see system-design.md Q-D12"
     }
   ]
 }
