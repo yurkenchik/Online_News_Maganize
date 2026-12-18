@@ -129,9 +129,9 @@
       "item": "User profile shows a 'Notifications' section that gathers the reader's notification settings (owned by the Notifications module, NEWS-DEC-20)",
       "raisedBy": "agent",
       "date": "2026-12-16T07:32:25.384Z",
-      "status": "parked",
-      "resolution": null,
-      "resolvedOn": null
+      "status": "dropped",
+      "resolution": "Obsolete, it rests on NEWS-DEC-20 which NEWS-DEC-45 superseded. The User profile owns the notification settings itself, owner decision",
+      "resolvedOn": "2026-12-18T09:58:16.800Z"
     },
     {
       "id": "PARK-003",
@@ -993,6 +993,11 @@
       "at": "2026-12-18T09:50:36.162Z",
       "event": "park-drop",
       "detail": "PARK-001: Settled by the requirements, the active Editor count is read from Accounts at each decision so it never goes stale. Outcomes are BR-03 and BR-22, see system-design.md"
+    },
+    {
+      "at": "2026-12-18T09:58:16.800Z",
+      "event": "park-drop",
+      "detail": "PARK-002: Obsolete, it rests on NEWS-DEC-20 which NEWS-DEC-45 superseded. The User profile owns the notification settings itself, owner decision"
     }
   ]
 }

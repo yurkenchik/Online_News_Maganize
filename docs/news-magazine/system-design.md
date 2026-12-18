@@ -62,7 +62,9 @@ The components are the nine modules of `BUSINESS_ANALYSIS.md` §0.4, served by *
 **Editor count drops to 1 or 0** (PARK-001, OWNER-STATED 2026-12-18 — no design beyond the requirements): Editorial reads the active Editor count from Accounts at the moment it decides (submit, approve, a scheduled 48-hour job), so no stored count can go stale; the outcomes are those of `NEWS-BR-03` and `NEWS-BR-22` (lone Editor publishes marked; no Editor: articles wait, Administrator and Author told, clock paused).
 | 2 | Editorial | Notifications | an article was published, so readers who follow that kind of article are told | async (event) | OWNER-STATED |
 
-The system is **partly event-driven**: some modules learn of changes through in-process events, the rest through direct requests (OWNER-STATED). Which flows are which, and what happens when a receiver fails, is open (PARK-003, PARK-004).
+The system is **partly event-driven**: some modules learn of changes through in-process events, the rest through direct requests (OWNER-STATED).
+
+**Failure inside a request** (PARK-003, OWNER-STATED 2026-12-18): when one request passes through several modules (A → B → C) and B fails, the chain stops there and **the error is carried to the end of the request**: nothing after B acts as if B had succeeded, and the requester gets B's error as an explicit message (see Errors, §7). *Open (Q-D11):* what happens when the receiver of an in-process **event** fails.
 
 ## 4. Invariants and their guardians — SD-01
 
@@ -122,4 +124,6 @@ Nothing is built yet, so "Seen at" is empty for every row.
 | Q-D8 | With one JWT and no refresh token: is the block and role check read from Accounts on every request (proposed), and how long does a token live? | 2026-12-18 | resolved 2026-12-18 — the token carries identity first, then status and roles; it lives 24 hours |
 | Q-D10 | Status and roles in the token go stale until it expires (a person blocked after signing in still holds "active"). Does the server trust the token for them, or check Accounts on each request? What does "inactive" mean, as distinct from blocked? | 2026-12-18 | resolved 2026-12-18 — Accounts checked on every request; an account is only active or blocked (no "inactive") |
 | Q-D9 | How do people sign in: email and password only, or also through providers such as Google? | 2026-12-18 | resolved 2026-12-18 — email and password only |
+| Q-D11 | When the receiver of an in-process event fails (e.g. Notifications fails after an article is published): does the action that raised the event fail with it, or does it stand while the failure is logged? | 2026-12-18 | open |
+| Q-D12 | PARK-008: once a blocked person signs out (or their 24-hour token expires), the browser holds no token. How does `NEWS-BR-11` ("still sees only the reason, cannot read any article") hold? | 2026-12-18 | open |
 | Q-D6 | Events: carried inside the one server, or through a message broker; and what happens when the receiving module is down (PARK-003) | 2026-12-18 | resolved 2026-12-18 — in-process events; receiver failures designed later (PARK-003 stays open) |
