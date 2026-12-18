@@ -5,7 +5,7 @@
 | **Status** | designing — 2026-12-15 |
 | **Feature code** | `NEWS` |
 | **Owning repo(s)** | `online-news-magazine` (this repo) |
-| **Last updated at** | 2026-12-17 |
+| **Last updated at** | 2026-12-18 |
 
 ## What this capability is
 
@@ -25,9 +25,11 @@ This is the **system-scope** workspace: the module map, shared actors, cross-mod
 | `REQUIREMENTS.md` | System-scope requirements (`NEWS-BR-NN`, `NEWS-FR-NN`) and their re-validation ledger |
 | `DECISIONS.md` | Decision log (`NEWS-DEC-NN`) and open questions (`NEWS-Q-NN`) |
 | `BLOCKERS.md` | Blockers, risks (`NEWS-BTL-NN`) and open questions, each with its owner and next step |
+| `system-design.md` | The owner's system design: components, boundaries, flows, cross-cutting conventions (Design room) |
 
 ## History
 
+- 2026-12-18: Design room started — `system-design.md` drafted from the owner's answers: one HTTP(S) server, PostgreSQL + MongoDB, idempotency keys, global rate limit, JSON/camelCase contracts, `/{module}/v{N}/` addressing, schedulers, partial events, error messages, logging; Accounts design begun; open points Q-D1..D6.
 - 2026-12-17: owner's risk review — NEWS-BTL-01 and NEWS-BTL-02 closed as not real risks, NEWS-BTL-03 to the Accounts run with sign-up (NEWS-DEC-57).
 - 2026-12-17: Requirements gate passed; documentation pass fixes — `BLOCKERS.md` created (NEWS-BTL-01..03, NEWS-Q-15..18 with owners and next steps), a Given / When / Then per use case in `BUSINESS_ANALYSIS.md` §3, provenance on §2 sections.
 - 2026-12-17: owner confirmed NEWS-DEC-56 and re-confirmed both rounds of every requirement; Re-validation lines recorded again.
