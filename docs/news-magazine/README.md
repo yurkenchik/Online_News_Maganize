@@ -29,6 +29,7 @@ This is the **system-scope** workspace: the module map, shared actors, cross-mod
 
 ## History
 
+- 2026-12-18: User profile invariants I-13..I-16 confirmed (Q-D14).
 - 2026-12-18: §4 invariants I-1..I-12 recorded with their guardians; each content module guards I-8 itself; User profile invariants I-13..I-16 proposed (Q-D14).
 - 2026-12-18: responsibilities of the seven remaining modules copied from the confirmed module map (Q-D13 resolved).
 - 2026-12-18: module behaviours — Subscriptions state machine with scheduled plan end, Notifications scheduled digests, Personalisation recommendations computed ahead on a schedule.

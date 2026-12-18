@@ -52,8 +52,8 @@ The Approach column below names, for each module, which of these behaviours it u
 
 | Dependency | Needed by (component) | Failure story | Provenance |
 |------------|-----------------------|---------------|------------|
-| PostgreSQL | Accounts, User profile (account, user and settings data) | open | OWNER-STATED |
-| MongoDB | Editorial, Engagement and others (articles, reviews, interactions, blocks, other actions) | open | OWNER-STATED |
+| PostgreSQL | Accounts, User profile (account, user and settings data, blocks — Q-D2) | open | OWNER-STATED |
+| MongoDB | Editorial, Engagement and others (articles, reviews, interactions, other actions) | open | OWNER-STATED |
 | AWS S3 (LocalStack locally) | the modules that keep documents (contracts, certificates) | open | OWNER-STATED |
 
 **Features:** open — one flag per feature and its disabled path are set per module.
@@ -90,10 +90,10 @@ Each invariant has **one guardian**: the module that owns what the rule protects
 | I-10 | Staff, and readers whose access level excludes ads, never see ads | Advertising, reading the level from Subscriptions | `NEWS-BR-21`, BRU-17 | OWNER-STATED 2026-12-18 |
 | I-11 | Only published, not taken-down articles are shown to readers, commented on, rated or liked | News feed and Engagement, reading the published state from Editorial | `NEWS-BR-15`, `NEWS-BR-16` | OWNER-STATED 2026-12-18 (confirmed) |
 | I-12 | A Reader gets only the notifications they chose | Notifications, reading the choices from User profile | `NEWS-BR-19` | OWNER-STATED 2026-12-18 |
-| I-13 | Every person has exactly one profile, whatever their roles | User profile | PARK-011 | ASSUMED ⏳ (proposed, Q-D14) |
-| I-14 | Only the person changes their own profile and settings (name, picture, favourites, notification choices, light / dark mode, saved articles) | User profile | `NEWS-BR-18` | ASSUMED ⏳ (proposed, Q-D14) |
-| I-15 | A person's name and picture have one source: wherever shown (e.g. with a comment) they come from User profile, never copied and edited elsewhere | User profile | NEWS-DEC-39 | ASSUMED ⏳ (proposed, Q-D14) |
-| I-16 | A saved article that was taken down is no longer offered to the Reader as readable | User profile, reading from News feed | `NEWS-BR-18`, `BUSINESS_ANALYSIS.md` §0.5 | ASSUMED ⏳ (proposed, Q-D14) |
+| I-13 | Every person has exactly one profile, whatever their roles | User profile | PARK-011 | OWNER-STATED 2026-12-18 (Q-D14) |
+| I-14 | Only the person changes their own profile and settings (name, picture, favourites, notification choices, light / dark mode, saved articles) | User profile | `NEWS-BR-18` | OWNER-STATED 2026-12-18 (Q-D14) |
+| I-15 | A person's name and picture have one source: wherever shown (e.g. with a comment) they come from User profile, never copied and edited elsewhere | User profile | NEWS-DEC-39 | OWNER-STATED 2026-12-18 (Q-D14) |
+| I-16 | A saved article that was taken down is no longer offered to the Reader as readable | User profile, reading from News feed | `NEWS-BR-18`, `BUSINESS_ANALYSIS.md` §0.5 | OWNER-STATED 2026-12-18 (Q-D14) |
 
 ## 5. Effects and events — SD-08
 
@@ -159,5 +159,5 @@ Nothing is built yet, so "Seen at" is empty for every row.
 | Q-D11 | When the receiver of an in-process event fails (e.g. Notifications fails after an article is published): does the action that raised the event fail with it, or does it stand while the failure is logged? | 2026-12-18 | resolved 2026-12-18 — events only after saving; the action stands and the failure is logged in full for a manual replay |
 | Q-D12 | PARK-008: once a blocked person signs out (or their 24-hour token expires), the browser holds no token. How does `NEWS-BR-11` ("still sees only the reason, cannot read any article") hold? | 2026-12-18 | resolved 2026-12-18 — a long-lived "blocked" mark in the browser |
 | Q-D13 | Each module's behaviours in §1 are derived from decisions so far (e.g. Editorial: state machine, scheduled, raises events; Notifications: event-driven). Correct or complete them; module responsibilities beyond Accounts and User profile are still open | 2026-12-18 | resolved 2026-12-18 — behaviours confirmed by the owner; the seven remaining responsibilities copied from `BUSINESS_ANALYSIS.md` §0.4 at the owner's request; detail belongs to each module's run |
-| Q-D14 | User profile invariants I-13..I-16 (§4) were proposed after the owner noted User profile guarded nothing: confirm or correct | 2026-12-18 | open |
+| Q-D14 | User profile invariants I-13..I-16 (§4) were proposed after the owner noted User profile guarded nothing: confirm or correct | 2026-12-18 | resolved 2026-12-18 — all four confirmed |
 | Q-D6 | Events: carried inside the one server, or through a message broker; and what happens when the receiving module is down (PARK-003) | 2026-12-18 | resolved 2026-12-18 — in-process events; receiver failures designed later (PARK-003 stays open) |
