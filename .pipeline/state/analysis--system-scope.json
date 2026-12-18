@@ -152,6 +152,28 @@
       "report": ".pipeline/runs/analysis--system-scope/2026-12-18T23-38-28.839Z-DocumentationMaintenance.txt",
       "kind": "documentation",
       "at": "2026-12-18T23:38:28.840Z"
+    },
+    {
+      "gate": "SystemDesign",
+      "room": "design",
+      "verdict": "GatePassed",
+      "summary": "ValidationRun::SystemDesign passed",
+      "openItems": [],
+      "report": ".pipeline/runs/analysis--system-scope/2026-12-18T23-38-41.822Z-SystemDesign.txt",
+      "kind": "gate",
+      "at": "2026-12-18T23:38:41.823Z"
+    },
+    {
+      "gate": "DocumentationMaintenance",
+      "room": "design",
+      "verdict": "NeedsConsideration",
+      "summary": "ValidationRun::DocumentationMaintenance: 0 Blocking failed, 0 Should-fix failed, 1 NeedsConsideration open",
+      "openItems": [
+        "DM-04"
+      ],
+      "report": ".pipeline/runs/analysis--system-scope/2026-12-18T23-38-42.603Z-DocumentationMaintenance.txt",
+      "kind": "documentation",
+      "at": "2026-12-18T23:38:42.604Z"
     }
   ],
   "parked": [
@@ -1146,6 +1168,16 @@
     },
     {
       "at": "2026-12-18T23:38:28.840Z",
+      "event": "documentation",
+      "detail": "Design · NeedsConsideration"
+    },
+    {
+      "at": "2026-12-18T23:38:41.823Z",
+      "event": "gate",
+      "detail": "Design · GatePassed"
+    },
+    {
+      "at": "2026-12-18T23:38:42.604Z",
       "event": "documentation",
       "detail": "Design · NeedsConsideration"
     }
