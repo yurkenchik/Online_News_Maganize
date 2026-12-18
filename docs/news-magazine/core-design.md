@@ -9,6 +9,8 @@ An online news magazine built as **one server: a DDD modular monolith** of nine 
 
 ## 2. Why?
 
+OWNER-STATED 2026-12-18..19 (Design room; NEWS-DEC-59).
+
 - **Problem:** a magazine needs a reviewed path from an Author's draft to a reader. The roles, blocking and the later modules (subscriptions, ads, personalisation) must not tangle together.
 - **Why now:** the coursework's one-week build; the first usable version is the core chain Accounts → Editorial → News feed (`NEWS-BR-12`).
 - **Why this shape:** DDD keeps each module's rules inside its boundary. A modular monolith avoids microservices that a one-week build does not need. Request/response, events, state machines and scheduling are combined as one picture (NEWS-DEC-59).
@@ -35,6 +37,8 @@ The one module that holds an invariant on every path. A rule about content lives
 
 ## 4. Impact
 
+OWNER-STATED 2026-12-19 (`system-design.md` §2, validation pass blast-radius).
+
 | Touches | How | Blast radius |
 |---------|-----|--------------|
 | Accounts | added — the foundation, read on every request | hot path: every request; PostgreSQL down means requests that need a person fail explicitly |
@@ -43,6 +47,8 @@ The one module that holds an invariant on every path. A rule about content lives
 | Subscription system, Advertising | added last, behind flags that start off | none until switched on; their data is retained while off |
 
 ## 5. Document Set
+
+VERIFIED (the files exist in this workspace).
 
 - [README.md](README.md)
 - [CONTEXT.md](CONTEXT.md)

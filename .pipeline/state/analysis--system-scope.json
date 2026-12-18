@@ -108,6 +108,50 @@
       "report": ".pipeline/runs/analysis--system-scope/2026-12-17T14-40-50.420Z-DocumentationMaintenance.txt",
       "kind": "documentation",
       "at": "2026-12-17T14:40:50.420Z"
+    },
+    {
+      "gate": "SystemDesign",
+      "room": "design",
+      "verdict": "GatePassed",
+      "summary": "ValidationRun::SystemDesign passed",
+      "openItems": [],
+      "report": ".pipeline/runs/analysis--system-scope/2026-12-18T23-37-31.404Z-SystemDesign.txt",
+      "kind": "gate",
+      "at": "2026-12-18T23:37:31.407Z"
+    },
+    {
+      "gate": "DocumentationMaintenance",
+      "room": "design",
+      "verdict": "GateFailed",
+      "summary": "ValidationRun::DocumentationMaintenance: 1 Blocking failed, 1 Should-fix failed, 1 NeedsConsideration open",
+      "openItems": [
+        "DM-04"
+      ],
+      "report": ".pipeline/runs/analysis--system-scope/2026-12-18T23-37-32.084Z-DocumentationMaintenance.txt",
+      "kind": "documentation",
+      "at": "2026-12-18T23:37:32.084Z"
+    },
+    {
+      "gate": "SystemDesign",
+      "room": "design",
+      "verdict": "GatePassed",
+      "summary": "ValidationRun::SystemDesign passed",
+      "openItems": [],
+      "report": ".pipeline/runs/analysis--system-scope/2026-12-18T23-38-28.045Z-SystemDesign.txt",
+      "kind": "gate",
+      "at": "2026-12-18T23:38:28.046Z"
+    },
+    {
+      "gate": "DocumentationMaintenance",
+      "room": "design",
+      "verdict": "NeedsConsideration",
+      "summary": "ValidationRun::DocumentationMaintenance: 0 Blocking failed, 0 Should-fix failed, 1 NeedsConsideration open",
+      "openItems": [
+        "DM-04"
+      ],
+      "report": ".pipeline/runs/analysis--system-scope/2026-12-18T23-38-28.839Z-DocumentationMaintenance.txt",
+      "kind": "documentation",
+      "at": "2026-12-18T23:38:28.840Z"
     }
   ],
   "parked": [
@@ -1084,6 +1128,26 @@
       "at": "2026-12-18T23:37:14.556Z",
       "event": "violation-resolve",
       "detail": "VIO-034: engine-written gate report; agent ran the gate in one command with a file edit"
+    },
+    {
+      "at": "2026-12-18T23:37:31.407Z",
+      "event": "gate",
+      "detail": "Design · GatePassed"
+    },
+    {
+      "at": "2026-12-18T23:37:32.084Z",
+      "event": "documentation",
+      "detail": "Design · GateFailed"
+    },
+    {
+      "at": "2026-12-18T23:38:28.046Z",
+      "event": "gate",
+      "detail": "Design · GatePassed"
+    },
+    {
+      "at": "2026-12-18T23:38:28.840Z",
+      "event": "documentation",
+      "detail": "Design · NeedsConsideration"
     }
   ]
 }
