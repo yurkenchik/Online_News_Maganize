@@ -29,6 +29,7 @@ This is the **system-scope** workspace: the module map, shared actors, cross-mod
 
 ## History
 
+- 2026-12-18: Accounts is a neutral provider that is only read, never announces changes (Q-D7); PARK-004 dropped.
 - 2026-12-18: design answers — request ID and idempotency key both kept, CloudWatch-readable JSON logs, reviews in MongoDB, scheduled jobs for windows (no retention rules), no Reader-to-staff promotion in the first version.
 - 2026-12-18: design answers — `/v{N}/{module}/` addressing with resource paths, plain header names, status codes by outcome, idempotency keys reused across retries and kept 24 hours, blocks in PostgreSQL.
 - 2026-12-18: design answers — staff accounts created only by an Administrator (NEWS-DEC-58, PARK-010); rate limit per client; documents in AWS S3 with LocalStack locally; in-process events.

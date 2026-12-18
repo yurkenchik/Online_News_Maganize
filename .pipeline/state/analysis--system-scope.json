@@ -151,9 +151,9 @@
       "item": "Accounts acts as a publisher: it announces changes (new account, role change, blocking, deletion) and other modules react; it never asks other modules for anything (NEWS-DEC-31)",
       "raisedBy": "agent",
       "date": "2026-12-16T08:58:19.030Z",
-      "status": "parked",
-      "resolution": null,
-      "resolvedOn": null
+      "status": "dropped",
+      "resolution": "Owner decided Accounts announces nothing. Modules read its current data when they need it, see system-design.md Q-D7",
+      "resolvedOn": "2026-12-18T08:39:35.849Z"
     },
     {
       "id": "PARK-005",
@@ -946,6 +946,11 @@
       "at": "2026-12-18T08:08:49.933Z",
       "event": "violation",
       "detail": "VIO-032 .pipeline/state/analysis--system-scope.json"
+    },
+    {
+      "at": "2026-12-18T08:39:35.849Z",
+      "event": "park-drop",
+      "detail": "PARK-004: Owner decided Accounts announces nothing. Modules read its current data when they need it, see system-design.md Q-D7"
     }
   ]
 }
