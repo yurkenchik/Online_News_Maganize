@@ -29,6 +29,7 @@ This is the **system-scope** workspace: the module map, shared actors, cross-mod
 
 ## History
 
+- 2026-12-19: common consistency rule — outbox, retries up to 24 hours, idempotent receivers, sagas with undo steps (NEWS-DEC-61); outbox storage carried forward (PARK-014).
 - 2026-12-19: validation corrections accepted — Notifications alone sends staff alerts on Editorial's demand; email/push failure story; modules talk by queries and events, Accounts raises `accounts.created` (NEWS-DEC-60, revises Q-D7).
 - 2026-12-19: each module owns its data in both stores; S3 bucket private, reached only through the server; the "article published" event's payload.
 - 2026-12-19: seams under test (§6) and one flag per module with retained data while off (§2); Subscriptions and Advertising start off.
