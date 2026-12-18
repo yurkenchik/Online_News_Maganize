@@ -5,7 +5,7 @@
 | **Status** | designing — 2026-12-15 |
 | **Feature code** | `NEWS` |
 | **Owning repo(s)** | `online-news-magazine` (this repo) |
-| **Last updated at** | 2026-12-18 |
+| **Last updated at** | 2026-12-19 |
 
 ## What this capability is
 
@@ -26,9 +26,12 @@ This is the **system-scope** workspace: the module map, shared actors, cross-mod
 | `DECISIONS.md` | Decision log (`NEWS-DEC-NN`) and open questions (`NEWS-Q-NN`) |
 | `BLOCKERS.md` | Blockers, risks (`NEWS-BTL-NN`) and open questions, each with its owner and next step |
 | `system-design.md` | The owner's system design: components, boundaries, flows, cross-cutting conventions (Design room) |
+| `core-design.md` | The design in one page: TL;DR, why this shape, key concepts, impact |
+| `happy-path.md` | The end-to-end success scenarios of the first usable version, the E2E test skeletons |
 
 ## History
 
+- 2026-12-19: Design gate passed with the owner's design-authorship attestation; core-design.md and happy-path.md added.
 - 2026-12-19: common consistency rule — outbox, retries up to 24 hours, idempotent receivers, sagas with undo steps (NEWS-DEC-61); outbox storage carried forward (PARK-014).
 - 2026-12-19: validation corrections accepted — Notifications alone sends staff alerts on Editorial's demand; email/push failure story; modules talk by queries and events, Accounts raises `accounts.created` (NEWS-DEC-60, revises Q-D7).
 - 2026-12-19: each module owns its data in both stores; S3 bucket private, reached only through the server; the "article published" event's payload.
