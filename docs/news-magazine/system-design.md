@@ -52,9 +52,11 @@ The Approach column below names, for each module, which of these behaviours it u
 
 | Dependency | Needed by (component) | Failure story | Provenance |
 |------------|-----------------------|---------------|------------|
-| PostgreSQL | Accounts, User profile (account, user and settings data, blocks — Q-D2) | open | OWNER-STATED |
-| MongoDB | Editorial, Engagement and others (articles, reviews, interactions, other actions) | open | OWNER-STATED |
-| AWS S3 (LocalStack locally) | the modules that keep documents (contracts, certificates) | open | OWNER-STATED |
+| PostgreSQL | Accounts, User profile (account, user and settings data, blocks — Q-D2) | Status and roles cannot be read, so every request that needs a person fails with an explicit error (503); nothing is half-saved. Whether Visitors keep reading published articles meanwhile depends on how the databases are distributed, decided later (PARK-013) | OWNER-STATED |
+| MongoDB | Editorial, Engagement and others (articles, reviews, interactions, other actions) | Articles, comments, ratings and likes are unavailable and those requests fail with an explicit error (503); sign-in, profiles and account management keep working; a scheduled job that cannot reach it acts at its next run and records nothing in between | OWNER-STATED |
+| AWS S3 (LocalStack locally) | the modules that keep documents (contracts, certificates) | Uploading or opening a document fails with an explicit error; everything else keeps working; no record points to a file that was never stored | OWNER-STATED |
+
+OWNER-STATED 2026-12-19 — **common rule for an unavailable dependency:** no retries inside a request, no fallback copies, no half-done writes; the requester gets an explicit error and the failure is logged with the request ID. **Every component and external service has its own health check, run every hour** (§7).
 
 **Features:** open — one flag per feature and its disabled path are set per module.
 
@@ -134,9 +136,10 @@ Nothing is built yet, so "Seen at" is empty for every row.
 | API addressing | `{baseUrl}/v{N}/{module}/…` — the version first, then the module (e.g. `/v1/accounts/…`, `/v1/subscriptions/…`, `/v1/engagement/…`). Paths name **resources, never verbs**: the HTTP method is the verb (e.g. `PUT /v1/accounts/{accountId}/roles` sets roles; `POST /v1/accounts/{accountId}/blocks` blocks a person, the body carrying the reason; `POST /v1/editorial/articles/{articleId}/approvals` approves) | — | OWNER-STATED |
 | Headers | Plain header names, no `X-` prefix required (e.g. `Idempotency-Key`); `X-Request-Id`, a widely used name, may keep its prefix. **Both are kept and do different jobs:** `X-Request-Id` traces one request through the logs; `Idempotency-Key` deduplicates repeats of a state-changing request | — | OWNER-STATED |
 | Scheduling | Dynamic scheduling is a general facility: the system tracks which action must happen at which time — windows, expiries, TTLs (e.g. a plan's end, a kept idempotency key) — and acts then. Dynamically scheduled jobs act when a time window ends — e.g. when an Editor's 48 hours pass with no approval and no remarks, the miss is recorded and the Administrators are warned, so a sanction can follow (`NEWS-BR-22`; the sanctions themselves are NEWS-Q-17). No data-retention rules (how long data is kept) in the first version | — | OWNER-STATED |
-| Events | Partly event-driven, **inside the one server** through the language's own event mechanism (an in-process event emitter) — no message broker; e.g. a published article triggers notifications to readers who follow its kind. What happens when a receiving module fails is designed later (PARK-003) | — | OWNER-STATED |
+| Events | Partly event-driven, **inside the one server** through the language's own event mechanism (an in-process event emitter) — no message broker; e.g. a published article triggers notifications to readers who follow its kind. Events are raised only after saving; a failing receiver leaves the action standing and is logged in full (§3) | — | OWNER-STATED |
 | Errors | Every failure — input validation, external services, and the rest — returns an explicit message the requester's kind of user understands | — | OWNER-STATED |
 | Logging & tracing | Every part of the server is traceable through logs; status changes of records are traceable too; levels INFO, WARNING, ERROR and more, with outputs configured by the infrastructure; no sensitive data in logs; each entry has a short text title plus a JSON body; every entry carries the request ID (`X-Request-Id`). **Readability goal:** in CloudWatch every entry folds and unfolds as one whole JSON object, never cut into separate rows; locally it is printed as pretty JSON | — | OWNER-STATED |
+| Health checks | Every system component and every external service (PostgreSQL, MongoDB, S3) has **its own health check, run every hour**. *Open (Q-D15):* who learns of a failed check, and how | — | OWNER-STATED 2026-12-19 |
 | Scaling | Not designed: out of scope for a one-week build | — | OWNER-STATED |
 
 ## 8. Carried forward to Architecture — SD-09
@@ -160,4 +163,5 @@ Nothing is built yet, so "Seen at" is empty for every row.
 | Q-D12 | PARK-008: once a blocked person signs out (or their 24-hour token expires), the browser holds no token. How does `NEWS-BR-11` ("still sees only the reason, cannot read any article") hold? | 2026-12-18 | resolved 2026-12-18 — a long-lived "blocked" mark in the browser |
 | Q-D13 | Each module's behaviours in §1 are derived from decisions so far (e.g. Editorial: state machine, scheduled, raises events; Notifications: event-driven). Correct or complete them; module responsibilities beyond Accounts and User profile are still open | 2026-12-18 | resolved 2026-12-18 — behaviours confirmed by the owner; the seven remaining responsibilities copied from `BUSINESS_ANALYSIS.md` §0.4 at the owner's request; detail belongs to each module's run |
 | Q-D14 | User profile invariants I-13..I-16 (§4) were proposed after the owner noted User profile guarded nothing: confirm or correct | 2026-12-18 | resolved 2026-12-18 — all four confirmed |
+| Q-D15 | When an hourly health check fails, who is told (e.g. the Administrators, an alert in CloudWatch) and how? | 2026-12-19 | open |
 | Q-D6 | Events: carried inside the one server, or through a message broker; and what happens when the receiving module is down (PARK-003) | 2026-12-18 | resolved 2026-12-18 — in-process events; receiver failures designed later (PARK-003 stays open) |

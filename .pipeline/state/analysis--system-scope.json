@@ -242,6 +242,17 @@
       "status": "parked",
       "resolution": null,
       "resolvedOn": null
+    },
+    {
+      "id": "PARK-013",
+      "raisedIn": "design",
+      "belongsTo": "architecture",
+      "item": "How the databases are distributed, and whether Visitors keep reading published articles while PostgreSQL is down, see system-design.md section 2",
+      "raisedBy": "agent",
+      "date": "2026-12-18T22:08:24.870Z",
+      "status": "parked",
+      "resolution": null,
+      "resolvedOn": null
     }
   ],
   "slices": [],
@@ -1008,6 +1019,11 @@
       "at": "2026-12-18T10:09:48.350Z",
       "event": "park-drop",
       "detail": "PARK-003: Settled in the design, Accounts is read synchronously, a failure inside a request is carried to its response, events are raised only after saving and a failing receiver is logged in full for replay. See system-design.md"
+    },
+    {
+      "at": "2026-12-18T22:08:24.870Z",
+      "event": "park",
+      "detail": "PARK-013 for Architecture: How the databases are distributed, and whether Visitors keep reading published articles while PostgreSQL is down, see system-design.md section 2"
     }
   ]
 }
