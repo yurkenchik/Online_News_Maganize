@@ -11,10 +11,10 @@ The components are the nine modules of `BUSINESS_ANALYSIS.md` §0.4, served by *
 
 | Component | Responsibility (one sentence, no "and") | Design approach | New / changed / reused | Provenance |
 |-----------|------------------------------------------|-----------------|------------------------|------------|
-| Accounts | Knows who each person is, which roles they hold, and whether they are blocked | open | new | OWNER-STATED (design started 2026-12-18) |
+| Accounts | Holds the operational truth about each person — their account, roles, Administrator level and block | open | new | OWNER-STATED 2026-12-18 |
 | Editorial | open | open | new | — |
 | News feed | open | open | new | — |
-| User profile | open | open | new | — |
+| User profile | Presents a person to others — name, picture, quick recognition — with their own settings (favourites, notification choices, interface settings such as light or dark mode) | open | new | OWNER-STATED 2026-12-18 |
 | Content personalisation | open | open | new | — |
 | Engagement | open | open | new | — |
 | Notifications | open | open | new | — |
@@ -22,6 +22,8 @@ The components are the nine modules of `BUSINESS_ANALYSIS.md` §0.4, served by *
 | Advertising | open | open | new | — |
 
 **Accounts — how an account comes to exist** (OWNER-STATED 2026-12-18): a Visitor **signs up** and becomes a Reader; a **staff account (Author, Editor) is created only by an Administrator** — Authors and Editors never sign up on their own (NEWS-DEC-58). Turning a signed-up Reader into staff is **not handled** in the first version. The detailed rule is required in the Accounts run (PARK-010).
+
+**Accounts vs. User profile** (OWNER-STATED 2026-12-18): Accounts carries the **operational** responsibility — the person's roles, the Administrator levels, blocking — and is the module almost every other module depends on; **Subscriptions works with Accounts, not with User profile**. User profile is how a person **shows up** to other people and keeps their **personal settings**. Accounts depends on no module (`NEWS-FR-02`): it announces what changed, and others react (PARK-004).
 
 ## 2. Boundaries, dependencies and features — SD-01, SD-05
 
