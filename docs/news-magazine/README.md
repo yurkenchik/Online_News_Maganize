@@ -29,6 +29,7 @@ This is the **system-scope** workspace: the module map, shared actors, cross-mod
 
 ## History
 
+- 2026-12-18: design answers — request ID and idempotency key both kept, CloudWatch-readable JSON logs, reviews in MongoDB, scheduled jobs for windows (no retention rules), no Reader-to-staff promotion in the first version.
 - 2026-12-18: design answers — `/v{N}/{module}/` addressing with resource paths, plain header names, status codes by outcome, idempotency keys reused across retries and kept 24 hours, blocks in PostgreSQL.
 - 2026-12-18: design answers — staff accounts created only by an Administrator (NEWS-DEC-58, PARK-010); rate limit per client; documents in AWS S3 with LocalStack locally; in-process events.
 - 2026-12-18: Design room started — `system-design.md` drafted from the owner's answers: one HTTP(S) server, PostgreSQL + MongoDB, idempotency keys, global rate limit, JSON/camelCase contracts, `/{module}/v{N}/` addressing, schedulers, partial events, error messages, logging; Accounts design begun; open points Q-D1..D6.
