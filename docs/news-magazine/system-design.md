@@ -81,13 +81,13 @@ Nothing is built yet, so "Seen at" is empty for every row.
 |---------|-----------------------|---------|------------|
 | Runtime | One long-running server, not serverless functions: the magazine's work is many small, split interactions (requests, reviews, comments), not heavy one-off computations | — | OWNER-STATED |
 | Transport | HTTP locally, HTTPS in every other environment, for client ↔ server | — | OWNER-STATED |
-| Persistence | Two stores by kind of data: **PostgreSQL** for people data (users, accounts, settings), where safety of personal and sensitive data matters more than speed; **MongoDB** for content and activity (articles, reviews, interactions, blocks, other actions), where speed matters | — | OWNER-STATED |
+| Persistence | Two stores by kind of data: **PostgreSQL** for people data (users, accounts, settings), where safety of personal and sensitive data matters more than speed; **MongoDB** for content and activity (articles, reviews, interactions, other actions), where speed matters. **Blocks (bans) live in PostgreSQL** with Accounts: they are sensitive and change rarely, unlike comments | — | OWNER-STATED |
 | Documents | Contracts, certificates and similar files in an **AWS S3 bucket**; **LocalStack** stands in for AWS in local development | — | OWNER-STATED |
-| Idempotency | Every state-changing request carries an `Idempotency-Key` header; the same request sent twice (e.g. a Reader taps "send comment" again after a freeze) takes effect once | — | OWNER-STATED |
+| Idempotency | Every state-changing request carries an `Idempotency-Key` header. The client creates the key **once per request** and reuses it on every retry of that request until it succeeds, so the request stays traceable as one. The server keeps each key with its response for **24 hours** and replays that response to a repeat (e.g. a Reader taps "send comment" again after a freeze: the comment is posted once). The same key with a **different body** is refused while the key is kept | — | OWNER-STATED |
 | Rate limiting | One limit **per client**, shared across every endpoint, in the first version | — | OWNER-STATED |
-| Data contracts | JSON in and out; field names in camelCase on server and client; each response uses the fitting HTTP status code | — | OWNER-STATED |
-| API addressing | `{baseUrl}/{module}/v{N}/…` — the module first, then its version (e.g. `/accounts/v1/…`, `/subscriptions/v1/…`, `/engagement/v1/…`); no verbs in paths | — | OWNER-STATED |
-| Headers | Custom headers in one naming format — open (§9 Q-D3) | — | OWNER-STATED |
+| Data contracts | JSON in and out; field names in camelCase on server and client; the status code follows the **outcome**, not the method (e.g. 201 created, 400/422 invalid input, 403 not allowed or blocked, 409 same idempotency key with a different body, 429 rate limit) | — | OWNER-STATED |
+| API addressing | `{baseUrl}/v{N}/{module}/…` — the version first, then the module (e.g. `/v1/accounts/…`, `/v1/subscriptions/…`, `/v1/engagement/…`). Paths name **resources, never verbs**: the HTTP method is the verb (e.g. `PUT /v1/accounts/{accountId}/roles` sets roles; `POST /v1/accounts/{accountId}/blocks` blocks a person, the body carrying the reason; `POST /v1/editorial/articles/{articleId}/approvals` approves) | — | OWNER-STATED |
+| Headers | Plain header names, no `X-` prefix required (e.g. `Idempotency-Key`); `X-Request-Id`, a widely used name, may keep its prefix | — | OWNER-STATED |
 | Scheduling | System schedulers enforce time windows (e.g. 48 hours to review) | — | OWNER-STATED |
 | Events | Partly event-driven, **inside the one server** through the language's own event mechanism (an in-process event emitter) — no message broker; e.g. a published article triggers notifications to readers who follow its kind. What happens when a receiving module fails is designed later (PARK-003) | — | OWNER-STATED |
 | Errors | Every failure — input validation, external services, and the rest — returns an explicit message the requester's kind of user understands | — | OWNER-STATED |
@@ -103,8 +103,8 @@ Nothing is built yet, so "Seen at" is empty for every row.
 | ID | Open point | Raised | Status |
 |----|-----------|--------|--------|
 | Q-D1 | An Administrator creating a staff member's account is not in `NEWS-BR-13` (it has the Administrator *appointing* an existing account). Requirement for the Accounts run, or an Escape to Requirements now? | 2026-12-18 | resolved 2026-12-18 — staff accounts are created only by an Administrator (NEWS-DEC-58); required in the Accounts run (PARK-010) |
-| Q-D2 | Blocks are an Accounts concern (`NEWS-BR-11`, a person is an account), yet listed for MongoDB with activity data. Which store holds a block? | 2026-12-18 | open |
-| Q-D3 | Header naming: the `X-` prefix vs. plain names such as `Idempotency-Key` | 2026-12-18 | open |
+| Q-D2 | Blocks are an Accounts concern (`NEWS-BR-11`, a person is an account), yet listed for MongoDB with activity data. Which store holds a block? | 2026-12-18 | resolved 2026-12-18 — PostgreSQL, with Accounts |
+| Q-D3 | Header naming: the `X-` prefix vs. plain names such as `Idempotency-Key` | 2026-12-18 | resolved 2026-12-18 — plain names; `X-Request-Id` may keep its prefix |
 | Q-D4 | "Global" rate limit: one limit per client applied to every endpoint, or one shared limit for all clients? | 2026-12-18 | resolved 2026-12-18 — one limit per client, shared across endpoints |
 | Q-D5 | Contracts and certificates: PostgreSQL or a bucket? | 2026-12-18 | resolved 2026-12-18 — AWS S3, LocalStack locally |
 | Q-D6 | Events: carried inside the one server, or through a message broker; and what happens when the receiving module is down (PARK-003) | 2026-12-18 | resolved 2026-12-18 — in-process events; receiver failures designed later (PARK-003 stays open) |
