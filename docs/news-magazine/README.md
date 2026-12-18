@@ -29,6 +29,7 @@ This is the **system-scope** workspace: the module map, shared actors, cross-mod
 
 ## History
 
+- 2026-12-18: Editor count dropping to 1 or 0 needs no design beyond BR-03 and BR-22, because the count is read at the moment of each decision (PARK-001 settled).
 - 2026-12-18: System Administrators come from a seed script, never from the app (PARK-006 settled).
 - 2026-12-18: an account is active or blocked, nothing else; the token lives 24 hours.
 - 2026-12-18: status and roles read from Accounts on every request, never trusted from the token (Q-D10); where the check sits carried forward to Architecture (PARK-012).

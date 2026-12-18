@@ -118,9 +118,9 @@
       "item": "The system must keep working (no crash, no inconsistent state) when the number of Editors drops to 1 or 0, e.g. after accounts are removed or blocked",
       "raisedBy": "agent",
       "date": "2026-12-15T17:38:36.449Z",
-      "status": "parked",
-      "resolution": null,
-      "resolvedOn": null
+      "status": "dropped",
+      "resolution": "Settled by the requirements, the active Editor count is read from Accounts at each decision so it never goes stale. Outcomes are BR-03 and BR-22, see system-design.md",
+      "resolvedOn": "2026-12-18T09:50:36.162Z"
     },
     {
       "id": "PARK-002",
@@ -988,6 +988,11 @@
       "at": "2026-12-18T09:48:53.211Z",
       "event": "park-drop",
       "detail": "PARK-006: Settled in the design, System Administrators come from a seed script and never from the app. Script details are left to the build, see system-design.md"
+    },
+    {
+      "at": "2026-12-18T09:50:36.162Z",
+      "event": "park-drop",
+      "detail": "PARK-001: Settled by the requirements, the active Editor count is read from Accounts at each decision so it never goes stale. Outcomes are BR-03 and BR-22, see system-design.md"
     }
   ]
 }

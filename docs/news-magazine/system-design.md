@@ -58,6 +58,8 @@ The components are the nine modules of `BUSINESS_ANALYSIS.md` §0.4, served by *
 |---|------|----|------|--------------|------------|
 | 1 | web client | server | every request and response, as JSON over HTTP(S) | sync | OWNER-STATED |
 | 3 | any module | Accounts | reads the current data about a person (roles, Administrator level, block, active Editor count) when it needs it | sync (read) | OWNER-STATED |
+
+**Editor count drops to 1 or 0** (PARK-001, OWNER-STATED 2026-12-18 — no design beyond the requirements): Editorial reads the active Editor count from Accounts at the moment it decides (submit, approve, a scheduled 48-hour job), so no stored count can go stale; the outcomes are those of `NEWS-BR-03` and `NEWS-BR-22` (lone Editor publishes marked; no Editor: articles wait, Administrator and Author told, clock paused).
 | 2 | Editorial | Notifications | an article was published, so readers who follow that kind of article are told | async (event) | OWNER-STATED |
 
 The system is **partly event-driven**: some modules learn of changes through in-process events, the rest through direct requests (OWNER-STATED). Which flows are which, and what happens when a receiver fails, is open (PARK-003, PARK-004).
