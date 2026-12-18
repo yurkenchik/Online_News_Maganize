@@ -173,9 +173,9 @@
       "item": "How System Administrators are managed outside the application in the first version (owner's suggestion: directly in the database; later a custom back-office) — NEWS-DEC-47",
       "raisedBy": "agent",
       "date": "2026-12-16T19:56:08.624Z",
-      "status": "parked",
-      "resolution": null,
-      "resolvedOn": null
+      "status": "dropped",
+      "resolution": "Settled in the design, System Administrators come from a seed script and never from the app. Script details are left to the build, see system-design.md",
+      "resolvedOn": "2026-12-18T09:48:53.211Z"
     },
     {
       "id": "PARK-007",
@@ -983,6 +983,11 @@
       "at": "2026-12-18T08:53:26.345Z",
       "event": "park",
       "detail": "PARK-012 for Architecture: Where the per-request account check sits and how it reads status and roles through the Accounts query without the presentation layer reaching a database directly, see system-design.md Q-D10"
+    },
+    {
+      "at": "2026-12-18T09:48:53.211Z",
+      "event": "park-drop",
+      "detail": "PARK-006: Settled in the design, System Administrators come from a seed script and never from the app. Script details are left to the build, see system-design.md"
     }
   ]
 }
