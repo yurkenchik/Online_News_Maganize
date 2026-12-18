@@ -29,6 +29,7 @@ This is the **system-scope** workspace: the module map, shared actors, cross-mod
 
 ## History
 
+- 2026-12-18: DDD modular monolith combined with request/response, events, async, state machines and scheduling as one picture (NEWS-DEC-59).
 - 2026-12-18: events raised only after saving; a failing receiver leaves the action standing and is logged in full for replay (PARK-003 settled).
 - 2026-12-18: a long-lived "blocked" mark in the browser keeps the block screen after the token is gone (PARK-008 settled).
 - 2026-12-18: a failure inside a request stops the chain and is carried to the response (PARK-003, part); PARK-002 dropped as obsolete.

@@ -9,17 +9,21 @@
 
 The components are the nine modules of `BUSINESS_ANALYSIS.md` §0.4, served by **one server** (not serverless) that clients reach over HTTP. Accounts is designed first.
 
+**Design approach — one picture, not a pick per module** (OWNER-STATED 2026-12-18, NEWS-DEC-59): the whole system is built with **DDD** — a modular monolith whose modules are the bounded contexts already drawn (Accounts, Editorial, Engagement, …), each isolating its layers. DDD alone is almost never enough, so it is **combined** with these behaviours, which together form one picture: **request/response** (every client call), **event-driven** and **asynchronous processing** (in-process events, §3), **state-machine-centric** behaviour (items that move through states) and **scheduling** (time windows, §7). Why DDD: no need for microservices; the boundaries are already split; the owner's long, proven experience with DDD and layer isolation; the owner's development framework is built on DDD principles.
+
+The Approach column below names, for each module, which of these behaviours it uses **as derived from decisions so far** — to be confirmed by the owner (Q-D13).
+
 | Component | Responsibility (one sentence, no "and") | Design approach | New / changed / reused | Provenance |
 |-----------|------------------------------------------|-----------------|------------------------|------------|
-| Accounts | Holds the operational truth about each person — their account, roles, Administrator level and block | open | new | OWNER-STATED 2026-12-18 |
-| Editorial | open | open | new | — |
-| News feed | open | open | new | — |
-| User profile | Presents a person to others — name, picture, quick recognition — with their own settings (favourites, notification choices, interface settings such as light or dark mode); **every person has one, whatever their roles**, staff included | open | new | OWNER-STATED 2026-12-18 |
-| Content personalisation | open | open | new | — |
-| Engagement | open | open | new | — |
-| Notifications | open | open | new | — |
-| Subscription system | open | open | new | — |
-| Advertising | open | open | new | — |
+| Accounts | Holds the operational truth about each person — their account, roles, Administrator level and block | DDD · request/response (read by every module) | new | OWNER-STATED 2026-12-18 |
+| Editorial | open | DDD · state machine (an article's way from draft to published) · scheduled (48-hour windows) · raises events (article published) | new | — |
+| News feed | open | DDD · request/response | new | — |
+| User profile | Presents a person to others — name, picture, quick recognition — with their own settings (favourites, notification choices, interface settings such as light or dark mode); **every person has one, whatever their roles**, staff included | DDD · request/response | new | OWNER-STATED 2026-12-18 |
+| Content personalisation | open | DDD · request/response | new | — |
+| Engagement | open | DDD · request/response | new | — |
+| Notifications | open | DDD · event-driven, asynchronous (receives article published) | new | — |
+| Subscription system | open | DDD · request/response | new | — |
+| Advertising | open | DDD · request/response | new | — |
 
 **Accounts — how an account comes to exist** (OWNER-STATED 2026-12-18): a Visitor **signs up** and becomes a Reader; a **staff account (Author, Editor) is created only by an Administrator** — Authors and Editors never sign up on their own (NEWS-DEC-58). Turning a signed-up Reader into staff is **not handled** in the first version. The detailed rule is required in the Accounts run (PARK-010).
 
@@ -135,4 +139,5 @@ Nothing is built yet, so "Seen at" is empty for every row.
 | Q-D9 | How do people sign in: email and password only, or also through providers such as Google? | 2026-12-18 | resolved 2026-12-18 — email and password only |
 | Q-D11 | When the receiver of an in-process event fails (e.g. Notifications fails after an article is published): does the action that raised the event fail with it, or does it stand while the failure is logged? | 2026-12-18 | resolved 2026-12-18 — events only after saving; the action stands and the failure is logged in full for a manual replay |
 | Q-D12 | PARK-008: once a blocked person signs out (or their 24-hour token expires), the browser holds no token. How does `NEWS-BR-11` ("still sees only the reason, cannot read any article") hold? | 2026-12-18 | resolved 2026-12-18 — a long-lived "blocked" mark in the browser |
+| Q-D13 | Each module's behaviours in §1 are derived from decisions so far (e.g. Editorial: state machine, scheduled, raises events; Notifications: event-driven). Correct or complete them; module responsibilities beyond Accounts and User profile are still open | 2026-12-18 | open |
 | Q-D6 | Events: carried inside the one server, or through a message broker; and what happens when the receiving module is down (PARK-003) | 2026-12-18 | resolved 2026-12-18 — in-process events; receiver failures designed later (PARK-003 stays open) |
