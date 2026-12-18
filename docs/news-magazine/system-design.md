@@ -74,7 +74,26 @@ The system is **partly event-driven**: some modules learn of changes through in-
 
 ## 4. Invariants and their guardians — SD-01
 
-open — to be filled from `REQUIREMENTS.md` as each component is designed.
+Each invariant has **one guardian**: the module that owns what the rule protects, and therefore the only place that checks it. A rule about content lives in the module that owns the content; the per-request account check (§1) only answers who the person is and whether they are blocked (OWNER-STATED 2026-12-18, I-8 option A).
+
+| # | Invariant (must always hold) | Guardian | Source | Provenance |
+|---|------------------------------|----------|--------|------------|
+| I-1 | An article reaches readers only after someone other than its author approves it; the one exception is a lone Editor's articles, which carry the staff-only mark | Editorial | `NEWS-BR-01`, `NEWS-BR-03` | OWNER-STATED 2026-12-18 |
+| I-2 | Only Editorial changes an article's state (draft → submitted → returned / approved → scheduled / published → taken down) | Editorial | `NEWS-BR-14` | OWNER-STATED 2026-12-18 |
+| I-3 | An Editor returns remarks and never changes an article's text | Editorial | `NEWS-BR-02` | OWNER-STATED 2026-12-18 |
+| I-4 | A submitted article gets a decision within 48 hours, or the miss is recorded and the Administrators are warned | Editorial (scheduled) | `NEWS-BR-22` | OWNER-STATED 2026-12-18 |
+| I-5 | The Administrator role is never combined with Editor or Author | Accounts | `NEWS-BR-05` | OWNER-STATED 2026-12-18 |
+| I-6 | Only an Administrator makes someone staff; System Administrators never come from the app | Accounts | `NEWS-BR-13`, `NEWS-BR-23`, NEWS-DEC-58 | OWNER-STATED 2026-12-18 |
+| I-7 | A blocked person can do nothing but see the block reason | Accounts (status) + the per-request account check | `NEWS-BR-11` | OWNER-STATED 2026-12-18 |
+| I-8 | The Administrator never touches content: any content action by an Administrator is refused with an explicit error and changes nothing | **Each content module guards itself** — Editorial and Engagement refuse it on every content action (not a central route list) | `NEWS-BR-04` | OWNER-STATED 2026-12-18 (option A) |
+| I-9 | Access levels exist only for Readers; every new Reader starts at Free; an expired plan returns to Free | Subscription system | `NEWS-BR-09`, `NEWS-BR-20` | OWNER-STATED 2026-12-18 |
+| I-10 | Staff, and readers whose access level excludes ads, never see ads | Advertising, reading the level from Subscriptions | `NEWS-BR-21`, BRU-17 | OWNER-STATED 2026-12-18 |
+| I-11 | Only published, not taken-down articles are shown to readers, commented on, rated or liked | News feed and Engagement, reading the published state from Editorial | `NEWS-BR-15`, `NEWS-BR-16` | OWNER-STATED 2026-12-18 (confirmed) |
+| I-12 | A Reader gets only the notifications they chose | Notifications, reading the choices from User profile | `NEWS-BR-19` | OWNER-STATED 2026-12-18 |
+| I-13 | Every person has exactly one profile, whatever their roles | User profile | PARK-011 | ASSUMED ⏳ (proposed, Q-D14) |
+| I-14 | Only the person changes their own profile and settings (name, picture, favourites, notification choices, light / dark mode, saved articles) | User profile | `NEWS-BR-18` | ASSUMED ⏳ (proposed, Q-D14) |
+| I-15 | A person's name and picture have one source: wherever shown (e.g. with a comment) they come from User profile, never copied and edited elsewhere | User profile | NEWS-DEC-39 | ASSUMED ⏳ (proposed, Q-D14) |
+| I-16 | A saved article that was taken down is no longer offered to the Reader as readable | User profile, reading from News feed | `NEWS-BR-18`, `BUSINESS_ANALYSIS.md` §0.5 | ASSUMED ⏳ (proposed, Q-D14) |
 
 ## 5. Effects and events — SD-08
 
@@ -140,4 +159,5 @@ Nothing is built yet, so "Seen at" is empty for every row.
 | Q-D11 | When the receiver of an in-process event fails (e.g. Notifications fails after an article is published): does the action that raised the event fail with it, or does it stand while the failure is logged? | 2026-12-18 | resolved 2026-12-18 — events only after saving; the action stands and the failure is logged in full for a manual replay |
 | Q-D12 | PARK-008: once a blocked person signs out (or their 24-hour token expires), the browser holds no token. How does `NEWS-BR-11` ("still sees only the reason, cannot read any article") hold? | 2026-12-18 | resolved 2026-12-18 — a long-lived "blocked" mark in the browser |
 | Q-D13 | Each module's behaviours in §1 are derived from decisions so far (e.g. Editorial: state machine, scheduled, raises events; Notifications: event-driven). Correct or complete them; module responsibilities beyond Accounts and User profile are still open | 2026-12-18 | resolved 2026-12-18 — behaviours confirmed by the owner; the seven remaining responsibilities copied from `BUSINESS_ANALYSIS.md` §0.4 at the owner's request; detail belongs to each module's run |
+| Q-D14 | User profile invariants I-13..I-16 (§4) were proposed after the owner noted User profile guarded nothing: confirm or correct | 2026-12-18 | open |
 | Q-D6 | Events: carried inside the one server, or through a message broker; and what happens when the receiving module is down (PARK-003) | 2026-12-18 | resolved 2026-12-18 — in-process events; receiver failures designed later (PARK-003 stays open) |
