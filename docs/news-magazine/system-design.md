@@ -15,15 +15,15 @@ The Approach column below names, for each module, which of these behaviours it u
 
 | Component | Responsibility (one sentence, no "and") | Design approach | New / changed / reused | Provenance |
 |-----------|------------------------------------------|-----------------|------------------------|------------|
-| Accounts | Holds the operational truth about each person — their account, roles, Administrator level and block | DDD · request/response (read by every module) | new | OWNER-STATED 2026-12-18 |
-| Editorial | Everything before readers see an article — drafts, submitting, review with remarks, approval, scheduling, corrections, taking an article down; owns every decision about *whether and when* an article is published (from `BUSINESS_ANALYSIS.md` §0.4) | DDD · state machine (an article's way from draft to published) · scheduled (48-hour windows) · raises events (article published) | new | — |
-| News feed | What readers see of published articles — the home page and its lead stories, breaking-news marking, sections, search, the archive and views; owns *how* published articles are presented (from `BUSINESS_ANALYSIS.md` §0.4) | DDD · request/response | new | — |
-| User profile | Presents a person to others — name, picture, quick recognition — with their own settings (favourites, notification choices, interface settings such as light or dark mode); **every person has one, whatever their roles**, staff included | DDD · request/response | new | OWNER-STATED 2026-12-18 |
-| Content personalisation | Recommendations, made from the Reader's favourites (kept in User profile) and from their views and likes (from `BUSINESS_ANALYSIS.md` §0.4) | DDD · request/response (serving) · scheduled (recommendations **computed ahead of time** — certain for the first version); recommendations computed on request need heavy computation and are **not planned for the one-week version**, a possible later mode | new | — |
-| Engagement | Comments, ratings and likes on published articles (from `BUSINESS_ANALYSIS.md` §0.4) | DDD · request/response | new | — |
-| Notifications | Sending breaking news, digests, new articles from favourite authors and alerts to staff, as each Reader chose in their profile; magazine-wide notification settings (from `BUSINESS_ANALYSIS.md` §0.4) | DDD · event-driven, asynchronous (receives article published) · scheduled **digests**: a daily digest gathering the previous day across the whole platform, small topic digests a few times a day, weekly and topic-based digests — the exact set is open-ended and decided in the Notifications run | new | — |
-| Subscription system | Access levels, packages, paying, the subscription owner (from `BUSINESS_ANALYSIS.md` §0.4) | DDD · request/response · state machine (a plan is **active** or **expired** — simple, but a state machine still: the number of states does not decide whether one is needed) · scheduled (a plan's end moves the Reader to Free, `NEWS-BR-09`) | new | — |
-| Advertising | Advertisers' ads entered by the Administrator, and showing them to readers whose access level includes ads (from `BUSINESS_ANALYSIS.md` §0.4) | DDD · request/response | new | — |
+| Accounts | Holds the operational truth about each person — their account, roles, Administrator level and block | Layered / hexagonal (DDD) · request/response (read by every module) | new | OWNER-STATED 2026-12-18 |
+| Editorial | Everything before readers see an article — drafts, submitting, review with remarks, approval, scheduling, corrections, taking an article down; owns every decision about *whether and when* an article is published (from `BUSINESS_ANALYSIS.md` §0.4) | Layered / hexagonal (DDD) · state machine (an article's way from draft to published) · scheduled (48-hour windows) · raises events (article published) | new | — |
+| News feed | What readers see of published articles — the home page and its lead stories, breaking-news marking, sections, search, the archive and views; owns *how* published articles are presented (from `BUSINESS_ANALYSIS.md` §0.4) | Layered / hexagonal (DDD) · request/response | new | — |
+| User profile | Presents a person to others — name, picture, quick recognition — with their own settings (favourites, notification choices, interface settings such as light or dark mode); **every person has one, whatever their roles**, staff included | Layered / hexagonal (DDD) · request/response | new | OWNER-STATED 2026-12-18 |
+| Content personalisation | Recommendations, made from the Reader's favourites (kept in User profile) and from their views and likes (from `BUSINESS_ANALYSIS.md` §0.4) | Layered / hexagonal (DDD) · request/response (serving) · scheduled (recommendations **computed ahead of time** — certain for the first version); recommendations computed on request need heavy computation and are **not planned for the one-week version**, a possible later mode | new | — |
+| Engagement | Comments, ratings and likes on published articles (from `BUSINESS_ANALYSIS.md` §0.4) | Layered / hexagonal (DDD) · request/response | new | — |
+| Notifications | Sending breaking news, digests, new articles from favourite authors and alerts to staff, as each Reader chose in their profile; magazine-wide notification settings (from `BUSINESS_ANALYSIS.md` §0.4) | Layered / hexagonal (DDD) · event-driven, asynchronous (receives article published) · scheduled **digests**: a daily digest gathering the previous day across the whole platform, small topic digests a few times a day, weekly and topic-based digests — the exact set is open-ended and decided in the Notifications run | new | — |
+| Subscription system | Access levels, packages, paying, the subscription owner (from `BUSINESS_ANALYSIS.md` §0.4) | Layered / hexagonal (DDD) · request/response · state machine (a plan is **active** or **expired** — simple, but a state machine still: the number of states does not decide whether one is needed) · scheduled (a plan's end moves the Reader to Free, `NEWS-BR-09`) | new | — |
+| Advertising | Advertisers' ads entered by the Administrator, and showing them to readers whose access level includes ads (from `BUSINESS_ANALYSIS.md` §0.4) | Layered / hexagonal (DDD) · request/response | new | — |
 
 **Accounts — how an account comes to exist** (OWNER-STATED 2026-12-18): a Visitor **signs up** and becomes a Reader; a **staff account (Author, Editor) is created only by an Administrator** — Authors and Editors never sign up on their own (NEWS-DEC-58). Turning a signed-up Reader into staff is **not handled** in the first version. The detailed rule is required in the Accounts run (PARK-010).
 
@@ -89,24 +89,26 @@ The system is **partly event-driven**: some modules learn of changes through in-
 
 Each invariant has **one guardian**: the module that owns what the rule protects, and therefore the only place that checks it. A rule about content lives in the module that owns the content; the per-request account check (§1) only answers who the person is and whether they are blocked (OWNER-STATED 2026-12-18, I-8 option A).
 
-| # | Invariant (must always hold) | Guardian | Source | Provenance |
-|---|------------------------------|----------|--------|------------|
-| I-1 | An article reaches readers only after someone other than its author approves it; the one exception is a lone Editor's articles, which carry the staff-only mark | Editorial | `NEWS-BR-01`, `NEWS-BR-03` | OWNER-STATED 2026-12-18 |
-| I-2 | Only Editorial changes an article's state (draft → submitted → returned / approved → scheduled / published → taken down) | Editorial | `NEWS-BR-14` | OWNER-STATED 2026-12-18 |
-| I-3 | An Editor returns remarks and never changes an article's text | Editorial | `NEWS-BR-02` | OWNER-STATED 2026-12-18 |
-| I-4 | A submitted article gets a decision within 48 hours, or the miss is recorded and the Administrators are warned | Editorial (scheduled) | `NEWS-BR-22` | OWNER-STATED 2026-12-18 |
-| I-5 | The Administrator role is never combined with Editor or Author | Accounts | `NEWS-BR-05` | OWNER-STATED 2026-12-18 |
-| I-6 | Only an Administrator makes someone staff; System Administrators never come from the app | Accounts | `NEWS-BR-13`, `NEWS-BR-23`, NEWS-DEC-58 | OWNER-STATED 2026-12-18 |
-| I-7 | A blocked person can do nothing but see the block reason | Accounts (status) + the per-request account check | `NEWS-BR-11` | OWNER-STATED 2026-12-18 |
-| I-8 | The Administrator never touches content: any content action by an Administrator is refused with an explicit error and changes nothing | **Each content module guards itself** — Editorial and Engagement refuse it on every content action (not a central route list) | `NEWS-BR-04` | OWNER-STATED 2026-12-18 (option A) |
-| I-9 | Access levels exist only for Readers; every new Reader starts at Free; an expired plan returns to Free | Subscription system | `NEWS-BR-09`, `NEWS-BR-20` | OWNER-STATED 2026-12-18 |
-| I-10 | Staff, and readers whose access level excludes ads, never see ads | Advertising, reading the level from Subscriptions | `NEWS-BR-21`, BRU-17 | OWNER-STATED 2026-12-18 |
-| I-11 | Only published, not taken-down articles are shown to readers, commented on, rated or liked | News feed and Engagement, reading the published state from Editorial | `NEWS-BR-15`, `NEWS-BR-16` | OWNER-STATED 2026-12-18 (confirmed) |
-| I-12 | A Reader gets only the notifications they chose | Notifications, reading the choices from User profile | `NEWS-BR-19` | OWNER-STATED 2026-12-18 |
-| I-13 | Every person has exactly one profile, whatever their roles | User profile | PARK-011 | OWNER-STATED 2026-12-18 (Q-D14) |
-| I-14 | Only the person changes their own profile and settings (name, picture, favourites, notification choices, light / dark mode, saved articles) | User profile | `NEWS-BR-18` | OWNER-STATED 2026-12-18 (Q-D14) |
-| I-15 | A person's name and picture have one source: wherever shown (e.g. with a comment) they come from User profile, never copied and edited elsewhere | User profile | NEWS-DEC-39 | OWNER-STATED 2026-12-18 (Q-D14) |
-| I-16 | A saved article that was taken down is no longer offered to the Reader as readable | User profile, reading from News feed | `NEWS-BR-18`, `BUSINESS_ANALYSIS.md` §0.5 | OWNER-STATED 2026-12-18 (Q-D14) |
+| Invariant | Guardian (a component in §1) | Held on every path because | Source | Provenance |
+|-----------|------------------------------|----------------------------|--------|------------|
+| **I-1** An article reaches readers only after someone other than its author approves it; the one exception is a lone Editor's articles, which carry the staff-only mark | Editorial | only Editorial publishes, and it checks approver ≠ author and the active Editor count at that moment | `NEWS-BR-01`, `NEWS-BR-03` | OWNER-STATED 2026-12-18 |
+| **I-2** Only Editorial changes an article's state (draft → submitted → returned / approved → scheduled / published → taken down) | Editorial | the article's state machine lives in Editorial alone; other modules only read the state | `NEWS-BR-14` | OWNER-STATED 2026-12-18 |
+| **I-3** An Editor returns remarks and never changes an article's text | Editorial | the review action accepts remarks only, never a text change | `NEWS-BR-02` | OWNER-STATED 2026-12-18 |
+| **I-4** A submitted article gets a decision within 48 hours, or the miss is recorded and the Administrators are warned | Editorial | a scheduled job fires when each window ends (§7 Scheduling) | `NEWS-BR-22` | OWNER-STATED 2026-12-18 |
+| **I-5** The Administrator role is never combined with Editor or Author | Accounts | roles are granted only through Accounts, which refuses the combination | `NEWS-BR-05` | OWNER-STATED 2026-12-18 |
+| **I-6** Only an Administrator makes someone staff; System Administrators never come from the app | Accounts | staff accounts are created only by an Administrator in Accounts; System Administrators come from a seed script | `NEWS-BR-13`, `NEWS-BR-23`, NEWS-DEC-58 | OWNER-STATED 2026-12-18 |
+| **I-7** A blocked person can do nothing but see the block reason | Accounts | Accounts holds the status, read on every request by the per-request check; the browser mark covers a missing token (§1) | `NEWS-BR-11` | OWNER-STATED 2026-12-18 |
+| **I-8a** The Administrator never touches content — an Administrator's action on an article is refused with an explicit error and changes nothing | Editorial | each content module guards itself on every content action, not a central route list (option A) | `NEWS-BR-04` | OWNER-STATED 2026-12-18 (option A) |
+| **I-8b** The Administrator never touches content — an Administrator's action on a comment, rating or like is refused with an explicit error and changes nothing | Engagement | each content module guards itself on every content action, not a central route list (option A) | `NEWS-BR-04` | OWNER-STATED 2026-12-18 (option A) |
+| **I-9** Access levels exist only for Readers; every new Reader starts at Free; an expired plan returns to Free | Subscription system | levels are held only by Subscriptions; a scheduled job ends each plan | `NEWS-BR-09`, `NEWS-BR-20` | OWNER-STATED 2026-12-18 |
+| **I-10** Staff, and readers whose access level excludes ads, never see ads | Advertising | Advertising reads roles from Accounts and the level from Subscriptions before showing any ad | `NEWS-BR-21`, BRU-17 | OWNER-STATED 2026-12-18 |
+| **I-11a** Only published, not taken-down articles are shown to readers | News feed | News feed reads the published state from Editorial for every listing | `NEWS-BR-15` | OWNER-STATED 2026-12-18 (confirmed) |
+| **I-11b** Only published, not taken-down articles are commented on, rated or liked | Engagement | Engagement reads the published state from Editorial before accepting any interaction | `NEWS-BR-16` | OWNER-STATED 2026-12-18 (confirmed) |
+| **I-12** A Reader gets only the notifications they chose | Notifications | Notifications reads each Reader's choices from User profile before sending | `NEWS-BR-19` | OWNER-STATED 2026-12-18 |
+| **I-13** Every person has exactly one profile, whatever their roles | User profile | User profile creates the one profile with the account and never a second | PARK-011 | OWNER-STATED 2026-12-18 (Q-D14) |
+| **I-14** Only the person changes their own profile and settings (name, picture, favourites, notification choices, light / dark mode, saved articles) | User profile | every change is checked against the requester's identity | `NEWS-BR-18` | OWNER-STATED 2026-12-18 (Q-D14) |
+| **I-15** A person's name and picture have one source: wherever shown (e.g. with a comment) they come from User profile, never copied and edited elsewhere | User profile | other modules read them from User profile when showing them | NEWS-DEC-39 | OWNER-STATED 2026-12-18 (Q-D14) |
+| **I-16** A saved article that was taken down is no longer offered to the Reader as readable | User profile | User profile reads from News feed whether each saved article still exists | `NEWS-BR-18`, `BUSINESS_ANALYSIS.md` §0.5 | OWNER-STATED 2026-12-18 (Q-D14) |
 
 ## 5. Effects and events — SD-08
 
@@ -163,7 +165,9 @@ Nothing is built yet, so "Seen at" is empty for every row.
 
 ## 8. Carried forward to Architecture — SD-09
 
+- **Corrections touching layering, ports, or the model boundary** (DSN-010): the per-request account check and the database distribution, below.
 - **Per-request account check (Q-D10):** every request reads the person's status and roles from Accounts. Architecture decides where this check sits and how it calls Accounts without the presentation layer reaching a database directly (PARK-012).
+- **Database distribution (PARK-013):** how PostgreSQL and MongoDB are distributed, and whether Visitors keep reading published articles while PostgreSQL is down.
 
 ## 9. Open points
 
