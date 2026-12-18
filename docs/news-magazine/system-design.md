@@ -58,7 +58,18 @@ The Approach column below names, for each module, which of these behaviours it u
 
 OWNER-STATED 2026-12-19 — **common rule for an unavailable dependency:** no retries inside a request, no fallback copies, no half-done writes; the requester gets an explicit error and the failure is logged with the request ID. **Every component and external service has its own health check, run every hour** (§7).
 
-**Features:** open — one flag per feature and its disabled path are set per module.
+**Features** (OWNER-STATED 2026-12-19): one flag per module, one module per flag. **Accounts has no flag** — it is the foundation and cannot be switched off. While a flag is off, the module's data is **retained** untouched and hidden, nothing is deleted, and switching it back on restores everything.
+
+| Feature | Boundary (folder / module) | Flag (exactly one) | Disabled path for its data (ignore / migrate / retain) |
+|---------|----------------------------|--------------------|--------------------------------------------------------|
+| News feed | News feed module | `FEATURE_NEWS_FEED` | retain — kept untouched and hidden; its endpoints answer an explicit "not available" error; start: on |
+| Content personalisation | Content personalisation module | `FEATURE_PERSONALISATION` | retain — kept untouched and hidden; its endpoints answer an explicit "not available" error; start: on |
+| User profile | User profile module | `FEATURE_USER_PROFILE` | retain — kept untouched and hidden; its endpoints answer an explicit "not available" error; start: on |
+| Subscription system | Subscription system module | `FEATURE_SUBSCRIPTIONS` | retain — kept untouched and hidden; its endpoints answer an explicit "not available" error; start: **off** until shipped (ships last) — meanwhile every Reader counts as Free and no article is exclusive (BRU-13) |
+| Notifications | Notifications module | `FEATURE_NOTIFICATIONS` | retain — kept untouched and hidden; its endpoints answer an explicit "not available" error; start: on |
+| Engagement | Engagement module | `FEATURE_ENGAGEMENT` | retain — kept untouched and hidden; its endpoints answer an explicit "not available" error; start: on |
+| Editorial | Editorial module | `FEATURE_EDITORIAL` | retain — kept untouched and hidden; its endpoints answer an explicit "not available" error; start: on |
+| Advertising | Advertising module | `FEATURE_ADVERTISING` | retain — kept untouched and hidden; its endpoints answer an explicit "not available" error; start: **off** until shipped (ships last) — meanwhile nobody sees ads |
 
 ## 3. Data & control flow — SD-01
 
@@ -116,7 +127,15 @@ Each invariant has **one guardian**: the module that owns what the rule protects
 
 ## 6. Seams under test — SD-06
 
-open.
+OWNER-STATED 2026-12-19 — written down before any test exists.
+
+| Seam | Between | Real or faked in tests | Why the test sits here |
+|------|---------|------------------------|------------------------|
+| Clock | scheduled jobs (48-hour windows, plan end, digests, idempotency-key expiry) ↔ real time | faked | a test can move time 48 hours instead of waiting |
+| File storage | modules keeping documents ↔ S3 | faked, or LocalStack | no real bucket in tests |
+| Outgoing messages | Notifications ↔ email / push delivery | faked | tests see what would be sent without sending it |
+| PostgreSQL, MongoDB | modules ↔ their stores | real, in a throwaway test instance | faking a database hides real errors |
+| Accounts' read | other modules ↔ Accounts' query | real inside the one server; faked only in a module's own unit tests | modules depend on Accounts' neutral data, not on its internals |
 
 ## 7. Patterns & components inventory — SD-01, SD-09
 

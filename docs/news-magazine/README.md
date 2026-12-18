@@ -29,6 +29,7 @@ This is the **system-scope** workspace: the module map, shared actors, cross-mod
 
 ## History
 
+- 2026-12-19: seams under test (§6) and one flag per module with retained data while off (§2); Subscriptions and Advertising start off.
 - 2026-12-19: a failed health check raises a CloudWatch alarm, locally a logged error (Q-D15).
 - 2026-12-19: failure stories for PostgreSQL, MongoDB and S3; hourly health check per component and external service; Visitor reading during an outage left to database distribution (PARK-013).
 - 2026-12-18: User profile invariants I-13..I-16 confirmed (Q-D14).
