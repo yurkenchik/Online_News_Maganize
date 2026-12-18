@@ -23,7 +23,9 @@ The components are the nine modules of `BUSINESS_ANALYSIS.md` §0.4, served by *
 
 **Accounts — how an account comes to exist** (OWNER-STATED 2026-12-18): a Visitor **signs up** and becomes a Reader; a **staff account (Author, Editor) is created only by an Administrator** — Authors and Editors never sign up on their own (NEWS-DEC-58). Turning a signed-up Reader into staff is **not handled** in the first version. The detailed rule is required in the Accounts run (PARK-010).
 
-**Accounts vs. User profile** (OWNER-STATED 2026-12-18): Accounts carries the **operational** responsibility — the person's roles, the Administrator levels, blocking — and is the module almost every other module depends on; **Subscriptions works with Accounts, not with User profile**. User profile is how a person **shows up** to other people and keeps their **personal settings**. Accounts depends on no module (`NEWS-FR-02`): it announces what changed, and others react (PARK-004).
+**Accounts vs. User profile** (OWNER-STATED 2026-12-18): Accounts carries the **operational** responsibility — the person's roles, the Administrator levels, blocking — and is the module almost every other module depends on; **Subscriptions works with Accounts, not with User profile**. User profile is how a person **shows up** to other people and keeps their **personal settings**. Accounts depends on no module (`NEWS-FR-02`).
+
+**Accounts is a neutral provider** (OWNER-STATED 2026-12-18): it holds all the data about a person that other modules may need and offers it in one general form, **without being shaped for any particular module** and without knowing who uses it. Each module that integrates with Accounts takes what it needs. A change in a consumer never requires a change in Accounts. Whether Accounts also announces changes as events (PARK-004) is open — §9 Q-D7.
 
 ## 2. Boundaries, dependencies and features — SD-01, SD-05
 
@@ -109,4 +111,5 @@ Nothing is built yet, so "Seen at" is empty for every row.
 | Q-D3 | Header naming: the `X-` prefix vs. plain names such as `Idempotency-Key` | 2026-12-18 | resolved 2026-12-18 — plain names; `X-Request-Id` may keep its prefix |
 | Q-D4 | "Global" rate limit: one limit per client applied to every endpoint, or one shared limit for all clients? | 2026-12-18 | resolved 2026-12-18 — one limit per client, shared across endpoints |
 | Q-D5 | Contracts and certificates: PostgreSQL or a bucket? | 2026-12-18 | resolved 2026-12-18 — AWS S3, LocalStack locally |
+| Q-D7 | Does Accounts also announce changes as events (account created, roles changed, person blocked, account deleted), or do modules only read from Accounts when they need to? | 2026-12-18 | open |
 | Q-D6 | Events: carried inside the one server, or through a message broker; and what happens when the receiving module is down (PARK-003) | 2026-12-18 | resolved 2026-12-18 — in-process events; receiver failures designed later (PARK-003 stays open) |
