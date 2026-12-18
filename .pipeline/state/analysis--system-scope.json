@@ -8,11 +8,11 @@
     "final"
   ],
   "ladderOverrideReason": null,
-  "room": "design",
+  "room": "final",
   "mode": null,
   "slice": null,
   "startedAt": "2026-12-15T12:54:17.965Z",
-  "roomEnteredAt": "2026-12-17T14:40:50.420Z",
+  "roomEnteredAt": "2026-12-18T23:41:06.894Z",
   "completed": false,
   "opened": true,
   "profileFingerprint": "00fe815eb9ee3dac70cad2d1338b407d1d1d779cc4671189731132d15cd45e66",
@@ -174,6 +174,26 @@
       "report": ".pipeline/runs/analysis--system-scope/2026-12-18T23-38-42.603Z-DocumentationMaintenance.txt",
       "kind": "documentation",
       "at": "2026-12-18T23:38:42.604Z"
+    },
+    {
+      "gate": "SystemDesign",
+      "room": "design",
+      "verdict": "GatePassed",
+      "summary": "ValidationRun::SystemDesign passed",
+      "openItems": [],
+      "report": ".pipeline/runs/analysis--system-scope/2026-12-18T23-41-06.104Z-SystemDesign.txt",
+      "kind": "gate",
+      "at": "2026-12-18T23:41:06.105Z"
+    },
+    {
+      "gate": "DocumentationMaintenance",
+      "room": "design",
+      "verdict": "GatePassed",
+      "summary": "ValidationRun::DocumentationMaintenance passed",
+      "openItems": [],
+      "report": ".pipeline/runs/analysis--system-scope/2026-12-18T23-41-06.893Z-DocumentationMaintenance.txt",
+      "kind": "documentation",
+      "at": "2026-12-18T23:41:06.894Z"
     }
   ],
   "parked": [
@@ -228,9 +248,9 @@
       "item": "Submitted articles are assigned at random to one concrete active Editor for review (owner's future requirement; also answers who is responsible for a missed 48-hour decision, NEWS-Q-17) — for the Editorial module run",
       "raisedBy": "agent",
       "date": "2026-12-16T19:32:50.453Z",
-      "status": "parked",
-      "resolution": null,
-      "resolvedOn": null
+      "status": "roadmap",
+      "resolution": "moved to ROADMAP.md",
+      "resolvedOn": "2026-12-18T23:41:06.908Z"
     },
     {
       "id": "PARK-006",
@@ -250,9 +270,9 @@
       "item": "Administrator page for managing people and a violation system (good-to-have, NEWS-DEC-53): build only if the planned flow is finished with time to spare",
       "raisedBy": "agent",
       "date": "2026-12-17T14:09:25.856Z",
-      "status": "parked",
-      "resolution": null,
-      "resolvedOn": null
+      "status": "roadmap",
+      "resolution": "moved to ROADMAP.md",
+      "resolvedOn": "2026-12-18T23:41:06.908Z"
     },
     {
       "id": "PARK-008",
@@ -272,9 +292,9 @@
       "item": "Support message form through which a blocked person writes to the Human Administrators (good-to-have, NEWS-DEC-55)",
       "raisedBy": "agent",
       "date": "2026-12-17T14:12:44.430Z",
-      "status": "parked",
-      "resolution": null,
-      "resolvedOn": null
+      "status": "roadmap",
+      "resolution": "moved to ROADMAP.md",
+      "resolvedOn": "2026-12-18T23:41:06.908Z"
     },
     {
       "id": "PARK-010",
@@ -283,9 +303,9 @@
       "item": "Accounts run requirement: staff accounts (Author, Editor) are created only by an Administrator; Authors and Editors never sign up on their own (NEWS-DEC-58, refines NEWS-BR-13)",
       "raisedBy": "agent",
       "date": "2026-12-18T08:08:49.633Z",
-      "status": "parked",
-      "resolution": null,
-      "resolvedOn": null
+      "status": "roadmap",
+      "resolution": "moved to ROADMAP.md",
+      "resolvedOn": "2026-12-18T23:41:06.908Z"
     },
     {
       "id": "PARK-011",
@@ -294,9 +314,9 @@
       "item": "User profile run requirement: every person has a User profile whatever their roles, staff included, for identity and personal settings such as light or dark mode. NEWS-BR-18 today frames the profile for Readers only",
       "raisedBy": "agent",
       "date": "2026-12-18T08:49:56.354Z",
-      "status": "parked",
-      "resolution": null,
-      "resolvedOn": null
+      "status": "roadmap",
+      "resolution": "moved to ROADMAP.md",
+      "resolvedOn": "2026-12-18T23:41:06.908Z"
     },
     {
       "id": "PARK-012",
@@ -305,9 +325,9 @@
       "item": "Where the per-request account check sits and how it reads status and roles through the Accounts query without the presentation layer reaching a database directly, see system-design.md Q-D10",
       "raisedBy": "agent",
       "date": "2026-12-18T08:53:26.345Z",
-      "status": "parked",
-      "resolution": null,
-      "resolvedOn": null
+      "status": "roadmap",
+      "resolution": "moved to ROADMAP.md",
+      "resolvedOn": "2026-12-18T23:41:06.908Z"
     },
     {
       "id": "PARK-013",
@@ -316,9 +336,9 @@
       "item": "How the databases are distributed, and whether Visitors keep reading published articles while PostgreSQL is down, see system-design.md section 2",
       "raisedBy": "agent",
       "date": "2026-12-18T22:08:24.870Z",
-      "status": "parked",
-      "resolution": null,
-      "resolvedOn": null
+      "status": "roadmap",
+      "resolution": "moved to ROADMAP.md",
+      "resolvedOn": "2026-12-18T23:41:06.908Z"
     },
     {
       "id": "PARK-014",
@@ -327,9 +347,9 @@
       "item": "Outbox and dispatcher, where each module stores its outbox with its own data, how the in-process dispatcher reads it and schedules retries, where set-aside events are kept. See system-design.md section 3 consistency rule, NEWS-DEC-61",
       "raisedBy": "agent",
       "date": "2026-12-18T22:46:02.993Z",
-      "status": "parked",
-      "resolution": null,
-      "resolvedOn": null
+      "status": "roadmap",
+      "resolution": "moved to ROADMAP.md",
+      "resolvedOn": "2026-12-18T23:41:06.908Z"
     }
   ],
   "slices": [],
@@ -1180,6 +1200,28 @@
       "at": "2026-12-18T23:38:42.604Z",
       "event": "documentation",
       "detail": "Design · NeedsConsideration"
+    },
+    {
+      "at": "2026-12-18T23:41:06.105Z",
+      "event": "gate",
+      "detail": "Design · GatePassed"
+    },
+    {
+      "at": "2026-12-18T23:41:06.894Z",
+      "event": "documentation",
+      "detail": "Design · GatePassed"
+    },
+    {
+      "at": "2026-12-18T23:41:06.894Z",
+      "event": "advance",
+      "detail": "entered Final check",
+      "head": "d8a7411db5266e6e4ff11d718d917d3f7e8ae58e",
+      "room": "final"
+    },
+    {
+      "at": "2026-12-18T23:41:06.908Z",
+      "event": "roadmap",
+      "detail": "PARK-005, PARK-007, PARK-009, PARK-010, PARK-011, PARK-012, PARK-013, PARK-014 moved to ROADMAP.md"
     }
   ]
 }
