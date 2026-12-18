@@ -29,6 +29,7 @@ This is the **system-scope** workspace: the module map, shared actors, cross-mod
 
 ## History
 
+- 2026-12-18: responsibilities of the seven remaining modules copied from the confirmed module map (Q-D13 resolved).
 - 2026-12-18: module behaviours — Subscriptions state machine with scheduled plan end, Notifications scheduled digests, Personalisation recommendations computed ahead on a schedule.
 - 2026-12-18: DDD modular monolith combined with request/response, events, async, state machines and scheduling as one picture (NEWS-DEC-59).
 - 2026-12-18: events raised only after saving; a failing receiver leaves the action standing and is logged in full for replay (PARK-003 settled).
