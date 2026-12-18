@@ -140,9 +140,9 @@
       "item": "How modules communicate (who asks whom, waiting for an answer or being told later, what happens when the other side is unavailable) for the dependencies listed in docs/news-magazine/BUSINESS_ANALYSIS.md module map",
       "raisedBy": "agent",
       "date": "2026-12-16T08:39:33.056Z",
-      "status": "parked",
-      "resolution": null,
-      "resolvedOn": null
+      "status": "dropped",
+      "resolution": "Settled in the design, Accounts is read synchronously, a failure inside a request is carried to its response, events are raised only after saving and a failing receiver is logged in full for replay. See system-design.md",
+      "resolvedOn": "2026-12-18T10:09:48.350Z"
     },
     {
       "id": "PARK-004",
@@ -1003,6 +1003,11 @@
       "at": "2026-12-18T10:05:40.993Z",
       "event": "park-drop",
       "detail": "PARK-008: Settled in the design, a long-lived blocked mark in the browser keeps the block screen after the token is gone. Owner chose option A, see system-design.md Q-D12"
+    },
+    {
+      "at": "2026-12-18T10:09:48.350Z",
+      "event": "park-drop",
+      "detail": "PARK-003: Settled in the design, Accounts is read synchronously, a failure inside a request is carried to its response, events are raised only after saving and a failing receiver is logged in full for replay. See system-design.md"
     }
   ]
 }

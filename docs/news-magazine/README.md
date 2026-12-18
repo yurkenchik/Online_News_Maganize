@@ -29,6 +29,7 @@ This is the **system-scope** workspace: the module map, shared actors, cross-mod
 
 ## History
 
+- 2026-12-18: events raised only after saving; a failing receiver leaves the action standing and is logged in full for replay (PARK-003 settled).
 - 2026-12-18: a long-lived "blocked" mark in the browser keeps the block screen after the token is gone (PARK-008 settled).
 - 2026-12-18: a failure inside a request stops the chain and is carried to the response (PARK-003, part); PARK-002 dropped as obsolete.
 - 2026-12-18: Editor count dropping to 1 or 0 needs no design beyond BR-03 and BR-22, because the count is read at the moment of each decision (PARK-001 settled).

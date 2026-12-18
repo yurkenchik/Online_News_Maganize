@@ -66,13 +66,20 @@ The components are the nine modules of `BUSINESS_ANALYSIS.md` §0.4, served by *
 
 The system is **partly event-driven**: some modules learn of changes through in-process events, the rest through direct requests (OWNER-STATED).
 
-**Failure inside a request** (PARK-003, OWNER-STATED 2026-12-18): when one request passes through several modules (A → B → C) and B fails, the chain stops there and **the error is carried to the end of the request**: nothing after B acts as if B had succeeded, and the requester gets B's error as an explicit message (see Errors, §7). *Open (Q-D11):* what happens when the receiver of an in-process **event** fails.
+**Failure inside a request** (PARK-003, OWNER-STATED 2026-12-18): when one request passes through several modules (A → B → C) and B fails, the chain stops there and **the error is carried to the end of the request**: nothing after B acts as if B had succeeded, and the requester gets B's error as an explicit message (see Errors, §7). **Events and failure** (PARK-003, OWNER-STATED 2026-12-18): an event is raised **only after the action that causes it is saved** — a failed action raises nothing, so no one is told about something that did not happen. When a **receiver** fails afterwards, the action **stands** and the failure is logged with **everything needed to restore the happy path by hand**: the event and its full payload, the receiver, the error, the request ID and the time (§5).
 
 ## 4. Invariants and their guardians — SD-01
 
 open — to be filled from `REQUIREMENTS.md` as each component is designed.
 
 ## 5. Effects and events — SD-08
+
+**Effect order**
+
+| # | Use-case | Effect | Failure semantics if the next step crashes |
+|---|----------|--------|--------------------------------------------|
+| 1 | Publish an article | Save the publication | Nothing published, no event raised; the Editor gets the error |
+| 2 | Publish an article | Raise "article published" | The publication stands; a failing receiver (e.g. Notifications) is logged with the full event, receiver, error, request ID and time, so it can be replayed by hand |
 
 **Events**
 
@@ -126,6 +133,6 @@ Nothing is built yet, so "Seen at" is empty for every row.
 | Q-D8 | With one JWT and no refresh token: is the block and role check read from Accounts on every request (proposed), and how long does a token live? | 2026-12-18 | resolved 2026-12-18 — the token carries identity first, then status and roles; it lives 24 hours |
 | Q-D10 | Status and roles in the token go stale until it expires (a person blocked after signing in still holds "active"). Does the server trust the token for them, or check Accounts on each request? What does "inactive" mean, as distinct from blocked? | 2026-12-18 | resolved 2026-12-18 — Accounts checked on every request; an account is only active or blocked (no "inactive") |
 | Q-D9 | How do people sign in: email and password only, or also through providers such as Google? | 2026-12-18 | resolved 2026-12-18 — email and password only |
-| Q-D11 | When the receiver of an in-process event fails (e.g. Notifications fails after an article is published): does the action that raised the event fail with it, or does it stand while the failure is logged? | 2026-12-18 | open |
+| Q-D11 | When the receiver of an in-process event fails (e.g. Notifications fails after an article is published): does the action that raised the event fail with it, or does it stand while the failure is logged? | 2026-12-18 | resolved 2026-12-18 — events only after saving; the action stands and the failure is logged in full for a manual replay |
 | Q-D12 | PARK-008: once a blocked person signs out (or their 24-hour token expires), the browser holds no token. How does `NEWS-BR-11` ("still sees only the reason, cannot read any article") hold? | 2026-12-18 | resolved 2026-12-18 — a long-lived "blocked" mark in the browser |
 | Q-D6 | Events: carried inside the one server, or through a message broker; and what happens when the receiving module is down (PARK-003) | 2026-12-18 | resolved 2026-12-18 — in-process events; receiver failures designed later (PARK-003 stays open) |
