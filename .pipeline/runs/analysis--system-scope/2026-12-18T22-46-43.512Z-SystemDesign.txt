@@ -1,0 +1,12 @@
+ValidationRun::SystemDesign   branch=analysis/system-scope   stage=Design
+ SD-01  Design preconditions are on paper         evidence+judgment L2      GatePassed
+ SD-02  The design is the human's                 attestation  L1+L2   GateFailed          design-authorship.md missing (human writes .pipeline/attestations/analysis--system-scope/system-design/design-authorship.md)
+ SD-03  The design is validated, and every correc…evidence+judgment L2      GatePassed
+ SD-04  A breaking contract change is designed to…judgment     L3/4    GatePassed
+ SD-05  Features have explicit boundaries, declar…mechanical+evidence         GatePassed
+ SD-06  The seams under test are written down bef…evidence             GatePassed
+ SD-07  Modules and vendors: extract at the secon…judgment             GatePassed
+ SD-08  Effects and events: explicit effect order…evidence+judgment         GatePassed
+ SD-09  Inventory entries carry provenance; corre…evidence+judgment         GatePassed
+ SD-10  Hardening set (advisory)                  mechanical+judgment         NeedsConsideration  mechanical validator not built (G6)
+VERDICT: GateFailed (1 Blocking)  →  stage stays at Design

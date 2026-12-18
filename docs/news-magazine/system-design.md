@@ -138,8 +138,8 @@ Each invariant has **one guardian**: the module that owns what the rule protects
 |---|----------|--------|--------------------------------------------|
 | 1 | Publish an article | Save the publication | Nothing published and no event saved (one transaction with the event); the Editor gets the error |
 | 2 | Publish an article | Raise "article published" (saved with the publication, outbox) | The publication stands; a failing receiver (e.g. Notifications) is retried for up to 24 hours, then set aside with a CloudWatch alarm (consistency rule, §3) |
-| 3 | Create an account (sign-up or by an Administrator) | Save the account | Nothing created and no event saved (one transaction with the event); the requester gets the error |
-| 4 | Create an account | Raise `accounts.created` (saved with the account, outbox) | The account stands; User profile is retried for up to 24 hours, then the event is set aside with a CloudWatch alarm (consistency rule, §3) |
+| 1 | Create an account | Save the account (sign-up, or by an Administrator) | Nothing created and no event saved (one transaction with the event); the requester gets the error |
+| 2 | Create an account | Raise `accounts.created` (saved with the account, outbox) | The account stands; User profile is retried for up to 24 hours, then the event is set aside with a CloudWatch alarm (consistency rule, §3) |
 
 **Events**
 
