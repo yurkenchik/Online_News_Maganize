@@ -44,9 +44,9 @@ The Approach column below names, for each module, which of these behaviours it u
 | Boundary | Between | Kind | Handled by | Provenance |
 |----------|---------|------|------------|------------|
 | Client ↔ server | web client ↔ the server | transport · trust | HTTP in local development, HTTPS in every other environment; JSON in and out; every input validated; each request carries an idempotency key where it changes state (§7) and is rate-limited (§7) | OWNER-STATED |
-| Server ↔ relational store | modules holding people data ↔ PostgreSQL | ownership | open | OWNER-STATED (store chosen) |
-| Server ↔ document store | modules holding content and activity ↔ MongoDB | ownership | open | OWNER-STATED (store chosen) |
-| Server ↔ file storage | documents such as contracts and certificates ↔ an AWS S3 bucket (LocalStack in local development) | ownership · trust | open — access control and what PostgreSQL keeps about each file | OWNER-STATED |
+| Server ↔ relational store | modules holding people data ↔ PostgreSQL | ownership | each module owns its own data; no module reads or writes another module's tables or collections — it asks that module (the DDD boundary rule, `NEWS-FR-01..03`, applied to storage) | OWNER-STATED 2026-12-19 |
+| Server ↔ document store | modules holding content and activity ↔ MongoDB | ownership | each module owns its own data; no module reads or writes another module's tables or collections — it asks that module (the DDD boundary rule, `NEWS-FR-01..03`, applied to storage) | OWNER-STATED 2026-12-19 |
+| Server ↔ file storage | documents such as contracts and certificates ↔ an AWS S3 bucket (LocalStack in local development) | ownership · trust | the bucket is **private**: files are reached only through the server, which checks who may open each one, and nothing is linked publicly; the owning module keeps each file's S3 key, owner, original name and upload time in its own store, written only after the upload succeeded | OWNER-STATED 2026-12-19 |
 
 **External dependencies**
 
@@ -121,7 +121,7 @@ Each invariant has **one guardian**: the module that owns what the rule protects
 
 | Event | Carries | Contract version | Provenance |
 |-------|---------|------------------|------------|
-| Article published | open | v1 | OWNER-STATED (the example given) |
+| Article published | article ID, author, section and topics, breaking-news mark, publication time — enough for Notifications to choose the readers who follow it without reading Editorial's data | v1 | OWNER-STATED 2026-12-19 |
 
 **Scheduled actions** (OWNER-STATED): time windows are enforced by **system schedulers** that do an action at a set time — e.g. the Editor's 48-hour review window (`NEWS-BR-22`).
 
