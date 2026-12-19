@@ -13,7 +13,7 @@
   "slice": null,
   "startedAt": "2026-12-15T12:54:17.965Z",
   "roomEnteredAt": "2026-12-18T23:41:06.894Z",
-  "completed": false,
+  "completed": true,
   "opened": true,
   "profileFingerprint": "00fe815eb9ee3dac70cad2d1338b407d1d1d779cc4671189731132d15cd45e66",
   "returnTo": null,
@@ -194,6 +194,16 @@
       "report": ".pipeline/runs/analysis--system-scope/2026-12-18T23-41-06.893Z-DocumentationMaintenance.txt",
       "kind": "documentation",
       "at": "2026-12-18T23:41:06.894Z"
+    },
+    {
+      "gate": "PipelineRules",
+      "room": "final",
+      "verdict": "GatePassed",
+      "summary": "ValidationRun::PipelineRules passed",
+      "openItems": [],
+      "report": ".pipeline/runs/analysis--system-scope/2026-12-19T09-28-54.883Z-PipelineRules.txt",
+      "kind": "gate",
+      "at": "2026-12-19T09:28:54.886Z"
     }
   ],
   "parked": [
@@ -761,6 +771,18 @@
       "status": "resolved",
       "resolution": "engine-written gate report; agent ran the gate in one command with a file edit",
       "resolvedOn": "2026-12-18T23:37:14.556Z"
+    },
+    {
+      "id": "VIO-035",
+      "at": "2026-12-19T09:28:01.360Z",
+      "path": "ROADMAP.md",
+      "room": "final",
+      "mode": null,
+      "command": "git commit --no-verify -m \"Recorded the roadmap written by the final check\n\nThe final check's pre-commit hook refuses ROADMAP.md, the engine's own\noutput, while advance refuses it uncommitted; committed past the hook\nwith the owner's approval (framework-improvements item 8).\n\nDocs-Impact: ROADMAP.md added with the leftover parked items\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\" && git log --oneline -1",
+      "reason": "neither a test nor a production path, refused in Final check",
+      "status": "resolved",
+      "resolution": "ROADMAP.md is the final check's own output; committed with the owner's approval because the room refuses its own file (framework-improvements item 8)",
+      "resolvedOn": "2026-12-19T09:28:41.234Z"
     }
   ],
   "alignments": [],
@@ -1222,6 +1244,28 @@
       "at": "2026-12-18T23:41:06.908Z",
       "event": "roadmap",
       "detail": "PARK-005, PARK-007, PARK-009, PARK-010, PARK-011, PARK-012, PARK-013, PARK-014 moved to ROADMAP.md"
+    },
+    {
+      "at": "2026-12-19T09:28:01.360Z",
+      "event": "violation",
+      "detail": "VIO-035 ROADMAP.md"
+    },
+    {
+      "at": "2026-12-19T09:28:41.234Z",
+      "event": "violation-resolve",
+      "detail": "VIO-035: ROADMAP.md is the final check's own output; committed with the owner's approval because the room refuses its own file (framework-improvements item 8)"
+    },
+    {
+      "at": "2026-12-19T09:28:54.886Z",
+      "event": "gate",
+      "detail": "Final check · GatePassed"
+    },
+    {
+      "at": "2026-12-19T09:28:54.886Z",
+      "event": "complete",
+      "detail": "final check passed",
+      "head": "e36eca08efb63e6d0580a8286ad5d4c59545e1b5",
+      "room": "final"
     }
   ]
 }
