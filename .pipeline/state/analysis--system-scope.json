@@ -783,6 +783,942 @@
       "status": "resolved",
       "resolution": "ROADMAP.md is the final check's own output; committed with the owner's approval because the room refuses its own file (framework-improvements item 8)",
       "resolvedOn": "2026-12-19T09:28:41.234Z"
+    },
+    {
+      "id": "VIO-036",
+      "at": "2026-12-20T12:24:49.052Z",
+      "path": ".pipeline/attestations/analysis--system-scope/documentation-maintenance/resolutions.json",
+      "room": "final",
+      "mode": null,
+      "command": "git checkout main 2>&1 | tail -1 && git pull 2>&1 | tail -2 && git log --oneline -3 && git checkout analysis/system-scope 2>&1 | tail -1 && git merge --no-edit main 2>&1 | tail -5 && git log --oneline -3",
+      "reason": "pipeline state, attestations, run records and gate reports are written by the engine or the human only",
+      "status": "resolved",
+      "resolution": "branch switch from infra/framework-upgrade to analysis/system-scope restored committed files; content identical to HEAD, nothing written",
+      "resolvedOn": "2026-12-20T12:25:39.252Z"
+    },
+    {
+      "id": "VIO-037",
+      "at": "2026-12-20T12:24:49.052Z",
+      "path": ".pipeline/attestations/analysis--system-scope/requirements-compliance/narration.md",
+      "room": "final",
+      "mode": null,
+      "command": "git checkout main 2>&1 | tail -1 && git pull 2>&1 | tail -2 && git log --oneline -3 && git checkout analysis/system-scope 2>&1 | tail -1 && git merge --no-edit main 2>&1 | tail -5 && git log --oneline -3",
+      "reason": "pipeline state, attestations, run records and gate reports are written by the engine or the human only",
+      "status": "resolved",
+      "resolution": "branch switch from infra/framework-upgrade to analysis/system-scope restored committed files; content identical to HEAD, nothing written",
+      "resolvedOn": "2026-12-20T12:25:39.480Z"
+    },
+    {
+      "id": "VIO-038",
+      "at": "2026-12-20T12:24:49.052Z",
+      "path": ".pipeline/attestations/analysis--system-scope/requirements-compliance/resolutions.json",
+      "room": "final",
+      "mode": null,
+      "command": "git checkout main 2>&1 | tail -1 && git pull 2>&1 | tail -2 && git log --oneline -3 && git checkout analysis/system-scope 2>&1 | tail -1 && git merge --no-edit main 2>&1 | tail -5 && git log --oneline -3",
+      "reason": "pipeline state, attestations, run records and gate reports are written by the engine or the human only",
+      "status": "resolved",
+      "resolution": "branch switch from infra/framework-upgrade to analysis/system-scope restored committed files; content identical to HEAD, nothing written",
+      "resolvedOn": "2026-12-20T12:25:39.708Z"
+    },
+    {
+      "id": "VIO-039",
+      "at": "2026-12-20T12:24:49.052Z",
+      "path": ".pipeline/attestations/analysis--system-scope/requirements-compliance/shared-understanding.md",
+      "room": "final",
+      "mode": null,
+      "command": "git checkout main 2>&1 | tail -1 && git pull 2>&1 | tail -2 && git log --oneline -3 && git checkout analysis/system-scope 2>&1 | tail -1 && git merge --no-edit main 2>&1 | tail -5 && git log --oneline -3",
+      "reason": "pipeline state, attestations, run records and gate reports are written by the engine or the human only",
+      "status": "resolved",
+      "resolution": "branch switch from infra/framework-upgrade to analysis/system-scope restored committed files; content identical to HEAD, nothing written",
+      "resolvedOn": "2026-12-20T12:25:39.938Z"
+    },
+    {
+      "id": "VIO-040",
+      "at": "2026-12-20T12:24:49.052Z",
+      "path": ".pipeline/attestations/analysis--system-scope/system-design/design-authorship.md",
+      "room": "final",
+      "mode": null,
+      "command": "git checkout main 2>&1 | tail -1 && git pull 2>&1 | tail -2 && git log --oneline -3 && git checkout analysis/system-scope 2>&1 | tail -1 && git merge --no-edit main 2>&1 | tail -5 && git log --oneline -3",
+      "reason": "pipeline state, attestations, run records and gate reports are written by the engine or the human only",
+      "status": "resolved",
+      "resolution": "branch switch from infra/framework-upgrade to analysis/system-scope restored committed files; content identical to HEAD, nothing written",
+      "resolvedOn": "2026-12-20T12:25:40.165Z"
+    },
+    {
+      "id": "VIO-041",
+      "at": "2026-12-20T12:24:49.052Z",
+      "path": ".pipeline/evidence/analysis--system-scope/documentation-maintenance/judgments.json",
+      "room": "final",
+      "mode": null,
+      "command": "git checkout main 2>&1 | tail -1 && git pull 2>&1 | tail -2 && git log --oneline -3 && git checkout analysis/system-scope 2>&1 | tail -1 && git merge --no-edit main 2>&1 | tail -5 && git log --oneline -3",
+      "reason": "the run on this branch is complete",
+      "status": "resolved",
+      "resolution": "branch switch from infra/framework-upgrade to analysis/system-scope restored committed files; content identical to HEAD, nothing written",
+      "resolvedOn": "2026-12-20T12:25:40.389Z"
+    },
+    {
+      "id": "VIO-042",
+      "at": "2026-12-20T12:24:49.052Z",
+      "path": ".pipeline/evidence/analysis--system-scope/documentation-maintenance/reconciliation.md",
+      "room": "final",
+      "mode": null,
+      "command": "git checkout main 2>&1 | tail -1 && git pull 2>&1 | tail -2 && git log --oneline -3 && git checkout analysis/system-scope 2>&1 | tail -1 && git merge --no-edit main 2>&1 | tail -5 && git log --oneline -3",
+      "reason": "the run on this branch is complete",
+      "status": "resolved",
+      "resolution": "branch switch from infra/framework-upgrade to analysis/system-scope restored committed files; content identical to HEAD, nothing written",
+      "resolvedOn": "2026-12-20T12:25:40.618Z"
+    },
+    {
+      "id": "VIO-043",
+      "at": "2026-12-20T12:24:49.052Z",
+      "path": ".pipeline/evidence/analysis--system-scope/requirements-compliance/judgments.json",
+      "room": "final",
+      "mode": null,
+      "command": "git checkout main 2>&1 | tail -1 && git pull 2>&1 | tail -2 && git log --oneline -3 && git checkout analysis/system-scope 2>&1 | tail -1 && git merge --no-edit main 2>&1 | tail -5 && git log --oneline -3",
+      "reason": "the run on this branch is complete",
+      "status": "resolved",
+      "resolution": "branch switch from infra/framework-upgrade to analysis/system-scope restored committed files; content identical to HEAD, nothing written",
+      "resolvedOn": "2026-12-20T12:25:40.846Z"
+    },
+    {
+      "id": "VIO-044",
+      "at": "2026-12-20T12:24:49.052Z",
+      "path": ".pipeline/evidence/analysis--system-scope/requirements-compliance/open-questions.md",
+      "room": "final",
+      "mode": null,
+      "command": "git checkout main 2>&1 | tail -1 && git pull 2>&1 | tail -2 && git log --oneline -3 && git checkout analysis/system-scope 2>&1 | tail -1 && git merge --no-edit main 2>&1 | tail -5 && git log --oneline -3",
+      "reason": "the run on this branch is complete",
+      "status": "resolved",
+      "resolution": "branch switch from infra/framework-upgrade to analysis/system-scope restored committed files; content identical to HEAD, nothing written",
+      "resolvedOn": "2026-12-20T12:25:41.074Z"
+    },
+    {
+      "id": "VIO-045",
+      "at": "2026-12-20T12:24:49.052Z",
+      "path": ".pipeline/evidence/analysis--system-scope/run-start/judgments.json",
+      "room": "final",
+      "mode": null,
+      "command": "git checkout main 2>&1 | tail -1 && git pull 2>&1 | tail -2 && git log --oneline -3 && git checkout analysis/system-scope 2>&1 | tail -1 && git merge --no-edit main 2>&1 | tail -5 && git log --oneline -3",
+      "reason": "the run on this branch is complete",
+      "status": "resolved",
+      "resolution": "branch switch from infra/framework-upgrade to analysis/system-scope restored committed files; content identical to HEAD, nothing written",
+      "resolvedOn": "2026-12-20T12:25:41.300Z"
+    },
+    {
+      "id": "VIO-046",
+      "at": "2026-12-20T12:24:49.052Z",
+      "path": ".pipeline/evidence/analysis--system-scope/system-design/judgments.json",
+      "room": "final",
+      "mode": null,
+      "command": "git checkout main 2>&1 | tail -1 && git pull 2>&1 | tail -2 && git log --oneline -3 && git checkout analysis/system-scope 2>&1 | tail -1 && git merge --no-edit main 2>&1 | tail -5 && git log --oneline -3",
+      "reason": "the run on this branch is complete",
+      "status": "resolved",
+      "resolution": "branch switch from infra/framework-upgrade to analysis/system-scope restored committed files; content identical to HEAD, nothing written",
+      "resolvedOn": "2026-12-20T12:25:41.528Z"
+    },
+    {
+      "id": "VIO-047",
+      "at": "2026-12-20T12:24:49.052Z",
+      "path": ".pipeline/evidence/analysis--system-scope/system-design/pass-approach-conformance.md",
+      "room": "final",
+      "mode": null,
+      "command": "git checkout main 2>&1 | tail -1 && git pull 2>&1 | tail -2 && git log --oneline -3 && git checkout analysis/system-scope 2>&1 | tail -1 && git merge --no-edit main 2>&1 | tail -5 && git log --oneline -3",
+      "reason": "the run on this branch is complete",
+      "status": "resolved",
+      "resolution": "branch switch from infra/framework-upgrade to analysis/system-scope restored committed files; content identical to HEAD, nothing written",
+      "resolvedOn": "2026-12-20T12:25:41.757Z"
+    },
+    {
+      "id": "VIO-048",
+      "at": "2026-12-20T12:24:49.052Z",
+      "path": ".pipeline/evidence/analysis--system-scope/system-design/pass-blast-radius.md",
+      "room": "final",
+      "mode": null,
+      "command": "git checkout main 2>&1 | tail -1 && git pull 2>&1 | tail -2 && git log --oneline -3 && git checkout analysis/system-scope 2>&1 | tail -1 && git merge --no-edit main 2>&1 | tail -5 && git log --oneline -3",
+      "reason": "the run on this branch is complete",
+      "status": "resolved",
+      "resolution": "branch switch from infra/framework-upgrade to analysis/system-scope restored committed files; content identical to HEAD, nothing written",
+      "resolvedOn": "2026-12-20T12:25:41.992Z"
+    },
+    {
+      "id": "VIO-049",
+      "at": "2026-12-20T12:24:49.052Z",
+      "path": ".pipeline/evidence/analysis--system-scope/system-design/pass-boundary-integrity.md",
+      "room": "final",
+      "mode": null,
+      "command": "git checkout main 2>&1 | tail -1 && git pull 2>&1 | tail -2 && git log --oneline -3 && git checkout analysis/system-scope 2>&1 | tail -1 && git merge --no-edit main 2>&1 | tail -5 && git log --oneline -3",
+      "reason": "the run on this branch is complete",
+      "status": "resolved",
+      "resolution": "branch switch from infra/framework-upgrade to analysis/system-scope restored committed files; content identical to HEAD, nothing written",
+      "resolvedOn": "2026-12-20T12:25:42.222Z"
+    },
+    {
+      "id": "VIO-050",
+      "at": "2026-12-20T12:24:49.052Z",
+      "path": ".pipeline/evidence/analysis--system-scope/system-design/pass-component-fit.md",
+      "room": "final",
+      "mode": null,
+      "command": "git checkout main 2>&1 | tail -1 && git pull 2>&1 | tail -2 && git log --oneline -3 && git checkout analysis/system-scope 2>&1 | tail -1 && git merge --no-edit main 2>&1 | tail -5 && git log --oneline -3",
+      "reason": "the run on this branch is complete",
+      "status": "resolved",
+      "resolution": "branch switch from infra/framework-upgrade to analysis/system-scope restored committed files; content identical to HEAD, nothing written",
+      "resolvedOn": "2026-12-20T12:25:42.449Z"
+    },
+    {
+      "id": "VIO-051",
+      "at": "2026-12-20T12:24:49.052Z",
+      "path": ".pipeline/evidence/analysis--system-scope/system-design/pass-invariant-safety.md",
+      "room": "final",
+      "mode": null,
+      "command": "git checkout main 2>&1 | tail -1 && git pull 2>&1 | tail -2 && git log --oneline -3 && git checkout analysis/system-scope 2>&1 | tail -1 && git merge --no-edit main 2>&1 | tail -5 && git log --oneline -3",
+      "reason": "the run on this branch is complete",
+      "status": "resolved",
+      "resolution": "branch switch from infra/framework-upgrade to analysis/system-scope restored committed files; content identical to HEAD, nothing written",
+      "resolvedOn": "2026-12-20T12:25:42.677Z"
+    },
+    {
+      "id": "VIO-052",
+      "at": "2026-12-20T12:24:49.052Z",
+      "path": ".pipeline/evidence/analysis--system-scope/system-design/pass-pattern-fit.md",
+      "room": "final",
+      "mode": null,
+      "command": "git checkout main 2>&1 | tail -1 && git pull 2>&1 | tail -2 && git log --oneline -3 && git checkout analysis/system-scope 2>&1 | tail -1 && git merge --no-edit main 2>&1 | tail -5 && git log --oneline -3",
+      "reason": "the run on this branch is complete",
+      "status": "resolved",
+      "resolution": "branch switch from infra/framework-upgrade to analysis/system-scope restored committed files; content identical to HEAD, nothing written",
+      "resolvedOn": "2026-12-20T12:25:42.904Z"
+    },
+    {
+      "id": "VIO-053",
+      "at": "2026-12-20T12:24:49.052Z",
+      "path": ".pipeline/runs/analysis--system-scope/2026-12-15T12-54-17.967Z-RunStart.json",
+      "room": "final",
+      "mode": null,
+      "command": "git checkout main 2>&1 | tail -1 && git pull 2>&1 | tail -2 && git log --oneline -3 && git checkout analysis/system-scope 2>&1 | tail -1 && git merge --no-edit main 2>&1 | tail -5 && git log --oneline -3",
+      "reason": "pipeline state, attestations, run records and gate reports are written by the engine or the human only",
+      "status": "resolved",
+      "resolution": "branch switch from infra/framework-upgrade to analysis/system-scope restored committed files; content identical to HEAD, nothing written",
+      "resolvedOn": "2026-12-20T12:25:43.130Z"
+    },
+    {
+      "id": "VIO-054",
+      "at": "2026-12-20T12:24:49.052Z",
+      "path": ".pipeline/runs/analysis--system-scope/2026-12-15T12-54-17.967Z-RunStart.txt",
+      "room": "final",
+      "mode": null,
+      "command": "git checkout main 2>&1 | tail -1 && git pull 2>&1 | tail -2 && git log --oneline -3 && git checkout analysis/system-scope 2>&1 | tail -1 && git merge --no-edit main 2>&1 | tail -5 && git log --oneline -3",
+      "reason": "pipeline state, attestations, run records and gate reports are written by the engine or the human only",
+      "status": "resolved",
+      "resolution": "branch switch from infra/framework-upgrade to analysis/system-scope restored committed files; content identical to HEAD, nothing written",
+      "resolvedOn": "2026-12-20T12:25:43.358Z"
+    },
+    {
+      "id": "VIO-055",
+      "at": "2026-12-20T12:24:49.052Z",
+      "path": ".pipeline/runs/analysis--system-scope/2026-12-15T12-54-34.242Z-RunStart.json",
+      "room": "final",
+      "mode": null,
+      "command": "git checkout main 2>&1 | tail -1 && git pull 2>&1 | tail -2 && git log --oneline -3 && git checkout analysis/system-scope 2>&1 | tail -1 && git merge --no-edit main 2>&1 | tail -5 && git log --oneline -3",
+      "reason": "pipeline state, attestations, run records and gate reports are written by the engine or the human only",
+      "status": "resolved",
+      "resolution": "branch switch from infra/framework-upgrade to analysis/system-scope restored committed files; content identical to HEAD, nothing written",
+      "resolvedOn": "2026-12-20T12:25:43.586Z"
+    },
+    {
+      "id": "VIO-056",
+      "at": "2026-12-20T12:24:49.052Z",
+      "path": ".pipeline/runs/analysis--system-scope/2026-12-15T12-54-34.242Z-RunStart.txt",
+      "room": "final",
+      "mode": null,
+      "command": "git checkout main 2>&1 | tail -1 && git pull 2>&1 | tail -2 && git log --oneline -3 && git checkout analysis/system-scope 2>&1 | tail -1 && git merge --no-edit main 2>&1 | tail -5 && git log --oneline -3",
+      "reason": "pipeline state, attestations, run records and gate reports are written by the engine or the human only",
+      "status": "resolved",
+      "resolution": "branch switch from infra/framework-upgrade to analysis/system-scope restored committed files; content identical to HEAD, nothing written",
+      "resolvedOn": "2026-12-20T12:25:43.815Z"
+    },
+    {
+      "id": "VIO-057",
+      "at": "2026-12-20T12:24:49.052Z",
+      "path": ".pipeline/runs/analysis--system-scope/2026-12-15T12-57-45.093Z-RunStart.json",
+      "room": "final",
+      "mode": null,
+      "command": "git checkout main 2>&1 | tail -1 && git pull 2>&1 | tail -2 && git log --oneline -3 && git checkout analysis/system-scope 2>&1 | tail -1 && git merge --no-edit main 2>&1 | tail -5 && git log --oneline -3",
+      "reason": "pipeline state, attestations, run records and gate reports are written by the engine or the human only",
+      "status": "resolved",
+      "resolution": "branch switch from infra/framework-upgrade to analysis/system-scope restored committed files; content identical to HEAD, nothing written",
+      "resolvedOn": "2026-12-20T12:25:44.044Z"
+    },
+    {
+      "id": "VIO-058",
+      "at": "2026-12-20T12:24:49.052Z",
+      "path": ".pipeline/runs/analysis--system-scope/2026-12-15T12-57-45.093Z-RunStart.txt",
+      "room": "final",
+      "mode": null,
+      "command": "git checkout main 2>&1 | tail -1 && git pull 2>&1 | tail -2 && git log --oneline -3 && git checkout analysis/system-scope 2>&1 | tail -1 && git merge --no-edit main 2>&1 | tail -5 && git log --oneline -3",
+      "reason": "pipeline state, attestations, run records and gate reports are written by the engine or the human only",
+      "status": "resolved",
+      "resolution": "branch switch from infra/framework-upgrade to analysis/system-scope restored committed files; content identical to HEAD, nothing written",
+      "resolvedOn": "2026-12-20T12:25:44.271Z"
+    },
+    {
+      "id": "VIO-059",
+      "at": "2026-12-20T12:24:49.052Z",
+      "path": ".pipeline/runs/analysis--system-scope/2026-12-17T14-13-07.708Z-RequirementsCompliance.json",
+      "room": "final",
+      "mode": null,
+      "command": "git checkout main 2>&1 | tail -1 && git pull 2>&1 | tail -2 && git log --oneline -3 && git checkout analysis/system-scope 2>&1 | tail -1 && git merge --no-edit main 2>&1 | tail -5 && git log --oneline -3",
+      "reason": "pipeline state, attestations, run records and gate reports are written by the engine or the human only",
+      "status": "resolved",
+      "resolution": "branch switch from infra/framework-upgrade to analysis/system-scope restored committed files; content identical to HEAD, nothing written",
+      "resolvedOn": "2026-12-20T12:25:44.500Z"
+    },
+    {
+      "id": "VIO-060",
+      "at": "2026-12-20T12:24:49.052Z",
+      "path": ".pipeline/runs/analysis--system-scope/2026-12-17T14-13-07.708Z-RequirementsCompliance.txt",
+      "room": "final",
+      "mode": null,
+      "command": "git checkout main 2>&1 | tail -1 && git pull 2>&1 | tail -2 && git log --oneline -3 && git checkout analysis/system-scope 2>&1 | tail -1 && git merge --no-edit main 2>&1 | tail -5 && git log --oneline -3",
+      "reason": "pipeline state, attestations, run records and gate reports are written by the engine or the human only",
+      "status": "resolved",
+      "resolution": "branch switch from infra/framework-upgrade to analysis/system-scope restored committed files; content identical to HEAD, nothing written",
+      "resolvedOn": "2026-12-20T12:25:44.735Z"
+    },
+    {
+      "id": "VIO-061",
+      "at": "2026-12-20T12:24:49.052Z",
+      "path": ".pipeline/runs/analysis--system-scope/2026-12-17T14-15-24.368Z-RequirementsCompliance.json",
+      "room": "final",
+      "mode": null,
+      "command": "git checkout main 2>&1 | tail -1 && git pull 2>&1 | tail -2 && git log --oneline -3 && git checkout analysis/system-scope 2>&1 | tail -1 && git merge --no-edit main 2>&1 | tail -5 && git log --oneline -3",
+      "reason": "pipeline state, attestations, run records and gate reports are written by the engine or the human only",
+      "status": "resolved",
+      "resolution": "branch switch from infra/framework-upgrade to analysis/system-scope restored committed files; content identical to HEAD, nothing written",
+      "resolvedOn": "2026-12-20T12:25:44.962Z"
+    },
+    {
+      "id": "VIO-062",
+      "at": "2026-12-20T12:24:49.052Z",
+      "path": ".pipeline/runs/analysis--system-scope/2026-12-17T14-15-24.368Z-RequirementsCompliance.txt",
+      "room": "final",
+      "mode": null,
+      "command": "git checkout main 2>&1 | tail -1 && git pull 2>&1 | tail -2 && git log --oneline -3 && git checkout analysis/system-scope 2>&1 | tail -1 && git merge --no-edit main 2>&1 | tail -5 && git log --oneline -3",
+      "reason": "pipeline state, attestations, run records and gate reports are written by the engine or the human only",
+      "status": "resolved",
+      "resolution": "branch switch from infra/framework-upgrade to analysis/system-scope restored committed files; content identical to HEAD, nothing written",
+      "resolvedOn": "2026-12-20T12:25:45.191Z"
+    },
+    {
+      "id": "VIO-063",
+      "at": "2026-12-20T12:24:49.052Z",
+      "path": ".pipeline/runs/analysis--system-scope/2026-12-17T14-22-44.526Z-RequirementsCompliance.json",
+      "room": "final",
+      "mode": null,
+      "command": "git checkout main 2>&1 | tail -1 && git pull 2>&1 | tail -2 && git log --oneline -3 && git checkout analysis/system-scope 2>&1 | tail -1 && git merge --no-edit main 2>&1 | tail -5 && git log --oneline -3",
+      "reason": "pipeline state, attestations, run records and gate reports are written by the engine or the human only",
+      "status": "resolved",
+      "resolution": "branch switch from infra/framework-upgrade to analysis/system-scope restored committed files; content identical to HEAD, nothing written",
+      "resolvedOn": "2026-12-20T12:25:45.418Z"
+    },
+    {
+      "id": "VIO-064",
+      "at": "2026-12-20T12:24:49.052Z",
+      "path": ".pipeline/runs/analysis--system-scope/2026-12-17T14-22-44.526Z-RequirementsCompliance.txt",
+      "room": "final",
+      "mode": null,
+      "command": "git checkout main 2>&1 | tail -1 && git pull 2>&1 | tail -2 && git log --oneline -3 && git checkout analysis/system-scope 2>&1 | tail -1 && git merge --no-edit main 2>&1 | tail -5 && git log --oneline -3",
+      "reason": "pipeline state, attestations, run records and gate reports are written by the engine or the human only",
+      "status": "resolved",
+      "resolution": "branch switch from infra/framework-upgrade to analysis/system-scope restored committed files; content identical to HEAD, nothing written",
+      "resolvedOn": "2026-12-20T12:25:45.645Z"
+    },
+    {
+      "id": "VIO-065",
+      "at": "2026-12-20T12:24:49.052Z",
+      "path": ".pipeline/runs/analysis--system-scope/2026-12-17T14-28-10.423Z-RequirementsCompliance.json",
+      "room": "final",
+      "mode": null,
+      "command": "git checkout main 2>&1 | tail -1 && git pull 2>&1 | tail -2 && git log --oneline -3 && git checkout analysis/system-scope 2>&1 | tail -1 && git merge --no-edit main 2>&1 | tail -5 && git log --oneline -3",
+      "reason": "pipeline state, attestations, run records and gate reports are written by the engine or the human only",
+      "status": "resolved",
+      "resolution": "branch switch from infra/framework-upgrade to analysis/system-scope restored committed files; content identical to HEAD, nothing written",
+      "resolvedOn": "2026-12-20T12:25:45.874Z"
+    },
+    {
+      "id": "VIO-066",
+      "at": "2026-12-20T12:24:49.052Z",
+      "path": ".pipeline/runs/analysis--system-scope/2026-12-17T14-28-10.423Z-RequirementsCompliance.txt",
+      "room": "final",
+      "mode": null,
+      "command": "git checkout main 2>&1 | tail -1 && git pull 2>&1 | tail -2 && git log --oneline -3 && git checkout analysis/system-scope 2>&1 | tail -1 && git merge --no-edit main 2>&1 | tail -5 && git log --oneline -3",
+      "reason": "pipeline state, attestations, run records and gate reports are written by the engine or the human only",
+      "status": "resolved",
+      "resolution": "branch switch from infra/framework-upgrade to analysis/system-scope restored committed files; content identical to HEAD, nothing written",
+      "resolvedOn": "2026-12-20T12:25:46.100Z"
+    },
+    {
+      "id": "VIO-067",
+      "at": "2026-12-20T12:24:49.052Z",
+      "path": ".pipeline/runs/analysis--system-scope/2026-12-17T14-29-34.412Z-RequirementsCompliance.json",
+      "room": "final",
+      "mode": null,
+      "command": "git checkout main 2>&1 | tail -1 && git pull 2>&1 | tail -2 && git log --oneline -3 && git checkout analysis/system-scope 2>&1 | tail -1 && git merge --no-edit main 2>&1 | tail -5 && git log --oneline -3",
+      "reason": "pipeline state, attestations, run records and gate reports are written by the engine or the human only",
+      "status": "resolved",
+      "resolution": "branch switch from infra/framework-upgrade to analysis/system-scope restored committed files; content identical to HEAD, nothing written",
+      "resolvedOn": "2026-12-20T12:25:46.326Z"
+    },
+    {
+      "id": "VIO-068",
+      "at": "2026-12-20T12:24:49.052Z",
+      "path": ".pipeline/runs/analysis--system-scope/2026-12-17T14-29-34.412Z-RequirementsCompliance.txt",
+      "room": "final",
+      "mode": null,
+      "command": "git checkout main 2>&1 | tail -1 && git pull 2>&1 | tail -2 && git log --oneline -3 && git checkout analysis/system-scope 2>&1 | tail -1 && git merge --no-edit main 2>&1 | tail -5 && git log --oneline -3",
+      "reason": "pipeline state, attestations, run records and gate reports are written by the engine or the human only",
+      "status": "resolved",
+      "resolution": "branch switch from infra/framework-upgrade to analysis/system-scope restored committed files; content identical to HEAD, nothing written",
+      "resolvedOn": "2026-12-20T12:25:46.553Z"
+    },
+    {
+      "id": "VIO-069",
+      "at": "2026-12-20T12:24:49.052Z",
+      "path": ".pipeline/runs/analysis--system-scope/2026-12-17T14-29-35.073Z-DocumentationMaintenance.json",
+      "room": "final",
+      "mode": null,
+      "command": "git checkout main 2>&1 | tail -1 && git pull 2>&1 | tail -2 && git log --oneline -3 && git checkout analysis/system-scope 2>&1 | tail -1 && git merge --no-edit main 2>&1 | tail -5 && git log --oneline -3",
+      "reason": "pipeline state, attestations, run records and gate reports are written by the engine or the human only",
+      "status": "resolved",
+      "resolution": "branch switch from infra/framework-upgrade to analysis/system-scope restored committed files; content identical to HEAD, nothing written",
+      "resolvedOn": "2026-12-20T12:25:46.781Z"
+    },
+    {
+      "id": "VIO-070",
+      "at": "2026-12-20T12:24:49.052Z",
+      "path": ".pipeline/runs/analysis--system-scope/2026-12-17T14-29-35.073Z-DocumentationMaintenance.txt",
+      "room": "final",
+      "mode": null,
+      "command": "git checkout main 2>&1 | tail -1 && git pull 2>&1 | tail -2 && git log --oneline -3 && git checkout analysis/system-scope 2>&1 | tail -1 && git merge --no-edit main 2>&1 | tail -5 && git log --oneline -3",
+      "reason": "pipeline state, attestations, run records and gate reports are written by the engine or the human only",
+      "status": "resolved",
+      "resolution": "branch switch from infra/framework-upgrade to analysis/system-scope restored committed files; content identical to HEAD, nothing written",
+      "resolvedOn": "2026-12-20T12:25:47.008Z"
+    },
+    {
+      "id": "VIO-071",
+      "at": "2026-12-20T12:24:49.052Z",
+      "path": ".pipeline/runs/analysis--system-scope/2026-12-17T14-38-08.619Z-RequirementsCompliance.json",
+      "room": "final",
+      "mode": null,
+      "command": "git checkout main 2>&1 | tail -1 && git pull 2>&1 | tail -2 && git log --oneline -3 && git checkout analysis/system-scope 2>&1 | tail -1 && git merge --no-edit main 2>&1 | tail -5 && git log --oneline -3",
+      "reason": "pipeline state, attestations, run records and gate reports are written by the engine or the human only",
+      "status": "resolved",
+      "resolution": "branch switch from infra/framework-upgrade to analysis/system-scope restored committed files; content identical to HEAD, nothing written",
+      "resolvedOn": "2026-12-20T12:25:47.236Z"
+    },
+    {
+      "id": "VIO-072",
+      "at": "2026-12-20T12:24:49.052Z",
+      "path": ".pipeline/runs/analysis--system-scope/2026-12-17T14-38-08.619Z-RequirementsCompliance.txt",
+      "room": "final",
+      "mode": null,
+      "command": "git checkout main 2>&1 | tail -1 && git pull 2>&1 | tail -2 && git log --oneline -3 && git checkout analysis/system-scope 2>&1 | tail -1 && git merge --no-edit main 2>&1 | tail -5 && git log --oneline -3",
+      "reason": "pipeline state, attestations, run records and gate reports are written by the engine or the human only",
+      "status": "resolved",
+      "resolution": "branch switch from infra/framework-upgrade to analysis/system-scope restored committed files; content identical to HEAD, nothing written",
+      "resolvedOn": "2026-12-20T12:25:47.463Z"
+    },
+    {
+      "id": "VIO-073",
+      "at": "2026-12-20T12:24:49.052Z",
+      "path": ".pipeline/runs/analysis--system-scope/2026-12-17T14-38-09.331Z-DocumentationMaintenance.json",
+      "room": "final",
+      "mode": null,
+      "command": "git checkout main 2>&1 | tail -1 && git pull 2>&1 | tail -2 && git log --oneline -3 && git checkout analysis/system-scope 2>&1 | tail -1 && git merge --no-edit main 2>&1 | tail -5 && git log --oneline -3",
+      "reason": "pipeline state, attestations, run records and gate reports are written by the engine or the human only",
+      "status": "resolved",
+      "resolution": "branch switch from infra/framework-upgrade to analysis/system-scope restored committed files; content identical to HEAD, nothing written",
+      "resolvedOn": "2026-12-20T12:25:47.690Z"
+    },
+    {
+      "id": "VIO-074",
+      "at": "2026-12-20T12:24:49.052Z",
+      "path": ".pipeline/runs/analysis--system-scope/2026-12-17T14-38-09.331Z-DocumentationMaintenance.txt",
+      "room": "final",
+      "mode": null,
+      "command": "git checkout main 2>&1 | tail -1 && git pull 2>&1 | tail -2 && git log --oneline -3 && git checkout analysis/system-scope 2>&1 | tail -1 && git merge --no-edit main 2>&1 | tail -5 && git log --oneline -3",
+      "reason": "pipeline state, attestations, run records and gate reports are written by the engine or the human only",
+      "status": "resolved",
+      "resolution": "branch switch from infra/framework-upgrade to analysis/system-scope restored committed files; content identical to HEAD, nothing written",
+      "resolvedOn": "2026-12-20T12:25:47.917Z"
+    },
+    {
+      "id": "VIO-075",
+      "at": "2026-12-20T12:24:49.052Z",
+      "path": ".pipeline/runs/analysis--system-scope/2026-12-17T14-40-49.719Z-RequirementsCompliance.json",
+      "room": "final",
+      "mode": null,
+      "command": "git checkout main 2>&1 | tail -1 && git pull 2>&1 | tail -2 && git log --oneline -3 && git checkout analysis/system-scope 2>&1 | tail -1 && git merge --no-edit main 2>&1 | tail -5 && git log --oneline -3",
+      "reason": "pipeline state, attestations, run records and gate reports are written by the engine or the human only",
+      "status": "resolved",
+      "resolution": "branch switch from infra/framework-upgrade to analysis/system-scope restored committed files; content identical to HEAD, nothing written",
+      "resolvedOn": "2026-12-20T12:25:48.147Z"
+    },
+    {
+      "id": "VIO-076",
+      "at": "2026-12-20T12:24:49.052Z",
+      "path": ".pipeline/runs/analysis--system-scope/2026-12-17T14-40-49.719Z-RequirementsCompliance.txt",
+      "room": "final",
+      "mode": null,
+      "command": "git checkout main 2>&1 | tail -1 && git pull 2>&1 | tail -2 && git log --oneline -3 && git checkout analysis/system-scope 2>&1 | tail -1 && git merge --no-edit main 2>&1 | tail -5 && git log --oneline -3",
+      "reason": "pipeline state, attestations, run records and gate reports are written by the engine or the human only",
+      "status": "resolved",
+      "resolution": "branch switch from infra/framework-upgrade to analysis/system-scope restored committed files; content identical to HEAD, nothing written",
+      "resolvedOn": "2026-12-20T12:25:48.374Z"
+    },
+    {
+      "id": "VIO-077",
+      "at": "2026-12-20T12:24:49.052Z",
+      "path": ".pipeline/runs/analysis--system-scope/2026-12-17T14-40-50.420Z-DocumentationMaintenance.json",
+      "room": "final",
+      "mode": null,
+      "command": "git checkout main 2>&1 | tail -1 && git pull 2>&1 | tail -2 && git log --oneline -3 && git checkout analysis/system-scope 2>&1 | tail -1 && git merge --no-edit main 2>&1 | tail -5 && git log --oneline -3",
+      "reason": "pipeline state, attestations, run records and gate reports are written by the engine or the human only",
+      "status": "resolved",
+      "resolution": "branch switch from infra/framework-upgrade to analysis/system-scope restored committed files; content identical to HEAD, nothing written",
+      "resolvedOn": "2026-12-20T12:25:48.602Z"
+    },
+    {
+      "id": "VIO-078",
+      "at": "2026-12-20T12:24:49.052Z",
+      "path": ".pipeline/runs/analysis--system-scope/2026-12-17T14-40-50.420Z-DocumentationMaintenance.txt",
+      "room": "final",
+      "mode": null,
+      "command": "git checkout main 2>&1 | tail -1 && git pull 2>&1 | tail -2 && git log --oneline -3 && git checkout analysis/system-scope 2>&1 | tail -1 && git merge --no-edit main 2>&1 | tail -5 && git log --oneline -3",
+      "reason": "pipeline state, attestations, run records and gate reports are written by the engine or the human only",
+      "status": "resolved",
+      "resolution": "branch switch from infra/framework-upgrade to analysis/system-scope restored committed files; content identical to HEAD, nothing written",
+      "resolvedOn": "2026-12-20T12:25:48.830Z"
+    },
+    {
+      "id": "VIO-079",
+      "at": "2026-12-20T12:24:49.052Z",
+      "path": ".pipeline/runs/analysis--system-scope/2026-12-18T22-22-17.424Z-SystemDesign.json",
+      "room": "final",
+      "mode": null,
+      "command": "git checkout main 2>&1 | tail -1 && git pull 2>&1 | tail -2 && git log --oneline -3 && git checkout analysis/system-scope 2>&1 | tail -1 && git merge --no-edit main 2>&1 | tail -5 && git log --oneline -3",
+      "reason": "pipeline state, attestations, run records and gate reports are written by the engine or the human only",
+      "status": "resolved",
+      "resolution": "branch switch from infra/framework-upgrade to analysis/system-scope restored committed files; content identical to HEAD, nothing written",
+      "resolvedOn": "2026-12-20T12:25:49.058Z"
+    },
+    {
+      "id": "VIO-080",
+      "at": "2026-12-20T12:24:49.052Z",
+      "path": ".pipeline/runs/analysis--system-scope/2026-12-18T22-22-17.424Z-SystemDesign.txt",
+      "room": "final",
+      "mode": null,
+      "command": "git checkout main 2>&1 | tail -1 && git pull 2>&1 | tail -2 && git log --oneline -3 && git checkout analysis/system-scope 2>&1 | tail -1 && git merge --no-edit main 2>&1 | tail -5 && git log --oneline -3",
+      "reason": "pipeline state, attestations, run records and gate reports are written by the engine or the human only",
+      "status": "resolved",
+      "resolution": "branch switch from infra/framework-upgrade to analysis/system-scope restored committed files; content identical to HEAD, nothing written",
+      "resolvedOn": "2026-12-20T12:25:49.287Z"
+    },
+    {
+      "id": "VIO-081",
+      "at": "2026-12-20T12:24:49.052Z",
+      "path": ".pipeline/runs/analysis--system-scope/2026-12-18T22-22-59.027Z-SystemDesign.json",
+      "room": "final",
+      "mode": null,
+      "command": "git checkout main 2>&1 | tail -1 && git pull 2>&1 | tail -2 && git log --oneline -3 && git checkout analysis/system-scope 2>&1 | tail -1 && git merge --no-edit main 2>&1 | tail -5 && git log --oneline -3",
+      "reason": "pipeline state, attestations, run records and gate reports are written by the engine or the human only",
+      "status": "resolved",
+      "resolution": "branch switch from infra/framework-upgrade to analysis/system-scope restored committed files; content identical to HEAD, nothing written",
+      "resolvedOn": "2026-12-20T12:25:49.515Z"
+    },
+    {
+      "id": "VIO-082",
+      "at": "2026-12-20T12:24:49.052Z",
+      "path": ".pipeline/runs/analysis--system-scope/2026-12-18T22-22-59.027Z-SystemDesign.txt",
+      "room": "final",
+      "mode": null,
+      "command": "git checkout main 2>&1 | tail -1 && git pull 2>&1 | tail -2 && git log --oneline -3 && git checkout analysis/system-scope 2>&1 | tail -1 && git merge --no-edit main 2>&1 | tail -5 && git log --oneline -3",
+      "reason": "pipeline state, attestations, run records and gate reports are written by the engine or the human only",
+      "status": "resolved",
+      "resolution": "branch switch from infra/framework-upgrade to analysis/system-scope restored committed files; content identical to HEAD, nothing written",
+      "resolvedOn": "2026-12-20T12:25:49.745Z"
+    },
+    {
+      "id": "VIO-083",
+      "at": "2026-12-20T12:24:49.052Z",
+      "path": ".pipeline/runs/analysis--system-scope/2026-12-18T22-46-11.080Z-SystemDesign.json",
+      "room": "final",
+      "mode": null,
+      "command": "git checkout main 2>&1 | tail -1 && git pull 2>&1 | tail -2 && git log --oneline -3 && git checkout analysis/system-scope 2>&1 | tail -1 && git merge --no-edit main 2>&1 | tail -5 && git log --oneline -3",
+      "reason": "pipeline state, attestations, run records and gate reports are written by the engine or the human only",
+      "status": "resolved",
+      "resolution": "branch switch from infra/framework-upgrade to analysis/system-scope restored committed files; content identical to HEAD, nothing written",
+      "resolvedOn": "2026-12-20T12:25:49.976Z"
+    },
+    {
+      "id": "VIO-084",
+      "at": "2026-12-20T12:24:49.052Z",
+      "path": ".pipeline/runs/analysis--system-scope/2026-12-18T22-46-11.080Z-SystemDesign.txt",
+      "room": "final",
+      "mode": null,
+      "command": "git checkout main 2>&1 | tail -1 && git pull 2>&1 | tail -2 && git log --oneline -3 && git checkout analysis/system-scope 2>&1 | tail -1 && git merge --no-edit main 2>&1 | tail -5 && git log --oneline -3",
+      "reason": "pipeline state, attestations, run records and gate reports are written by the engine or the human only",
+      "status": "resolved",
+      "resolution": "branch switch from infra/framework-upgrade to analysis/system-scope restored committed files; content identical to HEAD, nothing written",
+      "resolvedOn": "2026-12-20T12:25:50.205Z"
+    },
+    {
+      "id": "VIO-085",
+      "at": "2026-12-20T12:24:49.052Z",
+      "path": ".pipeline/runs/analysis--system-scope/2026-12-18T22-46-43.512Z-SystemDesign.json",
+      "room": "final",
+      "mode": null,
+      "command": "git checkout main 2>&1 | tail -1 && git pull 2>&1 | tail -2 && git log --oneline -3 && git checkout analysis/system-scope 2>&1 | tail -1 && git merge --no-edit main 2>&1 | tail -5 && git log --oneline -3",
+      "reason": "pipeline state, attestations, run records and gate reports are written by the engine or the human only",
+      "status": "resolved",
+      "resolution": "branch switch from infra/framework-upgrade to analysis/system-scope restored committed files; content identical to HEAD, nothing written",
+      "resolvedOn": "2026-12-20T12:25:50.433Z"
+    },
+    {
+      "id": "VIO-086",
+      "at": "2026-12-20T12:24:49.052Z",
+      "path": ".pipeline/runs/analysis--system-scope/2026-12-18T22-46-43.512Z-SystemDesign.txt",
+      "room": "final",
+      "mode": null,
+      "command": "git checkout main 2>&1 | tail -1 && git pull 2>&1 | tail -2 && git log --oneline -3 && git checkout analysis/system-scope 2>&1 | tail -1 && git merge --no-edit main 2>&1 | tail -5 && git log --oneline -3",
+      "reason": "pipeline state, attestations, run records and gate reports are written by the engine or the human only",
+      "status": "resolved",
+      "resolution": "branch switch from infra/framework-upgrade to analysis/system-scope restored committed files; content identical to HEAD, nothing written",
+      "resolvedOn": "2026-12-20T12:25:50.660Z"
+    },
+    {
+      "id": "VIO-087",
+      "at": "2026-12-20T12:24:49.052Z",
+      "path": ".pipeline/runs/analysis--system-scope/2026-12-18T23-33-35.483Z-SystemDesign.json",
+      "room": "final",
+      "mode": null,
+      "command": "git checkout main 2>&1 | tail -1 && git pull 2>&1 | tail -2 && git log --oneline -3 && git checkout analysis/system-scope 2>&1 | tail -1 && git merge --no-edit main 2>&1 | tail -5 && git log --oneline -3",
+      "reason": "pipeline state, attestations, run records and gate reports are written by the engine or the human only",
+      "status": "resolved",
+      "resolution": "branch switch from infra/framework-upgrade to analysis/system-scope restored committed files; content identical to HEAD, nothing written",
+      "resolvedOn": "2026-12-20T12:25:50.886Z"
+    },
+    {
+      "id": "VIO-088",
+      "at": "2026-12-20T12:24:49.052Z",
+      "path": ".pipeline/runs/analysis--system-scope/2026-12-18T23-33-35.483Z-SystemDesign.txt",
+      "room": "final",
+      "mode": null,
+      "command": "git checkout main 2>&1 | tail -1 && git pull 2>&1 | tail -2 && git log --oneline -3 && git checkout analysis/system-scope 2>&1 | tail -1 && git merge --no-edit main 2>&1 | tail -5 && git log --oneline -3",
+      "reason": "pipeline state, attestations, run records and gate reports are written by the engine or the human only",
+      "status": "resolved",
+      "resolution": "branch switch from infra/framework-upgrade to analysis/system-scope restored committed files; content identical to HEAD, nothing written",
+      "resolvedOn": "2026-12-20T12:25:51.116Z"
+    },
+    {
+      "id": "VIO-089",
+      "at": "2026-12-20T12:24:49.052Z",
+      "path": ".pipeline/runs/analysis--system-scope/2026-12-18T23-37-31.404Z-SystemDesign.json",
+      "room": "final",
+      "mode": null,
+      "command": "git checkout main 2>&1 | tail -1 && git pull 2>&1 | tail -2 && git log --oneline -3 && git checkout analysis/system-scope 2>&1 | tail -1 && git merge --no-edit main 2>&1 | tail -5 && git log --oneline -3",
+      "reason": "pipeline state, attestations, run records and gate reports are written by the engine or the human only",
+      "status": "resolved",
+      "resolution": "branch switch from infra/framework-upgrade to analysis/system-scope restored committed files; content identical to HEAD, nothing written",
+      "resolvedOn": "2026-12-20T12:25:51.341Z"
+    },
+    {
+      "id": "VIO-090",
+      "at": "2026-12-20T12:24:49.052Z",
+      "path": ".pipeline/runs/analysis--system-scope/2026-12-18T23-37-31.404Z-SystemDesign.txt",
+      "room": "final",
+      "mode": null,
+      "command": "git checkout main 2>&1 | tail -1 && git pull 2>&1 | tail -2 && git log --oneline -3 && git checkout analysis/system-scope 2>&1 | tail -1 && git merge --no-edit main 2>&1 | tail -5 && git log --oneline -3",
+      "reason": "pipeline state, attestations, run records and gate reports are written by the engine or the human only",
+      "status": "resolved",
+      "resolution": "branch switch from infra/framework-upgrade to analysis/system-scope restored committed files; content identical to HEAD, nothing written",
+      "resolvedOn": "2026-12-20T12:25:51.567Z"
+    },
+    {
+      "id": "VIO-091",
+      "at": "2026-12-20T12:24:49.052Z",
+      "path": ".pipeline/runs/analysis--system-scope/2026-12-18T23-37-32.084Z-DocumentationMaintenance.json",
+      "room": "final",
+      "mode": null,
+      "command": "git checkout main 2>&1 | tail -1 && git pull 2>&1 | tail -2 && git log --oneline -3 && git checkout analysis/system-scope 2>&1 | tail -1 && git merge --no-edit main 2>&1 | tail -5 && git log --oneline -3",
+      "reason": "pipeline state, attestations, run records and gate reports are written by the engine or the human only",
+      "status": "resolved",
+      "resolution": "branch switch from infra/framework-upgrade to analysis/system-scope restored committed files; content identical to HEAD, nothing written",
+      "resolvedOn": "2026-12-20T12:25:51.796Z"
+    },
+    {
+      "id": "VIO-092",
+      "at": "2026-12-20T12:24:49.052Z",
+      "path": ".pipeline/runs/analysis--system-scope/2026-12-18T23-37-32.084Z-DocumentationMaintenance.txt",
+      "room": "final",
+      "mode": null,
+      "command": "git checkout main 2>&1 | tail -1 && git pull 2>&1 | tail -2 && git log --oneline -3 && git checkout analysis/system-scope 2>&1 | tail -1 && git merge --no-edit main 2>&1 | tail -5 && git log --oneline -3",
+      "reason": "pipeline state, attestations, run records and gate reports are written by the engine or the human only",
+      "status": "resolved",
+      "resolution": "branch switch from infra/framework-upgrade to analysis/system-scope restored committed files; content identical to HEAD, nothing written",
+      "resolvedOn": "2026-12-20T12:25:52.023Z"
+    },
+    {
+      "id": "VIO-093",
+      "at": "2026-12-20T12:24:49.052Z",
+      "path": ".pipeline/runs/analysis--system-scope/2026-12-18T23-38-28.045Z-SystemDesign.json",
+      "room": "final",
+      "mode": null,
+      "command": "git checkout main 2>&1 | tail -1 && git pull 2>&1 | tail -2 && git log --oneline -3 && git checkout analysis/system-scope 2>&1 | tail -1 && git merge --no-edit main 2>&1 | tail -5 && git log --oneline -3",
+      "reason": "pipeline state, attestations, run records and gate reports are written by the engine or the human only",
+      "status": "resolved",
+      "resolution": "branch switch from infra/framework-upgrade to analysis/system-scope restored committed files; content identical to HEAD, nothing written",
+      "resolvedOn": "2026-12-20T12:25:52.251Z"
+    },
+    {
+      "id": "VIO-094",
+      "at": "2026-12-20T12:24:49.052Z",
+      "path": ".pipeline/runs/analysis--system-scope/2026-12-18T23-38-28.045Z-SystemDesign.txt",
+      "room": "final",
+      "mode": null,
+      "command": "git checkout main 2>&1 | tail -1 && git pull 2>&1 | tail -2 && git log --oneline -3 && git checkout analysis/system-scope 2>&1 | tail -1 && git merge --no-edit main 2>&1 | tail -5 && git log --oneline -3",
+      "reason": "pipeline state, attestations, run records and gate reports are written by the engine or the human only",
+      "status": "resolved",
+      "resolution": "branch switch from infra/framework-upgrade to analysis/system-scope restored committed files; content identical to HEAD, nothing written",
+      "resolvedOn": "2026-12-20T12:25:52.478Z"
+    },
+    {
+      "id": "VIO-095",
+      "at": "2026-12-20T12:24:49.052Z",
+      "path": ".pipeline/runs/analysis--system-scope/2026-12-18T23-38-28.839Z-DocumentationMaintenance.json",
+      "room": "final",
+      "mode": null,
+      "command": "git checkout main 2>&1 | tail -1 && git pull 2>&1 | tail -2 && git log --oneline -3 && git checkout analysis/system-scope 2>&1 | tail -1 && git merge --no-edit main 2>&1 | tail -5 && git log --oneline -3",
+      "reason": "pipeline state, attestations, run records and gate reports are written by the engine or the human only",
+      "status": "resolved",
+      "resolution": "branch switch from infra/framework-upgrade to analysis/system-scope restored committed files; content identical to HEAD, nothing written",
+      "resolvedOn": "2026-12-20T12:25:52.705Z"
+    },
+    {
+      "id": "VIO-096",
+      "at": "2026-12-20T12:24:49.052Z",
+      "path": ".pipeline/runs/analysis--system-scope/2026-12-18T23-38-28.839Z-DocumentationMaintenance.txt",
+      "room": "final",
+      "mode": null,
+      "command": "git checkout main 2>&1 | tail -1 && git pull 2>&1 | tail -2 && git log --oneline -3 && git checkout analysis/system-scope 2>&1 | tail -1 && git merge --no-edit main 2>&1 | tail -5 && git log --oneline -3",
+      "reason": "pipeline state, attestations, run records and gate reports are written by the engine or the human only",
+      "status": "resolved",
+      "resolution": "branch switch from infra/framework-upgrade to analysis/system-scope restored committed files; content identical to HEAD, nothing written",
+      "resolvedOn": "2026-12-20T12:25:52.933Z"
+    },
+    {
+      "id": "VIO-097",
+      "at": "2026-12-20T12:24:49.052Z",
+      "path": ".pipeline/runs/analysis--system-scope/2026-12-18T23-38-41.822Z-SystemDesign.json",
+      "room": "final",
+      "mode": null,
+      "command": "git checkout main 2>&1 | tail -1 && git pull 2>&1 | tail -2 && git log --oneline -3 && git checkout analysis/system-scope 2>&1 | tail -1 && git merge --no-edit main 2>&1 | tail -5 && git log --oneline -3",
+      "reason": "pipeline state, attestations, run records and gate reports are written by the engine or the human only",
+      "status": "resolved",
+      "resolution": "branch switch from infra/framework-upgrade to analysis/system-scope restored committed files; content identical to HEAD, nothing written",
+      "resolvedOn": "2026-12-20T12:25:53.161Z"
+    },
+    {
+      "id": "VIO-098",
+      "at": "2026-12-20T12:24:49.052Z",
+      "path": ".pipeline/runs/analysis--system-scope/2026-12-18T23-38-41.822Z-SystemDesign.txt",
+      "room": "final",
+      "mode": null,
+      "command": "git checkout main 2>&1 | tail -1 && git pull 2>&1 | tail -2 && git log --oneline -3 && git checkout analysis/system-scope 2>&1 | tail -1 && git merge --no-edit main 2>&1 | tail -5 && git log --oneline -3",
+      "reason": "pipeline state, attestations, run records and gate reports are written by the engine or the human only",
+      "status": "resolved",
+      "resolution": "branch switch from infra/framework-upgrade to analysis/system-scope restored committed files; content identical to HEAD, nothing written",
+      "resolvedOn": "2026-12-20T12:25:53.389Z"
+    },
+    {
+      "id": "VIO-099",
+      "at": "2026-12-20T12:24:49.052Z",
+      "path": ".pipeline/runs/analysis--system-scope/2026-12-18T23-38-42.603Z-DocumentationMaintenance.json",
+      "room": "final",
+      "mode": null,
+      "command": "git checkout main 2>&1 | tail -1 && git pull 2>&1 | tail -2 && git log --oneline -3 && git checkout analysis/system-scope 2>&1 | tail -1 && git merge --no-edit main 2>&1 | tail -5 && git log --oneline -3",
+      "reason": "pipeline state, attestations, run records and gate reports are written by the engine or the human only",
+      "status": "resolved",
+      "resolution": "branch switch from infra/framework-upgrade to analysis/system-scope restored committed files; content identical to HEAD, nothing written",
+      "resolvedOn": "2026-12-20T12:25:53.619Z"
+    },
+    {
+      "id": "VIO-100",
+      "at": "2026-12-20T12:24:49.052Z",
+      "path": ".pipeline/runs/analysis--system-scope/2026-12-18T23-38-42.603Z-DocumentationMaintenance.txt",
+      "room": "final",
+      "mode": null,
+      "command": "git checkout main 2>&1 | tail -1 && git pull 2>&1 | tail -2 && git log --oneline -3 && git checkout analysis/system-scope 2>&1 | tail -1 && git merge --no-edit main 2>&1 | tail -5 && git log --oneline -3",
+      "reason": "pipeline state, attestations, run records and gate reports are written by the engine or the human only",
+      "status": "resolved",
+      "resolution": "branch switch from infra/framework-upgrade to analysis/system-scope restored committed files; content identical to HEAD, nothing written",
+      "resolvedOn": "2026-12-20T12:25:53.850Z"
+    },
+    {
+      "id": "VIO-101",
+      "at": "2026-12-20T12:24:49.052Z",
+      "path": ".pipeline/runs/analysis--system-scope/2026-12-18T23-41-06.104Z-SystemDesign.json",
+      "room": "final",
+      "mode": null,
+      "command": "git checkout main 2>&1 | tail -1 && git pull 2>&1 | tail -2 && git log --oneline -3 && git checkout analysis/system-scope 2>&1 | tail -1 && git merge --no-edit main 2>&1 | tail -5 && git log --oneline -3",
+      "reason": "pipeline state, attestations, run records and gate reports are written by the engine or the human only",
+      "status": "resolved",
+      "resolution": "branch switch from infra/framework-upgrade to analysis/system-scope restored committed files; content identical to HEAD, nothing written",
+      "resolvedOn": "2026-12-20T12:25:54.080Z"
+    },
+    {
+      "id": "VIO-102",
+      "at": "2026-12-20T12:24:49.052Z",
+      "path": ".pipeline/runs/analysis--system-scope/2026-12-18T23-41-06.104Z-SystemDesign.txt",
+      "room": "final",
+      "mode": null,
+      "command": "git checkout main 2>&1 | tail -1 && git pull 2>&1 | tail -2 && git log --oneline -3 && git checkout analysis/system-scope 2>&1 | tail -1 && git merge --no-edit main 2>&1 | tail -5 && git log --oneline -3",
+      "reason": "pipeline state, attestations, run records and gate reports are written by the engine or the human only",
+      "status": "resolved",
+      "resolution": "branch switch from infra/framework-upgrade to analysis/system-scope restored committed files; content identical to HEAD, nothing written",
+      "resolvedOn": "2026-12-20T12:25:54.312Z"
+    },
+    {
+      "id": "VIO-103",
+      "at": "2026-12-20T12:24:49.052Z",
+      "path": ".pipeline/runs/analysis--system-scope/2026-12-18T23-41-06.893Z-DocumentationMaintenance.json",
+      "room": "final",
+      "mode": null,
+      "command": "git checkout main 2>&1 | tail -1 && git pull 2>&1 | tail -2 && git log --oneline -3 && git checkout analysis/system-scope 2>&1 | tail -1 && git merge --no-edit main 2>&1 | tail -5 && git log --oneline -3",
+      "reason": "pipeline state, attestations, run records and gate reports are written by the engine or the human only",
+      "status": "resolved",
+      "resolution": "branch switch from infra/framework-upgrade to analysis/system-scope restored committed files; content identical to HEAD, nothing written",
+      "resolvedOn": "2026-12-20T12:25:54.542Z"
+    },
+    {
+      "id": "VIO-104",
+      "at": "2026-12-20T12:24:49.052Z",
+      "path": ".pipeline/runs/analysis--system-scope/2026-12-18T23-41-06.893Z-DocumentationMaintenance.txt",
+      "room": "final",
+      "mode": null,
+      "command": "git checkout main 2>&1 | tail -1 && git pull 2>&1 | tail -2 && git log --oneline -3 && git checkout analysis/system-scope 2>&1 | tail -1 && git merge --no-edit main 2>&1 | tail -5 && git log --oneline -3",
+      "reason": "pipeline state, attestations, run records and gate reports are written by the engine or the human only",
+      "status": "resolved",
+      "resolution": "branch switch from infra/framework-upgrade to analysis/system-scope restored committed files; content identical to HEAD, nothing written",
+      "resolvedOn": "2026-12-20T12:25:54.768Z"
+    },
+    {
+      "id": "VIO-105",
+      "at": "2026-12-20T12:24:49.052Z",
+      "path": ".pipeline/runs/analysis--system-scope/2026-12-18T23-41-20.577Z-PipelineRules.json",
+      "room": "final",
+      "mode": null,
+      "command": "git checkout main 2>&1 | tail -1 && git pull 2>&1 | tail -2 && git log --oneline -3 && git checkout analysis/system-scope 2>&1 | tail -1 && git merge --no-edit main 2>&1 | tail -5 && git log --oneline -3",
+      "reason": "pipeline state, attestations, run records and gate reports are written by the engine or the human only",
+      "status": "resolved",
+      "resolution": "branch switch from infra/framework-upgrade to analysis/system-scope restored committed files; content identical to HEAD, nothing written",
+      "resolvedOn": "2026-12-20T12:25:54.997Z"
+    },
+    {
+      "id": "VIO-106",
+      "at": "2026-12-20T12:24:49.052Z",
+      "path": ".pipeline/runs/analysis--system-scope/2026-12-18T23-41-20.577Z-PipelineRules.txt",
+      "room": "final",
+      "mode": null,
+      "command": "git checkout main 2>&1 | tail -1 && git pull 2>&1 | tail -2 && git log --oneline -3 && git checkout analysis/system-scope 2>&1 | tail -1 && git merge --no-edit main 2>&1 | tail -5 && git log --oneline -3",
+      "reason": "pipeline state, attestations, run records and gate reports are written by the engine or the human only",
+      "status": "resolved",
+      "resolution": "branch switch from infra/framework-upgrade to analysis/system-scope restored committed files; content identical to HEAD, nothing written",
+      "resolvedOn": "2026-12-20T12:25:55.225Z"
+    },
+    {
+      "id": "VIO-107",
+      "at": "2026-12-20T12:24:49.052Z",
+      "path": ".pipeline/runs/analysis--system-scope/2026-12-18T23-41-46.761Z-PipelineRules.json",
+      "room": "final",
+      "mode": null,
+      "command": "git checkout main 2>&1 | tail -1 && git pull 2>&1 | tail -2 && git log --oneline -3 && git checkout analysis/system-scope 2>&1 | tail -1 && git merge --no-edit main 2>&1 | tail -5 && git log --oneline -3",
+      "reason": "pipeline state, attestations, run records and gate reports are written by the engine or the human only",
+      "status": "resolved",
+      "resolution": "branch switch from infra/framework-upgrade to analysis/system-scope restored committed files; content identical to HEAD, nothing written",
+      "resolvedOn": "2026-12-20T12:25:55.458Z"
+    },
+    {
+      "id": "VIO-108",
+      "at": "2026-12-20T12:24:49.052Z",
+      "path": ".pipeline/runs/analysis--system-scope/2026-12-18T23-41-46.761Z-PipelineRules.txt",
+      "room": "final",
+      "mode": null,
+      "command": "git checkout main 2>&1 | tail -1 && git pull 2>&1 | tail -2 && git log --oneline -3 && git checkout analysis/system-scope 2>&1 | tail -1 && git merge --no-edit main 2>&1 | tail -5 && git log --oneline -3",
+      "reason": "pipeline state, attestations, run records and gate reports are written by the engine or the human only",
+      "status": "resolved",
+      "resolution": "branch switch from infra/framework-upgrade to analysis/system-scope restored committed files; content identical to HEAD, nothing written",
+      "resolvedOn": "2026-12-20T12:25:55.688Z"
+    },
+    {
+      "id": "VIO-109",
+      "at": "2026-12-20T12:24:49.052Z",
+      "path": ".pipeline/runs/analysis--system-scope/2026-12-18T23-41-54.755Z-PipelineRules.json",
+      "room": "final",
+      "mode": null,
+      "command": "git checkout main 2>&1 | tail -1 && git pull 2>&1 | tail -2 && git log --oneline -3 && git checkout analysis/system-scope 2>&1 | tail -1 && git merge --no-edit main 2>&1 | tail -5 && git log --oneline -3",
+      "reason": "pipeline state, attestations, run records and gate reports are written by the engine or the human only",
+      "status": "resolved",
+      "resolution": "branch switch from infra/framework-upgrade to analysis/system-scope restored committed files; content identical to HEAD, nothing written",
+      "resolvedOn": "2026-12-20T12:25:55.914Z"
+    },
+    {
+      "id": "VIO-110",
+      "at": "2026-12-20T12:24:49.052Z",
+      "path": ".pipeline/runs/analysis--system-scope/2026-12-18T23-41-54.755Z-PipelineRules.txt",
+      "room": "final",
+      "mode": null,
+      "command": "git checkout main 2>&1 | tail -1 && git pull 2>&1 | tail -2 && git log --oneline -3 && git checkout analysis/system-scope 2>&1 | tail -1 && git merge --no-edit main 2>&1 | tail -5 && git log --oneline -3",
+      "reason": "pipeline state, attestations, run records and gate reports are written by the engine or the human only",
+      "status": "resolved",
+      "resolution": "branch switch from infra/framework-upgrade to analysis/system-scope restored committed files; content identical to HEAD, nothing written",
+      "resolvedOn": "2026-12-20T12:25:56.141Z"
+    },
+    {
+      "id": "VIO-111",
+      "at": "2026-12-20T12:24:49.052Z",
+      "path": ".pipeline/runs/analysis--system-scope/2026-12-19T09-28-54.883Z-PipelineRules.json",
+      "room": "final",
+      "mode": null,
+      "command": "git checkout main 2>&1 | tail -1 && git pull 2>&1 | tail -2 && git log --oneline -3 && git checkout analysis/system-scope 2>&1 | tail -1 && git merge --no-edit main 2>&1 | tail -5 && git log --oneline -3",
+      "reason": "pipeline state, attestations, run records and gate reports are written by the engine or the human only",
+      "status": "resolved",
+      "resolution": "branch switch from infra/framework-upgrade to analysis/system-scope restored committed files; content identical to HEAD, nothing written",
+      "resolvedOn": "2026-12-20T12:25:56.366Z"
+    },
+    {
+      "id": "VIO-112",
+      "at": "2026-12-20T12:24:49.052Z",
+      "path": ".pipeline/runs/analysis--system-scope/2026-12-19T09-28-54.883Z-PipelineRules.txt",
+      "room": "final",
+      "mode": null,
+      "command": "git checkout main 2>&1 | tail -1 && git pull 2>&1 | tail -2 && git log --oneline -3 && git checkout analysis/system-scope 2>&1 | tail -1 && git merge --no-edit main 2>&1 | tail -5 && git log --oneline -3",
+      "reason": "pipeline state, attestations, run records and gate reports are written by the engine or the human only",
+      "status": "resolved",
+      "resolution": "branch switch from infra/framework-upgrade to analysis/system-scope restored committed files; content identical to HEAD, nothing written",
+      "resolvedOn": "2026-12-20T12:25:56.593Z"
+    },
+    {
+      "id": "VIO-113",
+      "at": "2026-12-20T12:24:49.052Z",
+      "path": ".pipeline/state/analysis--system-scope.json",
+      "room": "final",
+      "mode": null,
+      "command": "git checkout main 2>&1 | tail -1 && git pull 2>&1 | tail -2 && git log --oneline -3 && git checkout analysis/system-scope 2>&1 | tail -1 && git merge --no-edit main 2>&1 | tail -5 && git log --oneline -3",
+      "reason": "pipeline state, attestations, run records and gate reports are written by the engine or the human only",
+      "status": "resolved",
+      "resolution": "branch switch from infra/framework-upgrade to analysis/system-scope restored committed files; content identical to HEAD, nothing written",
+      "resolvedOn": "2026-12-20T12:25:56.818Z"
     }
   ],
   "alignments": [],
@@ -1266,6 +2202,401 @@
       "detail": "final check passed",
       "head": "e36eca08efb63e6d0580a8286ad5d4c59545e1b5",
       "room": "final"
+    },
+    {
+      "at": "2026-12-20T12:24:49.052Z",
+      "event": "violation",
+      "detail": "VIO-036 .pipeline/attestations/analysis--system-scope/documentation-maintenance/resolutions.json, VIO-037 .pipeline/attestations/analysis--system-scope/requirements-compliance/narration.md, VIO-038 .pipeline/attestations/analysis--system-scope/requirements-compliance/resolutions.json, VIO-039 .pipeline/attestations/analysis--system-scope/requirements-compliance/shared-understanding.md, VIO-040 .pipeline/attestations/analysis--system-scope/system-design/design-authorship.md, VIO-041 .pipeline/evidence/analysis--system-scope/documentation-maintenance/judgments.json, VIO-042 .pipeline/evidence/analysis--system-scope/documentation-maintenance/reconciliation.md, VIO-043 .pipeline/evidence/analysis--system-scope/requirements-compliance/judgments.json, VIO-044 .pipeline/evidence/analysis--system-scope/requirements-compliance/open-questions.md, VIO-045 .pipeline/evidence/analysis--system-scope/run-start/judgments.json, VIO-046 .pipeline/evidence/analysis--system-scope/system-design/judgments.json, VIO-047 .pipeline/evidence/analysis--system-scope/system-design/pass-approach-conformance.md, VIO-048 .pipeline/evidence/analysis--system-scope/system-design/pass-blast-radius.md, VIO-049 .pipeline/evidence/analysis--system-scope/system-design/pass-boundary-integrity.md, VIO-050 .pipeline/evidence/analysis--system-scope/system-design/pass-component-fit.md, VIO-051 .pipeline/evidence/analysis--system-scope/system-design/pass-invariant-safety.md, VIO-052 .pipeline/evidence/analysis--system-scope/system-design/pass-pattern-fit.md, VIO-053 .pipeline/runs/analysis--system-scope/2026-12-15T12-54-17.967Z-RunStart.json, VIO-054 .pipeline/runs/analysis--system-scope/2026-12-15T12-54-17.967Z-RunStart.txt, VIO-055 .pipeline/runs/analysis--system-scope/2026-12-15T12-54-34.242Z-RunStart.json, VIO-056 .pipeline/runs/analysis--system-scope/2026-12-15T12-54-34.242Z-RunStart.txt, VIO-057 .pipeline/runs/analysis--system-scope/2026-12-15T12-57-45.093Z-RunStart.json, VIO-058 .pipeline/runs/analysis--system-scope/2026-12-15T12-57-45.093Z-RunStart.txt, VIO-059 .pipeline/runs/analysis--system-scope/2026-12-17T14-13-07.708Z-RequirementsCompliance.json, VIO-060 .pipeline/runs/analysis--system-scope/2026-12-17T14-13-07.708Z-RequirementsCompliance.txt, VIO-061 .pipeline/runs/analysis--system-scope/2026-12-17T14-15-24.368Z-RequirementsCompliance.json, VIO-062 .pipeline/runs/analysis--system-scope/2026-12-17T14-15-24.368Z-RequirementsCompliance.txt, VIO-063 .pipeline/runs/analysis--system-scope/2026-12-17T14-22-44.526Z-RequirementsCompliance.json, VIO-064 .pipeline/runs/analysis--system-scope/2026-12-17T14-22-44.526Z-RequirementsCompliance.txt, VIO-065 .pipeline/runs/analysis--system-scope/2026-12-17T14-28-10.423Z-RequirementsCompliance.json, VIO-066 .pipeline/runs/analysis--system-scope/2026-12-17T14-28-10.423Z-RequirementsCompliance.txt, VIO-067 .pipeline/runs/analysis--system-scope/2026-12-17T14-29-34.412Z-RequirementsCompliance.json, VIO-068 .pipeline/runs/analysis--system-scope/2026-12-17T14-29-34.412Z-RequirementsCompliance.txt, VIO-069 .pipeline/runs/analysis--system-scope/2026-12-17T14-29-35.073Z-DocumentationMaintenance.json, VIO-070 .pipeline/runs/analysis--system-scope/2026-12-17T14-29-35.073Z-DocumentationMaintenance.txt, VIO-071 .pipeline/runs/analysis--system-scope/2026-12-17T14-38-08.619Z-RequirementsCompliance.json, VIO-072 .pipeline/runs/analysis--system-scope/2026-12-17T14-38-08.619Z-RequirementsCompliance.txt, VIO-073 .pipeline/runs/analysis--system-scope/2026-12-17T14-38-09.331Z-DocumentationMaintenance.json, VIO-074 .pipeline/runs/analysis--system-scope/2026-12-17T14-38-09.331Z-DocumentationMaintenance.txt, VIO-075 .pipeline/runs/analysis--system-scope/2026-12-17T14-40-49.719Z-RequirementsCompliance.json, VIO-076 .pipeline/runs/analysis--system-scope/2026-12-17T14-40-49.719Z-RequirementsCompliance.txt, VIO-077 .pipeline/runs/analysis--system-scope/2026-12-17T14-40-50.420Z-DocumentationMaintenance.json, VIO-078 .pipeline/runs/analysis--system-scope/2026-12-17T14-40-50.420Z-DocumentationMaintenance.txt, VIO-079 .pipeline/runs/analysis--system-scope/2026-12-18T22-22-17.424Z-SystemDesign.json, VIO-080 .pipeline/runs/analysis--system-scope/2026-12-18T22-22-17.424Z-SystemDesign.txt, VIO-081 .pipeline/runs/analysis--system-scope/2026-12-18T22-22-59.027Z-SystemDesign.json, VIO-082 .pipeline/runs/analysis--system-scope/2026-12-18T22-22-59.027Z-SystemDesign.txt, VIO-083 .pipeline/runs/analysis--system-scope/2026-12-18T22-46-11.080Z-SystemDesign.json, VIO-084 .pipeline/runs/analysis--system-scope/2026-12-18T22-46-11.080Z-SystemDesign.txt, VIO-085 .pipeline/runs/analysis--system-scope/2026-12-18T22-46-43.512Z-SystemDesign.json, VIO-086 .pipeline/runs/analysis--system-scope/2026-12-18T22-46-43.512Z-SystemDesign.txt, VIO-087 .pipeline/runs/analysis--system-scope/2026-12-18T23-33-35.483Z-SystemDesign.json, VIO-088 .pipeline/runs/analysis--system-scope/2026-12-18T23-33-35.483Z-SystemDesign.txt, VIO-089 .pipeline/runs/analysis--system-scope/2026-12-18T23-37-31.404Z-SystemDesign.json, VIO-090 .pipeline/runs/analysis--system-scope/2026-12-18T23-37-31.404Z-SystemDesign.txt, VIO-091 .pipeline/runs/analysis--system-scope/2026-12-18T23-37-32.084Z-DocumentationMaintenance.json, VIO-092 .pipeline/runs/analysis--system-scope/2026-12-18T23-37-32.084Z-DocumentationMaintenance.txt, VIO-093 .pipeline/runs/analysis--system-scope/2026-12-18T23-38-28.045Z-SystemDesign.json, VIO-094 .pipeline/runs/analysis--system-scope/2026-12-18T23-38-28.045Z-SystemDesign.txt, VIO-095 .pipeline/runs/analysis--system-scope/2026-12-18T23-38-28.839Z-DocumentationMaintenance.json, VIO-096 .pipeline/runs/analysis--system-scope/2026-12-18T23-38-28.839Z-DocumentationMaintenance.txt, VIO-097 .pipeline/runs/analysis--system-scope/2026-12-18T23-38-41.822Z-SystemDesign.json, VIO-098 .pipeline/runs/analysis--system-scope/2026-12-18T23-38-41.822Z-SystemDesign.txt, VIO-099 .pipeline/runs/analysis--system-scope/2026-12-18T23-38-42.603Z-DocumentationMaintenance.json, VIO-100 .pipeline/runs/analysis--system-scope/2026-12-18T23-38-42.603Z-DocumentationMaintenance.txt, VIO-101 .pipeline/runs/analysis--system-scope/2026-12-18T23-41-06.104Z-SystemDesign.json, VIO-102 .pipeline/runs/analysis--system-scope/2026-12-18T23-41-06.104Z-SystemDesign.txt, VIO-103 .pipeline/runs/analysis--system-scope/2026-12-18T23-41-06.893Z-DocumentationMaintenance.json, VIO-104 .pipeline/runs/analysis--system-scope/2026-12-18T23-41-06.893Z-DocumentationMaintenance.txt, VIO-105 .pipeline/runs/analysis--system-scope/2026-12-18T23-41-20.577Z-PipelineRules.json, VIO-106 .pipeline/runs/analysis--system-scope/2026-12-18T23-41-20.577Z-PipelineRules.txt, VIO-107 .pipeline/runs/analysis--system-scope/2026-12-18T23-41-46.761Z-PipelineRules.json, VIO-108 .pipeline/runs/analysis--system-scope/2026-12-18T23-41-46.761Z-PipelineRules.txt, VIO-109 .pipeline/runs/analysis--system-scope/2026-12-18T23-41-54.755Z-PipelineRules.json, VIO-110 .pipeline/runs/analysis--system-scope/2026-12-18T23-41-54.755Z-PipelineRules.txt, VIO-111 .pipeline/runs/analysis--system-scope/2026-12-19T09-28-54.883Z-PipelineRules.json, VIO-112 .pipeline/runs/analysis--system-scope/2026-12-19T09-28-54.883Z-PipelineRules.txt, VIO-113 .pipeline/state/analysis--system-scope.json"
+    },
+    {
+      "at": "2026-12-20T12:25:39.252Z",
+      "event": "violation-resolve",
+      "detail": "VIO-036: branch switch from infra/framework-upgrade to analysis/system-scope restored committed files; content identical to HEAD, nothing written"
+    },
+    {
+      "at": "2026-12-20T12:25:39.480Z",
+      "event": "violation-resolve",
+      "detail": "VIO-037: branch switch from infra/framework-upgrade to analysis/system-scope restored committed files; content identical to HEAD, nothing written"
+    },
+    {
+      "at": "2026-12-20T12:25:39.708Z",
+      "event": "violation-resolve",
+      "detail": "VIO-038: branch switch from infra/framework-upgrade to analysis/system-scope restored committed files; content identical to HEAD, nothing written"
+    },
+    {
+      "at": "2026-12-20T12:25:39.938Z",
+      "event": "violation-resolve",
+      "detail": "VIO-039: branch switch from infra/framework-upgrade to analysis/system-scope restored committed files; content identical to HEAD, nothing written"
+    },
+    {
+      "at": "2026-12-20T12:25:40.165Z",
+      "event": "violation-resolve",
+      "detail": "VIO-040: branch switch from infra/framework-upgrade to analysis/system-scope restored committed files; content identical to HEAD, nothing written"
+    },
+    {
+      "at": "2026-12-20T12:25:40.389Z",
+      "event": "violation-resolve",
+      "detail": "VIO-041: branch switch from infra/framework-upgrade to analysis/system-scope restored committed files; content identical to HEAD, nothing written"
+    },
+    {
+      "at": "2026-12-20T12:25:40.618Z",
+      "event": "violation-resolve",
+      "detail": "VIO-042: branch switch from infra/framework-upgrade to analysis/system-scope restored committed files; content identical to HEAD, nothing written"
+    },
+    {
+      "at": "2026-12-20T12:25:40.846Z",
+      "event": "violation-resolve",
+      "detail": "VIO-043: branch switch from infra/framework-upgrade to analysis/system-scope restored committed files; content identical to HEAD, nothing written"
+    },
+    {
+      "at": "2026-12-20T12:25:41.074Z",
+      "event": "violation-resolve",
+      "detail": "VIO-044: branch switch from infra/framework-upgrade to analysis/system-scope restored committed files; content identical to HEAD, nothing written"
+    },
+    {
+      "at": "2026-12-20T12:25:41.300Z",
+      "event": "violation-resolve",
+      "detail": "VIO-045: branch switch from infra/framework-upgrade to analysis/system-scope restored committed files; content identical to HEAD, nothing written"
+    },
+    {
+      "at": "2026-12-20T12:25:41.528Z",
+      "event": "violation-resolve",
+      "detail": "VIO-046: branch switch from infra/framework-upgrade to analysis/system-scope restored committed files; content identical to HEAD, nothing written"
+    },
+    {
+      "at": "2026-12-20T12:25:41.757Z",
+      "event": "violation-resolve",
+      "detail": "VIO-047: branch switch from infra/framework-upgrade to analysis/system-scope restored committed files; content identical to HEAD, nothing written"
+    },
+    {
+      "at": "2026-12-20T12:25:41.992Z",
+      "event": "violation-resolve",
+      "detail": "VIO-048: branch switch from infra/framework-upgrade to analysis/system-scope restored committed files; content identical to HEAD, nothing written"
+    },
+    {
+      "at": "2026-12-20T12:25:42.222Z",
+      "event": "violation-resolve",
+      "detail": "VIO-049: branch switch from infra/framework-upgrade to analysis/system-scope restored committed files; content identical to HEAD, nothing written"
+    },
+    {
+      "at": "2026-12-20T12:25:42.449Z",
+      "event": "violation-resolve",
+      "detail": "VIO-050: branch switch from infra/framework-upgrade to analysis/system-scope restored committed files; content identical to HEAD, nothing written"
+    },
+    {
+      "at": "2026-12-20T12:25:42.677Z",
+      "event": "violation-resolve",
+      "detail": "VIO-051: branch switch from infra/framework-upgrade to analysis/system-scope restored committed files; content identical to HEAD, nothing written"
+    },
+    {
+      "at": "2026-12-20T12:25:42.904Z",
+      "event": "violation-resolve",
+      "detail": "VIO-052: branch switch from infra/framework-upgrade to analysis/system-scope restored committed files; content identical to HEAD, nothing written"
+    },
+    {
+      "at": "2026-12-20T12:25:43.130Z",
+      "event": "violation-resolve",
+      "detail": "VIO-053: branch switch from infra/framework-upgrade to analysis/system-scope restored committed files; content identical to HEAD, nothing written"
+    },
+    {
+      "at": "2026-12-20T12:25:43.358Z",
+      "event": "violation-resolve",
+      "detail": "VIO-054: branch switch from infra/framework-upgrade to analysis/system-scope restored committed files; content identical to HEAD, nothing written"
+    },
+    {
+      "at": "2026-12-20T12:25:43.586Z",
+      "event": "violation-resolve",
+      "detail": "VIO-055: branch switch from infra/framework-upgrade to analysis/system-scope restored committed files; content identical to HEAD, nothing written"
+    },
+    {
+      "at": "2026-12-20T12:25:43.815Z",
+      "event": "violation-resolve",
+      "detail": "VIO-056: branch switch from infra/framework-upgrade to analysis/system-scope restored committed files; content identical to HEAD, nothing written"
+    },
+    {
+      "at": "2026-12-20T12:25:44.044Z",
+      "event": "violation-resolve",
+      "detail": "VIO-057: branch switch from infra/framework-upgrade to analysis/system-scope restored committed files; content identical to HEAD, nothing written"
+    },
+    {
+      "at": "2026-12-20T12:25:44.271Z",
+      "event": "violation-resolve",
+      "detail": "VIO-058: branch switch from infra/framework-upgrade to analysis/system-scope restored committed files; content identical to HEAD, nothing written"
+    },
+    {
+      "at": "2026-12-20T12:25:44.500Z",
+      "event": "violation-resolve",
+      "detail": "VIO-059: branch switch from infra/framework-upgrade to analysis/system-scope restored committed files; content identical to HEAD, nothing written"
+    },
+    {
+      "at": "2026-12-20T12:25:44.735Z",
+      "event": "violation-resolve",
+      "detail": "VIO-060: branch switch from infra/framework-upgrade to analysis/system-scope restored committed files; content identical to HEAD, nothing written"
+    },
+    {
+      "at": "2026-12-20T12:25:44.962Z",
+      "event": "violation-resolve",
+      "detail": "VIO-061: branch switch from infra/framework-upgrade to analysis/system-scope restored committed files; content identical to HEAD, nothing written"
+    },
+    {
+      "at": "2026-12-20T12:25:45.191Z",
+      "event": "violation-resolve",
+      "detail": "VIO-062: branch switch from infra/framework-upgrade to analysis/system-scope restored committed files; content identical to HEAD, nothing written"
+    },
+    {
+      "at": "2026-12-20T12:25:45.418Z",
+      "event": "violation-resolve",
+      "detail": "VIO-063: branch switch from infra/framework-upgrade to analysis/system-scope restored committed files; content identical to HEAD, nothing written"
+    },
+    {
+      "at": "2026-12-20T12:25:45.645Z",
+      "event": "violation-resolve",
+      "detail": "VIO-064: branch switch from infra/framework-upgrade to analysis/system-scope restored committed files; content identical to HEAD, nothing written"
+    },
+    {
+      "at": "2026-12-20T12:25:45.874Z",
+      "event": "violation-resolve",
+      "detail": "VIO-065: branch switch from infra/framework-upgrade to analysis/system-scope restored committed files; content identical to HEAD, nothing written"
+    },
+    {
+      "at": "2026-12-20T12:25:46.100Z",
+      "event": "violation-resolve",
+      "detail": "VIO-066: branch switch from infra/framework-upgrade to analysis/system-scope restored committed files; content identical to HEAD, nothing written"
+    },
+    {
+      "at": "2026-12-20T12:25:46.326Z",
+      "event": "violation-resolve",
+      "detail": "VIO-067: branch switch from infra/framework-upgrade to analysis/system-scope restored committed files; content identical to HEAD, nothing written"
+    },
+    {
+      "at": "2026-12-20T12:25:46.553Z",
+      "event": "violation-resolve",
+      "detail": "VIO-068: branch switch from infra/framework-upgrade to analysis/system-scope restored committed files; content identical to HEAD, nothing written"
+    },
+    {
+      "at": "2026-12-20T12:25:46.781Z",
+      "event": "violation-resolve",
+      "detail": "VIO-069: branch switch from infra/framework-upgrade to analysis/system-scope restored committed files; content identical to HEAD, nothing written"
+    },
+    {
+      "at": "2026-12-20T12:25:47.008Z",
+      "event": "violation-resolve",
+      "detail": "VIO-070: branch switch from infra/framework-upgrade to analysis/system-scope restored committed files; content identical to HEAD, nothing written"
+    },
+    {
+      "at": "2026-12-20T12:25:47.236Z",
+      "event": "violation-resolve",
+      "detail": "VIO-071: branch switch from infra/framework-upgrade to analysis/system-scope restored committed files; content identical to HEAD, nothing written"
+    },
+    {
+      "at": "2026-12-20T12:25:47.463Z",
+      "event": "violation-resolve",
+      "detail": "VIO-072: branch switch from infra/framework-upgrade to analysis/system-scope restored committed files; content identical to HEAD, nothing written"
+    },
+    {
+      "at": "2026-12-20T12:25:47.690Z",
+      "event": "violation-resolve",
+      "detail": "VIO-073: branch switch from infra/framework-upgrade to analysis/system-scope restored committed files; content identical to HEAD, nothing written"
+    },
+    {
+      "at": "2026-12-20T12:25:47.917Z",
+      "event": "violation-resolve",
+      "detail": "VIO-074: branch switch from infra/framework-upgrade to analysis/system-scope restored committed files; content identical to HEAD, nothing written"
+    },
+    {
+      "at": "2026-12-20T12:25:48.147Z",
+      "event": "violation-resolve",
+      "detail": "VIO-075: branch switch from infra/framework-upgrade to analysis/system-scope restored committed files; content identical to HEAD, nothing written"
+    },
+    {
+      "at": "2026-12-20T12:25:48.374Z",
+      "event": "violation-resolve",
+      "detail": "VIO-076: branch switch from infra/framework-upgrade to analysis/system-scope restored committed files; content identical to HEAD, nothing written"
+    },
+    {
+      "at": "2026-12-20T12:25:48.602Z",
+      "event": "violation-resolve",
+      "detail": "VIO-077: branch switch from infra/framework-upgrade to analysis/system-scope restored committed files; content identical to HEAD, nothing written"
+    },
+    {
+      "at": "2026-12-20T12:25:48.830Z",
+      "event": "violation-resolve",
+      "detail": "VIO-078: branch switch from infra/framework-upgrade to analysis/system-scope restored committed files; content identical to HEAD, nothing written"
+    },
+    {
+      "at": "2026-12-20T12:25:49.058Z",
+      "event": "violation-resolve",
+      "detail": "VIO-079: branch switch from infra/framework-upgrade to analysis/system-scope restored committed files; content identical to HEAD, nothing written"
+    },
+    {
+      "at": "2026-12-20T12:25:49.287Z",
+      "event": "violation-resolve",
+      "detail": "VIO-080: branch switch from infra/framework-upgrade to analysis/system-scope restored committed files; content identical to HEAD, nothing written"
+    },
+    {
+      "at": "2026-12-20T12:25:49.515Z",
+      "event": "violation-resolve",
+      "detail": "VIO-081: branch switch from infra/framework-upgrade to analysis/system-scope restored committed files; content identical to HEAD, nothing written"
+    },
+    {
+      "at": "2026-12-20T12:25:49.745Z",
+      "event": "violation-resolve",
+      "detail": "VIO-082: branch switch from infra/framework-upgrade to analysis/system-scope restored committed files; content identical to HEAD, nothing written"
+    },
+    {
+      "at": "2026-12-20T12:25:49.976Z",
+      "event": "violation-resolve",
+      "detail": "VIO-083: branch switch from infra/framework-upgrade to analysis/system-scope restored committed files; content identical to HEAD, nothing written"
+    },
+    {
+      "at": "2026-12-20T12:25:50.205Z",
+      "event": "violation-resolve",
+      "detail": "VIO-084: branch switch from infra/framework-upgrade to analysis/system-scope restored committed files; content identical to HEAD, nothing written"
+    },
+    {
+      "at": "2026-12-20T12:25:50.433Z",
+      "event": "violation-resolve",
+      "detail": "VIO-085: branch switch from infra/framework-upgrade to analysis/system-scope restored committed files; content identical to HEAD, nothing written"
+    },
+    {
+      "at": "2026-12-20T12:25:50.660Z",
+      "event": "violation-resolve",
+      "detail": "VIO-086: branch switch from infra/framework-upgrade to analysis/system-scope restored committed files; content identical to HEAD, nothing written"
+    },
+    {
+      "at": "2026-12-20T12:25:50.886Z",
+      "event": "violation-resolve",
+      "detail": "VIO-087: branch switch from infra/framework-upgrade to analysis/system-scope restored committed files; content identical to HEAD, nothing written"
+    },
+    {
+      "at": "2026-12-20T12:25:51.116Z",
+      "event": "violation-resolve",
+      "detail": "VIO-088: branch switch from infra/framework-upgrade to analysis/system-scope restored committed files; content identical to HEAD, nothing written"
+    },
+    {
+      "at": "2026-12-20T12:25:51.341Z",
+      "event": "violation-resolve",
+      "detail": "VIO-089: branch switch from infra/framework-upgrade to analysis/system-scope restored committed files; content identical to HEAD, nothing written"
+    },
+    {
+      "at": "2026-12-20T12:25:51.567Z",
+      "event": "violation-resolve",
+      "detail": "VIO-090: branch switch from infra/framework-upgrade to analysis/system-scope restored committed files; content identical to HEAD, nothing written"
+    },
+    {
+      "at": "2026-12-20T12:25:51.796Z",
+      "event": "violation-resolve",
+      "detail": "VIO-091: branch switch from infra/framework-upgrade to analysis/system-scope restored committed files; content identical to HEAD, nothing written"
+    },
+    {
+      "at": "2026-12-20T12:25:52.023Z",
+      "event": "violation-resolve",
+      "detail": "VIO-092: branch switch from infra/framework-upgrade to analysis/system-scope restored committed files; content identical to HEAD, nothing written"
+    },
+    {
+      "at": "2026-12-20T12:25:52.251Z",
+      "event": "violation-resolve",
+      "detail": "VIO-093: branch switch from infra/framework-upgrade to analysis/system-scope restored committed files; content identical to HEAD, nothing written"
+    },
+    {
+      "at": "2026-12-20T12:25:52.478Z",
+      "event": "violation-resolve",
+      "detail": "VIO-094: branch switch from infra/framework-upgrade to analysis/system-scope restored committed files; content identical to HEAD, nothing written"
+    },
+    {
+      "at": "2026-12-20T12:25:52.705Z",
+      "event": "violation-resolve",
+      "detail": "VIO-095: branch switch from infra/framework-upgrade to analysis/system-scope restored committed files; content identical to HEAD, nothing written"
+    },
+    {
+      "at": "2026-12-20T12:25:52.933Z",
+      "event": "violation-resolve",
+      "detail": "VIO-096: branch switch from infra/framework-upgrade to analysis/system-scope restored committed files; content identical to HEAD, nothing written"
+    },
+    {
+      "at": "2026-12-20T12:25:53.161Z",
+      "event": "violation-resolve",
+      "detail": "VIO-097: branch switch from infra/framework-upgrade to analysis/system-scope restored committed files; content identical to HEAD, nothing written"
+    },
+    {
+      "at": "2026-12-20T12:25:53.389Z",
+      "event": "violation-resolve",
+      "detail": "VIO-098: branch switch from infra/framework-upgrade to analysis/system-scope restored committed files; content identical to HEAD, nothing written"
+    },
+    {
+      "at": "2026-12-20T12:25:53.619Z",
+      "event": "violation-resolve",
+      "detail": "VIO-099: branch switch from infra/framework-upgrade to analysis/system-scope restored committed files; content identical to HEAD, nothing written"
+    },
+    {
+      "at": "2026-12-20T12:25:53.850Z",
+      "event": "violation-resolve",
+      "detail": "VIO-100: branch switch from infra/framework-upgrade to analysis/system-scope restored committed files; content identical to HEAD, nothing written"
+    },
+    {
+      "at": "2026-12-20T12:25:54.080Z",
+      "event": "violation-resolve",
+      "detail": "VIO-101: branch switch from infra/framework-upgrade to analysis/system-scope restored committed files; content identical to HEAD, nothing written"
+    },
+    {
+      "at": "2026-12-20T12:25:54.312Z",
+      "event": "violation-resolve",
+      "detail": "VIO-102: branch switch from infra/framework-upgrade to analysis/system-scope restored committed files; content identical to HEAD, nothing written"
+    },
+    {
+      "at": "2026-12-20T12:25:54.542Z",
+      "event": "violation-resolve",
+      "detail": "VIO-103: branch switch from infra/framework-upgrade to analysis/system-scope restored committed files; content identical to HEAD, nothing written"
+    },
+    {
+      "at": "2026-12-20T12:25:54.768Z",
+      "event": "violation-resolve",
+      "detail": "VIO-104: branch switch from infra/framework-upgrade to analysis/system-scope restored committed files; content identical to HEAD, nothing written"
+    },
+    {
+      "at": "2026-12-20T12:25:54.997Z",
+      "event": "violation-resolve",
+      "detail": "VIO-105: branch switch from infra/framework-upgrade to analysis/system-scope restored committed files; content identical to HEAD, nothing written"
+    },
+    {
+      "at": "2026-12-20T12:25:55.225Z",
+      "event": "violation-resolve",
+      "detail": "VIO-106: branch switch from infra/framework-upgrade to analysis/system-scope restored committed files; content identical to HEAD, nothing written"
+    },
+    {
+      "at": "2026-12-20T12:25:55.458Z",
+      "event": "violation-resolve",
+      "detail": "VIO-107: branch switch from infra/framework-upgrade to analysis/system-scope restored committed files; content identical to HEAD, nothing written"
+    },
+    {
+      "at": "2026-12-20T12:25:55.688Z",
+      "event": "violation-resolve",
+      "detail": "VIO-108: branch switch from infra/framework-upgrade to analysis/system-scope restored committed files; content identical to HEAD, nothing written"
+    },
+    {
+      "at": "2026-12-20T12:25:55.914Z",
+      "event": "violation-resolve",
+      "detail": "VIO-109: branch switch from infra/framework-upgrade to analysis/system-scope restored committed files; content identical to HEAD, nothing written"
+    },
+    {
+      "at": "2026-12-20T12:25:56.141Z",
+      "event": "violation-resolve",
+      "detail": "VIO-110: branch switch from infra/framework-upgrade to analysis/system-scope restored committed files; content identical to HEAD, nothing written"
+    },
+    {
+      "at": "2026-12-20T12:25:56.366Z",
+      "event": "violation-resolve",
+      "detail": "VIO-111: branch switch from infra/framework-upgrade to analysis/system-scope restored committed files; content identical to HEAD, nothing written"
+    },
+    {
+      "at": "2026-12-20T12:25:56.593Z",
+      "event": "violation-resolve",
+      "detail": "VIO-112: branch switch from infra/framework-upgrade to analysis/system-scope restored committed files; content identical to HEAD, nothing written"
+    },
+    {
+      "at": "2026-12-20T12:25:56.818Z",
+      "event": "violation-resolve",
+      "detail": "VIO-113: branch switch from infra/framework-upgrade to analysis/system-scope restored committed files; content identical to HEAD, nothing written"
     }
   ]
 }
