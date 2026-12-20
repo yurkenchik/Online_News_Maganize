@@ -100,7 +100,32 @@
     }
   ],
   "slices": [],
-  "violations": [],
+  "violations": [
+    {
+      "id": "VIO-001",
+      "at": "2026-12-20T21:48:53.417Z",
+      "path": ".pipeline/runs/infra--system-architecture/2026-12-20T21-48-53.043Z-Architecture.json",
+      "room": "architecture",
+      "mode": null,
+      "command": "git add .pipeline && git commit -q -m \"Recorded the owner's architecture approval\n\nDocs-Impact: none — owner attestation only\" && git log --oneline -1 && .pipeline/bin/pipeline gate | grep -v GatePassed",
+      "reason": "pipeline state, attestations, run records and gate reports are written by the engine or the human only (the command was not read as a plain engine call: 'git' is neither an engine call nor a read-only filter (cd, head, tail, grep, jq, sort, wc, cut, cat, uniq, tr, nl, column, echo, true))",
+      "status": "resolved",
+      "resolution": "gate report written by pipeline gate, chained after git commit by the agent",
+      "resolvedOn": "2026-12-20T21:49:12.343Z"
+    },
+    {
+      "id": "VIO-002",
+      "at": "2026-12-20T21:48:53.417Z",
+      "path": ".pipeline/runs/infra--system-architecture/2026-12-20T21-48-53.043Z-Architecture.txt",
+      "room": "architecture",
+      "mode": null,
+      "command": "git add .pipeline && git commit -q -m \"Recorded the owner's architecture approval\n\nDocs-Impact: none — owner attestation only\" && git log --oneline -1 && .pipeline/bin/pipeline gate | grep -v GatePassed",
+      "reason": "pipeline state, attestations, run records and gate reports are written by the engine or the human only (the command was not read as a plain engine call: 'git' is neither an engine call nor a read-only filter (cd, head, tail, grep, jq, sort, wc, cut, cat, uniq, tr, nl, column, echo, true))",
+      "status": "resolved",
+      "resolution": "gate report written by pipeline gate, chained after git commit by the agent",
+      "resolvedOn": "2026-12-20T21:49:12.597Z"
+    }
+  ],
   "alignments": [],
   "history": [
     {
@@ -151,6 +176,21 @@
       "at": "2026-12-20T19:21:28.667Z",
       "event": "park",
       "detail": "PARK-005 for the roadmap: feature/accounts: ArchUnit rules from ARCHITECTURE.md section 6 (ports placement, published contracts, platform depends on nothing, accounts depends on no business module, vendor folders) and removal of the empty-layer allowances"
+    },
+    {
+      "at": "2026-12-20T21:48:53.417Z",
+      "event": "violation",
+      "detail": "VIO-001 .pipeline/runs/infra--system-architecture/2026-12-20T21-48-53.043Z-Architecture.json, VIO-002 .pipeline/runs/infra--system-architecture/2026-12-20T21-48-53.043Z-Architecture.txt"
+    },
+    {
+      "at": "2026-12-20T21:49:12.343Z",
+      "event": "violation-resolve",
+      "detail": "VIO-001: gate report written by pipeline gate, chained after git commit by the agent"
+    },
+    {
+      "at": "2026-12-20T21:49:12.597Z",
+      "event": "violation-resolve",
+      "detail": "VIO-002: gate report written by pipeline gate, chained after git commit by the agent"
     }
   ]
 }
