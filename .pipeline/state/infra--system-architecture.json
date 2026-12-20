@@ -42,7 +42,63 @@
       "at": "2026-12-20T18:58:16.620Z"
     }
   ],
-  "parked": [],
+  "parked": [
+    {
+      "id": "PARK-001",
+      "raisedIn": "architecture",
+      "belongsTo": "roadmap",
+      "item": "feature/accounts: choose the password hashing algorithm and how the JWT is signed (algorithm, key storage, rotation), see ARCHITECTURE.md section 6",
+      "raisedBy": "agent",
+      "date": "2026-12-20T19:21:27.508Z",
+      "status": "parked",
+      "resolution": null,
+      "resolvedOn": null
+    },
+    {
+      "id": "PARK-002",
+      "raisedIn": "architecture",
+      "belongsTo": "roadmap",
+      "item": "feature/accounts: the blocked browser mark, its form and lifetime (NEWS-BR-11, PARK-008), see ARCHITECTURE.md section 6",
+      "raisedBy": "agent",
+      "date": "2026-12-20T19:21:27.760Z",
+      "status": "parked",
+      "resolution": null,
+      "resolvedOn": null
+    },
+    {
+      "id": "PARK-003",
+      "raisedIn": "architecture",
+      "belongsTo": "roadmap",
+      "item": "feature/accounts: unblocking and account deletion, not settled by analysis/system-scope, see ARCHITECTURE.md section 6",
+      "raisedBy": "agent",
+      "date": "2026-12-20T19:21:28.016Z",
+      "status": "parked",
+      "resolution": null,
+      "resolvedOn": null
+    },
+    {
+      "id": "PARK-004",
+      "raisedIn": "architecture",
+      "belongsTo": "roadmap",
+      "item": "feature/accounts: email rules, normalisation, uniqueness and whether email is verified, see ARCHITECTURE.md section 6",
+      "raisedBy": "agent",
+      "date": "2026-12-20T19:21:28.270Z",
+      "status": "parked",
+      "resolution": null,
+      "resolvedOn": null
+    },
+    {
+      "id": "PARK-005",
+      "raisedIn": "architecture",
+      "belongsTo": "roadmap",
+      "item": "feature/accounts: ArchUnit rules from ARCHITECTURE.md section 6 (ports placement, published contracts, platform depends on nothing, accounts depends on no business module, vendor folders) and removal of the empty-layer allowances",
+      "raisedBy": "agent",
+      "date": "2026-12-20T19:21:28.667Z",
+      "status": "parked",
+      "resolution": null,
+      "resolvedOn": null
+    }
+  ],
   "slices": [],
   "violations": [],
   "alignments": [],
@@ -70,6 +126,31 @@
       "detail": "RunStart passed — Architecture is open",
       "head": "ca017feddb3f88186f00c1457230e432d1e3a13d",
       "room": "architecture"
+    },
+    {
+      "at": "2026-12-20T19:21:27.508Z",
+      "event": "park",
+      "detail": "PARK-001 for the roadmap: feature/accounts: choose the password hashing algorithm and how the JWT is signed (algorithm, key storage, rotation), see ARCHITECTURE.md section 6"
+    },
+    {
+      "at": "2026-12-20T19:21:27.760Z",
+      "event": "park",
+      "detail": "PARK-002 for the roadmap: feature/accounts: the blocked browser mark, its form and lifetime (NEWS-BR-11, PARK-008), see ARCHITECTURE.md section 6"
+    },
+    {
+      "at": "2026-12-20T19:21:28.016Z",
+      "event": "park",
+      "detail": "PARK-003 for the roadmap: feature/accounts: unblocking and account deletion, not settled by analysis/system-scope, see ARCHITECTURE.md section 6"
+    },
+    {
+      "at": "2026-12-20T19:21:28.270Z",
+      "event": "park",
+      "detail": "PARK-004 for the roadmap: feature/accounts: email rules, normalisation, uniqueness and whether email is verified, see ARCHITECTURE.md section 6"
+    },
+    {
+      "at": "2026-12-20T19:21:28.667Z",
+      "event": "park",
+      "detail": "PARK-005 for the roadmap: feature/accounts: ArchUnit rules from ARCHITECTURE.md section 6 (ports placement, published contracts, platform depends on nothing, accounts depends on no business module, vendor folders) and removal of the empty-layer allowances"
     }
   ]
 }
