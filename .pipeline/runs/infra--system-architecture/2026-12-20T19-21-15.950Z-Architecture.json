@@ -1,0 +1,268 @@
+{
+  "gate": "Architecture",
+  "branch": "infra/system-architecture",
+  "stage": "Architecture",
+  "at": "2026-12-20T19:21:15.950Z",
+  "results": [
+    {
+      "id": "AR-20",
+      "title": "The architecture is recorded before code, in the template's shape",
+      "severity": "Blocking",
+      "kinds": [
+        "evidence"
+      ],
+      "layer": "2 · 1 (no production paths writable while the stage is Architecture)",
+      "verdict": "GatePassed",
+      "detail": ""
+    },
+    {
+      "id": "AR-21",
+      "title": "The human approved the architecture, after its last change",
+      "severity": "Blocking",
+      "kinds": [
+        "attestation"
+      ],
+      "layer": "1 (agent cannot write it) + 2 (CI checks presence and freshness)",
+      "verdict": "GateFailed",
+      "detail": "architecture-approval.md missing (human writes .pipeline/attestations/infra--system-architecture/architecture/architecture-approval.md)"
+    },
+    {
+      "id": "AR-01",
+      "title": "Every context has the four layers, and folders reflect them",
+      "severity": "Blocking",
+      "kinds": [
+        "mechanical",
+        "evidence"
+      ],
+      "layer": "2",
+      "verdict": "GatePassed",
+      "detail": ""
+    },
+    {
+      "id": "AR-02",
+      "title": "Contexts talk only through published contracts",
+      "severity": "Blocking",
+      "kinds": [
+        "evidence",
+        "judgment"
+      ],
+      "layer": "2 · 3/4 for the judgment part",
+      "verdict": "NeedsConsideration",
+      "detail": "not judged (pipeline judge)"
+    },
+    {
+      "id": "AR-03",
+      "title": "Ports are interfaces in the domain; adapters live in infrastructure",
+      "severity": "Blocking",
+      "kinds": [
+        "mechanical",
+        "evidence"
+      ],
+      "layer": "2",
+      "verdict": "GatePassed",
+      "detail": ""
+    },
+    {
+      "id": "AR-04",
+      "title": "All outward I/O goes through a port, in domain terms",
+      "severity": "Blocking",
+      "kinds": [
+        "evidence",
+        "judgment"
+      ],
+      "layer": "2 · 3/4 for the judgment part",
+      "verdict": "NeedsConsideration",
+      "detail": "not judged (pipeline judge)"
+    },
+    {
+      "id": "AR-05",
+      "title": "The domain model is rich and framework-free",
+      "severity": "Blocking",
+      "kinds": [
+        "mechanical",
+        "judgment"
+      ],
+      "layer": "2 · 3/4 for the judgment part",
+      "verdict": "NeedsConsideration",
+      "detail": "not judged (pipeline judge)"
+    },
+    {
+      "id": "AR-06",
+      "title": "Aggregates are the consistency boundary; use-cases own the transaction",
+      "severity": "Blocking",
+      "kinds": [
+        "evidence",
+        "judgment"
+      ],
+      "layer": "2 · 3/4 for the judgment part",
+      "verdict": "NeedsConsideration",
+      "detail": "not judged (pipeline judge)"
+    },
+    {
+      "id": "AR-07",
+      "title": "Writes and async edges are safe under retry",
+      "severity": "Blocking",
+      "kinds": [
+        "evidence"
+      ],
+      "layer": "2",
+      "verdict": "GatePassed",
+      "detail": ""
+    },
+    {
+      "id": "AR-08",
+      "title": "One composition root decides the wiring",
+      "severity": "Blocking",
+      "kinds": [
+        "evidence",
+        "judgment"
+      ],
+      "layer": "2 · 3/4 for the judgment part",
+      "verdict": "NeedsConsideration",
+      "detail": "not judged (pipeline judge)"
+    },
+    {
+      "id": "AR-09",
+      "title": "Security has a place in the design",
+      "severity": "Blocking",
+      "kinds": [
+        "evidence"
+      ],
+      "layer": "2",
+      "verdict": "GatePassed",
+      "detail": ""
+    },
+    {
+      "id": "AR-10",
+      "title": "Shared modules own the model; the product owns the policy",
+      "severity": "Blocking",
+      "kinds": [
+        "judgment"
+      ],
+      "layer": "3/4 — backstopped by the human resolution (FW-DEC-06)",
+      "verdict": "NeedsConsideration",
+      "detail": "not judged (pipeline judge)"
+    },
+    {
+      "id": "AR-11",
+      "title": "Vendor names stay inside their adapter",
+      "severity": "Blocking",
+      "kinds": [
+        "mechanical",
+        "judgment"
+      ],
+      "layer": "2 · 3/4 for the judgment part",
+      "verdict": "NeedsConsideration",
+      "detail": "not judged (pipeline judge)"
+    },
+    {
+      "id": "AR-12",
+      "title": "Context and module boundaries are clean: one context per module, ports owned by their consumer, ACL in the caller, a minimal shared kernel, mechanism shared not policy, one public entry per module, self-contained context folders",
+      "severity": "Should-fix",
+      "kinds": [
+        "evidence",
+        "judgment"
+      ],
+      "layer": "",
+      "verdict": "NeedsConsideration",
+      "detail": "not judged (pipeline judge)"
+    },
+    {
+      "id": "AR-13",
+      "title": "Ports are well-designed: narrow role interfaces, domain-intent names, one adapter per cohesive port",
+      "severity": "Should-fix",
+      "kinds": [
+        "judgment"
+      ],
+      "layer": "",
+      "verdict": "NeedsConsideration",
+      "detail": "not judged (pipeline judge)"
+    },
+    {
+      "id": "AR-14",
+      "title": "The domain model is expressive: explicit total state machines, no transport methods on entities, value objects over primitives, domain services only when cross-aggregate, sub-packages created on demand",
+      "severity": "Should-fix",
+      "kinds": [
+        "judgment"
+      ],
+      "layer": "",
+      "verdict": "NeedsConsideration",
+      "detail": "not judged (pipeline judge)"
+    },
+    {
+      "id": "AR-15",
+      "title": "Aggregates and repositories are shaped right: reference by id, one aggregate per transaction, optimistic concurrency, one repository per root, no generic repository",
+      "severity": "Should-fix",
+      "kinds": [
+        "evidence",
+        "judgment"
+      ],
+      "layer": "",
+      "verdict": "NeedsConsideration",
+      "detail": "not judged (pipeline judge)"
+    },
+    {
+      "id": "AR-16",
+      "title": "Use-cases are focused and testable: one operation per use-case, separate read paths, application coordinates / domain decides, layers testable without I/O",
+      "severity": "Should-fix",
+      "kinds": [
+        "judgment"
+      ],
+      "layer": "",
+      "verdict": "NeedsConsideration",
+      "detail": "not judged (pipeline judge)"
+    },
+    {
+      "id": "AR-17",
+      "title": "Errors and boot are designed: invariant vs workflow errors split, existence-safe authorization errors, fail-fast startup wiring",
+      "severity": "Should-fix",
+      "kinds": [
+        "judgment"
+      ],
+      "layer": "",
+      "verdict": "NeedsConsideration",
+      "detail": "not judged (pipeline judge)"
+    },
+    {
+      "id": "AR-18",
+      "title": "Vendor neutrality and isolation: canonical vocabulary, declared capabilities, isolatable features pass the removal test",
+      "severity": "Should-fix",
+      "kinds": [
+        "judgment"
+      ],
+      "layer": "",
+      "verdict": "NeedsConsideration",
+      "detail": "not judged (pipeline judge)"
+    },
+    {
+      "id": "AR-19",
+      "title": "Aggregates are kept small (advisory)",
+      "severity": "Hardening",
+      "kinds": [
+        "judgment"
+      ],
+      "layer": "",
+      "verdict": "NeedsConsideration",
+      "detail": "not judged (pipeline judge)"
+    }
+  ],
+  "verdict": "GateFailed",
+  "failedBlocking": 1,
+  "failedShouldFix": 0,
+  "openItems": [
+    "AR-02",
+    "AR-04",
+    "AR-05",
+    "AR-06",
+    "AR-08",
+    "AR-10",
+    "AR-11",
+    "AR-12",
+    "AR-13",
+    "AR-14",
+    "AR-15",
+    "AR-16",
+    "AR-17",
+    "AR-18"
+  ]
+}

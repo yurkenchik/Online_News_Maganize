@@ -28,6 +28,7 @@ This is the **system-scope** workspace: the module map, shared actors, cross-mod
 | `system-design.md` | The owner's system design: components, boundaries, flows, cross-cutting conventions (Design room) |
 | `core-design.md` | The design in one page: TL;DR, why this shape, key concepts, impact |
 | `happy-path.md` | The end-to-end success scenarios of the first usable version, the E2E test skeletons |
+| `ARCHITECTURE.md` | Context map, per-context design inventory, composition root, cross-cutting placement (Architecture room) |
 
 ## History
 
