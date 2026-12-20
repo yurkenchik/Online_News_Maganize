@@ -17,7 +17,7 @@
 
 ## 1. Context map — AR-01, AR-02, AR-12
 
-The nine modules of the module map (`BUSINESS_ANALYSIS.md` §0.4, `system-design.md` §1) plus `platform` (NEWS-DEC-66). Every context has the four layers. A context reaches another only through the callee's **published contract**, which lives in the callee's `application.published` package: query use-cases, their result records and the event contracts (`v1` records). The caller names it in exactly one adapter of its own `infrastructure` (ARC-009, ARC-168). `platform` depends on no context. Modules plug into it by implementing the SPI interfaces it publishes (ASSUMED ⏳).
+The nine modules of the module map (`BUSINESS_ANALYSIS.md` §0.4, `system-design.md` §1) plus `platform` (NEWS-DEC-66). Every context has the four layers. A context reaches another only through the callee's **published contract**, which lives in the callee's `application.published` package: query use-cases, their result records and the event contracts (`v1` records). The caller names it in exactly one adapter of its own `infrastructure` (ARC-009, ARC-168). `platform` depends on no context. Modules plug into it by implementing the SPI interfaces it publishes. `platform` is a shared DDD module: it carries what every domain boundary is wired to, much of it from the system design's own conventions (idempotency, traceability, logging, inputs and outputs, events) (OWNER-STATED 2026-12-20, NEWS-DEC-67).
 
 | Context | Purpose (one line) | Layers present | Depends on | Through (published contract) |
 |---------|--------------------|----------------|------------|------------------------------|
@@ -32,9 +32,9 @@ The nine modules of the module map (`BUSINESS_ANALYSIS.md` §0.4, `system-design
 | `subscriptions` | Access levels, packages, paying, the subscription owner | domain · application · infrastructure · presentation | accounts · platform | accounts `GetAccount` query · platform SPI: `ScheduledActions` |
 | `advertising` | Advertisers' ads and showing them to readers whose level includes ads | domain · application · infrastructure · presentation | accounts · subscriptions · platform | accounts `GetAccountStanding` query · subscriptions `GetAccessLevel` query · platform feature gate |
 
-- **Shared kernel** (only pure, stable types with a second consumer — ARC-169): `AccountId`, `Role` (Reader, Author, Editor, Administrator), `AdministratorLevel` (Human, System), `Actor` (account ID, roles, level), `RequestId`, `IdempotencyKey`, `StatusChange<S>` (from, to, at, actor, reason, request ID — NEWS-DEC-65), `DomainException` (stable code, retryable flag — ARC-109, ARC-110), `OperationLog` (the logging port — ARC-012). In `com.onlinenewsmagazine.shared`, framework-free; each type has at least two consumers (accounts and platform) from the first slice (ASSUMED ⏳)
+- **Shared kernel** (only pure, stable types with a second consumer — ARC-169): `AccountId`, `Role` (Reader, Author, Editor, Administrator), `AdministratorLevel` (Human, System), `Actor` (account ID, roles, level), `RequestId`, `IdempotencyKey`, `StatusChange<S>` (from, to, at, actor, reason, request ID — NEWS-DEC-65), `DomainException` (stable code, retryable flag — ARC-109, ARC-110), `OperationLog` (the logging port — ARC-012). In `com.onlinenewsmagazine.shared`, framework-free; each type has at least two consumers (accounts and platform) from the first slice. This is the basic kernel; it grows over time as new shared terms earn a second consumer (OWNER-STATED 2026-12-20)
 - **Shared modules consumed** (AR-10): n/a — no external shared module; `platform` is an in-repo context (NEWS-DEC-66)
-- **Accounts depends on no other module** (`NEWS-FR-02`): read as the nine business modules of the module map. `platform` is not a module of that map, so Accounts → platform does not break it (ASSUMED ⏳, needs the owner's confirmation)
+- **Accounts depends on no other module** (`NEWS-FR-02`): "module" means the business domains negotiated in the Requirements and Design rooms (the module map). `platform` exists only in the architecture: it serves DDD and has no business counterpart, so Accounts → platform does not break `NEWS-FR-02` (OWNER-STATED 2026-12-20, NEWS-DEC-67)
 
 ---
 
@@ -430,7 +430,7 @@ None fixed by the design.
 
 | Deployable | Composition root | Live / mock switch | Singletons (stateless only) |
 |------------|------------------|--------------------|-----------------------------|
-| online-news-magazine server (one long-running Spring Boot process) | `CompositionRoot` (`@Configuration` in the root package `com.onlinenewsmagazine`, next to `OnlineNewsMagazineApplication`) | the `adapters` setting: `live` (AWS, real delivery) · `local` (LocalStack, logged delivery) · `test` (fakes for clock, file storage, outgoing messages; real throwaway databases — `system-design.md` §6) | every adapter and use-case bean (stateless), `SystemClock`, `UuidIdGenerator`; the rate limiter's per-client counters are the one stateful exception (§4, ASSUMED ⏳) |
+| online-news-magazine server (one long-running Spring Boot process) | `CompositionRoot` (`@Configuration` in the root package `com.onlinenewsmagazine`, next to `OnlineNewsMagazineApplication`) | the `adapters` setting: `live` (AWS, real delivery) · `local` (LocalStack, logged delivery) · `test` (fakes for clock, file storage, outgoing messages; real throwaway databases — `system-design.md` §6) | every adapter and use-case bean (stateless), `SystemClock`, `UuidIdGenerator`; the rate limiter's per-client counters are the one stateful exception (§4, NEWS-DEC-68) |
 
 The composition root is also the **only feature-aware code** (ISO-005, ISO-015). It reads the eight `FEATURE_*` flags once and hands platform data only: the disabled modules' path segments for the feature gate, and which receivers and scheduled handlers to register (ISO-037). Accounts has no flag. While a flag is off, data is retained (`system-design.md` §2). At startup it asserts that every port has exactly one adapter and every receiver kind exactly one handler (ARC-119) (ASSUMED ⏳).
 
@@ -442,9 +442,9 @@ The composition root is also the **only feature-aware code** (ISO-005, ISO-015).
 - **Error contract** (domain errors → transport): every context throws `DomainException` subclasses carrying a stable code and a retryable flag; invariant errors are kept apart from workflow errors (ARC-108). Platform's single `@ControllerAdvice` maps codes to the statuses of `system-design.md` §7 (201, 400/422, 403, 404, 409, 429, 503) with a message the requester's kind of user understands and no internals (ARC-113). An unavailable dependency gives 503 with no retry inside the request; a failure deep in a chain is carried to the requester (`system-design.md` §2, §3) (ASSUMED ⏳).
 - **Configuration & boot validation:** typed `@ConfigurationProperties` per context, validated at startup; secrets and connection strings only from the environment, never from committed files (FMT-049, FMT-050); the composition root fails startup on missing wiring (ARC-119) (ASSUMED ⏳).
 - **Logging and tracing:** the domain and application log through the shared `OperationLog` port (ARC-012). Platform's adapter writes one JSON object per entry (short title plus body), carrying the request ID and no sensitive data; it is pretty-printed locally (`system-design.md` §7) (ASSUMED ⏳).
-- **Rate limiting:** one limit per client in a platform filter. The counters are in-memory in the one server: this is the only stateful singleton, accepted because there is one process and the counters are throwaway (ASSUMED ⏳, needs the owner's confirmation).
+- **Rate limiting:** one limit per client in a platform filter, with the per-client counters in memory in the one server. It is the only stateful singleton (ARC-121), kept on purpose: spreading the counts out would lose the single entry point (OWNER-STATED 2026-12-20, NEWS-DEC-68).
 - **Health checks and alarms:** platform runs every `HealthProbe` hourly. A failed probe, a set-aside delivery and a failed scheduled action each write one ERROR entry with a fixed title, which CloudWatch turns into an alarm (locally, the log entry is the signal) (`system-design.md` §7) (ASSUMED ⏳).
-- **Vendor code:** a class that names a vendor (MongoDB, PostgreSQL drivers, AWS SDK, the JWT library) lives under `<context>/infrastructure/vendors/<vendor>/` (AR-11). Connection settings come only from the environment, so no committed file outside that folder names a vendor (ASSUMED ⏳).
+- **Vendor code:** a class that names a vendor (MongoDB, PostgreSQL drivers, AWS SDK, the JWT library) lives under `<context>/infrastructure/vendors/<vendor>/` (AR-11). Connection settings come only from the environment, so no committed file outside that folder names a vendor (OWNER-STATED 2026-12-20, NEWS-DEC-69).
 
 ---
 
@@ -460,6 +460,9 @@ The composition root is also the **only feature-aware code** (ISO-005, ISO-015).
 | NEWS-DEC-64 | 2026-12-20 | Outbox and dispatcher (PARK-014) | outbox in the module's store, one dispatcher, delivery per event and receiver, MongoDB replica set | dispatch after commit without an outbox; repository-written events; a broker | yes |
 | NEWS-DEC-65 | 2026-12-20 | Status history (attestation) | append-only `StatusChange` history per aggregate, same transaction | one audit module; logs only | yes |
 | NEWS-DEC-66 | 2026-12-20 | Shared mechanisms | a `platform` context with four layers, mechanisms only | copies in every module; `shared/` | yes |
+| NEWS-DEC-67 | 2026-12-20 | What `platform` is | an architecture-only shared module outside the business module map; modules plug into its SPI, it depends on no context | a business module; platform calling modules | yes |
+| NEWS-DEC-68 | 2026-12-20 | Rate-limit counters | in memory in the one server | a shared store | no |
+| NEWS-DEC-69 | 2026-12-20 | Vendor placement | vendor-naming classes under `infrastructure/vendors/<vendor>/`, connection settings from the environment | vendor names anywhere in production code | no |
 
 ---
 
