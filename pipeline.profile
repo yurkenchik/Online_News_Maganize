@@ -17,7 +17,7 @@ Online news magazine. A Java / Spring Boot service (Gradle). Product scope and b
 
 | Input | Value |
 |-------|-------|
-| Framework ref | `https://github.com/yurkenchik/development-pipeline-framework` @ `v0.1.1` — what CI fetches; written by pipeline setup / upgrade |
+| Framework ref | `https://github.com/yurkenchik/development-pipeline-framework` @ `v0.2.0` — what CI fetches; written by pipeline setup / upgrade |
 | Repository / root | `https://github.com/yurkenchik/Online_News_Maganize` |
 | Architecture vector | `java-spring-boot` |
 | Documentation home | `docs/` — one workspace per capability under it (DOC-001, DOC-036) |
