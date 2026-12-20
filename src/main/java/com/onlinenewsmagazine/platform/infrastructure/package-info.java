@@ -1,0 +1,2 @@
+/** platform — the architecture-only shared module: edge security, idempotency, rate limit, request ID and logging, outbox dispatch, scheduling, health checks, feature gate (NEWS-DEC-66, NEWS-DEC-67).<p>Infrastructure layer: adapters implementing this context's ports, anti-corruption adapters for other contexts, and vendor code under vendors/<vendor>/ (ARC-017, ARC-168, NEWS-DEC-69). */
+package com.onlinenewsmagazine.platform.infrastructure;

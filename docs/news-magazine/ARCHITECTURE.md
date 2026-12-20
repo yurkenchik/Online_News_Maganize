@@ -32,7 +32,7 @@ The nine modules of the module map (`BUSINESS_ANALYSIS.md` §0.4, `system-design
 | `subscriptions` | Access levels, packages, paying, the subscription owner | domain · application · infrastructure · presentation | accounts · platform | accounts `GetAccount` query · platform SPI: `ScheduledActions` |
 | `advertising` | Advertisers' ads and showing them to readers whose level includes ads | domain · application · infrastructure · presentation | accounts · subscriptions · platform | accounts `GetAccountStanding` query · subscriptions `GetAccessLevel` query · platform feature gate |
 
-- **Shared kernel** (only pure, stable types with a second consumer — ARC-169): `AccountId`, `Role` (Reader, Author, Editor, Administrator), `AdministratorLevel` (Human, System), `Actor` (account ID, roles, level), `RequestId`, `IdempotencyKey`, `StatusChange<S>` (from, to, at, actor, reason, request ID — NEWS-DEC-65), `DomainException` (stable code, retryable flag — ARC-109, ARC-110), `OperationLog` (the logging port — ARC-012). In `com.onlinenewsmagazine.shared`, framework-free; each type has at least two consumers (accounts and platform) from the first slice. This is the basic kernel; it grows over time as new shared terms earn a second consumer (OWNER-STATED 2026-12-20)
+- **Shared kernel** (only pure, stable types with a second consumer — ARC-169): `AccountId`, `Role` (Reader, Author, Editor, Administrator), `AdministratorLevel` (Human, System), `Actor` (account ID, roles, level), `RequestId`, `IdempotencyKey`, `StatusChange<S>` (from, to, at, actor, reason, request ID — NEWS-DEC-65), `DomainException` (stable code, retryable flag — ARC-109, ARC-110), `OperationLog` (the logging port — ARC-012), `IdGenerator` (ARC-124). In `com.onlinenewsmagazine.shared`, framework-free; each type has at least two consumers (accounts and platform) from the first slice. This is the basic kernel; it grows over time as new shared terms earn a second consumer (OWNER-STATED 2026-12-20)
 - **Shared modules consumed** (AR-10): n/a — no external shared module; `platform` is an in-repo context (NEWS-DEC-66)
 - **Accounts depends on no other module** (`NEWS-FR-02`): "module" means the business domains negotiated in the Requirements and Design rooms (the module map). `platform` exists only in the architecture: it serves DDD and has no business counterpart, so Accounts → platform does not break `NEWS-FR-02` (OWNER-STATED 2026-12-20, NEWS-DEC-67)
 
@@ -75,8 +75,8 @@ Storage follows NEWS-DEC-63: PostgreSQL schema per module, MongoDB collections w
 | `HealthProbe` | external API / DB reachability | one probe per component and external service | — |
 | `AlarmSignal` | logging → CloudWatch alarm (locally an ERROR log) | `LogMetricAlarmSignal` | — |
 | `TokenVerifier` | signature check (library) | `JwtTokenVerifier` | decided in `feature/accounts` |
-| `Clock` | clock | `SystemClock` | — |
-| `IdGenerator` | ID generator | `UuidIdGenerator` | — |
+| `Clock` | clock | `java.time.Clock` bean from the composition root | — |
+| `IdGenerator` | ID generator | shared `IdGenerator` bean from the composition root | — |
 
 **Repositories — AR-09, AR-15**
 
@@ -121,8 +121,8 @@ None: `platform` raises no business events; it carries other contexts' events.
 | `AccountEventOutbox` | DB (outbox in schema `accounts`, same transaction) | `AccountEventOutboxAdapter` (uses platform `OutboxWriter`) | — |
 | `PasswordHasher` | hashing (library) | `PasswordHasherAdapter` | decided in `feature/accounts` |
 | `TokenIssuer` | signing (library) | `JwtTokenIssuer` | decided in `feature/accounts` |
-| `Clock` | clock | platform `SystemClock` bean | — |
-| `IdGenerator` | ID generator | platform `UuidIdGenerator` bean | — |
+| `Clock` | clock | `java.time.Clock` bean from the composition root | — |
+| `IdGenerator` | ID generator | shared `IdGenerator` bean from the composition root | — |
 
 **Repositories — AR-09, AR-15**
 
@@ -168,7 +168,7 @@ None: `platform` raises no business events; it carries other contexts' events.
 | `ArticleEventOutbox` | DB (outbox collection, same transaction) | `ArticleEventOutboxAdapter` | — |
 | `ActiveEditorCount` | in-process module API (accounts `CountActiveEditors`) | `AccountsActiveEditorCount` (ACL) | — |
 | `ReviewWindowSchedule` | scheduling (platform `ScheduledActions`) | `PlatformReviewWindowSchedule` | — |
-| `Clock` | clock | platform `SystemClock` bean | — |
+| `Clock` | clock | `java.time.Clock` bean from the composition root | — |
 
 **Repositories — AR-09, AR-15**
 
@@ -309,7 +309,7 @@ None fixed by the design.
 | `CommentRepository` | DB (`engagement_` collections, with the moderation history) | `CommentRepositoryAdapter` | MongoDB |
 | `ReactionRepository` | DB (`engagement_` collections) | `ReactionRepositoryAdapter` | MongoDB |
 | `PublicationState` | in-process module API (editorial `GetPublicationState`) | `EditorialPublicationState` (ACL) | — |
-| `Clock` | clock | platform `SystemClock` bean | — |
+| `Clock` | clock | `java.time.Clock` bean from the composition root | — |
 
 **Repositories — AR-09, AR-15**
 
@@ -430,7 +430,7 @@ None fixed by the design.
 
 | Deployable | Composition root | Live / mock switch | Singletons (stateless only) |
 |------------|------------------|--------------------|-----------------------------|
-| online-news-magazine server (one long-running Spring Boot process) | `CompositionRoot` (`@Configuration` in the root package `com.onlinenewsmagazine`, next to `OnlineNewsMagazineApplication`) | the `adapters` setting: `live` (AWS, real delivery) · `local` (LocalStack, logged delivery) · `test` (fakes for clock, file storage, outgoing messages; real throwaway databases — `system-design.md` §6) | every adapter and use-case bean (stateless), `SystemClock`, `UuidIdGenerator`; the rate limiter's per-client counters are the one stateful exception (§4, NEWS-DEC-68) |
+| online-news-magazine server (one long-running Spring Boot process) | `CompositionRoot` (`@Configuration` in the root package `com.onlinenewsmagazine`, next to `OnlineNewsMagazineApplication`) | the `adapters` setting: `live` (AWS, real delivery) · `local` (LocalStack, logged delivery) · `test` (fakes for clock, file storage, outgoing messages; real throwaway databases — `system-design.md` §6) | every adapter and use-case bean (stateless), the `java.time.Clock` and `IdGenerator` beans; the rate limiter's per-client counters are the one stateful exception (§4, NEWS-DEC-68) |
 
 The composition root is also the **only feature-aware code** (ISO-005, ISO-015). It reads the eight `FEATURE_*` flags once and hands platform data only: the disabled modules' path segments for the feature gate, and which receivers and scheduled handlers to register (ISO-037). Accounts has no flag. While a flag is off, data is retained (`system-design.md` §2). At startup it asserts that every port has exactly one adapter and every receiver kind exactly one handler (ARC-119) (OWNER-STATED 2026-12-20).
 
