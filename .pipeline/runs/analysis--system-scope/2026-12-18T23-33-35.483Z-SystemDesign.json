@@ -1,0 +1,128 @@
+{
+  "gate": "SystemDesign",
+  "branch": "analysis/system-scope",
+  "stage": "Design",
+  "at": "2026-12-18T23:33:35.483Z",
+  "results": [
+    {
+      "id": "SD-01",
+      "title": "Design preconditions are on paper",
+      "severity": "Blocking",
+      "kinds": [
+        "evidence",
+        "judgment"
+      ],
+      "layer": "2 · 3/4 for the judgment part, backstopped by the human resolution (FW-DEC-06)",
+      "verdict": "GatePassed",
+      "detail": ""
+    },
+    {
+      "id": "SD-02",
+      "title": "The design is the human's",
+      "severity": "Blocking",
+      "kinds": [
+        "attestation"
+      ],
+      "layer": "1 (agent cannot write it) + 2 (CI checks presence and freshness)",
+      "verdict": "GatePassed",
+      "detail": ""
+    },
+    {
+      "id": "SD-03",
+      "title": "The design is validated, and every correction is closed",
+      "severity": "Blocking",
+      "kinds": [
+        "evidence",
+        "judgment"
+      ],
+      "layer": "2 (passes recorded) · 3/4 (findings) — backstopped by the human resolution (FW-DEC-06)",
+      "verdict": "GatePassed",
+      "detail": ""
+    },
+    {
+      "id": "SD-04",
+      "title": "A breaking contract change is designed to break compilation",
+      "severity": "Blocking",
+      "kinds": [
+        "judgment"
+      ],
+      "layer": "3/4 — backstopped by the human resolution (FW-DEC-06); re-checked against code at Milestone 5",
+      "verdict": "GatePassed",
+      "detail": ""
+    },
+    {
+      "id": "SD-05",
+      "title": "Features have explicit boundaries, declared external dependencies, one flag each, and a documented disabled-path for their data",
+      "severity": "Should-fix",
+      "kinds": [
+        "mechanical",
+        "evidence"
+      ],
+      "layer": "",
+      "verdict": "GatePassed",
+      "detail": ""
+    },
+    {
+      "id": "SD-06",
+      "title": "The seams under test are written down before any test",
+      "severity": "Should-fix",
+      "kinds": [
+        "evidence"
+      ],
+      "layer": "",
+      "verdict": "GatePassed",
+      "detail": ""
+    },
+    {
+      "id": "SD-07",
+      "title": "Modules and vendors: extract at the second consumer, a real port/adapter seam even with one vendor, routing decided at birth",
+      "severity": "Should-fix",
+      "kinds": [
+        "judgment"
+      ],
+      "layer": "",
+      "verdict": "GatePassed",
+      "detail": ""
+    },
+    {
+      "id": "SD-08",
+      "title": "Effects and events: explicit effect ordering, self-sufficient events, versioned event contracts",
+      "severity": "Should-fix",
+      "kinds": [
+        "evidence",
+        "judgment"
+      ],
+      "layer": "",
+      "verdict": "GatePassed",
+      "detail": ""
+    },
+    {
+      "id": "SD-09",
+      "title": "Inventory entries carry provenance; corrections touching layering, ports, or the model boundary are carried forward to Milestone 3",
+      "severity": "Should-fix",
+      "kinds": [
+        "evidence",
+        "judgment"
+      ],
+      "layer": "",
+      "verdict": "GatePassed",
+      "detail": ""
+    },
+    {
+      "id": "SD-10",
+      "title": "Hardening set (advisory)",
+      "severity": "Hardening",
+      "kinds": [
+        "mechanical",
+        "judgment"
+      ],
+      "layer": "",
+      "verdict": "NeedsConsideration",
+      "detail": "mechanical validator not built (G6)"
+    }
+  ],
+  "verdict": "GatePassed",
+  "failedBlocking": 0,
+  "failedShouldFix": 0,
+  "openItems": []
+}

@@ -1,0 +1,450 @@
+{
+  "gate": "PipelineRules",
+  "branch": "analysis/system-scope",
+  "stage": "Final check",
+  "at": "2026-12-18T23:41:54.755Z",
+  "results": [
+    {
+      "id": "RC-01",
+      "title": "One source of truth for the requirement catalogue",
+      "severity": "Blocking",
+      "kinds": [
+        "mechanical"
+      ],
+      "layer": "2 (CI) · 1 (refuse creating a second definition of an existing ID)",
+      "verdict": "GatePassed",
+      "detail": ""
+    },
+    {
+      "id": "RC-02",
+      "title": "Every requirement is identified, and no ID is ever reused",
+      "severity": "Blocking",
+      "kinds": [
+        "mechanical"
+      ],
+      "layer": "2",
+      "verdict": "GatePassed",
+      "detail": ""
+    },
+    {
+      "id": "RC-03",
+      "title": "Exactly one classification",
+      "severity": "Blocking",
+      "kinds": [
+        "mechanical",
+        "judgment"
+      ],
+      "layer": "2 · 3/4 for the judgment part",
+      "verdict": "GatePassed",
+      "detail": ""
+    },
+    {
+      "id": "RC-04",
+      "title": "Every requirement has Acceptance and Tests",
+      "severity": "Blocking",
+      "kinds": [
+        "mechanical"
+      ],
+      "layer": "2",
+      "verdict": "GatePassed",
+      "detail": ""
+    },
+    {
+      "id": "RC-05",
+      "title": "Acceptance is testable",
+      "severity": "Blocking",
+      "kinds": [
+        "judgment"
+      ],
+      "layer": "3/4 — backstopped by the human resolution (FW-DEC-06)",
+      "verdict": "TradeOffApplied",
+      "detail": "trade-off: BR-17 'related' is sharpened in the Personalisation run"
+    },
+    {
+      "id": "RC-06",
+      "title": "No contradiction or open question left unresolved",
+      "severity": "Blocking",
+      "kinds": [
+        "evidence"
+      ],
+      "layer": "2",
+      "verdict": "GatePassed",
+      "detail": "18 question(s), all dispositioned"
+    },
+    {
+      "id": "RC-07",
+      "title": "The human narrated the major scenarios unaided",
+      "severity": "Blocking",
+      "kinds": [
+        "attestation"
+      ],
+      "layer": "1 (agent cannot write it) + 2 (CI checks it exists)",
+      "verdict": "GatePassed",
+      "detail": ""
+    },
+    {
+      "id": "RC-08",
+      "title": "Shared understanding is confirmed, and still current",
+      "severity": "Blocking",
+      "kinds": [
+        "attestation"
+      ],
+      "layer": "1 + 2",
+      "verdict": "GatePassed",
+      "detail": ""
+    },
+    {
+      "id": "RC-09",
+      "title": "At least two re-validation rounds, reset on change",
+      "severity": "Blocking",
+      "kinds": [
+        "mechanical",
+        "evidence"
+      ],
+      "layer": "2",
+      "verdict": "GatePassed",
+      "detail": ""
+    },
+    {
+      "id": "RC-10",
+      "title": "New scope enters as a new requirement",
+      "severity": "Blocking",
+      "kinds": [
+        "mechanical",
+        "judgment"
+      ],
+      "layer": "2 (signal) · 3/4 (judgment)",
+      "verdict": "GatePassed",
+      "detail": "resolved by the human: Acceptance changes after Round 1 are clarifications: lines reworded to name their cases (DEC-56); BR-03, BR-11, BR-21 refined by owner decisions\n  DEC-49, DEC-55, DEC-51 within their stated scope"
+    },
+    {
+      "id": "RC-11",
+      "title": "Each requirement is complete: owner, value, status, linked decisions, invariants, derived test IDs",
+      "severity": "Should-fix",
+      "kinds": [
+        "mechanical",
+        "judgment"
+      ],
+      "layer": "",
+      "verdict": "GatePassed",
+      "detail": ""
+    },
+    {
+      "id": "RC-12",
+      "title": "Each requirement is well-formed: outcomes not mechanisms, one assertion, no paths/code, FR traces to a business outcome",
+      "severity": "Should-fix",
+      "kinds": [
+        "judgment"
+      ],
+      "layer": "",
+      "verdict": "TradeOffApplied",
+      "detail": "trade-off: comment hiding and blocking kept together as one moderation rule (BRU-08)"
+    },
+    {
+      "id": "RC-13",
+      "title": "Negotiation was a real stress test",
+      "severity": "Should-fix",
+      "kinds": [
+        "judgment"
+      ],
+      "layer": "",
+      "verdict": "GatePassed",
+      "detail": ""
+    },
+    {
+      "id": "RC-14",
+      "title": "Re-validation had distinct lenses, was recorded, re-confirmed value, tracked assumptions, involved the owner",
+      "severity": "Should-fix",
+      "kinds": [
+        "evidence",
+        "judgment"
+      ],
+      "layer": "",
+      "verdict": "GatePassed",
+      "detail": ""
+    },
+    {
+      "id": "RC-15",
+      "title": "Every business requirement predicts a measurable outcome with a baseline",
+      "severity": "Should-fix",
+      "kinds": [
+        "evidence",
+        "judgment"
+      ],
+      "layer": "",
+      "verdict": "GatePassed",
+      "detail": "resolved by the human: backbone outcomes measure delivery by design; value outcomes belong to each module run"
+    },
+    {
+      "id": "RC-16",
+      "title": "Scope and lifecycle are explicit: decisions have their own IDs, out-of-scope stated, minimum slice named, dependencies declared, versioned append-only",
+      "severity": "Should-fix",
+      "kinds": [
+        "mechanical",
+        "judgment"
+      ],
+      "layer": "",
+      "verdict": "TradeOffApplied",
+      "detail": "trade-off: BR-08 merged into BR-09 (DEC-34) and BR-10 deferred (DEC-52), cut by owner decision DEC-56; reasons recorded in REQUIREMENTS.md §5 and \n  DECISIONS.md"
+    },
+    {
+      "id": "RC-17",
+      "title": "Hardening set (advisory)",
+      "severity": "Hardening",
+      "kinds": [
+        "mechanical",
+        "judgment"
+      ],
+      "layer": "",
+      "verdict": "GatePassed",
+      "detail": "resolved by the human: advisory; outcome hardening added in the module runs"
+    },
+    {
+      "id": "SD-01",
+      "title": "Design preconditions are on paper",
+      "severity": "Blocking",
+      "kinds": [
+        "evidence",
+        "judgment"
+      ],
+      "layer": "2 · 3/4 for the judgment part, backstopped by the human resolution (FW-DEC-06)",
+      "verdict": "GatePassed",
+      "detail": ""
+    },
+    {
+      "id": "SD-02",
+      "title": "The design is the human's",
+      "severity": "Blocking",
+      "kinds": [
+        "attestation"
+      ],
+      "layer": "1 (agent cannot write it) + 2 (CI checks presence and freshness)",
+      "verdict": "GatePassed",
+      "detail": ""
+    },
+    {
+      "id": "SD-03",
+      "title": "The design is validated, and every correction is closed",
+      "severity": "Blocking",
+      "kinds": [
+        "evidence",
+        "judgment"
+      ],
+      "layer": "2 (passes recorded) · 3/4 (findings) — backstopped by the human resolution (FW-DEC-06)",
+      "verdict": "GatePassed",
+      "detail": ""
+    },
+    {
+      "id": "SD-04",
+      "title": "A breaking contract change is designed to break compilation",
+      "severity": "Blocking",
+      "kinds": [
+        "judgment"
+      ],
+      "layer": "3/4 — backstopped by the human resolution (FW-DEC-06); re-checked against code at Milestone 5",
+      "verdict": "GatePassed",
+      "detail": ""
+    },
+    {
+      "id": "SD-05",
+      "title": "Features have explicit boundaries, declared external dependencies, one flag each, and a documented disabled-path for their data",
+      "severity": "Should-fix",
+      "kinds": [
+        "mechanical",
+        "evidence"
+      ],
+      "layer": "",
+      "verdict": "GatePassed",
+      "detail": ""
+    },
+    {
+      "id": "SD-06",
+      "title": "The seams under test are written down before any test",
+      "severity": "Should-fix",
+      "kinds": [
+        "evidence"
+      ],
+      "layer": "",
+      "verdict": "GatePassed",
+      "detail": ""
+    },
+    {
+      "id": "SD-07",
+      "title": "Modules and vendors: extract at the second consumer, a real port/adapter seam even with one vendor, routing decided at birth",
+      "severity": "Should-fix",
+      "kinds": [
+        "judgment"
+      ],
+      "layer": "",
+      "verdict": "GatePassed",
+      "detail": ""
+    },
+    {
+      "id": "SD-08",
+      "title": "Effects and events: explicit effect ordering, self-sufficient events, versioned event contracts",
+      "severity": "Should-fix",
+      "kinds": [
+        "evidence",
+        "judgment"
+      ],
+      "layer": "",
+      "verdict": "GatePassed",
+      "detail": ""
+    },
+    {
+      "id": "SD-09",
+      "title": "Inventory entries carry provenance; corrections touching layering, ports, or the model boundary are carried forward to Milestone 3",
+      "severity": "Should-fix",
+      "kinds": [
+        "evidence",
+        "judgment"
+      ],
+      "layer": "",
+      "verdict": "GatePassed",
+      "detail": ""
+    },
+    {
+      "id": "SD-10",
+      "title": "Hardening set (advisory)",
+      "severity": "Hardening",
+      "kinds": [
+        "mechanical",
+        "judgment"
+      ],
+      "layer": "",
+      "verdict": "NeedsConsideration",
+      "detail": "mechanical validator not built (G6)"
+    },
+    {
+      "id": "DM-01",
+      "title": "The workspace has a complete, current README",
+      "severity": "Blocking",
+      "kinds": [
+        "mechanical"
+      ],
+      "layer": "2 (CI) · 1 (the agent is refused creating a fragment without adding its `## Files` row in the same change — validator to build)",
+      "verdict": "GatePassed",
+      "detail": ""
+    },
+    {
+      "id": "DM-02",
+      "title": "No iteration folders or versioned copies",
+      "severity": "Blocking",
+      "kinds": [
+        "mechanical"
+      ],
+      "layer": "2 · 1 (write refused on such paths)",
+      "verdict": "GatePassed",
+      "detail": ""
+    },
+    {
+      "id": "DM-03",
+      "title": "Decision logs are append-only",
+      "severity": "Blocking",
+      "kinds": [
+        "mechanical"
+      ],
+      "layer": "2 (validator to build)",
+      "verdict": "GatePassed",
+      "detail": ""
+    },
+    {
+      "id": "DM-04",
+      "title": "Every claim carries a provenance mark",
+      "severity": "Blocking",
+      "kinds": [
+        "mechanical",
+        "judgment"
+      ],
+      "layer": "2 (signal) · 3/4 — backstopped by the human resolution (FW-DEC-06)",
+      "verdict": "GatePassed",
+      "detail": "resolved by the human: system-design.md §8 restates obligations from marked decisions and §9 is the open-points log - no unmarked claims"
+    },
+    {
+      "id": "DM-05",
+      "title": "Docs move with the work",
+      "severity": "Blocking",
+      "kinds": [
+        "mechanical"
+      ],
+      "layer": "1 (the engine will not close a milestone with fragments due) · 2 (change-set declaration check in CI — validator to build)",
+      "verdict": "GatePassed",
+      "detail": ""
+    },
+    {
+      "id": "DM-06",
+      "title": "As-built reconciliation before production-ready (full run only)",
+      "severity": "Blocking",
+      "kinds": [
+        "evidence",
+        "judgment"
+      ],
+      "layer": "2 (record present and complete) · 3/4 (contradictions) — backstopped by the human resolution (FW-DEC-06)",
+      "verdict": "GatePassed",
+      "detail": ""
+    },
+    {
+      "id": "DM-07",
+      "title": "Workspace structure: one workspace per capability, UPPER-CASE fixed slots and kebab-case otherwise, no loose files, a metadata header on every fragment",
+      "severity": "Should-fix",
+      "kinds": [
+        "mechanical",
+        "judgment"
+      ],
+      "layer": "",
+      "verdict": "GatePassed",
+      "detail": ""
+    },
+    {
+      "id": "DM-08",
+      "title": "Each slot keeps its shape: glossary-only CONTEXT, business analysis with actors / use cases / Given-When-Then / rules / NFRs / scope, complete decision entries, indexed ADRs, owned blockers, present-tense as-built, frozen reviews",
+      "severity": "Should-fix",
+      "kinds": [
+        "mechanical",
+        "judgment"
+      ],
+      "layer": "",
+      "verdict": "GatePassed",
+      "detail": ""
+    },
+    {
+      "id": "DM-09",
+      "title": "Provenance quality: VERIFIED cites evidence, every other mark its source or trigger, wrong docs fixed or flagged",
+      "severity": "Should-fix",
+      "kinds": [
+        "judgment"
+      ],
+      "layer": "",
+      "verdict": "GatePassed",
+      "detail": ""
+    },
+    {
+      "id": "DM-10",
+      "title": "Currency: read before write, lines not files, a History line per change, current last-updated dates, README agrees with fragments, code citations resolve, superseded docs archived with a tombstone, a routing pass at task end, one declared docs home",
+      "severity": "Should-fix",
+      "kinds": [
+        "mechanical",
+        "judgment"
+      ],
+      "layer": "",
+      "verdict": "GatePassed",
+      "detail": ""
+    },
+    {
+      "id": "DM-11",
+      "title": "Hardening set (advisory): ticket IDs out of filenames, ROADMAP only for programs, one concern per fragment, standing warnings for known gaps, periodic drift sweep, knowledge kept apart from machinery",
+      "severity": "Hardening",
+      "kinds": [
+        "mechanical",
+        "judgment"
+      ],
+      "layer": "",
+      "verdict": "NeedsConsideration",
+      "detail": "mechanical validator not built (G6)"
+    }
+  ],
+  "verdict": "GatePassed",
+  "failedBlocking": 0,
+  "failedShouldFix": 0,
+  "openItems": []
+}

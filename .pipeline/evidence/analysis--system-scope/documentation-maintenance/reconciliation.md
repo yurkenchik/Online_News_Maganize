@@ -1,0 +1,34 @@
+# Reconciliation — analysis/system-scope
+
+- **Run:** analysis/system-scope (Requirements → Design → Final check) · **Reconciled at:** 2026-12-19
+- **As-built:** nothing. This run is the system's business analysis and system design; it wrote no application code, so `docs/news-magazine/` has no `AS-BUILT.md` and there are no behaviours to re-verify against code.
+- **Requirements:** every requirement in `docs/news-magazine/REQUIREMENTS.md` is listed below. None is built, so each one stands as a **standing warning** until its module's `feature/<module>` run builds and tests it. That run must re-verify the requirement against its code (`file:line` or a test run).
+
+| Claim | Evidence | Status |
+|-------|----------|--------|
+| NEWS-BR-01 | not built — standing warning: this run (analysis/system-scope) produced requirements and design only, no code; implemented and verified in the Editorial run | specified (R1 ✅ · R2 ✅), designed in system-design.md |
+| NEWS-BR-02 | not built — standing warning: this run (analysis/system-scope) produced requirements and design only, no code; implemented and verified in the Editorial run | specified (R1 ✅ · R2 ✅), designed in system-design.md |
+| NEWS-BR-03 | not built — standing warning: this run (analysis/system-scope) produced requirements and design only, no code; implemented and verified in the Editorial run | specified (R1 ✅ · R2 ✅), designed in system-design.md |
+| NEWS-BR-04 | not built — standing warning: this run (analysis/system-scope) produced requirements and design only, no code; implemented and verified in the Editorial and Engagement run | specified (R1 ✅ · R2 ✅), designed in system-design.md |
+| NEWS-BR-05 | not built — standing warning: this run (analysis/system-scope) produced requirements and design only, no code; implemented and verified in the Accounts run | specified (R1 ✅ · R2 ✅), designed in system-design.md |
+| NEWS-BR-06 | not built — standing warning: this run (analysis/system-scope) produced requirements and design only, no code; implemented and verified in the Accounts and News feed run | specified (R1 ✅ · R2 ✅), designed in system-design.md |
+| NEWS-BR-07 | not built — standing warning: this run (analysis/system-scope) produced requirements and design only, no code; implemented and verified in the Accounts and Editorial run | specified (R1 ✅ · R2 ✅), designed in system-design.md |
+| NEWS-BR-09 | not built — standing warning: this run (analysis/system-scope) produced requirements and design only, no code; implemented and verified in the Subscription system run | specified (R1 ✅ · R2 ✅), designed in system-design.md |
+| NEWS-BR-11 | not built — standing warning: this run (analysis/system-scope) produced requirements and design only, no code; implemented and verified in the Engagement and Accounts run | specified (R1 ✅ · R2 ✅), designed in system-design.md |
+| NEWS-BR-12 | not built — standing warning: this run (analysis/system-scope) produced requirements and design only, no code; implemented and verified in the Accounts, Editorial, News feed run | specified (R1 ✅ · R2 ✅), designed in system-design.md |
+| NEWS-BR-22 | not built — standing warning: this run (analysis/system-scope) produced requirements and design only, no code; implemented and verified in the Editorial run | specified (R1 ✅ · R2 ✅), designed in system-design.md |
+| NEWS-BR-23 | not built — standing warning: this run (analysis/system-scope) produced requirements and design only, no code; implemented and verified in the Accounts run | specified (R1 ✅ · R2 ✅), designed in system-design.md |
+| NEWS-BR-13 | not built — standing warning: this run (analysis/system-scope) produced requirements and design only, no code; implemented and verified in the Accounts run | specified (R1 ✅ · R2 ✅), designed in system-design.md |
+| NEWS-BR-14 | not built — standing warning: this run (analysis/system-scope) produced requirements and design only, no code; implemented and verified in the Editorial run | specified (R1 ✅ · R2 ✅), designed in system-design.md |
+| NEWS-BR-15 | not built — standing warning: this run (analysis/system-scope) produced requirements and design only, no code; implemented and verified in the News feed run | specified (R1 ✅ · R2 ✅), designed in system-design.md |
+| NEWS-BR-16 | not built — standing warning: this run (analysis/system-scope) produced requirements and design only, no code; implemented and verified in the Engagement run | specified (R1 ✅ · R2 ✅), designed in system-design.md |
+| NEWS-BR-17 | not built — standing warning: this run (analysis/system-scope) produced requirements and design only, no code; implemented and verified in the Content personalisation run | specified (R1 ✅ · R2 ✅), designed in system-design.md |
+| NEWS-BR-18 | not built — standing warning: this run (analysis/system-scope) produced requirements and design only, no code; implemented and verified in the User profile run | specified (R1 ✅ · R2 ✅), designed in system-design.md |
+| NEWS-BR-19 | not built — standing warning: this run (analysis/system-scope) produced requirements and design only, no code; implemented and verified in the Notifications run | specified (R1 ✅ · R2 ✅), designed in system-design.md |
+| NEWS-BR-20 | not built — standing warning: this run (analysis/system-scope) produced requirements and design only, no code; implemented and verified in the Subscription system run | specified (R1 ✅ · R2 ✅), designed in system-design.md |
+| NEWS-BR-21 | not built — standing warning: this run (analysis/system-scope) produced requirements and design only, no code; implemented and verified in the Advertising run | specified (R1 ✅ · R2 ✅), designed in system-design.md |
+| NEWS-FR-01 | not built — standing warning: this run (analysis/system-scope) produced requirements and design only, no code; implemented and verified in the every module run | specified (R1 ✅ · R2 ✅), designed in system-design.md |
+| NEWS-FR-02 | not built — standing warning: this run (analysis/system-scope) produced requirements and design only, no code; implemented and verified in the Accounts run (ArchUnit layering gate) | specified (R1 ✅ · R2 ✅), designed in system-design.md |
+| NEWS-FR-03 | not built — standing warning: this run (analysis/system-scope) produced requirements and design only, no code; implemented and verified in the every module run (ArchUnit layering gate) | specified (R1 ✅ · R2 ✅), designed in system-design.md |
+| NEWS-FR-04 | not built — standing warning: this run (analysis/system-scope) produced requirements and design only, no code; implemented and verified in the Accounts, Editorial and Engagement runs | specified (R1 ✅ · R2 ✅), designed in system-design.md |
+| NEWS-FR-05 | not built — standing warning: this run (analysis/system-scope) produced requirements and design only, no code; implemented and verified in the Accounts, Editorial and News feed runs | specified (R1 ✅ · R2 ✅), designed in system-design.md |

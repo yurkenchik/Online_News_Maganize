@@ -1,0 +1,44 @@
+{
+  "SD-01": {
+    "constraintId": "SD-01",
+    "verdict": "pass",
+    "concern": null,
+    "at": "2026-12-18T22:46:39.538Z"
+  },
+  "SD-03": {
+    "constraintId": "SD-03",
+    "verdict": "pass",
+    "concern": null,
+    "at": "2026-12-18T22:46:39.803Z"
+  },
+  "SD-04": {
+    "constraintId": "SD-04",
+    "verdict": "pass",
+    "concern": null,
+    "at": "2026-12-18T22:46:40.038Z"
+  },
+  "SD-07": {
+    "constraintId": "SD-07",
+    "verdict": "pass",
+    "concern": null,
+    "at": "2026-12-18T22:46:40.263Z"
+  },
+  "SD-08": {
+    "constraintId": "SD-08",
+    "verdict": "pass",
+    "concern": null,
+    "at": "2026-12-18T22:46:40.484Z"
+  },
+  "SD-09": {
+    "constraintId": "SD-09",
+    "verdict": "pass",
+    "concern": null,
+    "at": "2026-12-18T22:46:40.713Z"
+  },
+  "SD-10": {
+    "constraintId": "SD-10",
+    "verdict": "pass",
+    "concern": null,
+    "at": "2026-12-18T22:46:40.956Z"
+  }
+}

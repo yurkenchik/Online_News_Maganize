@@ -1,0 +1,207 @@
+{
+  "gate": "RequirementsCompliance",
+  "branch": "analysis/system-scope",
+  "stage": "Requirements",
+  "at": "2026-12-17T14:38:08.619Z",
+  "results": [
+    {
+      "id": "RC-01",
+      "title": "One source of truth for the requirement catalogue",
+      "severity": "Blocking",
+      "kinds": [
+        "mechanical"
+      ],
+      "layer": "2 (CI) · 1 (refuse creating a second definition of an existing ID)",
+      "verdict": "GatePassed",
+      "detail": ""
+    },
+    {
+      "id": "RC-02",
+      "title": "Every requirement is identified, and no ID is ever reused",
+      "severity": "Blocking",
+      "kinds": [
+        "mechanical"
+      ],
+      "layer": "2",
+      "verdict": "GatePassed",
+      "detail": ""
+    },
+    {
+      "id": "RC-03",
+      "title": "Exactly one classification",
+      "severity": "Blocking",
+      "kinds": [
+        "mechanical",
+        "judgment"
+      ],
+      "layer": "2 · 3/4 for the judgment part",
+      "verdict": "GatePassed",
+      "detail": ""
+    },
+    {
+      "id": "RC-04",
+      "title": "Every requirement has Acceptance and Tests",
+      "severity": "Blocking",
+      "kinds": [
+        "mechanical"
+      ],
+      "layer": "2",
+      "verdict": "GatePassed",
+      "detail": ""
+    },
+    {
+      "id": "RC-05",
+      "title": "Acceptance is testable",
+      "severity": "Blocking",
+      "kinds": [
+        "judgment"
+      ],
+      "layer": "3/4 — backstopped by the human resolution (FW-DEC-06)",
+      "verdict": "TradeOffApplied",
+      "detail": "trade-off: BR-17 'related' is sharpened in the Personalisation run"
+    },
+    {
+      "id": "RC-06",
+      "title": "No contradiction or open question left unresolved",
+      "severity": "Blocking",
+      "kinds": [
+        "evidence"
+      ],
+      "layer": "2",
+      "verdict": "GatePassed",
+      "detail": "18 question(s), all dispositioned"
+    },
+    {
+      "id": "RC-07",
+      "title": "The human narrated the major scenarios unaided",
+      "severity": "Blocking",
+      "kinds": [
+        "attestation"
+      ],
+      "layer": "1 (agent cannot write it) + 2 (CI checks it exists)",
+      "verdict": "GatePassed",
+      "detail": ""
+    },
+    {
+      "id": "RC-08",
+      "title": "Shared understanding is confirmed, and still current",
+      "severity": "Blocking",
+      "kinds": [
+        "attestation"
+      ],
+      "layer": "1 + 2",
+      "verdict": "GatePassed",
+      "detail": ""
+    },
+    {
+      "id": "RC-09",
+      "title": "At least two re-validation rounds, reset on change",
+      "severity": "Blocking",
+      "kinds": [
+        "mechanical",
+        "evidence"
+      ],
+      "layer": "2",
+      "verdict": "GatePassed",
+      "detail": ""
+    },
+    {
+      "id": "RC-10",
+      "title": "New scope enters as a new requirement",
+      "severity": "Blocking",
+      "kinds": [
+        "mechanical",
+        "judgment"
+      ],
+      "layer": "2 (signal) · 3/4 (judgment)",
+      "verdict": "GatePassed",
+      "detail": "resolved by the human: Acceptance changes after Round 1 are clarifications: lines reworded to name their cases (DEC-56); BR-03, BR-11, BR-21 refined by owner decisions\n  DEC-49, DEC-55, DEC-51 within their stated scope"
+    },
+    {
+      "id": "RC-11",
+      "title": "Each requirement is complete: owner, value, status, linked decisions, invariants, derived test IDs",
+      "severity": "Should-fix",
+      "kinds": [
+        "mechanical",
+        "judgment"
+      ],
+      "layer": "",
+      "verdict": "GatePassed",
+      "detail": ""
+    },
+    {
+      "id": "RC-12",
+      "title": "Each requirement is well-formed: outcomes not mechanisms, one assertion, no paths/code, FR traces to a business outcome",
+      "severity": "Should-fix",
+      "kinds": [
+        "judgment"
+      ],
+      "layer": "",
+      "verdict": "TradeOffApplied",
+      "detail": "trade-off: comment hiding and blocking kept together as one moderation rule (BRU-08)"
+    },
+    {
+      "id": "RC-13",
+      "title": "Negotiation was a real stress test",
+      "severity": "Should-fix",
+      "kinds": [
+        "judgment"
+      ],
+      "layer": "",
+      "verdict": "GatePassed",
+      "detail": ""
+    },
+    {
+      "id": "RC-14",
+      "title": "Re-validation had distinct lenses, was recorded, re-confirmed value, tracked assumptions, involved the owner",
+      "severity": "Should-fix",
+      "kinds": [
+        "evidence",
+        "judgment"
+      ],
+      "layer": "",
+      "verdict": "GatePassed",
+      "detail": ""
+    },
+    {
+      "id": "RC-15",
+      "title": "Every business requirement predicts a measurable outcome with a baseline",
+      "severity": "Should-fix",
+      "kinds": [
+        "evidence",
+        "judgment"
+      ],
+      "layer": "",
+      "verdict": "GatePassed",
+      "detail": "resolved by the human: backbone outcomes measure delivery by design; value outcomes belong to each module run"
+    },
+    {
+      "id": "RC-16",
+      "title": "Scope and lifecycle are explicit: decisions have their own IDs, out-of-scope stated, minimum slice named, dependencies declared, versioned append-only",
+      "severity": "Should-fix",
+      "kinds": [
+        "mechanical",
+        "judgment"
+      ],
+      "layer": "",
+      "verdict": "TradeOffApplied",
+      "detail": "trade-off: BR-08 merged into BR-09 (DEC-34) and BR-10 deferred (DEC-52), cut by owner decision DEC-56; reasons recorded in REQUIREMENTS.md §5 and \n  DECISIONS.md"
+    },
+    {
+      "id": "RC-17",
+      "title": "Hardening set (advisory)",
+      "severity": "Hardening",
+      "kinds": [
+        "mechanical",
+        "judgment"
+      ],
+      "layer": "",
+      "verdict": "GatePassed",
+      "detail": "resolved by the human: advisory; outcome hardening added in the module runs"
+    }
+  ],
+  "verdict": "GatePassed",
+  "failedBlocking": 0,
+  "failedShouldFix": 0,
+  "openItems": []
+}

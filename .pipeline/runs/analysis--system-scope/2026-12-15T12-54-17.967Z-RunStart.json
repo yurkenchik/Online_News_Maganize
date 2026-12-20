@@ -1,0 +1,84 @@
+{
+  "gate": "RunStart",
+  "branch": "analysis/system-scope",
+  "stage": "Run start",
+  "at": "2026-12-15T12:54:17.967Z",
+  "results": [
+    {
+      "id": "RS-01",
+      "title": "The profile is a valid host input, with its dependencies satisfied",
+      "severity": "Blocking",
+      "kinds": [
+        "mechanical"
+      ],
+      "layer": "2 (engine at INIT + CI) · 1 (no milestone opens on a failed run start)",
+      "verdict": "GatePassed",
+      "detail": ""
+    },
+    {
+      "id": "RS-02",
+      "title": "Disabling a Blocking rule has the owner's sign-off",
+      "severity": "Blocking",
+      "kinds": [
+        "attestation"
+      ],
+      "layer": "1 + 2",
+      "verdict": "GatePassed",
+      "detail": ""
+    },
+    {
+      "id": "RS-03",
+      "title": "Toggle flags exist and tell the truth",
+      "severity": "Blocking",
+      "kinds": [
+        "mechanical",
+        "judgment"
+      ],
+      "layer": "2 · 3/4 for the judgment part, backstopped by the human resolution (FW-DEC-06)",
+      "verdict": "NeedsConsideration",
+      "detail": "not judged (pipeline judge)"
+    },
+    {
+      "id": "RS-06",
+      "title": "The harness hooks are installed",
+      "severity": "Blocking",
+      "kinds": [
+        "mechanical"
+      ],
+      "layer": "1 (without the hooks there is no Layer 1, so the run does not open)",
+      "verdict": "GatePassed",
+      "detail": ""
+    },
+    {
+      "id": "RS-04",
+      "title": "Profile hygiene: disabled is inert, default enabled, toggle set resolved and frozen at run start, re-enabling is reviewed, any rule-set or milestone runs standalone with its own reproducible gate, the configuration is a validated profile (unknown IDs fail), every disablement has a reason, thresholds are declared by the rule, toggling is not a fix",
+      "severity": "Should-fix",
+      "kinds": [
+        "mechanical",
+        "judgment"
+      ],
+      "layer": "",
+      "verdict": "NeedsConsideration",
+      "detail": "not judged (pipeline judge)"
+    },
+    {
+      "id": "RS-05",
+      "title": "Hardening set (advisory): the registry is discoverable, sub-pipeline results compose, profiles are versioned, disablement is time-boxed",
+      "severity": "Hardening",
+      "kinds": [
+        "mechanical",
+        "judgment"
+      ],
+      "layer": "",
+      "verdict": "NeedsConsideration",
+      "detail": "mechanical validator not built (G6); not judged (pipeline judge)"
+    }
+  ],
+  "verdict": "NeedsConsideration",
+  "failedBlocking": 0,
+  "failedShouldFix": 0,
+  "openItems": [
+    "RS-03",
+    "RS-04"
+  ]
+}

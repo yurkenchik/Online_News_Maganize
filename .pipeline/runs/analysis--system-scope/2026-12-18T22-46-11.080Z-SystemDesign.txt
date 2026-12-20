@@ -1,0 +1,12 @@
+ValidationRun::SystemDesign   branch=analysis/system-scope   stage=Design
+ SD-01  Design preconditions are on paper         evidence+judgment L2      NeedsConsideration  not judged (pipeline judge)
+ SD-02  The design is the human's                 attestation  L1+L2   GateFailed          design-authorship.md missing (human writes .pipeline/attestations/analysis--system-scope/system-design/design-authorship.md)
+ SD-03  The design is validated, and every correc…evidence+judgment L2      NeedsConsideration  not judged (pipeline judge)
+ SD-04  A breaking contract change is designed to…judgment     L3/4    NeedsConsideration  not judged (pipeline judge)
+ SD-05  Features have explicit boundaries, declar…mechanical+evidence         GatePassed
+ SD-06  The seams under test are written down bef…evidence             GatePassed
+ SD-07  Modules and vendors: extract at the secon…judgment             NeedsConsideration  not judged (pipeline judge)
+ SD-08  Effects and events: explicit effect order…evidence+judgment         GateFailed          docs/news-magazine/system-design.md: Create an account (sign-up or by an Administrator): effects are not numbered 1, 2, … in order (3); docs/news-magazine/system-design.md: Create an account: effects are not numbered 1, 2, … in order (4)
+ SD-09  Inventory entries carry provenance; corre…evidence+judgment         NeedsConsideration  not judged (pipeline judge)
+ SD-10  Hardening set (advisory)                  mechanical+judgment         NeedsConsideration  mechanical validator not built (G6); not judged (pipeline judge)
+VERDICT: GateFailed (1 Blocking, 1 Should-fix) · 5 NeedsConsideration open  →  stage stays at Design

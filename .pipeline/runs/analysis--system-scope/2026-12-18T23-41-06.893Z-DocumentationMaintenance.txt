@@ -1,0 +1,13 @@
+ValidationRun::DocumentationMaintenance   branch=analysis/system-scope   stage=Documentation after Design
+ DM-01  The workspace has a complete, current REA…mechanical   L2      GatePassed
+ DM-02  No iteration folders or versioned copies  mechanical   L2      GatePassed
+ DM-03  Decision logs are append-only             mechanical   L2      GatePassed
+ DM-04  Every claim carries a provenance mark     mechanical+judgment L2      GatePassed          resolved by the human: system-design.md §8 restates obligations from marked decisions and §9 is the open-points log - no unmarked claims
+ DM-05  Docs move with the work                   mechanical   L1      GatePassed
+ DM-06  As-built reconciliation before production…evidence+judgment L2      n/a                 full run only
+ DM-07  Workspace structure: one workspace per ca…mechanical+judgment         GatePassed
+ DM-08  Each slot keeps its shape: glossary-only …mechanical+judgment         GatePassed
+ DM-09  Provenance quality: VERIFIED cites eviden…judgment             GatePassed
+ DM-10  Currency: read before write, lines not fi…mechanical+judgment         GatePassed
+ DM-11  Hardening set (advisory): ticket IDs out …mechanical+judgment         NeedsConsideration  mechanical validator not built (G6)
+VERDICT: GatePassed  →  Documentation after Design gate passed

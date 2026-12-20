@@ -1,0 +1,21 @@
+ValidationRun::RequirementsCompliance   branch=analysis/system-scope   stage=Requirements
+ RC-01  One source of truth for the requirement c…mechanical   L2      GatePassed
+ RC-02  Every requirement is identified, and no I…mechanical   L2      GatePassed
+ RC-03  Exactly one classification                mechanical+judgment L2      GatePassed
+ RC-04  Every requirement has Acceptance and Testsmechanical   L2      GatePassed
+ RC-05  Acceptance is testable                    judgment     L3/4    TradeOffApplied     trade-off: BR-17 'related' is sharpened in the Personalisation run
+ RC-06  No contradiction or open question left un…evidence     L2      GatePassed          18 question(s), all dispositioned
+ RC-07  The human narrated the major scenarios un…attestation  L1+L2   GatePassed
+ RC-08  Shared understanding is confirmed, and st…attestation  L1+L2   GatePassed
+ RC-09  At least two re-validation rounds, reset …mechanical+evidence L2      GatePassed
+ RC-10  New scope enters as a new requirement     mechanical+judgment L2      GatePassed          resolved by the human: Acceptance changes after Round 1 are clarifications: lines reworded to name their cases (DEC-56); BR-03, BR-11, BR-21 refined by owner decisions
+  DEC-49, DEC-55, DEC-51 within their stated scope
+ RC-11  Each requirement is complete: owner, valu…mechanical+judgment         GatePassed
+ RC-12  Each requirement is well-formed: outcomes…judgment             TradeOffApplied     trade-off: comment hiding and blocking kept together as one moderation rule (BRU-08)
+ RC-13  Negotiation was a real stress test        judgment             GatePassed
+ RC-14  Re-validation had distinct lenses, was re…evidence+judgment         GatePassed
+ RC-15  Every business requirement predicts a mea…evidence+judgment         GatePassed          resolved by the human: backbone outcomes measure delivery by design; value outcomes belong to each module run
+ RC-16  Scope and lifecycle are explicit: decisio…mechanical+judgment         TradeOffApplied     trade-off: BR-08 merged into BR-09 (DEC-34) and BR-10 deferred (DEC-52), cut by owner decision DEC-56; reasons recorded in REQUIREMENTS.md §5 and 
+  DECISIONS.md
+ RC-17  Hardening set (advisory)                  mechanical+judgment         GatePassed          resolved by the human: advisory; outcome hardening added in the module runs
+VERDICT: GatePassed  →  Requirements gate passed

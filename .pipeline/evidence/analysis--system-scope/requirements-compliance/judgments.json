@@ -1,0 +1,56 @@
+{
+  "RC-03": {
+    "constraintId": "RC-03",
+    "verdict": "pass",
+    "concern": null,
+    "at": "2026-12-17T14:23:32.740Z"
+  },
+  "RC-10": {
+    "constraintId": "RC-10",
+    "verdict": "pass",
+    "concern": null,
+    "at": "2026-12-17T14:23:43.468Z"
+  },
+  "RC-11": {
+    "constraintId": "RC-11",
+    "verdict": "pass",
+    "concern": null,
+    "at": "2026-12-17T14:23:44.245Z"
+  },
+  "RC-13": {
+    "constraintId": "RC-13",
+    "verdict": "pass",
+    "concern": null,
+    "at": "2026-12-17T14:23:45.030Z"
+  },
+  "RC-14": {
+    "constraintId": "RC-14",
+    "verdict": "pass",
+    "concern": null,
+    "at": "2026-12-17T14:23:45.786Z"
+  },
+  "RC-05": {
+    "constraintId": "RC-05",
+    "verdict": "concern",
+    "concern": "REQUIREMENTS.md NEWS-BR-17: 'published articles related to those favourites, views and likes' is not binary — 'related' has no test (e.g. matches at least one favourite topic, section or author, or shares a topic or section with a viewed or liked article); to sharpen in the Personalisation run or now",
+    "at": "2026-12-17T14:23:46.523Z"
+  },
+  "RC-12": {
+    "constraintId": "RC-12",
+    "verdict": "concern",
+    "concern": "REQUIREMENTS.md NEWS-BR-11: one requirement holds two separable rules — an Editor hides comments (content moderation, Engagement) and an Administrator blocks people with its effect (reason, block screen, same-browser rule, Accounts); a split into two requirements would keep one assertion each",
+    "at": "2026-12-17T14:23:47.290Z"
+  },
+  "RC-15": {
+    "constraintId": "RC-15",
+    "verdict": "concern",
+    "concern": "REQUIREMENTS.md NEWS-BR-13..21: the module-backbone outcomes measure delivery (share of listed functions available at the end of the run), not the value the module brings; deliberate and stated in §1, with value outcomes left to each module run — to be accepted by the owner",
+    "at": "2026-12-17T14:23:48.071Z"
+  },
+  "RC-17": {
+    "constraintId": "RC-17",
+    "verdict": "concern",
+    "concern": "REQUIREMENTS.md predicted outcomes (advisory): none states the response when a target is missed (REQ-055), labels leading vs lagging (REQ-056), or names a counter-metric (REQ-057)",
+    "at": "2026-12-17T14:23:49.033Z"
+  }
+}

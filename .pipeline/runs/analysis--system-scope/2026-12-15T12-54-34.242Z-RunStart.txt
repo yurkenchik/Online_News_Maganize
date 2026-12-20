@@ -1,0 +1,8 @@
+ValidationRun::RunStart   branch=analysis/system-scope   stage=Run start
+ RS-01  The profile is a valid host input, with i…mechanical   L2      GatePassed
+ RS-02  Disabling a Blocking rule has the owner's…attestation  L1+L2   GatePassed
+ RS-03  Toggle flags exist and tell the truth     mechanical+judgment L2      GatePassed
+ RS-06  The harness hooks are installed           mechanical   L1      GatePassed
+ RS-04  Profile hygiene: disabled is inert, defau…mechanical+judgment         GatePassed
+ RS-05  Hardening set (advisory): the registry is…mechanical+judgment         NeedsConsideration  mechanical validator not built (G6)
+VERDICT: GatePassed  →  Run start gate passed

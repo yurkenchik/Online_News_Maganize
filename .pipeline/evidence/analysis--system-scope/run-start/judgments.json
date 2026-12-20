@@ -1,0 +1,20 @@
+{
+  "RS-03": {
+    "constraintId": "RS-03",
+    "verdict": "pass",
+    "concern": null,
+    "at": "2026-12-15T12:54:33.525Z"
+  },
+  "RS-04": {
+    "constraintId": "RS-04",
+    "verdict": "pass",
+    "concern": null,
+    "at": "2026-12-15T12:54:33.758Z"
+  },
+  "RS-05": {
+    "constraintId": "RS-05",
+    "verdict": "pass",
+    "concern": null,
+    "at": "2026-12-15T12:54:33.997Z"
+  }
+}

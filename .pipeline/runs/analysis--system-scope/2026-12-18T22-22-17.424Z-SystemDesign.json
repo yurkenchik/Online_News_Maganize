@@ -1,0 +1,132 @@
+{
+  "gate": "SystemDesign",
+  "branch": "analysis/system-scope",
+  "stage": "Design",
+  "at": "2026-12-18T22:22:17.424Z",
+  "results": [
+    {
+      "id": "SD-01",
+      "title": "Design preconditions are on paper",
+      "severity": "Blocking",
+      "kinds": [
+        "evidence",
+        "judgment"
+      ],
+      "layer": "2 · 3/4 for the judgment part, backstopped by the human resolution (FW-DEC-06)",
+      "verdict": "GateFailed",
+      "detail": "docs/news-magazine/system-design.md: component Editorial names no recognised design approach (\"DDD · state machine (an article's way from draft to published) · scheduled (48-hour windows) · raises events (article published)\"); docs/news-magazine/system-design.md: invariant \"I-1\" is guarded by An article reaches readers only after someone other than its author approves it; the one exception is a lone Editor's articles, which carry the staff-only mark, which is not a component in §1; docs/news-magazine/system-design.md: invariant \"I-2\" is guarded by Only Editorial changes an article's state (draft → submitted → returned / approved → scheduled / published → taken down), which is not a component in §1; docs/news-magazine/system-design.md: invariant \"I-3\" is guarded by An Editor returns remarks and never changes an article's text, which is not a component in §1; docs/news-magazine/system-design.md: invariant \"I-4\" is guarded by A submitted article gets a decision within 48 hours, or the miss is recorded and the Administrators are warned, which is not a component in §1; docs/news-magazine/system-design.md: invariant \"I-5\" is guarded by The Administrator role is never combined with Editor or Author, which is not a component in §1; docs/news-magazine/system-design.md: invariant \"I-6\" is guarded by Only an Administrator makes someone staff; System Administrators never come from the app, which is not a component in §1; docs/news-magazine/system-design.md: invariant \"I-7\" is guarded by A blocked person can do nothing but see the block reason, which is not a component in §1; docs/news-magazine/system-design.md: invariant \"I-8\" is guarded by The Administrator never touches content: any content action by an Administrator is refused with an explicit error and changes nothing, which is not a component in §1; docs/news-magazine/system-design.md: invariant \"I-9\" is guarded by Access levels exist only for Readers; every new Reader starts at Free; an expired plan returns to Free, which is not a component in §1; docs/news-magazine/system-design.md: invariant \"I-10\" is guarded by Staff, and readers whose access level excludes ads, never see ads, which is not a component in §1; docs/news-magazine/system-design.md: invariant \"I-11\" is guarded by Only published, not taken-down articles are shown to readers, commented on, rated or liked, which is not a component in §1; … and 5 more"
+    },
+    {
+      "id": "SD-02",
+      "title": "The design is the human's",
+      "severity": "Blocking",
+      "kinds": [
+        "attestation"
+      ],
+      "layer": "1 (agent cannot write it) + 2 (CI checks presence and freshness)",
+      "verdict": "GateFailed",
+      "detail": "design-authorship.md missing (human writes .pipeline/attestations/analysis--system-scope/system-design/design-authorship.md)"
+    },
+    {
+      "id": "SD-03",
+      "title": "The design is validated, and every correction is closed",
+      "severity": "Blocking",
+      "kinds": [
+        "evidence",
+        "judgment"
+      ],
+      "layer": "2 (passes recorded) · 3/4 (findings) — backstopped by the human resolution (FW-DEC-06)",
+      "verdict": "GateFailed",
+      "detail": ".pipeline/evidence/analysis--system-scope/system-design/pass-approach-conformance.md missing; .pipeline/evidence/analysis--system-scope/system-design/pass-pattern-fit.md missing; .pipeline/evidence/analysis--system-scope/system-design/pass-component-fit.md missing; .pipeline/evidence/analysis--system-scope/system-design/pass-boundary-integrity.md missing; .pipeline/evidence/analysis--system-scope/system-design/pass-invariant-safety.md missing; .pipeline/evidence/analysis--system-scope/system-design/pass-blast-radius.md missing"
+    },
+    {
+      "id": "SD-04",
+      "title": "A breaking contract change is designed to break compilation",
+      "severity": "Blocking",
+      "kinds": [
+        "judgment"
+      ],
+      "layer": "3/4 — backstopped by the human resolution (FW-DEC-06); re-checked against code at Milestone 5",
+      "verdict": "NeedsConsideration",
+      "detail": "not judged (pipeline judge)"
+    },
+    {
+      "id": "SD-05",
+      "title": "Features have explicit boundaries, declared external dependencies, one flag each, and a documented disabled-path for their data",
+      "severity": "Should-fix",
+      "kinds": [
+        "mechanical",
+        "evidence"
+      ],
+      "layer": "",
+      "verdict": "GatePassed",
+      "detail": ""
+    },
+    {
+      "id": "SD-06",
+      "title": "The seams under test are written down before any test",
+      "severity": "Should-fix",
+      "kinds": [
+        "evidence"
+      ],
+      "layer": "",
+      "verdict": "GatePassed",
+      "detail": ""
+    },
+    {
+      "id": "SD-07",
+      "title": "Modules and vendors: extract at the second consumer, a real port/adapter seam even with one vendor, routing decided at birth",
+      "severity": "Should-fix",
+      "kinds": [
+        "judgment"
+      ],
+      "layer": "",
+      "verdict": "NeedsConsideration",
+      "detail": "not judged (pipeline judge)"
+    },
+    {
+      "id": "SD-08",
+      "title": "Effects and events: explicit effect ordering, self-sufficient events, versioned event contracts",
+      "severity": "Should-fix",
+      "kinds": [
+        "evidence",
+        "judgment"
+      ],
+      "layer": "",
+      "verdict": "NeedsConsideration",
+      "detail": "not judged (pipeline judge)"
+    },
+    {
+      "id": "SD-09",
+      "title": "Inventory entries carry provenance; corrections touching layering, ports, or the model boundary are carried forward to Milestone 3",
+      "severity": "Should-fix",
+      "kinds": [
+        "evidence",
+        "judgment"
+      ],
+      "layer": "",
+      "verdict": "GateFailed",
+      "detail": "docs/news-magazine/system-design.md: §8 does not state the corrections carried forward (each, or \"none\")"
+    },
+    {
+      "id": "SD-10",
+      "title": "Hardening set (advisory)",
+      "severity": "Hardening",
+      "kinds": [
+        "mechanical",
+        "judgment"
+      ],
+      "layer": "",
+      "verdict": "NeedsConsideration",
+      "detail": "mechanical validator not built (G6); not judged (pipeline judge)"
+    }
+  ],
+  "verdict": "GateFailed",
+  "failedBlocking": 3,
+  "failedShouldFix": 1,
+  "openItems": [
+    "SD-04",
+    "SD-07",
+    "SD-08"
+  ]
+}
