@@ -98,7 +98,7 @@ None: `platform` raises no business events; it carries other contexts' events.
 
 | Aggregate root | Invariants it protects | References other aggregates by id |
 |----------------|------------------------|-----------------------------------|
-| `Account` | I-5 Administrator never combined with Editor or Author · I-6 only an Administrator makes someone staff; a System Administrator is never created, changed, blocked or deleted from the app · I-7 a blocked account is blocked whatever its roles, and carries its block reason · status is active or blocked only · one account per email · every status and role change is recorded with who, when and why (`NEWS-FR-04`, NEWS-DEC-65) | — |
+| `Account` | I-5 Administrator never combined with Editor or Author · I-6 only an Administrator makes someone staff; a System Administrator is never created, changed, blocked or deleted from the app · I-7 a blocked account is blocked whatever its roles, and carries its block reason · status is active or blocked only · every status and role change is recorded with who, when and why (`NEWS-FR-04`, NEWS-DEC-65) | — |
 
 **Use-cases — AR-06, AR-07, AR-16**
 
@@ -136,6 +136,8 @@ None: `platform` raises no business events; it carries other contexts' events.
 |--------------------|---------------------|----------------------------|-----------|
 | `AccountCreated` (`accounts.created` v1: account ID, roles, creation time) | `Account` | `SignUp` | userprofile `CreateProfile` |
 | `AccountCreated` (`accounts.created` v1) | `Account` | `CreateStaffAccount` | userprofile `CreateProfile` |
+
+**One account per email** spans accounts, so no single aggregate can hold it: the unique email constraint of `AccountRepository` holds it, and `SignUp` and `CreateStaffAccount` check it before saving (ARC-061, ARC-063). Email normalisation is decided in `feature/accounts` (ASSUMED ⏳ — agent correction from the AR-06 review, for the owner to confirm).
 
 **Accounts also owns** (OWNER-STATED, `system-design.md` §1):
 - **The block screen:** the blocked browser mark is set by Accounts' presentation the first time a blocked person sees the reason.
