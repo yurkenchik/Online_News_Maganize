@@ -7,11 +7,11 @@
     "final"
   ],
   "ladderOverrideReason": null,
-  "room": "architecture",
+  "room": "final",
   "mode": null,
   "slice": null,
   "startedAt": "2026-12-20T18:58:04.733Z",
-  "roomEnteredAt": "2026-12-20T18:58:16.620Z",
+  "roomEnteredAt": "2026-12-20T21:49:45.602Z",
   "completed": false,
   "opened": true,
   "profileFingerprint": "6f20ab80131c9ad7fe563657beaa6d30be95fb401019e3f4bbc0707cb838f22f",
@@ -40,6 +40,52 @@
       "report": ".pipeline/runs/infra--system-architecture/2026-12-20T18-58-16.619Z-RunStart.txt",
       "kind": "runStart",
       "at": "2026-12-20T18:58:16.620Z"
+    },
+    {
+      "gate": "Architecture",
+      "room": "architecture",
+      "verdict": "GatePassed",
+      "summary": "ValidationRun::Architecture passed",
+      "openItems": [],
+      "report": ".pipeline/runs/infra--system-architecture/2026-12-20T21-49-32.713Z-Architecture.txt",
+      "kind": "gate",
+      "at": "2026-12-20T21:49:32.715Z"
+    },
+    {
+      "gate": "DocumentationMaintenance",
+      "room": "architecture",
+      "verdict": "NeedsConsideration",
+      "summary": "ValidationRun::DocumentationMaintenance: 0 Blocking failed, 0 Should-fix failed, 5 NeedsConsideration open",
+      "openItems": [
+        "DM-04",
+        "DM-07",
+        "DM-08",
+        "DM-09",
+        "DM-10"
+      ],
+      "report": ".pipeline/runs/infra--system-architecture/2026-12-20T21-49-33.282Z-DocumentationMaintenance.txt",
+      "kind": "documentation",
+      "at": "2026-12-20T21:49:33.283Z"
+    },
+    {
+      "gate": "Architecture",
+      "room": "architecture",
+      "verdict": "GatePassed",
+      "summary": "ValidationRun::Architecture passed",
+      "openItems": [],
+      "report": ".pipeline/runs/infra--system-architecture/2026-12-20T21-49-45.024Z-Architecture.txt",
+      "kind": "gate",
+      "at": "2026-12-20T21:49:45.025Z"
+    },
+    {
+      "gate": "DocumentationMaintenance",
+      "room": "architecture",
+      "verdict": "GatePassed",
+      "summary": "ValidationRun::DocumentationMaintenance passed",
+      "openItems": [],
+      "report": ".pipeline/runs/infra--system-architecture/2026-12-20T21-49-45.602Z-DocumentationMaintenance.txt",
+      "kind": "documentation",
+      "at": "2026-12-20T21:49:45.602Z"
     }
   ],
   "parked": [
@@ -50,9 +96,9 @@
       "item": "feature/accounts: choose the password hashing algorithm and how the JWT is signed (algorithm, key storage, rotation), see ARCHITECTURE.md section 6",
       "raisedBy": "agent",
       "date": "2026-12-20T19:21:27.508Z",
-      "status": "parked",
-      "resolution": null,
-      "resolvedOn": null
+      "status": "roadmap",
+      "resolution": "moved to ROADMAP.md",
+      "resolvedOn": "2026-12-20T21:49:45.615Z"
     },
     {
       "id": "PARK-002",
@@ -61,9 +107,9 @@
       "item": "feature/accounts: the blocked browser mark, its form and lifetime (NEWS-BR-11, PARK-008), see ARCHITECTURE.md section 6",
       "raisedBy": "agent",
       "date": "2026-12-20T19:21:27.760Z",
-      "status": "parked",
-      "resolution": null,
-      "resolvedOn": null
+      "status": "roadmap",
+      "resolution": "moved to ROADMAP.md",
+      "resolvedOn": "2026-12-20T21:49:45.615Z"
     },
     {
       "id": "PARK-003",
@@ -72,9 +118,9 @@
       "item": "feature/accounts: unblocking and account deletion, not settled by analysis/system-scope, see ARCHITECTURE.md section 6",
       "raisedBy": "agent",
       "date": "2026-12-20T19:21:28.016Z",
-      "status": "parked",
-      "resolution": null,
-      "resolvedOn": null
+      "status": "roadmap",
+      "resolution": "moved to ROADMAP.md",
+      "resolvedOn": "2026-12-20T21:49:45.615Z"
     },
     {
       "id": "PARK-004",
@@ -83,9 +129,9 @@
       "item": "feature/accounts: email rules, normalisation, uniqueness and whether email is verified, see ARCHITECTURE.md section 6",
       "raisedBy": "agent",
       "date": "2026-12-20T19:21:28.270Z",
-      "status": "parked",
-      "resolution": null,
-      "resolvedOn": null
+      "status": "roadmap",
+      "resolution": "moved to ROADMAP.md",
+      "resolvedOn": "2026-12-20T21:49:45.615Z"
     },
     {
       "id": "PARK-005",
@@ -94,9 +140,9 @@
       "item": "feature/accounts: ArchUnit rules from ARCHITECTURE.md section 6 (ports placement, published contracts, platform depends on nothing, accounts depends on no business module, vendor folders) and removal of the empty-layer allowances",
       "raisedBy": "agent",
       "date": "2026-12-20T19:21:28.667Z",
-      "status": "parked",
-      "resolution": null,
-      "resolvedOn": null
+      "status": "roadmap",
+      "resolution": "moved to ROADMAP.md",
+      "resolvedOn": "2026-12-20T21:49:45.615Z"
     }
   ],
   "slices": [],
@@ -191,6 +237,38 @@
       "at": "2026-12-20T21:49:12.597Z",
       "event": "violation-resolve",
       "detail": "VIO-002: gate report written by pipeline gate, chained after git commit by the agent"
+    },
+    {
+      "at": "2026-12-20T21:49:32.715Z",
+      "event": "gate",
+      "detail": "Architecture · GatePassed"
+    },
+    {
+      "at": "2026-12-20T21:49:33.283Z",
+      "event": "documentation",
+      "detail": "Architecture · NeedsConsideration"
+    },
+    {
+      "at": "2026-12-20T21:49:45.025Z",
+      "event": "gate",
+      "detail": "Architecture · GatePassed"
+    },
+    {
+      "at": "2026-12-20T21:49:45.602Z",
+      "event": "documentation",
+      "detail": "Architecture · GatePassed"
+    },
+    {
+      "at": "2026-12-20T21:49:45.602Z",
+      "event": "advance",
+      "detail": "entered Final check",
+      "head": "28cee4896b15a2b13850a9821921c4bfcd51fec9",
+      "room": "final"
+    },
+    {
+      "at": "2026-12-20T21:49:45.615Z",
+      "event": "roadmap",
+      "detail": "PARK-001, PARK-002, PARK-003, PARK-004, PARK-005 moved to ROADMAP.md"
     }
   ]
 }
