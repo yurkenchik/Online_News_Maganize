@@ -1,0 +1,23 @@
+ValidationRun::Architecture   branch=infra/system-architecture   stage=Architecture
+ AR-20  The architecture is recorded before code,…evidence     L2      GatePassed
+ AR-21  The human approved the architecture, afte…attestation  L1+L2   GateFailed          architecture-approval.md missing (human writes .pipeline/attestations/infra--system-architecture/architecture/architecture-approval.md)
+ AR-01  Every context has the four layers, and fo…mechanical+evidence L2      GatePassed
+ AR-02  Contexts talk only through published cont…evidence+judgment L2      GatePassed
+ AR-03  Ports are interfaces in the domain; adapt…mechanical+evidence L2      GatePassed
+ AR-04  All outward I/O goes through a port, in d…evidence+judgment L2      GatePassed
+ AR-05  The domain model is rich and framework-fr…mechanical+judgment L2      GatePassed
+ AR-06  Aggregates are the consistency boundary; …evidence+judgment L2      GatePassed
+ AR-07  Writes and async edges are safe under ret…evidence     L2      GatePassed
+ AR-08  One composition root decides the wiring   evidence+judgment L2      NeedsConsideration  ARCHITECTURE.md section 3 and 4: the rate limiter keeps per-client counters in memory, a stateful singleton (ARC-121), kept on purpose by NEWS-DEC-68
+ AR-09  Security has a place in the design        evidence     L2      GatePassed
+ AR-10  Shared modules own the model; the product…judgment     L3/4    GatePassed
+ AR-11  Vendor names stay inside their adapter    mechanical+judgment L2      GatePassed
+ AR-12  Context and module boundaries are clean: …evidence+judgment         GatePassed
+ AR-13  Ports are well-designed: narrow role inte…judgment             GatePassed
+ AR-14  The domain model is expressive: explicit …judgment             GatePassed
+ AR-15  Aggregates and repositories are shaped ri…evidence+judgment         GatePassed
+ AR-16  Use-cases are focused and testable: one o…judgment             GatePassed
+ AR-17  Errors and boot are designed: invariant v…judgment             GatePassed
+ AR-18  Vendor neutrality and isolation: canonica…judgment             GatePassed
+ AR-19  Aggregates are kept small (advisory)      judgment             GatePassed
+VERDICT: GateFailed (1 Blocking) · 1 NeedsConsideration open  →  stage stays at Architecture

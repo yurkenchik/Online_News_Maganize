@@ -1,0 +1,92 @@
+{
+  "AR-02": {
+    "constraintId": "AR-02",
+    "verdict": "pass",
+    "concern": null,
+    "at": "2026-12-20T19:48:06.947Z"
+  },
+  "AR-04": {
+    "constraintId": "AR-04",
+    "verdict": "pass",
+    "concern": null,
+    "at": "2026-12-20T19:48:07.175Z"
+  },
+  "AR-05": {
+    "constraintId": "AR-05",
+    "verdict": "pass",
+    "concern": null,
+    "at": "2026-12-20T19:48:07.400Z"
+  },
+  "AR-06": {
+    "constraintId": "AR-06",
+    "verdict": "pass",
+    "concern": null,
+    "at": "2026-12-20T19:48:07.634Z"
+  },
+  "AR-08": {
+    "constraintId": "AR-08",
+    "verdict": "concern",
+    "concern": "ARCHITECTURE.md section 3 and 4: the rate limiter keeps per-client counters in memory, a stateful singleton (ARC-121), kept on purpose by NEWS-DEC-68",
+    "at": "2026-12-20T19:48:07.861Z"
+  },
+  "AR-10": {
+    "constraintId": "AR-10",
+    "verdict": "pass",
+    "concern": null,
+    "at": "2026-12-20T19:48:08.092Z"
+  },
+  "AR-11": {
+    "constraintId": "AR-11",
+    "verdict": "pass",
+    "concern": null,
+    "at": "2026-12-20T19:48:08.315Z"
+  },
+  "AR-12": {
+    "constraintId": "AR-12",
+    "verdict": "pass",
+    "concern": null,
+    "at": "2026-12-20T19:48:08.540Z"
+  },
+  "AR-13": {
+    "constraintId": "AR-13",
+    "verdict": "pass",
+    "concern": null,
+    "at": "2026-12-20T19:48:08.763Z"
+  },
+  "AR-14": {
+    "constraintId": "AR-14",
+    "verdict": "pass",
+    "concern": null,
+    "at": "2026-12-20T19:48:09.000Z"
+  },
+  "AR-15": {
+    "constraintId": "AR-15",
+    "verdict": "pass",
+    "concern": null,
+    "at": "2026-12-20T19:48:09.237Z"
+  },
+  "AR-16": {
+    "constraintId": "AR-16",
+    "verdict": "pass",
+    "concern": null,
+    "at": "2026-12-20T19:48:09.478Z"
+  },
+  "AR-17": {
+    "constraintId": "AR-17",
+    "verdict": "pass",
+    "concern": null,
+    "at": "2026-12-20T19:48:09.717Z"
+  },
+  "AR-18": {
+    "constraintId": "AR-18",
+    "verdict": "pass",
+    "concern": null,
+    "at": "2026-12-20T19:48:09.951Z"
+  },
+  "AR-19": {
+    "constraintId": "AR-19",
+    "verdict": "pass",
+    "concern": null,
+    "at": "2026-12-20T19:48:10.184Z"
+  }
+}
