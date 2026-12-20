@@ -3,7 +3,7 @@
     "constraintId": "DM-04",
     "verdict": "pass",
     "concern": null,
-    "at": "2026-12-20T21:49:41.206Z"
+    "at": "2026-12-20T21:50:18.469Z"
   },
   "DM-07": {
     "constraintId": "DM-07",
@@ -33,6 +33,12 @@
     "constraintId": "DM-11",
     "verdict": "pass",
     "concern": null,
-    "at": "2026-12-20T21:49:42.731Z"
+    "at": "2026-12-20T21:50:18.709Z"
+  },
+  "DM-06": {
+    "constraintId": "DM-06",
+    "verdict": "pass",
+    "concern": null,
+    "at": "2026-12-20T21:50:18.242Z"
   }
 }

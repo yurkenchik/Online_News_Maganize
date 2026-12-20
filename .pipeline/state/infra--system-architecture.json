@@ -12,7 +12,7 @@
   "slice": null,
   "startedAt": "2026-12-20T18:58:04.733Z",
   "roomEnteredAt": "2026-12-20T21:49:45.602Z",
-  "completed": false,
+  "completed": true,
   "opened": true,
   "profileFingerprint": "6f20ab80131c9ad7fe563657beaa6d30be95fb401019e3f4bbc0707cb838f22f",
   "returnTo": null,
@@ -86,6 +86,16 @@
       "report": ".pipeline/runs/infra--system-architecture/2026-12-20T21-49-45.602Z-DocumentationMaintenance.txt",
       "kind": "documentation",
       "at": "2026-12-20T21:49:45.602Z"
+    },
+    {
+      "gate": "PipelineRules",
+      "room": "final",
+      "verdict": "GatePassed",
+      "summary": "ValidationRun::PipelineRules passed",
+      "openItems": [],
+      "report": ".pipeline/runs/infra--system-architecture/2026-12-20T21-50-29.169Z-PipelineRules.txt",
+      "kind": "gate",
+      "at": "2026-12-20T21:50:29.172Z"
     }
   ],
   "parked": [
@@ -269,6 +279,18 @@
       "at": "2026-12-20T21:49:45.615Z",
       "event": "roadmap",
       "detail": "PARK-001, PARK-002, PARK-003, PARK-004, PARK-005 moved to ROADMAP.md"
+    },
+    {
+      "at": "2026-12-20T21:50:29.172Z",
+      "event": "gate",
+      "detail": "Final check · GatePassed"
+    },
+    {
+      "at": "2026-12-20T21:50:29.172Z",
+      "event": "complete",
+      "detail": "final check passed",
+      "head": "8642c7dbe119aae4a0252911720316d4c9070da7",
+      "room": "final"
     }
   ]
 }

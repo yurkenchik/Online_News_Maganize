@@ -1,0 +1,380 @@
+{
+  "gate": "PipelineRules",
+  "branch": "infra/system-architecture",
+  "stage": "Final check",
+  "at": "2026-12-20T21:50:29.169Z",
+  "results": [
+    {
+      "id": "AR-20",
+      "title": "The architecture is recorded before code, in the template's shape",
+      "severity": "Blocking",
+      "kinds": [
+        "evidence"
+      ],
+      "layer": "2 · 1 (no production paths writable while the stage is Architecture)",
+      "verdict": "GatePassed",
+      "detail": ""
+    },
+    {
+      "id": "AR-21",
+      "title": "The human approved the architecture, after its last change",
+      "severity": "Blocking",
+      "kinds": [
+        "attestation"
+      ],
+      "layer": "1 (agent cannot write it) + 2 (CI checks presence and freshness)",
+      "verdict": "GatePassed",
+      "detail": ""
+    },
+    {
+      "id": "AR-01",
+      "title": "Every context has the four layers, and folders reflect them",
+      "severity": "Blocking",
+      "kinds": [
+        "mechanical",
+        "evidence"
+      ],
+      "layer": "2",
+      "verdict": "GatePassed",
+      "detail": ""
+    },
+    {
+      "id": "AR-02",
+      "title": "Contexts talk only through published contracts",
+      "severity": "Blocking",
+      "kinds": [
+        "evidence",
+        "judgment"
+      ],
+      "layer": "2 · 3/4 for the judgment part",
+      "verdict": "GatePassed",
+      "detail": ""
+    },
+    {
+      "id": "AR-03",
+      "title": "Ports are interfaces in the domain; adapters live in infrastructure",
+      "severity": "Blocking",
+      "kinds": [
+        "mechanical",
+        "evidence"
+      ],
+      "layer": "2",
+      "verdict": "GatePassed",
+      "detail": ""
+    },
+    {
+      "id": "AR-04",
+      "title": "All outward I/O goes through a port, in domain terms",
+      "severity": "Blocking",
+      "kinds": [
+        "evidence",
+        "judgment"
+      ],
+      "layer": "2 · 3/4 for the judgment part",
+      "verdict": "GatePassed",
+      "detail": ""
+    },
+    {
+      "id": "AR-05",
+      "title": "The domain model is rich and framework-free",
+      "severity": "Blocking",
+      "kinds": [
+        "mechanical",
+        "judgment"
+      ],
+      "layer": "2 · 3/4 for the judgment part",
+      "verdict": "GatePassed",
+      "detail": ""
+    },
+    {
+      "id": "AR-06",
+      "title": "Aggregates are the consistency boundary; use-cases own the transaction",
+      "severity": "Blocking",
+      "kinds": [
+        "evidence",
+        "judgment"
+      ],
+      "layer": "2 · 3/4 for the judgment part",
+      "verdict": "GatePassed",
+      "detail": ""
+    },
+    {
+      "id": "AR-07",
+      "title": "Writes and async edges are safe under retry",
+      "severity": "Blocking",
+      "kinds": [
+        "evidence"
+      ],
+      "layer": "2",
+      "verdict": "GatePassed",
+      "detail": ""
+    },
+    {
+      "id": "AR-08",
+      "title": "One composition root decides the wiring",
+      "severity": "Blocking",
+      "kinds": [
+        "evidence",
+        "judgment"
+      ],
+      "layer": "2 · 3/4 for the judgment part",
+      "verdict": "TradeOffApplied",
+      "detail": "trade-off: rate-limit counters stay in memory in the one server to keep the single entry point (NEWS-DEC-68)"
+    },
+    {
+      "id": "AR-09",
+      "title": "Security has a place in the design",
+      "severity": "Blocking",
+      "kinds": [
+        "evidence"
+      ],
+      "layer": "2",
+      "verdict": "GatePassed",
+      "detail": ""
+    },
+    {
+      "id": "AR-10",
+      "title": "Shared modules own the model; the product owns the policy",
+      "severity": "Blocking",
+      "kinds": [
+        "judgment"
+      ],
+      "layer": "3/4 — backstopped by the human resolution (FW-DEC-06)",
+      "verdict": "GatePassed",
+      "detail": ""
+    },
+    {
+      "id": "AR-11",
+      "title": "Vendor names stay inside their adapter",
+      "severity": "Blocking",
+      "kinds": [
+        "mechanical",
+        "judgment"
+      ],
+      "layer": "2 · 3/4 for the judgment part",
+      "verdict": "GatePassed",
+      "detail": ""
+    },
+    {
+      "id": "AR-12",
+      "title": "Context and module boundaries are clean: one context per module, ports owned by their consumer, ACL in the caller, a minimal shared kernel, mechanism shared not policy, one public entry per module, self-contained context folders",
+      "severity": "Should-fix",
+      "kinds": [
+        "evidence",
+        "judgment"
+      ],
+      "layer": "",
+      "verdict": "GatePassed",
+      "detail": ""
+    },
+    {
+      "id": "AR-13",
+      "title": "Ports are well-designed: narrow role interfaces, domain-intent names, one adapter per cohesive port",
+      "severity": "Should-fix",
+      "kinds": [
+        "judgment"
+      ],
+      "layer": "",
+      "verdict": "GatePassed",
+      "detail": ""
+    },
+    {
+      "id": "AR-14",
+      "title": "The domain model is expressive: explicit total state machines, no transport methods on entities, value objects over primitives, domain services only when cross-aggregate, sub-packages created on demand",
+      "severity": "Should-fix",
+      "kinds": [
+        "judgment"
+      ],
+      "layer": "",
+      "verdict": "GatePassed",
+      "detail": ""
+    },
+    {
+      "id": "AR-15",
+      "title": "Aggregates and repositories are shaped right: reference by id, one aggregate per transaction, optimistic concurrency, one repository per root, no generic repository",
+      "severity": "Should-fix",
+      "kinds": [
+        "evidence",
+        "judgment"
+      ],
+      "layer": "",
+      "verdict": "GatePassed",
+      "detail": ""
+    },
+    {
+      "id": "AR-16",
+      "title": "Use-cases are focused and testable: one operation per use-case, separate read paths, application coordinates / domain decides, layers testable without I/O",
+      "severity": "Should-fix",
+      "kinds": [
+        "judgment"
+      ],
+      "layer": "",
+      "verdict": "GatePassed",
+      "detail": ""
+    },
+    {
+      "id": "AR-17",
+      "title": "Errors and boot are designed: invariant vs workflow errors split, existence-safe authorization errors, fail-fast startup wiring",
+      "severity": "Should-fix",
+      "kinds": [
+        "judgment"
+      ],
+      "layer": "",
+      "verdict": "GatePassed",
+      "detail": ""
+    },
+    {
+      "id": "AR-18",
+      "title": "Vendor neutrality and isolation: canonical vocabulary, declared capabilities, isolatable features pass the removal test",
+      "severity": "Should-fix",
+      "kinds": [
+        "judgment"
+      ],
+      "layer": "",
+      "verdict": "GatePassed",
+      "detail": ""
+    },
+    {
+      "id": "AR-19",
+      "title": "Aggregates are kept small (advisory)",
+      "severity": "Hardening",
+      "kinds": [
+        "judgment"
+      ],
+      "layer": "",
+      "verdict": "GatePassed",
+      "detail": ""
+    },
+    {
+      "id": "DM-01",
+      "title": "The workspace has a complete, current README",
+      "severity": "Blocking",
+      "kinds": [
+        "mechanical"
+      ],
+      "layer": "2 (CI) · 1 (the agent is refused creating a fragment without adding its `## Files` row in the same change — validator to build)",
+      "verdict": "GatePassed",
+      "detail": ""
+    },
+    {
+      "id": "DM-02",
+      "title": "No iteration folders or versioned copies",
+      "severity": "Blocking",
+      "kinds": [
+        "mechanical"
+      ],
+      "layer": "2 · 1 (write refused on such paths)",
+      "verdict": "GatePassed",
+      "detail": ""
+    },
+    {
+      "id": "DM-03",
+      "title": "Decision logs are append-only",
+      "severity": "Blocking",
+      "kinds": [
+        "mechanical"
+      ],
+      "layer": "2 (validator to build)",
+      "verdict": "GatePassed",
+      "detail": ""
+    },
+    {
+      "id": "DM-04",
+      "title": "Every claim carries a provenance mark",
+      "severity": "Blocking",
+      "kinds": [
+        "mechanical",
+        "judgment"
+      ],
+      "layer": "2 (signal) · 3/4 — backstopped by the human resolution (FW-DEC-06)",
+      "verdict": "GatePassed",
+      "detail": ""
+    },
+    {
+      "id": "DM-05",
+      "title": "Docs move with the work",
+      "severity": "Blocking",
+      "kinds": [
+        "mechanical"
+      ],
+      "layer": "1 (the engine will not close a milestone with fragments due) · 2 (change-set declaration check in CI — validator to build)",
+      "verdict": "GatePassed",
+      "detail": ""
+    },
+    {
+      "id": "DM-06",
+      "title": "As-built reconciliation before production-ready (full run only)",
+      "severity": "Blocking",
+      "kinds": [
+        "evidence",
+        "judgment"
+      ],
+      "layer": "2 (record present and complete) · 3/4 (contradictions) — backstopped by the human resolution (FW-DEC-06)",
+      "verdict": "GatePassed",
+      "detail": ""
+    },
+    {
+      "id": "DM-07",
+      "title": "Workspace structure: one workspace per capability, UPPER-CASE fixed slots and kebab-case otherwise, no loose files, a metadata header on every fragment",
+      "severity": "Should-fix",
+      "kinds": [
+        "mechanical",
+        "judgment"
+      ],
+      "layer": "",
+      "verdict": "GatePassed",
+      "detail": ""
+    },
+    {
+      "id": "DM-08",
+      "title": "Each slot keeps its shape: glossary-only CONTEXT, business analysis with actors / use cases / Given-When-Then / rules / NFRs / scope, complete decision entries, indexed ADRs, owned blockers, present-tense as-built, frozen reviews",
+      "severity": "Should-fix",
+      "kinds": [
+        "mechanical",
+        "judgment"
+      ],
+      "layer": "",
+      "verdict": "GatePassed",
+      "detail": ""
+    },
+    {
+      "id": "DM-09",
+      "title": "Provenance quality: VERIFIED cites evidence, every other mark its source or trigger, wrong docs fixed or flagged",
+      "severity": "Should-fix",
+      "kinds": [
+        "judgment"
+      ],
+      "layer": "",
+      "verdict": "GatePassed",
+      "detail": ""
+    },
+    {
+      "id": "DM-10",
+      "title": "Currency: read before write, lines not files, a History line per change, current last-updated dates, README agrees with fragments, code citations resolve, superseded docs archived with a tombstone, a routing pass at task end, one declared docs home",
+      "severity": "Should-fix",
+      "kinds": [
+        "mechanical",
+        "judgment"
+      ],
+      "layer": "",
+      "verdict": "GatePassed",
+      "detail": ""
+    },
+    {
+      "id": "DM-11",
+      "title": "Hardening set (advisory): ticket IDs out of filenames, ROADMAP only for programs, one concern per fragment, standing warnings for known gaps, periodic drift sweep, knowledge kept apart from machinery",
+      "severity": "Hardening",
+      "kinds": [
+        "mechanical",
+        "judgment"
+      ],
+      "layer": "",
+      "verdict": "NeedsConsideration",
+      "detail": "mechanical validator not built (G6)"
+    }
+  ],
+  "verdict": "GatePassed",
+  "failedBlocking": 0,
+  "failedShouldFix": 0,
+  "openItems": []
+}
