@@ -137,7 +137,7 @@ None: `platform` raises no business events; it carries other contexts' events.
 | `AccountCreated` (`accounts.created` v1: account ID, roles, creation time) | `Account` | `SignUp` | userprofile `CreateProfile` |
 | `AccountCreated` (`accounts.created` v1) | `Account` | `CreateStaffAccount` | userprofile `CreateProfile` |
 
-**One account per email** spans accounts, so no single aggregate can hold it: the unique email constraint of `AccountRepository` holds it, and `SignUp` and `CreateStaffAccount` check it before saving (ARC-061, ARC-063). Email normalisation is decided in `feature/accounts` (ASSUMED ⏳ — agent correction from the AR-06 review, for the owner to confirm).
+**One account per email** spans accounts, so no single aggregate can hold it: the unique email constraint of `AccountRepository` holds it, and `SignUp` and `CreateStaffAccount` check it before saving (ARC-061, ARC-063). Email normalisation is decided in `feature/accounts` (OWNER-STATED 2026-12-20).
 
 **Accounts also owns** (OWNER-STATED, `system-design.md` §1):
 - **The block screen:** the blocked browser mark is set by Accounts' presentation the first time a blocked person sees the reason.
