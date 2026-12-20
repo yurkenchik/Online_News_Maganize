@@ -1,0 +1,75 @@
+{
+  "schemaVersion": 1,
+  "branch": "infra/system-architecture",
+  "branchType": "infra",
+  "ladder": [
+    "architecture",
+    "final"
+  ],
+  "ladderOverrideReason": null,
+  "room": "architecture",
+  "mode": null,
+  "slice": null,
+  "startedAt": "2026-12-20T18:58:04.733Z",
+  "roomEnteredAt": "2026-12-20T18:58:16.620Z",
+  "completed": false,
+  "opened": true,
+  "profileFingerprint": "6f20ab80131c9ad7fe563657beaa6d30be95fb401019e3f4bbc0707cb838f22f",
+  "returnTo": null,
+  "escapes": [],
+  "gates": [
+    {
+      "gate": "RunStart",
+      "room": "architecture",
+      "verdict": "NeedsConsideration",
+      "summary": "ValidationRun::RunStart: 0 Blocking failed, 0 Should-fix failed, 2 NeedsConsideration open",
+      "openItems": [
+        "RS-03",
+        "RS-04"
+      ],
+      "report": ".pipeline/runs/infra--system-architecture/2026-12-20T18-58-04.736Z-RunStart.txt",
+      "kind": "runStart",
+      "at": "2026-12-20T18:58:04.737Z"
+    },
+    {
+      "gate": "RunStart",
+      "room": "architecture",
+      "verdict": "GatePassed",
+      "summary": "ValidationRun::RunStart passed",
+      "openItems": [],
+      "report": ".pipeline/runs/infra--system-architecture/2026-12-20T18-58-16.619Z-RunStart.txt",
+      "kind": "runStart",
+      "at": "2026-12-20T18:58:16.620Z"
+    }
+  ],
+  "parked": [],
+  "slices": [],
+  "violations": [],
+  "alignments": [],
+  "history": [
+    {
+      "at": "2026-12-20T18:58:04.733Z",
+      "event": "init",
+      "detail": "entered Architecture as a infra branch",
+      "head": "ca017feddb3f88186f00c1457230e432d1e3a13d",
+      "room": "architecture"
+    },
+    {
+      "at": "2026-12-20T18:58:04.737Z",
+      "event": "runStart",
+      "detail": "Run start · NeedsConsideration"
+    },
+    {
+      "at": "2026-12-20T18:58:16.620Z",
+      "event": "runStart",
+      "detail": "Run start · GatePassed"
+    },
+    {
+      "at": "2026-12-20T18:58:16.620Z",
+      "event": "open",
+      "detail": "RunStart passed — Architecture is open",
+      "head": "ca017feddb3f88186f00c1457230e432d1e3a13d",
+      "room": "architecture"
+    }
+  ]
+}
