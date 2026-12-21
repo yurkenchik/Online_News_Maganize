@@ -2,10 +2,10 @@
 
 | Field | Value |
 |---|---|
-| **Status** | designing — 2026-12-15 |
+| **Status** | architecture — 2026-12-20 |
 | **Feature code** | `NEWS` |
 | **Owning repo(s)** | `online-news-magazine` (this repo) |
-| **Last updated at** | 2026-12-19 |
+| **Last updated at** | 2026-12-20 |
 
 ## What this capability is
 
@@ -28,9 +28,11 @@ This is the **system-scope** workspace: the module map, shared actors, cross-mod
 | `system-design.md` | The owner's system design: components, boundaries, flows, cross-cutting conventions (Design room) |
 | `core-design.md` | The design in one page: TL;DR, why this shape, key concepts, impact |
 | `happy-path.md` | The end-to-end success scenarios of the first usable version, the E2E test skeletons |
+| `ARCHITECTURE.md` | Context map, per-context design inventory, composition root, cross-cutting placement (Architecture room) |
 
 ## History
 
+- 2026-12-20: Architecture room opened (`infra/system-architecture`); per-request check at the edge, schema/collections per module, outbox and dispatcher, status history, a `platform` context for shared mechanisms (NEWS-DEC-62..66; settles PARK-012..014 from `analysis/system-scope`).
 - 2026-12-19: Design gate passed with the owner's design-authorship attestation; core-design.md and happy-path.md added.
 - 2026-12-19: common consistency rule — outbox, retries up to 24 hours, idempotent receivers, sagas with undo steps (NEWS-DEC-61); outbox storage carried forward (PARK-014).
 - 2026-12-19: validation corrections accepted — Notifications alone sends staff alerts on Editorial's demand; email/push failure story; modules talk by queries and events, Accounts raises `accounts.created` (NEWS-DEC-60, revises Q-D7).

@@ -1,0 +1,8 @@
+{
+  "AR-08": {
+    "constraintId": "AR-08",
+    "as": "tradeoff",
+    "reason": "rate-limit counters stay in memory in the one server to keep the single entry point (NEWS-DEC-68)",
+    "at": "2026-12-20T19:51:41.957Z"
+  }
+}

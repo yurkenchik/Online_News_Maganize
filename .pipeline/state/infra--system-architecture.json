@@ -1,0 +1,296 @@
+{
+  "schemaVersion": 1,
+  "branch": "infra/system-architecture",
+  "branchType": "infra",
+  "ladder": [
+    "architecture",
+    "final"
+  ],
+  "ladderOverrideReason": null,
+  "room": "final",
+  "mode": null,
+  "slice": null,
+  "startedAt": "2026-12-20T18:58:04.733Z",
+  "roomEnteredAt": "2026-12-20T21:49:45.602Z",
+  "completed": true,
+  "opened": true,
+  "profileFingerprint": "6f20ab80131c9ad7fe563657beaa6d30be95fb401019e3f4bbc0707cb838f22f",
+  "returnTo": null,
+  "escapes": [],
+  "gates": [
+    {
+      "gate": "RunStart",
+      "room": "architecture",
+      "verdict": "NeedsConsideration",
+      "summary": "ValidationRun::RunStart: 0 Blocking failed, 0 Should-fix failed, 2 NeedsConsideration open",
+      "openItems": [
+        "RS-03",
+        "RS-04"
+      ],
+      "report": ".pipeline/runs/infra--system-architecture/2026-12-20T18-58-04.736Z-RunStart.txt",
+      "kind": "runStart",
+      "at": "2026-12-20T18:58:04.737Z"
+    },
+    {
+      "gate": "RunStart",
+      "room": "architecture",
+      "verdict": "GatePassed",
+      "summary": "ValidationRun::RunStart passed",
+      "openItems": [],
+      "report": ".pipeline/runs/infra--system-architecture/2026-12-20T18-58-16.619Z-RunStart.txt",
+      "kind": "runStart",
+      "at": "2026-12-20T18:58:16.620Z"
+    },
+    {
+      "gate": "Architecture",
+      "room": "architecture",
+      "verdict": "GatePassed",
+      "summary": "ValidationRun::Architecture passed",
+      "openItems": [],
+      "report": ".pipeline/runs/infra--system-architecture/2026-12-20T21-49-32.713Z-Architecture.txt",
+      "kind": "gate",
+      "at": "2026-12-20T21:49:32.715Z"
+    },
+    {
+      "gate": "DocumentationMaintenance",
+      "room": "architecture",
+      "verdict": "NeedsConsideration",
+      "summary": "ValidationRun::DocumentationMaintenance: 0 Blocking failed, 0 Should-fix failed, 5 NeedsConsideration open",
+      "openItems": [
+        "DM-04",
+        "DM-07",
+        "DM-08",
+        "DM-09",
+        "DM-10"
+      ],
+      "report": ".pipeline/runs/infra--system-architecture/2026-12-20T21-49-33.282Z-DocumentationMaintenance.txt",
+      "kind": "documentation",
+      "at": "2026-12-20T21:49:33.283Z"
+    },
+    {
+      "gate": "Architecture",
+      "room": "architecture",
+      "verdict": "GatePassed",
+      "summary": "ValidationRun::Architecture passed",
+      "openItems": [],
+      "report": ".pipeline/runs/infra--system-architecture/2026-12-20T21-49-45.024Z-Architecture.txt",
+      "kind": "gate",
+      "at": "2026-12-20T21:49:45.025Z"
+    },
+    {
+      "gate": "DocumentationMaintenance",
+      "room": "architecture",
+      "verdict": "GatePassed",
+      "summary": "ValidationRun::DocumentationMaintenance passed",
+      "openItems": [],
+      "report": ".pipeline/runs/infra--system-architecture/2026-12-20T21-49-45.602Z-DocumentationMaintenance.txt",
+      "kind": "documentation",
+      "at": "2026-12-20T21:49:45.602Z"
+    },
+    {
+      "gate": "PipelineRules",
+      "room": "final",
+      "verdict": "GatePassed",
+      "summary": "ValidationRun::PipelineRules passed",
+      "openItems": [],
+      "report": ".pipeline/runs/infra--system-architecture/2026-12-20T21-50-29.169Z-PipelineRules.txt",
+      "kind": "gate",
+      "at": "2026-12-20T21:50:29.172Z"
+    }
+  ],
+  "parked": [
+    {
+      "id": "PARK-001",
+      "raisedIn": "architecture",
+      "belongsTo": "roadmap",
+      "item": "feature/accounts: choose the password hashing algorithm and how the JWT is signed (algorithm, key storage, rotation), see ARCHITECTURE.md section 6",
+      "raisedBy": "agent",
+      "date": "2026-12-20T19:21:27.508Z",
+      "status": "roadmap",
+      "resolution": "moved to ROADMAP.md",
+      "resolvedOn": "2026-12-20T21:49:45.615Z"
+    },
+    {
+      "id": "PARK-002",
+      "raisedIn": "architecture",
+      "belongsTo": "roadmap",
+      "item": "feature/accounts: the blocked browser mark, its form and lifetime (NEWS-BR-11, PARK-008), see ARCHITECTURE.md section 6",
+      "raisedBy": "agent",
+      "date": "2026-12-20T19:21:27.760Z",
+      "status": "roadmap",
+      "resolution": "moved to ROADMAP.md",
+      "resolvedOn": "2026-12-20T21:49:45.615Z"
+    },
+    {
+      "id": "PARK-003",
+      "raisedIn": "architecture",
+      "belongsTo": "roadmap",
+      "item": "feature/accounts: unblocking and account deletion, not settled by analysis/system-scope, see ARCHITECTURE.md section 6",
+      "raisedBy": "agent",
+      "date": "2026-12-20T19:21:28.016Z",
+      "status": "roadmap",
+      "resolution": "moved to ROADMAP.md",
+      "resolvedOn": "2026-12-20T21:49:45.615Z"
+    },
+    {
+      "id": "PARK-004",
+      "raisedIn": "architecture",
+      "belongsTo": "roadmap",
+      "item": "feature/accounts: email rules, normalisation, uniqueness and whether email is verified, see ARCHITECTURE.md section 6",
+      "raisedBy": "agent",
+      "date": "2026-12-20T19:21:28.270Z",
+      "status": "roadmap",
+      "resolution": "moved to ROADMAP.md",
+      "resolvedOn": "2026-12-20T21:49:45.615Z"
+    },
+    {
+      "id": "PARK-005",
+      "raisedIn": "architecture",
+      "belongsTo": "roadmap",
+      "item": "feature/accounts: ArchUnit rules from ARCHITECTURE.md section 6 (ports placement, published contracts, platform depends on nothing, accounts depends on no business module, vendor folders) and removal of the empty-layer allowances",
+      "raisedBy": "agent",
+      "date": "2026-12-20T19:21:28.667Z",
+      "status": "roadmap",
+      "resolution": "moved to ROADMAP.md",
+      "resolvedOn": "2026-12-20T21:49:45.615Z"
+    }
+  ],
+  "slices": [],
+  "violations": [
+    {
+      "id": "VIO-001",
+      "at": "2026-12-20T21:48:53.417Z",
+      "path": ".pipeline/runs/infra--system-architecture/2026-12-20T21-48-53.043Z-Architecture.json",
+      "room": "architecture",
+      "mode": null,
+      "command": "git add .pipeline && git commit -q -m \"Recorded the owner's architecture approval\n\nDocs-Impact: none — owner attestation only\" && git log --oneline -1 && .pipeline/bin/pipeline gate | grep -v GatePassed",
+      "reason": "pipeline state, attestations, run records and gate reports are written by the engine or the human only (the command was not read as a plain engine call: 'git' is neither an engine call nor a read-only filter (cd, head, tail, grep, jq, sort, wc, cut, cat, uniq, tr, nl, column, echo, true))",
+      "status": "resolved",
+      "resolution": "gate report written by pipeline gate, chained after git commit by the agent",
+      "resolvedOn": "2026-12-20T21:49:12.343Z"
+    },
+    {
+      "id": "VIO-002",
+      "at": "2026-12-20T21:48:53.417Z",
+      "path": ".pipeline/runs/infra--system-architecture/2026-12-20T21-48-53.043Z-Architecture.txt",
+      "room": "architecture",
+      "mode": null,
+      "command": "git add .pipeline && git commit -q -m \"Recorded the owner's architecture approval\n\nDocs-Impact: none — owner attestation only\" && git log --oneline -1 && .pipeline/bin/pipeline gate | grep -v GatePassed",
+      "reason": "pipeline state, attestations, run records and gate reports are written by the engine or the human only (the command was not read as a plain engine call: 'git' is neither an engine call nor a read-only filter (cd, head, tail, grep, jq, sort, wc, cut, cat, uniq, tr, nl, column, echo, true))",
+      "status": "resolved",
+      "resolution": "gate report written by pipeline gate, chained after git commit by the agent",
+      "resolvedOn": "2026-12-20T21:49:12.597Z"
+    }
+  ],
+  "alignments": [],
+  "history": [
+    {
+      "at": "2026-12-20T18:58:04.733Z",
+      "event": "init",
+      "detail": "entered Architecture as a infra branch",
+      "head": "ca017feddb3f88186f00c1457230e432d1e3a13d",
+      "room": "architecture"
+    },
+    {
+      "at": "2026-12-20T18:58:04.737Z",
+      "event": "runStart",
+      "detail": "Run start · NeedsConsideration"
+    },
+    {
+      "at": "2026-12-20T18:58:16.620Z",
+      "event": "runStart",
+      "detail": "Run start · GatePassed"
+    },
+    {
+      "at": "2026-12-20T18:58:16.620Z",
+      "event": "open",
+      "detail": "RunStart passed — Architecture is open",
+      "head": "ca017feddb3f88186f00c1457230e432d1e3a13d",
+      "room": "architecture"
+    },
+    {
+      "at": "2026-12-20T19:21:27.508Z",
+      "event": "park",
+      "detail": "PARK-001 for the roadmap: feature/accounts: choose the password hashing algorithm and how the JWT is signed (algorithm, key storage, rotation), see ARCHITECTURE.md section 6"
+    },
+    {
+      "at": "2026-12-20T19:21:27.760Z",
+      "event": "park",
+      "detail": "PARK-002 for the roadmap: feature/accounts: the blocked browser mark, its form and lifetime (NEWS-BR-11, PARK-008), see ARCHITECTURE.md section 6"
+    },
+    {
+      "at": "2026-12-20T19:21:28.016Z",
+      "event": "park",
+      "detail": "PARK-003 for the roadmap: feature/accounts: unblocking and account deletion, not settled by analysis/system-scope, see ARCHITECTURE.md section 6"
+    },
+    {
+      "at": "2026-12-20T19:21:28.270Z",
+      "event": "park",
+      "detail": "PARK-004 for the roadmap: feature/accounts: email rules, normalisation, uniqueness and whether email is verified, see ARCHITECTURE.md section 6"
+    },
+    {
+      "at": "2026-12-20T19:21:28.667Z",
+      "event": "park",
+      "detail": "PARK-005 for the roadmap: feature/accounts: ArchUnit rules from ARCHITECTURE.md section 6 (ports placement, published contracts, platform depends on nothing, accounts depends on no business module, vendor folders) and removal of the empty-layer allowances"
+    },
+    {
+      "at": "2026-12-20T21:48:53.417Z",
+      "event": "violation",
+      "detail": "VIO-001 .pipeline/runs/infra--system-architecture/2026-12-20T21-48-53.043Z-Architecture.json, VIO-002 .pipeline/runs/infra--system-architecture/2026-12-20T21-48-53.043Z-Architecture.txt"
+    },
+    {
+      "at": "2026-12-20T21:49:12.343Z",
+      "event": "violation-resolve",
+      "detail": "VIO-001: gate report written by pipeline gate, chained after git commit by the agent"
+    },
+    {
+      "at": "2026-12-20T21:49:12.597Z",
+      "event": "violation-resolve",
+      "detail": "VIO-002: gate report written by pipeline gate, chained after git commit by the agent"
+    },
+    {
+      "at": "2026-12-20T21:49:32.715Z",
+      "event": "gate",
+      "detail": "Architecture · GatePassed"
+    },
+    {
+      "at": "2026-12-20T21:49:33.283Z",
+      "event": "documentation",
+      "detail": "Architecture · NeedsConsideration"
+    },
+    {
+      "at": "2026-12-20T21:49:45.025Z",
+      "event": "gate",
+      "detail": "Architecture · GatePassed"
+    },
+    {
+      "at": "2026-12-20T21:49:45.602Z",
+      "event": "documentation",
+      "detail": "Architecture · GatePassed"
+    },
+    {
+      "at": "2026-12-20T21:49:45.602Z",
+      "event": "advance",
+      "detail": "entered Final check",
+      "head": "28cee4896b15a2b13850a9821921c4bfcd51fec9",
+      "room": "final"
+    },
+    {
+      "at": "2026-12-20T21:49:45.615Z",
+      "event": "roadmap",
+      "detail": "PARK-001, PARK-002, PARK-003, PARK-004, PARK-005 moved to ROADMAP.md"
+    },
+    {
+      "at": "2026-12-20T21:50:29.172Z",
+      "event": "gate",
+      "detail": "Final check · GatePassed"
+    },
+    {
+      "at": "2026-12-20T21:50:29.172Z",
+      "event": "complete",
+      "detail": "final check passed",
+      "head": "8642c7dbe119aae4a0252911720316d4c9070da7",
+      "room": "final"
+    }
+  ]
+}

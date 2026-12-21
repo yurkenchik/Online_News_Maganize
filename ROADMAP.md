@@ -12,3 +12,13 @@
 | PARK-012 | Design → Architecture | Where the per-request account check sits and how it reads status and roles through the Accounts query without the presentation layer reaching a database directly, see system-design.md Q-D10 | agent | 2026-12-18 |
 | PARK-013 | Design → Architecture | How the databases are distributed, and whether Visitors keep reading published articles while PostgreSQL is down, see system-design.md section 2 | agent | 2026-12-18 |
 | PARK-014 | Design → Architecture | Outbox and dispatcher, where each module stores its outbox with its own data, how the in-process dispatcher reads it and schedules retries, where set-aside events are kept. See system-design.md section 3 consistency rule, NEWS-DEC-61 | agent | 2026-12-18 |
+
+## Parked from `infra/system-architecture` · 2026-12-20
+
+| ID | Raised in → belongs to | Item | Raised by | Date |
+|----|------------------------|------|-----------|------|
+| PARK-001 | Architecture → roadmap | feature/accounts: choose the password hashing algorithm and how the JWT is signed (algorithm, key storage, rotation), see ARCHITECTURE.md section 6 | agent | 2026-12-20 |
+| PARK-002 | Architecture → roadmap | feature/accounts: the blocked browser mark, its form and lifetime (NEWS-BR-11, PARK-008), see ARCHITECTURE.md section 6 | agent | 2026-12-20 |
+| PARK-003 | Architecture → roadmap | feature/accounts: unblocking and account deletion, not settled by analysis/system-scope, see ARCHITECTURE.md section 6 | agent | 2026-12-20 |
+| PARK-004 | Architecture → roadmap | feature/accounts: email rules, normalisation, uniqueness and whether email is verified, see ARCHITECTURE.md section 6 | agent | 2026-12-20 |
+| PARK-005 | Architecture → roadmap | feature/accounts: ArchUnit rules from ARCHITECTURE.md section 6 (ports placement, published contracts, platform depends on nothing, accounts depends on no business module, vendor folders) and removal of the empty-layer allowances | agent | 2026-12-20 |

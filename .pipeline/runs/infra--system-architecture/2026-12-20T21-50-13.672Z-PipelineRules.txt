@@ -1,0 +1,34 @@
+ValidationRun::PipelineRules   branch=infra/system-architecture   stage=Final check
+ AR-20  The architecture is recorded before code,…evidence     L2      GatePassed
+ AR-21  The human approved the architecture, afte…attestation  L1+L2   GatePassed
+ AR-01  Every context has the four layers, and fo…mechanical+evidence L2      GatePassed
+ AR-02  Contexts talk only through published cont…evidence+judgment L2      GatePassed
+ AR-03  Ports are interfaces in the domain; adapt…mechanical+evidence L2      GatePassed
+ AR-04  All outward I/O goes through a port, in d…evidence+judgment L2      GatePassed
+ AR-05  The domain model is rich and framework-fr…mechanical+judgment L2      GatePassed
+ AR-06  Aggregates are the consistency boundary; …evidence+judgment L2      GatePassed
+ AR-07  Writes and async edges are safe under ret…evidence     L2      GatePassed
+ AR-08  One composition root decides the wiring   evidence+judgment L2      TradeOffApplied     trade-off: rate-limit counters stay in memory in the one server to keep the single entry point (NEWS-DEC-68)
+ AR-09  Security has a place in the design        evidence     L2      GatePassed
+ AR-10  Shared modules own the model; the product…judgment     L3/4    GatePassed
+ AR-11  Vendor names stay inside their adapter    mechanical+judgment L2      GatePassed
+ AR-12  Context and module boundaries are clean: …evidence+judgment         GatePassed
+ AR-13  Ports are well-designed: narrow role inte…judgment             GatePassed
+ AR-14  The domain model is expressive: explicit …judgment             GatePassed
+ AR-15  Aggregates and repositories are shaped ri…evidence+judgment         GatePassed
+ AR-16  Use-cases are focused and testable: one o…judgment             GatePassed
+ AR-17  Errors and boot are designed: invariant v…judgment             GatePassed
+ AR-18  Vendor neutrality and isolation: canonica…judgment             GatePassed
+ AR-19  Aggregates are kept small (advisory)      judgment             GatePassed
+ DM-01  The workspace has a complete, current REA…mechanical   L2      GatePassed
+ DM-02  No iteration folders or versioned copies  mechanical   L2      GatePassed
+ DM-03  Decision logs are append-only             mechanical   L2      GatePassed
+ DM-04  Every claim carries a provenance mark     mechanical+judgment L2      NeedsConsideration  docs/news-magazine/system-design.md:190 "8. Carried forward to Architecture — SD-09" has no provenance mark; docs/news-magazine/system-design.md:197 "9. Open points" has no provenance mark — judge which hold non-obvious claims
+ DM-05  Docs move with the work                   mechanical   L1      GatePassed
+ DM-06  As-built reconciliation before production…evidence+judgment L2      NeedsConsideration  not judged (pipeline judge)
+ DM-07  Workspace structure: one workspace per ca…mechanical+judgment         GatePassed
+ DM-08  Each slot keeps its shape: glossary-only …mechanical+judgment         GatePassed
+ DM-09  Provenance quality: VERIFIED cites eviden…judgment             GatePassed
+ DM-10  Currency: read before write, lines not fi…mechanical+judgment         GatePassed
+ DM-11  Hardening set (advisory): ticket IDs out …mechanical+judgment         NeedsConsideration  mechanical validator not built (G6)
+VERDICT: NeedsConsideration · 2 open  →  stage stays at Final check
