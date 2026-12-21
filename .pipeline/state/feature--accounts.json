@@ -45,7 +45,19 @@
       "at": "2026-12-21T08:24:29.875Z"
     }
   ],
-  "parked": [],
+  "parked": [
+    {
+      "id": "PARK-001",
+      "raisedIn": "requirements",
+      "belongsTo": "architecture",
+      "item": "Drop the foojay-resolver plugin from settings.gradle and fix the toolchain comment in build.gradle: CI hit HTTP 429 from Maven Central fetching it, and JDK 21 is provided by CI setup-java and locally by an installed JDK",
+      "raisedBy": "agent",
+      "date": "2026-12-21T08:24:45.262Z",
+      "status": "parked",
+      "resolution": null,
+      "resolvedOn": null
+    }
+  ],
   "slices": [],
   "violations": [],
   "alignments": [],
@@ -73,6 +85,11 @@
       "detail": "RunStart passed — Requirements is open",
       "head": "0642454b7d360a0a354fcc473bafb6b73ba8c3f0",
       "room": "requirements"
+    },
+    {
+      "at": "2026-12-21T08:24:45.262Z",
+      "event": "park",
+      "detail": "PARK-001 for Architecture: Drop the foojay-resolver plugin from settings.gradle and fix the toolchain comment in build.gradle: CI hit HTTP 429 from Maven Central fetching it, and JDK 21 is provided by CI setup-java and locally by an installed JDK"
     }
   ]
 }
