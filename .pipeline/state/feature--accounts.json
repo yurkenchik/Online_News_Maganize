@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "branch": "feature/accounts",
+  "branchType": "feature",
+  "ladder": [
+    "requirements",
+    "design",
+    "architecture",
+    "testing",
+    "final"
+  ],
+  "ladderOverrideReason": null,
+  "room": "requirements",
+  "mode": null,
+  "slice": null,
+  "startedAt": "2026-12-21T08:24:23.499Z",
+  "roomEnteredAt": "2026-12-21T08:24:29.875Z",
+  "completed": false,
+  "opened": true,
+  "profileFingerprint": "54d43cfea6a4907812d090c0062c7954918a5110b761107bc4e4b07f05f39695",
+  "returnTo": null,
+  "escapes": [],
+  "gates": [
+    {
+      "gate": "RunStart",
+      "room": "requirements",
+      "verdict": "NeedsConsideration",
+      "summary": "ValidationRun::RunStart: 0 Blocking failed, 0 Should-fix failed, 2 NeedsConsideration open",
+      "openItems": [
+        "RS-03",
+        "RS-04"
+      ],
+      "report": ".pipeline/runs/feature--accounts/2026-12-21T08-24-23.515Z-RunStart.txt",
+      "kind": "runStart",
+      "at": "2026-12-21T08:24:23.515Z"
+    },
+    {
+      "gate": "RunStart",
+      "room": "requirements",
+      "verdict": "GatePassed",
+      "summary": "ValidationRun::RunStart passed",
+      "openItems": [],
+      "report": ".pipeline/runs/feature--accounts/2026-12-21T08-24-29.873Z-RunStart.txt",
+      "kind": "runStart",
+      "at": "2026-12-21T08:24:29.875Z"
+    }
+  ],
+  "parked": [],
+  "slices": [],
+  "violations": [],
+  "alignments": [],
+  "history": [
+    {
+      "at": "2026-12-21T08:24:23.499Z",
+      "event": "init",
+      "detail": "entered Requirements as a feature branch",
+      "head": "0642454b7d360a0a354fcc473bafb6b73ba8c3f0",
+      "room": "requirements"
+    },
+    {
+      "at": "2026-12-21T08:24:23.515Z",
+      "event": "runStart",
+      "detail": "Run start · NeedsConsideration"
+    },
+    {
+      "at": "2026-12-21T08:24:29.875Z",
+      "event": "runStart",
+      "detail": "Run start · GatePassed"
+    },
+    {
+      "at": "2026-12-21T08:24:29.875Z",
+      "event": "open",
+      "detail": "RunStart passed — Requirements is open",
+      "head": "0642454b7d360a0a354fcc473bafb6b73ba8c3f0",
+      "room": "requirements"
+    }
+  ]
+}
