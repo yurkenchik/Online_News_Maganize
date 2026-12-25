@@ -20,10 +20,11 @@
 
 | # | From | Question | Owner's answer |
 |---|------|----------|----------------|
-| F1 | Q1 | What does a Visitor fill in to sign up: email and password only, or more? | — |
-| F2 | Q2 | With letter case kept, `Anna@mail.com` and `anna@mail.com` are two accounts, and signing in needs the exact case. Intended? | — |
-| F3 | Q3 | "Latin by default": are letters outside the Latin alphabet (e.g. Cyrillic) refused in a password, or only not required? | — |
-| F4 | Q5 | Is changing the first password at first sign-in required or optional? And can an existing Reader account be given Author or Editor? | — |
-| F5 | Q6 | Who may unblock: the same Administrators who may block that person? | — |
-| F6 | Q7 | How long does the blocked screen stay in the browser, and does an unblock clear it? | — |
-| F7 | Q8 | Can an Administrator delete someone's account? Does an unblock before 3 months cancel the automatic deletion? Exact label on a deleted author's articles? | — |
+| F1 | Q1 | What does a Visitor fill in to sign up: email and password only, or more? | The owner: a Visitor fills in nothing (2026-12-25). Agent's reading to confirm: the sign-up form is what ends being a Visitor; see F1a |
+| F2 | Q2 | With letter case kept, `Anna@mail.com` and `anna@mail.com` are two accounts, and signing in needs the exact case. Intended? | Letter case is kept: different people or brands may use `UserUnknown@gmail.com` and `userunknown@gmail.com` (2026-12-25) |
+| F3 | Q3 | "Latin by default": are letters outside the Latin alphabet (e.g. Cyrillic) refused in a password, or only not required? | Latin letters only; other alphabets are refused. More consistent, and simpler for the first version (2026-12-25) |
+| F4 | Q5 | Is changing the first password at first sign-in required or optional? And can an existing Reader account be given Author or Editor? | At the first sign-in the offer to change the password is always shown; keeping or changing the password is the person's choice (2026-12-25) |
+| F5 | Q6 | Who may unblock: the same Administrators who may block that person? | The same Administrators who may block that person; it keeps the hierarchy among Administrators (2026-12-25) |
+| F6 | Q7 | How long does the blocked screen stay in the browser, and does an unblock clear it? | The block screen stays until the person is unblocked; their next visit after the unblock clears it (2026-12-25) |
+| F7 | Q8 | Can an Administrator delete someone's account? Does an unblock before 3 months cancel the automatic deletion? Exact label on a deleted author's articles? | No Administrator deletes anyone's account: an Administrator blocks, and a blocked account is deleted automatically 3 months after the block; only the person deletes their own account. An unblock before the automatic deletion cancels it. A deleted author's articles show "Former author" (2026-12-25). The owner's wordings for labels are close values, not final |
+| F1a | F1 | Signing up is the step where a Visitor stops being a Visitor; the sign-up form itself asks for the email and the password that Q2 and Q3 rule on, and nothing else (name and picture come later, in User profile). Is that the intent? | — |
