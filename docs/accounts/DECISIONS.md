@@ -1,0 +1,35 @@
+> **Status:** living log — append only, never rewrite history · **Feature:** ACC · **Fragment:** DECISIONS.
+> **Created:** 2026-12-25 · **Last updated at:** 2026-12-25 · **Last updated by:** yurkenchik
+
+# Accounts — Decisions
+
+> One row per decision; IDs are never reused. System-wide decisions stay in [`../news-magazine/DECISIONS.md`](../news-magazine/DECISIONS.md) (`NEWS-DEC-NN`). The source column names the question in the room's `open-questions.md` that the owner answered.
+
+## 1. Decision log
+
+| ID | Date | Decision (what) | Why | Alternatives rejected | Source | Provenance |
+|----|------|-----------------|-----|-----------------------|--------|------------|
+| ACC-DEC-01 | 2026-12-25 | A Visitor has no data at all. Becoming a Reader takes an email and a password, nothing else; the profile is filled in later, in User profile | Signing up stays short, and Accounts keeps only what signing in needs | Asking for name and picture at sign-up | Q1, F1, F1a | OWNER-STATED |
+| ACC-DEC-02 | 2026-12-21 | No email confirmation in the first version; one account per email | Real confirmation needs an email to be sent, which is not planned now | Confirming the address before the account works | Q2 | OWNER-STATED |
+| ACC-DEC-03 | 2026-12-25 | Letter case in an email counts: two spellings that differ only in case are two emails | They may belong to different people or brands | Comparing emails ignoring letter case | F2 | OWNER-STATED |
+| ACC-DEC-04 | 2026-12-25 | A password has at least 10 characters, at least one capital letter, one digit and one special character; its letters are Latin only | Consistent, and simpler for the first version | At least 8 characters with no other rule; allowing any alphabet | Q3, F3 | OWNER-STATED |
+| ACC-DEC-05 | 2026-12-21 | No cool-down or lock-out after wrong sign-in attempts | It over-complicates the system | A lock-out after several attempts | Q3 | OWNER-STATED |
+| ACC-DEC-06 | 2026-12-21 | No forgotten-password feature; handled by the operator outside the application | Not needed now | A temporary password set by an Administrator on request | Q4 | OWNER-STATED |
+| ACC-DEC-07 | 2026-12-25 | The Administrator sets a staff member's first password. At the first sign-in the offer to change it is always shown; keeping or changing it is the person's choice | The person decides about their own password | A forced change at the first sign-in | Q5, F4 | OWNER-STATED |
+| ACC-DEC-08 | 2026-12-25 | A block can be lifted, with a reason, by the same Administrators who may block that person | Keeps the hierarchy among Administrators | No unblocking; any Administrator unblocking anyone | Q6, F5 | OWNER-STATED |
+| ACC-DEC-09 | 2026-12-25 | The block screen stays in the browser until the person is unblocked; their next visit after that clears it | An unblocked person must not stay locked out | A fixed lifetime for the block screen | Q7, F6 | OWNER-STATED |
+| ACC-DEC-10 | 2026-12-25 | Only the person deletes their own account, Readers and staff alike. No Administrator deletes anyone's account | An Administrator's tool against a person is the block | An Administrator deleting accounts too | Q8, F7 | OWNER-STATED |
+| ACC-DEC-11 | 2026-12-25 | A blocked account is deleted automatically 3 months after the block; an unblock before then cancels the deletion | Blocked accounts are not kept forever | Keeping blocked accounts; deleting them at once | Q8, F7 | OWNER-STATED |
+| ACC-DEC-12 | 2026-12-25 | After a deletion, the person's articles show "Former author" and their comments "deleted user" | What was published stays, without naming the person | Removing their articles and comments | Q8, F7 | OWNER-STATED |
+| ACC-DEC-13 | 2026-12-21 | A separate seeder creates the first System Administrator | No one inside the application may create one (NEWS-BR-23) | A one-off command in the application | Q9 | OWNER-STATED |
+| ACC-DEC-14 | 2026-12-21 | NEWS-BTL-03 stays accepted: a blocked person can read from another browser | Handling it is an over-complication now | Recognising the person across browsers | Q10 | OWNER-STATED |
+
+## 2. Open questions
+
+ASSUMED ⏳ — found while drafting the requirements; the recommendations are the agent's until the owner answers.
+
+| ID | Question | Recommendation | Owner | Status |
+|----|----------|----------------|-------|--------|
+| ACC-Q-01 | A blocked account is deleted after 3 months, so it can never be unblocked. Does the block screen then stay in that browser forever, and may the person sign up again with the same email? | The deletion ends the block: the screen clears at the next visit, and the email can be used again | yurkenchik | open |
+| ACC-Q-02 | When a staff member's last staff role is taken away, what is left of their account? | It stays as an ordinary Reader account | yurkenchik | open |
+| ACC-Q-03 | Can a signed-in person change their password at any later time, or only when offered at a staff member's first sign-in? | At any time, by giving the current password first; otherwise a password someone else has learned can never be replaced | yurkenchik | open |

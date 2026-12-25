@@ -28,3 +28,13 @@
 | F6 | Q7 | How long does the blocked screen stay in the browser, and does an unblock clear it? | The block screen stays until the person is unblocked; their next visit after the unblock clears it (2026-12-25) |
 | F7 | Q8 | Can an Administrator delete someone's account? Does an unblock before 3 months cancel the automatic deletion? Exact label on a deleted author's articles? | No Administrator deletes anyone's account: an Administrator blocks, and a blocked account is deleted automatically 3 months after the block; only the person deletes their own account. An unblock before the automatic deletion cancels it. A deleted author's articles show "Former author" (2026-12-25). The owner's wordings for labels are close values, not final |
 | F1a | F1 | Signing up is the step where a Visitor stops being a Visitor; the sign-up form itself asks for the email and the password that Q2 and Q3 rule on, and nothing else (name and picture come later, in User profile). Is that the intent? | Yes. A Visitor has no data at all; to become a Reader they give their email and a password, which creates the account, and they can fill in their profile later in User profile (2026-12-25) |
+
+## Raised while drafting (2026-12-25)
+
+Full text and recommendations in `docs/accounts/DECISIONS.md` §2.
+
+| # | From | Question | Owner's answer |
+|---|------|----------|----------------|
+| ACC-Q-01 | Q7, Q8 | After the automatic deletion of a blocked account, does the block screen clear, and can the email be used again? | — |
+| ACC-Q-02 | Q5 | What is left of a staff account when its last staff role is taken away? | — |
+| ACC-Q-03 | Q4, Q5 | Can a person change their password at any later time? | — |
