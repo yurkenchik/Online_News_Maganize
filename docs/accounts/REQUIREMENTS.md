@@ -128,10 +128,10 @@ A mistaken or served block must not last forever. Unblocking follows the same hi
 - **Retired:** dropped — the owner removed unblocking to keep blocking simple (ACC-DEC-15); a block now ends only with the account's deletion (ACC-BR-10)
 
 ### ACC-BR-08: The block screen lasts until the blocked account is deleted
-A browser that has shown a person their block keeps showing only the reason, signed in or not (NEWS-BR-11). A block is never lifted; it ends when the account is deleted (ACC-BR-10), and the next visit after that clears the screen. Another browser is an accepted limit (NEWS-BTL-03).
+A browser that has shown a person their block keeps showing only the reason, signed in or not (NEWS-BR-11). A block is never lifted; it ends when the account is deleted (ACC-BR-10), and the next visit after that clears the screen. Using another browser, or clearing this one's data, avoids the screen: an accepted limit (NEWS-BTL-03).
 - **Owner:** yurkenchik
 - **Beneficiary:** the magazine (a block is not avoided by signing out); anyone using that browser later (not locked out by the block of an account that no longer exists)
-- **Invariant:** a browser that has shown the block screen shows nothing else while the blocked account exists, and stops showing it at the first visit after the deletion.
+- **Invariant:** a browser that has shown the block screen, and still has its data, shows nothing else while the blocked account exists, and stops showing it at the first visit after the deletion.
 - **Acceptance:** each case below, as Given / When / Then:
   - Given a blocked person who saw the block screen, When they return to the same browser days later without signing in, Then they still see only the reason.
   - Given a blocked account that has since been deleted, When someone opens the magazine in that browser, Then the block screen is gone and they can read as a Visitor.

@@ -56,6 +56,17 @@
       "status": "parked",
       "resolution": null,
       "resolvedOn": null
+    },
+    {
+      "id": "PARK-002",
+      "raisedIn": "requirements",
+      "belongsTo": "roadmap",
+      "item": "Editorial and Engagement runs - after an account is deleted, its articles show Former author and its comments show deleted user (ACC-DEC-12, ACC-FR-03)",
+      "raisedBy": "agent",
+      "date": "2026-12-26T13:17:51.011Z",
+      "status": "parked",
+      "resolution": null,
+      "resolvedOn": null
     }
   ],
   "slices": [],
@@ -90,6 +101,11 @@
       "at": "2026-12-21T08:24:45.262Z",
       "event": "park",
       "detail": "PARK-001 for Architecture: Drop the foojay-resolver plugin from settings.gradle and fix the toolchain comment in build.gradle: CI hit HTTP 429 from Maven Central fetching it, and JDK 21 is provided by CI setup-java and locally by an installed JDK"
+    },
+    {
+      "at": "2026-12-26T13:17:51.011Z",
+      "event": "park",
+      "detail": "PARK-002 for the roadmap: Editorial and Engagement runs - after an account is deleted, its articles show Former author and its comments show deleted user (ACC-DEC-12, ACC-FR-03)"
     }
   ]
 }
