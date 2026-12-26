@@ -1,0 +1,62 @@
+{
+  "RC-03": {
+    "constraintId": "RC-03",
+    "verdict": "pass",
+    "concern": null,
+    "at": "2026-12-26T16:15:35.286Z"
+  },
+  "RC-05": {
+    "constraintId": "RC-05",
+    "verdict": "concern",
+    "concern": "docs/accounts/REQUIREMENTS.md: ACC-BR-10 does not say which day ends the 3 months when that date does not exist (a block on 30 November), and ACC-BR-03 does not say what counts as a special character (a space, for example)",
+    "at": "2026-12-26T16:15:36.293Z"
+  },
+  "RC-10": {
+    "constraintId": "RC-10",
+    "verdict": "pass",
+    "concern": null,
+    "at": "2026-12-26T16:15:37.224Z"
+  },
+  "RC-11": {
+    "constraintId": "RC-11",
+    "verdict": "pass",
+    "concern": null,
+    "at": "2026-12-26T16:15:38.101Z"
+  },
+  "RC-12": {
+    "constraintId": "RC-12",
+    "verdict": "pass",
+    "concern": null,
+    "at": "2026-12-26T16:15:38.930Z"
+  },
+  "RC-13": {
+    "constraintId": "RC-13",
+    "verdict": "pass",
+    "concern": null,
+    "at": "2026-12-26T16:15:39.747Z"
+  },
+  "RC-14": {
+    "constraintId": "RC-14",
+    "verdict": "pass",
+    "concern": null,
+    "at": "2026-12-26T16:15:40.588Z"
+  },
+  "RC-15": {
+    "constraintId": "RC-15",
+    "verdict": "concern",
+    "concern": "docs/accounts/REQUIREMENTS.md: the predicted outcomes of ACC-BR-03, 04, 06 and 08 name the account records as their instrument, but those records do not hold refused or accepted passwords, sign-ins, shown offers or page visits, so the metric cannot be read from them",
+    "at": "2026-12-26T16:15:41.478Z"
+  },
+  "RC-16": {
+    "constraintId": "RC-16",
+    "verdict": "pass",
+    "concern": null,
+    "at": "2026-12-26T16:15:42.326Z"
+  },
+  "RC-17": {
+    "constraintId": "RC-17",
+    "verdict": "pass",
+    "concern": null,
+    "at": "2026-12-26T16:15:43.169Z"
+  }
+}
