@@ -37,7 +37,7 @@ A Visitor has no data in the magazine and is asked for none while they read. Whe
 - **Predicted outcome:** metric: share of valid sign-ups that end with a Reader who can sign in · baseline: none, new system (ASSUMED ⏳) · target: 100% · window: one run of the demo scenarios · attribution: every such case in the run is counted · instrument: ACC-FR-01 and the stored accounts · falsifier: any case below the target.
 - **Tests:** `ACC-BR-01-E2E-TST-01` (sign-up gives a working Reader account), `ACC-BR-01-E2E-TST-02` (missing or malformed data refused), `ACC-BR-01-E2E-TST-03` (no staff role through sign-up)
 - **Linked to:** `ACC-DEC-01`, `ACC-DEC-02`, `NEWS-BR-06`, `NEWS-BR-13`
-- **Re-validation:** R1 ⏳ · R2 ⏳
+- **Re-validation:** R1 ✅ · R2 ✅ (confirmed by the owner 2026-12-26)
 
 ### ACC-BR-02: One email opens one account, and letter case counts
 An email identifies one account. Emails are compared exactly as written, so two that differ only in letter case are two emails.
@@ -51,7 +51,7 @@ An email identifies one account. Emails are compared exactly as written, so two 
 - **Predicted outcome:** metric: number of pairs of accounts with exactly the same email · baseline: none, new system (ASSUMED ⏳) · target: 0 · window: one run of the demo scenarios · attribution: every such case in the run is counted · instrument: ACC-FR-01 and the stored accounts · falsifier: one such case.
 - **Tests:** `ACC-BR-02-E2E-TST-01` (same email refused), `ACC-BR-02-E2E-TST-02` (different case, separate account), `ACC-BR-02-E2E-TST-03` (sign-in needs the exact case)
 - **Linked to:** `ACC-DEC-02`, `ACC-DEC-03`
-- **Re-validation:** R1 ⏳ · R2 ⏳
+- **Re-validation:** R1 ✅ · R2 ✅ (confirmed by the owner 2026-12-26)
 
 ### ACC-BR-03: A password meets one fixed rule wherever it is set
 The same rule holds at sign-up, for a first password set by an Administrator, for a changed password and for the seeded System Administrator: at least 10 characters, with at least one capital letter, one digit and one special character, and no letters outside the Latin alphabet.
@@ -65,7 +65,7 @@ The same rule holds at sign-up, for a first password set by an Administrator, fo
 - **Predicted outcome:** metric: number of accepted passwords that break the rule · baseline: none, new system (ASSUMED ⏳) · target: 0 · window: one run of the demo scenarios · attribution: every such case in the run is counted · instrument: ACC-FR-01 and the stored accounts · falsifier: one such case.
 - **Tests:** `ACC-BR-03-E2E-TST-01` (password at the limit accepted), `ACC-BR-03-E2E-TST-02` (each broken part refused), `ACC-BR-03-E2E-TST-03` (non-Latin letter refused)
 - **Linked to:** `ACC-DEC-04`
-- **Re-validation:** R1 ⏳ · R2 ⏳
+- **Re-validation:** R1 ✅ · R2 ✅ (confirmed by the owner 2026-12-26)
 
 ### ACC-BR-04: A person signs in with their email and password
 Signing in is how the magazine recognises a returning person. Wrong attempts are refused and have no other consequence.
@@ -79,7 +79,7 @@ Signing in is how the magazine recognises a returning person. Wrong attempts are
 - **Predicted outcome:** metric: number of sign-ins accepted with a wrong email or password · baseline: none, new system (ASSUMED ⏳) · target: 0 · window: one run of the demo scenarios · attribution: every such case in the run is counted · instrument: ACC-FR-01 and the stored accounts · falsifier: one such case.
 - **Tests:** `ACC-BR-04-E2E-TST-01` (sign-in works), `ACC-BR-04-E2E-TST-02` (wrong details refused), `ACC-BR-04-E2E-TST-03` (no lock-out)
 - **Linked to:** `ACC-DEC-05`, `ACC-DEC-06`
-- **Re-validation:** R1 ⏳ · R2 ⏳
+- **Re-validation:** R1 ✅ · R2 ✅ (confirmed by the owner 2026-12-26)
 
 ### ACC-BR-05: Staff accounts are created only by an Administrator
 Staff are the magazine's own people and never sign up as staff. An Administrator creates the account with its email, first password and role. Any Administrator creates Authors and Editors; only a System Administrator creates a Human Administrator.
@@ -95,7 +95,7 @@ Staff are the magazine's own people and never sign up as staff. An Administrator
 - **Predicted outcome:** metric: number of staff accounts not created by an allowed Administrator or the seeder · baseline: none, new system (ASSUMED ⏳) · target: 0 · window: one run of the demo scenarios · attribution: every such case in the run is counted · instrument: ACC-FR-01 and the stored accounts · falsifier: one such case.
 - **Tests:** `ACC-BR-05-E2E-TST-01` (Author and Editor created), `ACC-BR-05-E2E-TST-02` (Human Administrator created by a System Administrator), `ACC-BR-05-E2E-TST-03` (not-allowed creators refused), `ACC-BR-05-E2E-TST-04` (signed-up Reader not made staff)
 - **Linked to:** `ACC-DEC-07`, `NEWS-DEC-58`, `NEWS-BR-05`, `NEWS-BR-23`
-- **Re-validation:** R1 ⏳ · R2 ⏳
+- **Re-validation:** R1 ✅ · R2 ✅ (confirmed by the owner 2026-12-26)
 
 ### ACC-BR-06: At their first sign-in, a staff member is offered to change the password they were given
 The first password is known to the Administrator who set it, so the person is told they may replace it. The choice is theirs.
@@ -110,7 +110,7 @@ The first password is known to the Administrator who set it, so the person is to
 - **Predicted outcome:** metric: share of first staff sign-ins that show the offer · baseline: none, new system (ASSUMED ⏳) · target: 100% · window: one run of the demo scenarios · attribution: every such case in the run is counted · instrument: ACC-FR-01 and the stored accounts · falsifier: any case below the target.
 - **Tests:** `ACC-BR-06-E2E-TST-01` (offer shown), `ACC-BR-06-E2E-TST-02` (password changed), `ACC-BR-06-E2E-TST-03` (password kept), `ACC-BR-06-E2E-TST-04` (offer not repeated)
 - **Linked to:** `ACC-DEC-07`
-- **Re-validation:** R1 ⏳ · R2 ⏳
+- **Re-validation:** R1 ✅ · R2 ✅ (confirmed by the owner 2026-12-26)
 
 ### ACC-BR-07: A block can be lifted, with a reason, by those who may block that person
 A mistaken or served block must not last forever. Unblocking follows the same hierarchy as blocking (NEWS-BR-11, NEWS-BR-23).
@@ -138,7 +138,7 @@ A browser that has shown a person their block keeps showing only the reason, sig
 - **Predicted outcome:** metric: number of visits, in a browser that has shown the block screen, that show articles before the deletion or the block screen after it · baseline: none, new system (ASSUMED ⏳) · target: 0 · window: one run of the demo scenarios · attribution: every such case in the run is counted · instrument: ACC-FR-01 and the stored accounts · falsifier: one such case.
 - **Tests:** `ACC-BR-08-E2E-TST-01` (screen stays while the account is blocked), `ACC-BR-08-E2E-TST-02` (screen clears after the deletion)
 - **Linked to:** `ACC-DEC-09`, `ACC-DEC-14`, `ACC-DEC-15`, `ACC-DEC-16`, `NEWS-BR-11`
-- **Re-validation:** R1 ⏳ · R2 ⏳
+- **Re-validation:** R1 ✅ · R2 ✅ (confirmed by the owner 2026-12-26)
 
 ### ACC-BR-09: Only the person deletes their own account
 A Reader, Author, Editor or Human Administrator can end their account whenever they want. Nobody can do it for them: an Administrator's tool is the block. A System Administrator is managed only outside the application (NEWS-BR-23).
@@ -153,7 +153,7 @@ A Reader, Author, Editor or Human Administrator can end their account whenever t
 - **Predicted outcome:** metric: number of accounts deleted by anyone but their holder, outside ACC-BR-10 · baseline: none, new system (ASSUMED ⏳) · target: 0 · window: one run of the demo scenarios · attribution: every such case in the run is counted · instrument: ACC-FR-01 and the stored accounts · falsifier: one such case.
 - **Tests:** `ACC-BR-09-E2E-TST-01` (own account deleted), `ACC-BR-09-E2E-TST-02` (Administrator refused), `ACC-BR-09-E2E-TST-03` (System Administrator refused), `ACC-BR-09-E2E-TST-04` (blocked person refused)
 - **Linked to:** `ACC-DEC-10`, `ACC-DEC-21`, `NEWS-BR-23`
-- **Re-validation:** R1 ⏳ · R2 ⏳
+- **Re-validation:** R1 ✅ · R2 ✅ (confirmed by the owner 2026-12-26)
 
 ### ACC-BR-10: A blocked account is deleted 3 months after the block
 Every block ends in deletion, with no one having to act. Nothing stops or delays it: a block cannot be lifted (ACC-DEC-15).
@@ -168,7 +168,7 @@ Every block ends in deletion, with no one having to act. Nothing stops or delays
 - **Predicted outcome:** metric: number of accounts still blocked after 3 months, deleted automatically before them, or active again after a block · baseline: none, new system (ASSUMED ⏳) · target: 0 · window: one run of the demo scenarios · attribution: every such case in the run is counted · instrument: ACC-FR-01 and the stored accounts · falsifier: one such case.
 - **Tests:** `ACC-BR-10-E2E-TST-01` (deleted at 3 months), `ACC-BR-10-E2E-TST-02` (not deleted earlier), `ACC-BR-10-E2E-TST-03` (no unblocking), `ACC-BR-10-E2E-TST-04` (email free after the deletion)
 - **Linked to:** `ACC-DEC-11`, `ACC-DEC-15`, `ACC-DEC-16`
-- **Re-validation:** R1 ⏳ · R2 ⏳
+- **Re-validation:** R1 ✅ · R2 ✅ (confirmed by the owner 2026-12-26)
 
 ### ACC-BR-11: Taking a role away leaves the person's other roles as they are
 Losing a staff role does not make anyone a Reader. The person keeps exactly the roles they still hold, Reader included if they had it.
@@ -182,7 +182,7 @@ Losing a staff role does not make anyone a Reader. The person keeps exactly the 
 - **Predicted outcome:** metric: number of role removals that added or removed any other role · baseline: none, new system (ASSUMED ⏳) · target: 0 · window: one run of the demo scenarios · attribution: every such case in the run is counted · instrument: ACC-FR-01 and the stored accounts · falsifier: one such case.
 - **Tests:** `ACC-BR-11-E2E-TST-01` (Reader kept), `ACC-BR-11-E2E-TST-02` (Reader not added), `ACC-BR-11-E2E-TST-03` (no role left)
 - **Linked to:** `ACC-DEC-17`, `ACC-DEC-20`, `NEWS-BR-05`, `NEWS-BR-13`
-- **Re-validation:** R1 ⏳ · R2 ⏳
+- **Re-validation:** R1 ✅ · R2 ✅ (confirmed by the owner 2026-12-26)
 
 ### ACC-BR-12: Anyone can change their password at any time
 Every person with an active account can replace their own password whenever they want, whatever their roles. For staff this comes on top of the offer at the first sign-in (ACC-BR-06).
@@ -196,7 +196,7 @@ Every person with an active account can replace their own password whenever they
 - **Predicted outcome:** metric: number of passwords changed by anyone but the account's holder · baseline: none, new system (ASSUMED ⏳) · target: 0 · window: one run of the demo scenarios · attribution: every such case in the run is counted · instrument: ACC-FR-01 and the stored accounts · falsifier: one such case.
 - **Tests:** `ACC-BR-12-E2E-TST-01` (password changed), `ACC-BR-12-E2E-TST-02` (unacceptable new password refused), `ACC-BR-12-E2E-TST-03` (Administrator refused)
 - **Linked to:** `ACC-DEC-04`, `ACC-DEC-18`, `ACC-DEC-19`
-- **Re-validation:** R1 ⏳ · R2 ⏳
+- **Re-validation:** R1 ✅ · R2 ✅ (confirmed by the owner 2026-12-26)
 
 ---
 
@@ -213,7 +213,7 @@ NEWS-FR-04 already asks for role changes and blocks to be recorded. Accounts add
 - **Predicted property:** 100% of these actions have a record · falsifier: one action without a record, or one record holding a password or a deleted person's email.
 - **Tests:** `ACC-FR-01-INT-TST-01` (every action recorded), `ACC-FR-01-INT-TST-02` (automatic deletion recorded), `ACC-FR-01-INT-TST-03` (no personal data after deletion)
 - **Linked to:** `ACC-DEC-10`, `ACC-DEC-11`, `ACC-DEC-21`, `NEWS-FR-04`
-- **Re-validation:** R1 ⏳ · R2 ⏳
+- **Re-validation:** R1 ✅ · R2 ✅ (confirmed by the owner 2026-12-26)
 
 ### ACC-FR-02: The first System Administrator comes from a separate seeder
 Without a System Administrator nobody can create a Human Administrator, and the application may never create one (NEWS-BR-23). The operator runs the seeder when an environment is set up.
@@ -226,7 +226,7 @@ Without a System Administrator nobody can create a Human Administrator, and the 
 - **Predicted property:** exactly 1 System Administrator after any number of seeder runs · falsifier: a second one, or a changed first one.
 - **Tests:** `ACC-FR-02-INT-TST-01` (first run creates one), `ACC-FR-02-INT-TST-02` (second run changes nothing), `ACC-FR-02-INT-TST-03` (bad password refused)
 - **Linked to:** `ACC-DEC-13`, `ACC-DEC-04`, `ACC-DEC-22`, `NEWS-BR-23`
-- **Re-validation:** R1 ⏳ · R2 ⏳
+- **Re-validation:** R1 ✅ · R2 ✅ (confirmed by the owner 2026-12-26)
 
 ### ACC-FR-03: Other modules can tell that an account was deleted
 Articles and comments outlive their author's account and must be shown as "Former author" and "deleted user". Accounts does not show them; it makes the deletion known and depends on no module that uses it (NEWS-FR-02).
@@ -238,7 +238,7 @@ Articles and comments outlive their author's account and must be shown as "Forme
 - **Predicted property:** 100% of questions about deleted accounts are answered as deleted · falsifier: one answered as existing, or as never having existed.
 - **Tests:** `ACC-FR-03-INT-TST-01` (deleted account reported), `ACC-FR-03-INT-TST-02` (unknown ID told apart)
 - **Linked to:** `ACC-DEC-12`, `NEWS-FR-02`
-- **Re-validation:** R1 ⏳ · R2 ⏳
+- **Re-validation:** R1 ✅ · R2 ✅ (confirmed by the owner 2026-12-26)
 
 ---
 
@@ -289,20 +289,20 @@ Index only; the full rows are in [`DECISIONS.md`](./DECISIONS.md). `NEWS-DEC` ro
 
 | Requirement | R1 Value | R2 Feasibility | R3 Adversarial | State |
 |-------------|:--------:|:--------------:|:--------------:|-------|
-| `ACC-BR-01` | ⏳ | ⏳ | — | Draft — waiting for the owner's review |
-| `ACC-BR-02` | ⏳ | ⏳ | — | Draft — waiting for the owner's review |
-| `ACC-BR-03` | ⏳ | ⏳ | — | Draft — waiting for the owner's review |
-| `ACC-BR-04` | ⏳ | ⏳ | — | Draft — waiting for the owner's review |
-| `ACC-BR-05` | ⏳ | ⏳ | — | Draft — waiting for the owner's review |
-| `ACC-BR-06` | ⏳ | ⏳ | — | Draft — waiting for the owner's review |
-| `ACC-BR-08` | ⏳ | ⏳ | — | Draft — waiting for the owner's review |
-| `ACC-BR-09` | ⏳ | ⏳ | — | Draft — waiting for the owner's review |
-| `ACC-BR-10` | ⏳ | ⏳ | — | Draft — waiting for the owner's review |
-| `ACC-BR-11` | ⏳ | ⏳ | — | Draft — waiting for the owner's review |
-| `ACC-BR-12` | ⏳ | ⏳ | — | Draft — waiting for the owner's review |
-| `ACC-FR-01` | ⏳ | ⏳ | — | Draft — waiting for the owner's review |
-| `ACC-FR-02` | ⏳ | ⏳ | — | Draft — waiting for the owner's review |
-| `ACC-FR-03` | ⏳ | ⏳ | — | Draft — waiting for the owner's review |
+| `ACC-BR-01` | ✅ | ✅ | — | Ready — confirmed 2026-12-26 |
+| `ACC-BR-02` | ✅ | ✅ | — | Ready — confirmed 2026-12-26 |
+| `ACC-BR-03` | ✅ | ✅ | — | Ready — confirmed 2026-12-26 |
+| `ACC-BR-04` | ✅ | ✅ | — | Ready — confirmed 2026-12-26 |
+| `ACC-BR-05` | ✅ | ✅ | — | Ready — confirmed 2026-12-26 |
+| `ACC-BR-06` | ✅ | ✅ | — | Ready — confirmed 2026-12-26 |
+| `ACC-BR-08` | ✅ | ✅ | — | Ready — confirmed 2026-12-26 |
+| `ACC-BR-09` | ✅ | ✅ | — | Ready — confirmed 2026-12-26 |
+| `ACC-BR-10` | ✅ | ✅ | — | Ready — confirmed 2026-12-26 |
+| `ACC-BR-11` | ✅ | ✅ | — | Ready — confirmed 2026-12-26 |
+| `ACC-BR-12` | ✅ | ✅ | — | Ready — confirmed 2026-12-26 |
+| `ACC-FR-01` | ✅ | ✅ | — | Ready — confirmed 2026-12-26 |
+| `ACC-FR-02` | ✅ | ✅ | — | Ready — confirmed 2026-12-26 |
+| `ACC-FR-03` | ✅ | ✅ | — | Ready — confirmed 2026-12-26 |
 
 Legend: ✅ passed · ⏳ in progress · ❌ failed · — not yet / N/A.
 

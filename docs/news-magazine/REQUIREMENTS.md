@@ -204,7 +204,7 @@ Every module needs to know who a person is and which roles they hold (NEWS-DEC-2
 - **Predicted outcome:** metric: share of the functions listed for Accounts in `BUSINESS_ANALYSIS.md` §0.4 (signing up, roles, appointing staff, blocking, deleting an account) that are available to their actor · baseline: 0%, nothing built yet · target: 100% · window: the end of the Accounts run · attribution: each listed function checked one by one · instrument: the Accounts run's own requirements and tests · falsifier: one listed function missing when the run ends.
 - **Tests:** `NEWS-BR-13-E2E-TST-01`, `NEWS-BR-13-E2E-TST-02`
 - **Linked to:** `NEWS-DEC-26`, `NEWS-DEC-29`, `NEWS-DEC-31`, `NEWS-DEC-58`
-- **Re-validation:** R1 ⏳ · R2 ⏳ (reworded 2026-12-26, NEWS-DEC-58; to be re-confirmed)
+- **Re-validation:** R1 ✅ · R2 ✅ (reworded and re-confirmed by the owner 2026-12-26, NEWS-DEC-58)
 
 ### NEWS-BR-14: An article goes from draft to published through the Editorial module
 Authors write and submit; Editors publish now or at a chosen time, take articles down and approve corrections (NEWS-DEC-25). The review rules are NEWS-BR-01…03; details are decided in the Editorial run.
@@ -479,7 +479,7 @@ Items for later rooms are parked: PARK-001 (keep working when the Editor count d
 | `NEWS-BR-12` | ✅ | ✅ | — | Ready — re-confirmed 2026-12-17 (NEWS-DEC-56) |
 | `NEWS-BR-22` | ✅ | ✅ | — | Ready — re-confirmed 2026-12-17 (NEWS-DEC-56) |
 | `NEWS-BR-23` | ✅ | ✅ | — | Ready — re-confirmed 2026-12-17 (NEWS-DEC-56) |
-| `NEWS-BR-13` | ⏳ | ⏳ | — | Reworded 2026-12-26 (NEWS-DEC-58) — to be re-confirmed |
+| `NEWS-BR-13` | ✅ | ✅ | — | Ready — re-confirmed 2026-12-26 (NEWS-DEC-58) |
 | `NEWS-BR-14` | ✅ | ✅ | — | Ready — re-confirmed 2026-12-17 (NEWS-DEC-56) |
 | `NEWS-BR-15` | ✅ | ✅ | — | Ready — re-confirmed 2026-12-17 (NEWS-DEC-56) |
 | `NEWS-BR-16` | ✅ | ✅ | — | Ready — re-confirmed 2026-12-17 (NEWS-DEC-56) |
