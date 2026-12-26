@@ -2,14 +2,14 @@
 
 | Field | Value |
 |---|---|
-| **Status** | requirements, draft — 2026-12-25 |
+| **Status** | requirements, draft — 2026-12-26 |
 | **Feature code** | `ACC` |
 | **Owning repo(s)** | `online-news-magazine` (this repo) |
-| **Last updated at** | 2026-12-25 |
+| **Last updated at** | 2026-12-26 |
 
 ## What this capability is
 
-The module that knows who a person is: signing up and in, staff accounts and roles, blocking and unblocking, deleting an account. Every other module depends on it. The system-wide rules, glossary and module map are in [`../news-magazine/`](../news-magazine/README.md).
+The module that knows who a person is: signing up and in, staff accounts and roles, blocking, deleting an account. Every other module depends on it. The system-wide rules, glossary and module map are in [`../news-magazine/`](../news-magazine/README.md).
 
 ## Files
 
@@ -21,4 +21,5 @@ The module that knows who a person is: signing up and in, staff accounts and rol
 
 ## History
 
+- 2026-12-26: ACC-Q-01..03 answered — no unblocking (ACC-BR-07 retired), roles kept as they are when one is taken away (ACC-BR-11), password change at any time (ACC-BR-12).
 - 2026-12-25: workspace created as a sibling of the system workspace (NEWS-DEC-06); requirements drafted from the owner's answers, ACC-Q-01..03 opened.

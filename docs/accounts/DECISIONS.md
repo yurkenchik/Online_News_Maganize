@@ -1,5 +1,5 @@
 > **Status:** living log — append only, never rewrite history · **Feature:** ACC · **Fragment:** DECISIONS.
-> **Created:** 2026-12-25 · **Last updated at:** 2026-12-25 · **Last updated by:** yurkenchik
+> **Created:** 2026-12-25 · **Last updated at:** 2026-12-26 · **Last updated by:** yurkenchik
 
 # Accounts — Decisions
 
@@ -23,13 +23,17 @@
 | ACC-DEC-12 | 2026-12-25 | After a deletion, the person's articles show "Former author" and their comments "deleted user" | What was published stays, without naming the person | Removing their articles and comments | Q8, F7 | OWNER-STATED |
 | ACC-DEC-13 | 2026-12-21 | A separate seeder creates the first System Administrator | No one inside the application may create one (NEWS-BR-23) | A one-off command in the application | Q9 | OWNER-STATED |
 | ACC-DEC-14 | 2026-12-21 | NEWS-BTL-03 stays accepted: a blocked person can read from another browser | Handling it is an over-complication now | Recognising the person across browsers | Q10 | OWNER-STATED |
+| ACC-DEC-15 | 2026-12-26 | No unblocking: a block cannot be lifted, and the blocked account is deleted 3 months after the block. Supersedes ACC-DEC-08 and the unblock parts of ACC-DEC-09 and ACC-DEC-11 | Keeps blocking simple | Unblocking with a reason within the 3 months (ACC-DEC-08) | ACC-Q-01 | OWNER-STATED |
+| ACC-DEC-16 | 2026-12-26 | The deletion of a blocked account ends the block: the block screen clears at the next visit, and the email can be used again | The account no longer exists, so nothing is left to block | A block screen that stays forever; an email refused forever | ACC-Q-01 | OWNER-STATED |
+| ACC-DEC-17 | 2026-12-26 | Taking a staff role away does not make the person a Reader; they keep exactly the roles they still hold | What is left depends on the roles the person has | Turning the account into a Reader account | ACC-Q-02 | OWNER-STATED |
+| ACC-DEC-18 | 2026-12-26 | Anyone can change their password at any time | — | Only at a staff member's first sign-in | ACC-Q-03 | OWNER-STATED |
 
 ## 2. Open questions
 
-ASSUMED ⏳ — found while drafting the requirements; the recommendations are the agent's until the owner answers.
+ASSUMED ⏳ — found while drafting the requirements; the recommendations are the agent's, and each status is the owner's answer.
 
 | ID | Question | Recommendation | Owner | Status |
 |----|----------|----------------|-------|--------|
-| ACC-Q-01 | A blocked account is deleted after 3 months, so it can never be unblocked. Does the block screen then stay in that browser forever, and may the person sign up again with the same email? | The deletion ends the block: the screen clears at the next visit, and the email can be used again | yurkenchik | open |
-| ACC-Q-02 | When a staff member's last staff role is taken away, what is left of their account? | It stays as an ordinary Reader account | yurkenchik | open |
-| ACC-Q-03 | Can a signed-in person change their password at any later time, or only when offered at a staff member's first sign-in? | At any time, by giving the current password first; otherwise a password someone else has learned can never be replaced | yurkenchik | open |
+| ACC-Q-01 | A blocked account is deleted after 3 months, so it can never be unblocked. Does the block screen then stay in that browser forever, and may the person sign up again with the same email? | The deletion ends the block: the screen clears at the next visit, and the email can be used again | yurkenchik | resolved 2026-12-26 — ACC-DEC-15, ACC-DEC-16 |
+| ACC-Q-02 | When a staff member's last staff role is taken away, what is left of their account? | It stays as an ordinary Reader account | yurkenchik | resolved 2026-12-26 — ACC-DEC-17 |
+| ACC-Q-03 | Can a signed-in person change their password at any later time, or only when offered at a staff member's first sign-in? | At any time, by giving the current password first; otherwise a password someone else has learned can never be replaced | yurkenchik | resolved 2026-12-26 — ACC-DEC-18 |

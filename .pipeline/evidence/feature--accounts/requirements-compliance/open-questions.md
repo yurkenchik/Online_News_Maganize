@@ -35,6 +35,8 @@ Full text and recommendations in `docs/accounts/DECISIONS.md` §2.
 
 | # | From | Question | Owner's answer |
 |---|------|----------|----------------|
-| ACC-Q-01 | Q7, Q8 | After the automatic deletion of a blocked account, does the block screen clear, and can the email be used again? | — |
-| ACC-Q-02 | Q5 | What is left of a staff account when its last staff role is taken away? | — |
-| ACC-Q-03 | Q4, Q5 | Can a person change their password at any later time? | — |
+| ACC-Q-01 | Q7, Q8 | After the automatic deletion of a blocked account, does the block screen clear, and can the email be used again? | No business logic for unblocking within the 3 months: keep it simple. "Alright" is read as accepting that the deletion ends the block (2026-12-26) |
+| ACC-Q-02 | Q5 | What is left of a staff account when its last staff role is taken away? | They do not automatically become a Reader; it depends on which roles they have (2026-12-26) |
+| ACC-Q-03 | Q4, Q5 | Can a person change their password at any later time? | Anyone can change it at any time (2026-12-26) |
+
+The answer to ACC-Q-01 replaces the earlier answers to Q6 and F5, and the unblock parts of F6 and F7 (ACC-DEC-15).
