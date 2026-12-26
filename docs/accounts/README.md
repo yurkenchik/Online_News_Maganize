@@ -2,7 +2,7 @@
 
 | Field | Value |
 |---|---|
-| **Status** | requirements, draft — 2026-12-26 |
+| **Status** | requirements agreed, design next — 2026-12-26 |
 | **Feature code** | `ACC` |
 | **Owning repo(s)** | `online-news-magazine` (this repo) |
 | **Last updated at** | 2026-12-26 |

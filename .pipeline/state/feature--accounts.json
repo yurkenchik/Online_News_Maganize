@@ -17,7 +17,7 @@
   "roomEnteredAt": "2026-12-21T08:24:29.875Z",
   "completed": false,
   "opened": true,
-  "profileFingerprint": "54d43cfea6a4907812d090c0062c7954918a5110b761107bc4e4b07f05f39695",
+  "profileFingerprint": "b7652bb847ff91e115d5131aca65c0ca1c620ac3e184ff435496e9b430c00a4a",
   "returnTo": null,
   "escapes": [],
   "gates": [
@@ -43,6 +43,42 @@
       "report": ".pipeline/runs/feature--accounts/2026-12-21T08-24-29.873Z-RunStart.txt",
       "kind": "runStart",
       "at": "2026-12-21T08:24:29.875Z"
+    },
+    {
+      "gate": "RunStart",
+      "room": "requirements",
+      "verdict": "GatePassed",
+      "summary": "ValidationRun::RunStart passed",
+      "openItems": [],
+      "report": ".pipeline/runs/feature--accounts/2026-12-26T17-00-44.142Z-RunStart.txt",
+      "kind": "runStart",
+      "at": "2026-12-26T17:00:44.144Z"
+    },
+    {
+      "gate": "RequirementsCompliance",
+      "room": "requirements",
+      "verdict": "GatePassed",
+      "summary": "ValidationRun::RequirementsCompliance passed",
+      "openItems": [],
+      "report": ".pipeline/runs/feature--accounts/2026-12-26T17-00-45.988Z-RequirementsCompliance.txt",
+      "kind": "gate",
+      "at": "2026-12-26T17:00:45.989Z"
+    },
+    {
+      "gate": "DocumentationMaintenance",
+      "room": "requirements",
+      "verdict": "GateFailed",
+      "summary": "ValidationRun::DocumentationMaintenance: 1 Blocking failed, 0 Should-fix failed, 5 NeedsConsideration open",
+      "openItems": [
+        "DM-04",
+        "DM-07",
+        "DM-08",
+        "DM-09",
+        "DM-10"
+      ],
+      "report": ".pipeline/runs/feature--accounts/2026-12-26T17-00-47.081Z-DocumentationMaintenance.txt",
+      "kind": "documentation",
+      "at": "2026-12-26T17:00:47.081Z"
     }
   ],
   "parked": [
@@ -122,6 +158,26 @@
       "at": "2026-12-26T16:16:01.071Z",
       "event": "park",
       "detail": "PARK-003 for Design: Pin two details of the Accounts rules: the day a 3-month block ends when that date does not exist (ACC-BR-10), and which characters count as special (ACC-BR-03)"
+    },
+    {
+      "at": "2026-12-26T17:00:44.144Z",
+      "event": "runStart",
+      "detail": "Run start · GatePassed"
+    },
+    {
+      "at": "2026-12-26T17:00:44.155Z",
+      "event": "profile",
+      "detail": "changed profile accepted after re-running RunStart and the passed gates"
+    },
+    {
+      "at": "2026-12-26T17:00:45.989Z",
+      "event": "gate",
+      "detail": "Requirements · GatePassed"
+    },
+    {
+      "at": "2026-12-26T17:00:47.081Z",
+      "event": "documentation",
+      "detail": "Requirements · GateFailed"
     }
   ]
 }

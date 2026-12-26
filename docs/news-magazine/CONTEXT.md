@@ -1,5 +1,5 @@
 > **Status:** living glossary · **Feature:** NEWS · **Fragment:** CONTEXT.
-> **Created:** 2026-12-15 · **Last updated at:** 2026-12-17 · **Last updated by:** yurkenchik
+> **Created:** 2026-12-15 · **Last updated at:** 2026-12-26 · **Last updated by:** yurkenchik
 
 # Online News Magazine — Ubiquitous Language
 
@@ -27,4 +27,4 @@
 | **Administrator** | Either level of the Administrator role: a **Human Administrator** or a **System Administrator**. A rule that names "the Administrator" holds for both (BRU-14). (OWNER-STATED 2026-12-16) |
 | **Human Administrator** | The common Administrator: runs the magazine (people, money, settings) but never acts on another Administrator. (OWNER-STATED 2026-12-16) |
 | **System Administrator** | The top Administrator level: may do everything a Human Administrator may, and governs the Human Administrators. A live person, not an **External system**. Managed only outside the application in the first version. (OWNER-STATED 2026-12-16) |
-| **Blocked** | The state of a person who has no access to the platform at all, whatever roles they hold. Total, with no exceptions (BRU-15): they see only the reason for the block, also after signing out in the same browser. (OWNER-STATED 2026-12-16 · 2026-12-17) |
+| **Blocked** | The state of a person who has no access to the platform at all, whatever roles they hold. Total, with no exceptions (BRU-15): they see only the reason for the block, also after signing out in the same browser. Final: a block is never lifted, and ends only when the account is deleted 3 months later (ACC-DEC-15, ACC-DEC-16). (OWNER-STATED 2026-12-16 · 2026-12-17 · 2026-12-26) |
