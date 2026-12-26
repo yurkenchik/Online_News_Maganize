@@ -67,6 +67,17 @@
       "status": "parked",
       "resolution": null,
       "resolvedOn": null
+    },
+    {
+      "id": "PARK-003",
+      "raisedIn": "requirements",
+      "belongsTo": "design",
+      "item": "Pin two details of the Accounts rules: the day a 3-month block ends when that date does not exist (ACC-BR-10), and which characters count as special (ACC-BR-03)",
+      "raisedBy": "agent",
+      "date": "2026-12-26T16:16:01.071Z",
+      "status": "parked",
+      "resolution": null,
+      "resolvedOn": null
     }
   ],
   "slices": [],
@@ -106,6 +117,11 @@
       "at": "2026-12-26T13:17:51.011Z",
       "event": "park",
       "detail": "PARK-002 for the roadmap: Editorial and Engagement runs - after an account is deleted, its articles show Former author and its comments show deleted user (ACC-DEC-12, ACC-FR-03)"
+    },
+    {
+      "at": "2026-12-26T16:16:01.071Z",
+      "event": "park",
+      "detail": "PARK-003 for Design: Pin two details of the Accounts rules: the day a 3-month block ends when that date does not exist (ACC-BR-10), and which characters count as special (ACC-BR-03)"
     }
   ]
 }
