@@ -1,12 +1,12 @@
 > **Status:** draft · **Feature:** NEWS · **Fragment:** REQUIREMENTS.
-> **Created:** 2026-12-16 · **Last updated at:** 2026-12-17 · **Last updated by:** yurkenchik
+> **Created:** 2026-12-16 · **Last updated at:** 2026-12-26 · **Last updated by:** yurkenchik
 
 # Online News Magazine — Requirements (system scope)
 
 - **Feature Code:** `NEWS` (system scope; each module will declare its own code in its own workspace)
 - **Author / owner:** yurkenchik
 - **Status:** draft
-- **Last updated at:** 2026-12-17
+- **Last updated at:** 2026-12-26
 
 ---
 
@@ -193,18 +193,18 @@ Someone has to stand above the Administrators. The Administrator role has two le
 - **Re-validation:** R1 ✅ · R2 ✅ (re-confirmed by the owner 2026-12-17 after the reshaping, NEWS-DEC-56)
 
 ### NEWS-BR-13: A person can have an account, and the Administrator decides who is staff
-Every module needs to know who a person is and which roles they hold (NEWS-DEC-29). Details are decided in the Accounts run.
+Every module needs to know who a person is and which roles they hold (NEWS-DEC-29). Details are in the Accounts workspace (`docs/accounts/`, `ACC-BR-NN`).
 - **Owner:** yurkenchik
 - **Module:** Accounts
 - **Beneficiary:** every person (to be recognised); the Administrator (to staff the magazine)
 - **Invariant:** every role is held by an account.
 - **Acceptance:** each case below, as Given / When / Then:
   - Given a Visitor, When they sign up, Then they have an account and can sign in to it.
-  - Given the Administrator, When they appoint a person as Author or Editor, Then that person can act in that role; When they take the role away, Then the person can no longer act in it.
+  - Given the Administrator, When they create a staff account for an Author or an Editor, Then that person can act in that role; When they take the role away, Then the person can no longer act in it.
 - **Predicted outcome:** metric: share of the functions listed for Accounts in `BUSINESS_ANALYSIS.md` §0.4 (signing up, roles, appointing staff, blocking, deleting an account) that are available to their actor · baseline: 0%, nothing built yet · target: 100% · window: the end of the Accounts run · attribution: each listed function checked one by one · instrument: the Accounts run's own requirements and tests · falsifier: one listed function missing when the run ends.
 - **Tests:** `NEWS-BR-13-E2E-TST-01`, `NEWS-BR-13-E2E-TST-02`
-- **Linked to:** `NEWS-DEC-26`, `NEWS-DEC-29`, `NEWS-DEC-31`
-- **Re-validation:** R1 ✅ · R2 ✅ (re-confirmed by the owner 2026-12-17 after the reshaping, NEWS-DEC-56)
+- **Linked to:** `NEWS-DEC-26`, `NEWS-DEC-29`, `NEWS-DEC-31`, `NEWS-DEC-58`
+- **Re-validation:** R1 ⏳ · R2 ⏳ (reworded 2026-12-26, NEWS-DEC-58; to be re-confirmed)
 
 ### NEWS-BR-14: An article goes from draft to published through the Editorial module
 Authors write and submit; Editors publish now or at a chosen time, take articles down and approve corrections (NEWS-DEC-25). The review rules are NEWS-BR-01…03; details are decided in the Editorial run.
@@ -434,6 +434,18 @@ The full decision log — why, impact, alternatives, provenance — lives in [`D
 | `NEWS-DEC-55` | 2026-12-17 | A blocked person sees only the reason for the block, which the Administrator must give | in force |
 | `NEWS-DEC-56` | 2026-12-17 | `REQUIREMENTS.md` brought into the gate's shape; NEWS-BR-08 and NEWS-BR-10 cut, IDs retired | in force |
 | `NEWS-DEC-57` | 2026-12-17 | Risk review: NEWS-BTL-01 and NEWS-BTL-02 closed as not real risks; NEWS-BTL-03 resolved in the Accounts run, with sign-up | in force |
+| `NEWS-DEC-58` | 2026-12-18 | Staff accounts are created only by an Administrator | in force |
+| `NEWS-DEC-59` | 2026-12-18 | The system is a DDD modular monolith | in force |
+| `NEWS-DEC-60` | 2026-12-19 | Modules communicate by queries and by events | in force |
+| `NEWS-DEC-61` | 2026-12-19 | One consistency rule for the whole system | in force |
+| `NEWS-DEC-62` | 2026-12-20 | Per-request account check at the edge | in force |
+| `NEWS-DEC-63` | 2026-12-20 | Database distribution: a schema or collections per module | in force |
+| `NEWS-DEC-64` | 2026-12-20 | Outbox and dispatcher | in force |
+| `NEWS-DEC-65` | 2026-12-20 | Status history for every aggregate with a state machine | in force |
+| `NEWS-DEC-66` | 2026-12-20 | A `platform` context for shared mechanisms | in force |
+| `NEWS-DEC-67` | 2026-12-20 | `platform` is architecture-only | in force |
+| `NEWS-DEC-68` | 2026-12-20 | Rate-limit counters stay in memory | in force |
+| `NEWS-DEC-69` | 2026-12-20 | Vendor-naming code lives in vendor folders | in force |
 
 ---
 
@@ -445,7 +457,7 @@ A register like the requirements and the decisions (NEWS-DEC-50): every bottlene
 |----|------------|---------|--------|--------|------------|
 | NEWS-BTL-01 | **Editor capacity.** The 48-hour decision (NEWS-BR-22), the lone-Editor and no-Editor cases (NEWS-BR-03) and review after publication all depend on how many Editors are active; with few Editors, missed deadlines pile up | NEWS-BR-03, NEWS-BR-22 | 2026-12-16 | closed 2026-12-17 — the owner judged it not a real risk (NEWS-DEC-57); row kept | PARK-001, PARK-005, NEWS-Q-16, NEWS-Q-17 |
 | NEWS-BTL-02 | **User profile is a hub.** Since NEWS-DEC-45, Engagement, Personalisation and Notifications depend on it; a change there reaches three modules | NEWS-BR-16..19 | 2026-12-16 | closed 2026-12-17 — the owner judged it not a real risk (NEWS-DEC-57); row kept | NEWS-DEC-45, NEWS-FR-03 |
-| NEWS-BTL-03 | **A blocked person can still read from another browser or device.** Once signed out, a person is recognised only by their browser; a new browser, private mode, another device or a VPN makes them an ordinary Visitor again | NEWS-BR-11 | 2026-12-17 | open — to be resolved in the Accounts run, with sign-up (NEWS-DEC-57) | NEWS-DEC-55, PARK-008 |
+| NEWS-BTL-03 | **A blocked person can still read from another browser or device.** Once signed out, a person is recognised only by their browser; a new browser, private mode, another device or a VPN makes them an ordinary Visitor again | NEWS-BR-11 | 2026-12-17 | accepted 2026-12-21 in the Accounts run — no action, handling it is an over-complication now (ACC-DEC-14) | NEWS-DEC-55, PARK-008 |
 
 Items for later rooms are parked: PARK-001 (keep working when the Editor count drops), PARK-002 (where readers see notification settings), PARK-003 (how modules communicate), PARK-004 (Accounts announces changes), PARK-005 (random assignment to one Editor), PARK-006 (managing System Administrators outside the application), PARK-007 (Administrator people page and violation system — good-to-have, roadmap), PARK-008 (how a signed-out blocked person's browser is recognised), PARK-009 (support message form to the Human Administrators — good-to-have, roadmap).
 
@@ -467,7 +479,7 @@ Items for later rooms are parked: PARK-001 (keep working when the Editor count d
 | `NEWS-BR-12` | ✅ | ✅ | — | Ready — re-confirmed 2026-12-17 (NEWS-DEC-56) |
 | `NEWS-BR-22` | ✅ | ✅ | — | Ready — re-confirmed 2026-12-17 (NEWS-DEC-56) |
 | `NEWS-BR-23` | ✅ | ✅ | — | Ready — re-confirmed 2026-12-17 (NEWS-DEC-56) |
-| `NEWS-BR-13` | ✅ | ✅ | — | Ready — re-confirmed 2026-12-17 (NEWS-DEC-56) |
+| `NEWS-BR-13` | ⏳ | ⏳ | — | Reworded 2026-12-26 (NEWS-DEC-58) — to be re-confirmed |
 | `NEWS-BR-14` | ✅ | ✅ | — | Ready — re-confirmed 2026-12-17 (NEWS-DEC-56) |
 | `NEWS-BR-15` | ✅ | ✅ | — | Ready — re-confirmed 2026-12-17 (NEWS-DEC-56) |
 | `NEWS-BR-16` | ✅ | ✅ | — | Ready — re-confirmed 2026-12-17 (NEWS-DEC-56) |

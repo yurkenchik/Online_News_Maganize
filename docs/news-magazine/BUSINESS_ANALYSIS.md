@@ -1,5 +1,5 @@
 > **Status:** draft · **Feature:** NEWS · **Fragment:** BUSINESS_ANALYSIS.
-> **Created:** 2026-12-15 · **Last updated at:** 2026-12-17 · **Last updated by:** yurkenchik
+> **Created:** 2026-12-15 · **Last updated at:** 2026-12-26 · **Last updated by:** yurkenchik
 
 # Online News Magazine — Business Analysis (system scope)
 
@@ -195,7 +195,7 @@ OWNER-STATED 2026-12-16..17 — each use case's main scenario, taken from the re
 Given an Author submits an article, When an Editor approves it within 48 hours, Then readers can find and read it at its publication time (NEWS-BR-01, NEWS-BR-22).
 
 ### UC-02 Staff the magazine
-Given a person with an account, When the Administrator appoints them as Author or Editor, or a System Administrator appoints them as Human Administrator, Then they can act in that role, and never as Administrator together with Editor or Author (NEWS-BR-05, NEWS-BR-13, NEWS-BR-23).
+Given a person joining the staff, When the Administrator creates their account as Author or Editor, or a System Administrator creates it as Human Administrator (NEWS-DEC-58, ACC-BR-05), Then they can act in that role, and never as Administrator together with Editor or Author (NEWS-BR-05, NEWS-BR-13, NEWS-BR-23).
 
 ### UC-03 Sign up
 Given a Visitor, When they sign up, Then they have an account and are a Reader at Free, without paying (NEWS-BR-09, NEWS-BR-13).

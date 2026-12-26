@@ -5,7 +5,7 @@
 | **Status** | architecture — 2026-12-20 |
 | **Feature code** | `NEWS` |
 | **Owning repo(s)** | `online-news-magazine` (this repo) |
-| **Last updated at** | 2026-12-20 |
+| **Last updated at** | 2026-12-26 |
 
 ## What this capability is
 
@@ -32,6 +32,7 @@ This is the **system-scope** workspace: the module map, shared actors, cross-mod
 
 ## History
 
+- 2026-12-26: Accounts workspace opened (`docs/accounts/`, `feature/accounts`); NEWS-BR-13 and UC-02 reworded to creating staff accounts (NEWS-DEC-58), NEWS-BTL-03 accepted, decision index completed to NEWS-DEC-69.
 - 2026-12-20: Architecture room opened (`infra/system-architecture`); per-request check at the edge, schema/collections per module, outbox and dispatcher, status history, a `platform` context for shared mechanisms (NEWS-DEC-62..66; settles PARK-012..014 from `analysis/system-scope`).
 - 2026-12-19: Design gate passed with the owner's design-authorship attestation; core-design.md and happy-path.md added.
 - 2026-12-19: common consistency rule — outbox, retries up to 24 hours, idempotent receivers, sagas with undo steps (NEWS-DEC-61); outbox storage carried forward (PARK-014).
