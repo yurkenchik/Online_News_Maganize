@@ -12,7 +12,7 @@
 
 ## 0. Summary
 
-Accounts knows who a person is, which roles they hold and whether they are blocked; every other module relies on it. This document details `NEWS-BR-13` and the account side of `NEWS-BR-11` and `NEWS-BR-23`, which stay in the [system requirements](../news-magazine/REQUIREMENTS.md) and are not repeated here. It is drafted from the owner's answers of 2026-12-21 to 2026-12-26; anything marked ASSUMED ⏳ is the agent's addition and waits for the owner.
+Accounts knows who a person is, which roles they hold and whether they are blocked; every other module relies on it. This document details `NEWS-BR-13` and the account side of `NEWS-BR-11` and `NEWS-BR-23`, which stay in the [system requirements](../news-magazine/REQUIREMENTS.md) and are not repeated here. It is drafted from the owner's answers of 2026-12-21 to 2026-12-26. The predicted outcomes' missing baselines are the only part marked ASSUMED ⏳.
 
 **Minimum slice:** all of it, since Editorial and News feed build on Accounts. **Depends on:** no other module (`NEWS-FR-02`).
 
@@ -146,13 +146,13 @@ A Reader, Author, Editor or Human Administrator can end their account whenever t
 - **Beneficiary:** every account holder (can leave for good)
 - **Invariant:** every deletion was made by the account's own holder, or automatically under ACC-BR-10.
 - **Acceptance:** each case below, as Given / When / Then:
-  - Given a signed-in Reader, Author, Editor or Human Administrator, When they delete their account, Then they are signed out everywhere, can no longer sign in, and their email and password are erased (the erasure is ASSUMED ⏳).
+  - Given a signed-in Reader, Author, Editor or Human Administrator, When they delete their account, Then they are signed out everywhere, can no longer sign in, and their email and password are erased.
   - Given an Administrator of either level, When they try to delete someone else's account, Then it is refused.
   - Given a System Administrator, When they try to delete their own account in the application, Then it is refused.
   - Given a blocked person, When they try to delete their account, Then it is refused: a blocked account can do nothing (NEWS-BR-11).
 - **Predicted outcome:** metric: number of accounts deleted by anyone but their holder, outside ACC-BR-10 · baseline: none, new system (ASSUMED ⏳) · target: 0 · window: one run of the demo scenarios · attribution: every such case in the run is counted · instrument: ACC-FR-01 and the stored accounts · falsifier: one such case.
 - **Tests:** `ACC-BR-09-E2E-TST-01` (own account deleted), `ACC-BR-09-E2E-TST-02` (Administrator refused), `ACC-BR-09-E2E-TST-03` (System Administrator refused), `ACC-BR-09-E2E-TST-04` (blocked person refused)
-- **Linked to:** `ACC-DEC-10`, `NEWS-BR-23`
+- **Linked to:** `ACC-DEC-10`, `ACC-DEC-21`, `NEWS-BR-23`
 - **Re-validation:** R1 ⏳ · R2 ⏳
 
 ### ACC-BR-10: A blocked account is deleted 3 months after the block
@@ -178,10 +178,10 @@ Losing a staff role does not make anyone a Reader. The person keeps exactly the 
 - **Acceptance:** each case below, as Given / When / Then:
   - Given a person who is an Author and a Reader, When the Administrator takes Author away, Then they are a Reader and can no longer act as an Author.
   - Given a person who is an Editor and an Author, When the Administrator takes Editor away, Then they are still an Author, and not a Reader.
-  - Given a person whose only role is Author, When the Administrator takes it away, Then they hold no role: they can sign in, change their password and delete their account, and otherwise do only what a Visitor may (what a person without roles may do is ASSUMED ⏳).
+  - Given a person whose only role is Author, When the Administrator takes it away, Then they hold no role: they can sign in, change their password and delete their account, and otherwise do only what a Visitor may.
 - **Predicted outcome:** metric: number of role removals that added or removed any other role · baseline: none, new system (ASSUMED ⏳) · target: 0 · window: one run of the demo scenarios · attribution: every such case in the run is counted · instrument: ACC-FR-01 and the stored accounts · falsifier: one such case.
 - **Tests:** `ACC-BR-11-E2E-TST-01` (Reader kept), `ACC-BR-11-E2E-TST-02` (Reader not added), `ACC-BR-11-E2E-TST-03` (no role left)
-- **Linked to:** `ACC-DEC-17`, `NEWS-BR-05`, `NEWS-BR-13`
+- **Linked to:** `ACC-DEC-17`, `ACC-DEC-20`, `NEWS-BR-05`, `NEWS-BR-13`
 - **Re-validation:** R1 ⏳ · R2 ⏳
 
 ### ACC-BR-12: Anyone can change their password at any time
@@ -190,12 +190,12 @@ Every person with an active account can replace their own password whenever they
 - **Beneficiary:** every account holder (can replace a password someone else has learned)
 - **Invariant:** a password is changed only by the account's own holder.
 - **Acceptance:** each case below, as Given / When / Then:
-  - Given a signed-in person with any role, When they give their current password and a new acceptable one, Then only the new one works from then on (asking for the current one is ASSUMED ⏳).
-  - Given a signed-in person, When the current password they give is wrong or the new one breaks ACC-BR-03, Then the old password keeps working and they are told why.
+  - Given a signed-in person with any role, When they set a new acceptable password, Then only the new one works from then on, and the current one is not asked for.
+  - Given a signed-in person, When the new password breaks ACC-BR-03, Then the old one keeps working and they are told why.
   - Given an Administrator, When they try to change the password of an existing account that is not theirs, Then it is refused.
 - **Predicted outcome:** metric: number of passwords changed by anyone but the account's holder · baseline: none, new system (ASSUMED ⏳) · target: 0 · window: one run of the demo scenarios · attribution: every such case in the run is counted · instrument: ACC-FR-01 and the stored accounts · falsifier: one such case.
-- **Tests:** `ACC-BR-12-E2E-TST-01` (password changed), `ACC-BR-12-E2E-TST-02` (wrong current or unacceptable new password refused), `ACC-BR-12-E2E-TST-03` (Administrator refused)
-- **Linked to:** `ACC-DEC-04`, `ACC-DEC-18`
+- **Tests:** `ACC-BR-12-E2E-TST-01` (password changed), `ACC-BR-12-E2E-TST-02` (unacceptable new password refused), `ACC-BR-12-E2E-TST-03` (Administrator refused)
+- **Linked to:** `ACC-DEC-04`, `ACC-DEC-18`, `ACC-DEC-19`
 - **Re-validation:** R1 ⏳ · R2 ⏳
 
 ---
@@ -209,10 +209,10 @@ NEWS-FR-04 already asks for role changes and blocks to be recorded. Accounts add
 - **Acceptance:** each case below, as Given / When / Then:
   - Given an account that is opened, created by an Administrator, given or stripped of a role, given a new password, blocked or deleted, When the action succeeds, Then a record names the actor, the action, the account and the time, and the reason for a block.
   - Given an automatic deletion, When it happens, Then the record names the system as its actor.
-  - Given a deleted account, When its records are read, Then they identify it by its ID only, with no email (ASSUMED ⏳).
+  - Given a deleted account, When its records are read, Then they identify it by its ID only, with no email.
 - **Predicted property:** 100% of these actions have a record · falsifier: one action without a record, or one record holding a password or a deleted person's email.
 - **Tests:** `ACC-FR-01-INT-TST-01` (every action recorded), `ACC-FR-01-INT-TST-02` (automatic deletion recorded), `ACC-FR-01-INT-TST-03` (no personal data after deletion)
-- **Linked to:** `ACC-DEC-10`, `ACC-DEC-11`, `NEWS-FR-04`
+- **Linked to:** `ACC-DEC-10`, `ACC-DEC-11`, `ACC-DEC-21`, `NEWS-FR-04`
 - **Re-validation:** R1 ⏳ · R2 ⏳
 
 ### ACC-FR-02: The first System Administrator comes from a separate seeder
@@ -221,11 +221,11 @@ Without a System Administrator nobody can create a Human Administrator, and the 
 - **Invariant:** the application itself offers no way to create a System Administrator.
 - **Acceptance:** each case below, as Given / When / Then:
   - Given an environment with no System Administrator, When the operator runs the seeder with an email and an acceptable password, Then one System Administrator exists and can sign in.
-  - Given an environment that already has one, When the seeder runs again, Then nothing changes (ASSUMED ⏳).
+  - Given an environment that already has one, When the seeder runs again, Then nothing is added, changed or erased.
   - Given a password that breaks ACC-BR-03, When the seeder runs, Then nothing is created and the operator is told why.
 - **Predicted property:** exactly 1 System Administrator after any number of seeder runs · falsifier: a second one, or a changed first one.
 - **Tests:** `ACC-FR-02-INT-TST-01` (first run creates one), `ACC-FR-02-INT-TST-02` (second run changes nothing), `ACC-FR-02-INT-TST-03` (bad password refused)
-- **Linked to:** `ACC-DEC-13`, `ACC-DEC-04`, `NEWS-BR-23`
+- **Linked to:** `ACC-DEC-13`, `ACC-DEC-04`, `ACC-DEC-22`, `NEWS-BR-23`
 - **Re-validation:** R1 ⏳ · R2 ⏳
 
 ### ACC-FR-03: Other modules can tell that an account was deleted
@@ -266,6 +266,10 @@ Index only; the full rows are in [`DECISIONS.md`](./DECISIONS.md). `NEWS-DEC` ro
 | `ACC-DEC-16` | 2026-12-26 | The deletion of a blocked account ends the block: the block screen clears at the next visit, and the email can be used again | in force |
 | `ACC-DEC-17` | 2026-12-26 | Taking a staff role away does not make the person a Reader; they keep exactly the roles they still hold | in force |
 | `ACC-DEC-18` | 2026-12-26 | Anyone can change their password at any time | in force |
+| `ACC-DEC-19` | 2026-12-26 | Changing a password does not ask for the current one | in force |
+| `ACC-DEC-20` | 2026-12-26 | A person left with no role can sign in, change their password and delete their account; otherwise they do only what a Visitor may | in force |
+| `ACC-DEC-21` | 2026-12-26 | Deleting an account erases its email and password; the records of its history keep only the account ID | in force |
+| `ACC-DEC-22` | 2026-12-26 | Running the seeder again changes and erases nothing, without exception | in force |
 | `NEWS-DEC-58` | 2026-12-18 | Staff accounts are created only by an Administrator | in force |
 
 ---
@@ -276,7 +280,8 @@ Index only; the full rows are in [`DECISIONS.md`](./DECISIONS.md). `NEWS-DEC` ro
 |----|------|---------|--------|--------|
 | ACC-BTL-01 | **One mailbox, several accounts.** Most mail providers ignore letter case, so one person can open several accounts by changing it, a blocked person included | ACC-BR-02, ACC-BR-08 | 2026-12-25 | accepted — the owner kept letter case after this was raised (ACC-DEC-03) |
 | ACC-BTL-02 | **Unlimited password guessing.** Wrong attempts have no consequence for the account; only the general per-client request limit slows guessing | ACC-BR-04 | 2026-12-25 | accepted (ACC-DEC-05) |
-| ACC-BTL-03 | **A mistaken block cannot be undone.** With no unblocking, a person blocked by mistake loses the account for good and can only sign up again once it is deleted, or with another email | ACC-BR-08, ACC-BR-10 | 2026-12-26 | open — follows from ACC-DEC-15, for the owner to accept |
+| ACC-BTL-03 | **A mistaken block cannot be undone.** With no unblocking, a person blocked by mistake loses the account for good and can only sign up again once it is deleted, or with another email | ACC-BR-08, ACC-BR-10 | 2026-12-26 | accepted 2026-12-26 for the first version |
+| ACC-BTL-04 | **An unattended signed-in device is enough to take an account.** The current password is not asked for, and there is no forgotten-password feature, so whoever changes the password locks the owner out | ACC-BR-12 | 2026-12-26 | accepted — follows from the owner's choice (ACC-DEC-19) |
 
 ---
 

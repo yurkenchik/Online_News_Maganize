@@ -27,6 +27,10 @@
 | ACC-DEC-16 | 2026-12-26 | The deletion of a blocked account ends the block: the block screen clears at the next visit, and the email can be used again | The account no longer exists, so nothing is left to block | A block screen that stays forever; an email refused forever | ACC-Q-01 | OWNER-STATED |
 | ACC-DEC-17 | 2026-12-26 | Taking a staff role away does not make the person a Reader; they keep exactly the roles they still hold | What is left depends on the roles the person has | Turning the account into a Reader account | ACC-Q-02 | OWNER-STATED |
 | ACC-DEC-18 | 2026-12-26 | Anyone can change their password at any time | — | Only at a staff member's first sign-in | ACC-Q-03 | OWNER-STATED |
+| ACC-DEC-19 | 2026-12-26 | Changing a password does not ask for the current one | The owner chose the simpler step | Asking for the current password first (recommended) | review 2026-12-26 | OWNER-STATED |
+| ACC-DEC-20 | 2026-12-26 | A person left with no role can sign in, change their password and delete their account; otherwise they do only what a Visitor may | The account still belongs to the person | — | review 2026-12-26 | OWNER-STATED |
+| ACC-DEC-21 | 2026-12-26 | Deleting an account erases its email and password; the records of its history keep only the account ID | The history must survive without personal data | — | review 2026-12-26 | OWNER-STATED |
+| ACC-DEC-22 | 2026-12-26 | Running the seeder again changes and erases nothing, without exception | Setting up an environment twice must be harmless | — | review 2026-12-26 | OWNER-STATED |
 
 ## 2. Open questions
 

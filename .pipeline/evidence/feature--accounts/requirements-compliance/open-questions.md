@@ -40,3 +40,14 @@ Full text and recommendations in `docs/accounts/DECISIONS.md` §2.
 | ACC-Q-03 | Q4, Q5 | Can a person change their password at any later time? | Anyone can change it at any time (2026-12-26) |
 
 The answer to ACC-Q-01 replaces the earlier answers to Q6 and F5, and the unblock parts of F6 and F7 (ACC-DEC-15).
+
+## Review of the draft (2026-12-26)
+
+| # | Point put to the owner | Owner's answer |
+|---|------------------------|----------------|
+| a | A mistaken block cannot be undone (ACC-BTL-03): accepted for the first version? | Yes |
+| b | Changing a password asks for the current one first? | No |
+| c | A person left with no role can sign in, change their password and delete their account, otherwise only what a Visitor may? | Yes |
+| d | Deletion erases email and password; records keep only the account ID? | Yes |
+| e | A second seeder run changes nothing? | Yes, without exception; nothing is erased |
+| f | NEWS-BR-13 reworded from "appoints a person" to "creates a staff account"? | Yes |
