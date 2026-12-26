@@ -86,6 +86,8 @@ How the modules communicate is a Design question (PARK-003, PARK-004). Each modu
 
 After the anchor, each module is built only after the modules it depends on (§0.5); Subscriptions and Advertising come last, together (ads only make sense next to what removes them; money comes last, NEWS-DEC-03). The exact order is chosen when the next module run starts — OWNER-STATED 2026-12-16 (NEWS-DEC-46).
 
+**Deadline 2026-12-30** — OWNER-STATED 2026-12-26 (NEWS-DEC-70): every module is built in a thin form. After Accounts come two combined runs: Editorial with News feed, then the other modules in their simplest form (payment simulated, notifications shown inside the application).
+
 ## 1. Actors, roles and access levels
 
 > Terms as defined in `CONTEXT.md`: an **Actor** is a live person as the business sees them; a **Role** is a settled responsibility split; an **Access level** says what a Reader may read. Model agreed with the owner on 2026-12-15 (NEWS-DEC-07).

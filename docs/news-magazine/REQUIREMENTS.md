@@ -446,6 +446,7 @@ The full decision log — why, impact, alternatives, provenance — lives in [`D
 | `NEWS-DEC-67` | 2026-12-20 | `platform` is architecture-only | in force |
 | `NEWS-DEC-68` | 2026-12-20 | Rate-limit counters stay in memory | in force |
 | `NEWS-DEC-69` | 2026-12-20 | Vendor-naming code lives in vendor folders | in force |
+| `NEWS-DEC-70` | 2026-12-26 | Every module in a thin form by 2026-12-30; after Accounts, the remaining modules share two combined runs | in force |
 
 ---
 

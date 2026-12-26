@@ -24,6 +24,7 @@ The module that knows who a person is: signing up and in, staff accounts and rol
 
 ## History
 
+- 2026-12-26: both review rounds passed by the owner on every requirement; Requirements gate passed.
 - 2026-12-26: glossary, business analysis and risk register added.
 - 2026-12-26: owner's review of the draft — no current password on a change, a person without roles, erasure on deletion, seeder re-run (ACC-DEC-19..22); ACC-BTL-03 accepted, ACC-BTL-04 logged.
 - 2026-12-26: ACC-Q-01..03 answered — no unblocking (ACC-BR-07 retired), roles kept as they are when one is taken away (ACC-BR-11), password change at any time (ACC-BR-12).

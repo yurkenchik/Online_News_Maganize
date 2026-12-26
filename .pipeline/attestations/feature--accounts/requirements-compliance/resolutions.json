@@ -1,0 +1,26 @@
+{
+  "RC-05": {
+    "constraintId": "RC-05",
+    "as": "tradeoff",
+    "reason": "Both details are parked for Design as PARK-003 and will be decided there",
+    "at": "2026-12-26T16:17:29.865Z"
+  },
+  "RC-10": {
+    "constraintId": "RC-10",
+    "as": "passed",
+    "reason": "The changes are clarifications under recorded decisions and I re-confirmed them, NEWS-BR-13 on 2026-12-26",
+    "at": "2026-12-26T16:17:30.681Z"
+  },
+  "RC-15": {
+    "constraintId": "RC-15",
+    "as": "tradeoff",
+    "reason": "ACC-BR-03, 04, 06 and 08 are measured by their end-to-end tests instead of the account records",
+    "at": "2026-12-26T16:17:31.017Z"
+  },
+  "RC-16": {
+    "constraintId": "RC-16",
+    "as": "tradeoff",
+    "reason": "NEWS-BR-08 and NEWS-BR-10 were cut by NEWS-DEC-56, and the NEWS-DEC-58 row is only a cross-reference",
+    "at": "2026-12-26T16:17:31.847Z"
+  }
+}

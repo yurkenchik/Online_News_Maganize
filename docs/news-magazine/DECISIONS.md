@@ -1,5 +1,5 @@
 > **Status:** living log — append only, never rewrite history.
-> **Created:** 2026-12-15 · **Last updated at:** 2026-12-20 · **Last updated by:** yurkenchik · **Feature:** NEWS · **Fragment:** DECISIONS.
+> **Created:** 2026-12-15 · **Last updated at:** 2026-12-26 · **Last updated by:** yurkenchik · **Feature:** NEWS · **Fragment:** DECISIONS.
 
 # Online News Magazine — Decisions
 
@@ -78,6 +78,7 @@
 | NEWS-DEC-67 | 2026-12-20 | **`platform` is architecture-only.** It is a shared DDD module wired to every domain boundary, carrying what the system design asked of every module (idempotency, traceability, logging, inputs and outputs, events). It sits outside the business module map: modules plug into the SPI it publishes, and it depends on no context. So "Accounts depends on no other module" (`NEWS-FR-02`) counts the business modules only | The module map was negotiated as business domains in the Requirements and Design rooms; platform serves DDD only and has no business counterpart (owner) | Accounts → platform is allowed; platform never names a module | A business module named platform; platform calling modules | Refines NEWS-DEC-66; reads `NEWS-FR-02` | OWNER-STATED | — |
 | NEWS-DEC-68 | 2026-12-20 | **Rate-limit counters stay in memory** in the one server, per client: the only stateful singleton (ARC-121) | Spreading the counts out would lose the single entry point (owner) | Counters reset on restart | A shared store for the counters | `system-design.md` §7 (rate limiting) | OWNER-STATED | — |
 | NEWS-DEC-69 | 2026-12-20 | **Vendor-naming code lives under `<context>/infrastructure/vendors/<vendor>/`**; connection settings come only from the environment | ARC-141 and the AR-11 vendor scan | No committed file outside those folders names a vendor | Vendor names in persistence or config files | `ARCHITECTURE.md` §4 | OWNER-STATED | — |
+| NEWS-DEC-70 | 2026-12-26 | **The project is finished by 2026-12-30, with every module in a thin form.** After Accounts, the remaining modules share two combined runs instead of one run each: Editorial with News feed, then the other modules in their simplest form (payment simulated, notifications shown inside the application). Every pipeline room stays on | Four days are left, and the coursework asks for all five variant modules, a web UI and an admin part; one run per module needs more reviews than the time allows | One set of rooms covers several modules; each module still keeps its own workspace and feature code; anything beyond the simplest form goes to the roadmap | Only the first usable version, done thoroughly (misses modules the coursework asks for); one run per module (most likely to miss the date) | revises the one-run-per-module part of NEWS-DEC-06 · keeps the order of NEWS-DEC-46 · `BUSINESS_ANALYSIS.md` §0.6 | OWNER-STATED | — |
 
 ## 2. Open questions
 
