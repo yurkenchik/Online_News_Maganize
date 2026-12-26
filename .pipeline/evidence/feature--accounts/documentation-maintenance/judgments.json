@@ -1,0 +1,38 @@
+{
+  "DM-04": {
+    "constraintId": "DM-04",
+    "verdict": "pass",
+    "concern": null,
+    "at": "2026-12-26T17:01:08.939Z"
+  },
+  "DM-07": {
+    "constraintId": "DM-07",
+    "verdict": "pass",
+    "concern": null,
+    "at": "2026-12-26T17:01:09.771Z"
+  },
+  "DM-08": {
+    "constraintId": "DM-08",
+    "verdict": "pass",
+    "concern": null,
+    "at": "2026-12-26T17:01:10.588Z"
+  },
+  "DM-09": {
+    "constraintId": "DM-09",
+    "verdict": "pass",
+    "concern": null,
+    "at": "2026-12-26T17:01:11.395Z"
+  },
+  "DM-10": {
+    "constraintId": "DM-10",
+    "verdict": "pass",
+    "concern": null,
+    "at": "2026-12-26T17:01:12.193Z"
+  },
+  "DM-11": {
+    "constraintId": "DM-11",
+    "verdict": "pass",
+    "concern": null,
+    "at": "2026-12-26T17:01:12.997Z"
+  }
+}
