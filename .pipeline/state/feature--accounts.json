@@ -10,11 +10,11 @@
     "final"
   ],
   "ladderOverrideReason": null,
-  "room": "requirements",
+  "room": "design",
   "mode": null,
   "slice": null,
   "startedAt": "2026-12-21T08:24:23.499Z",
-  "roomEnteredAt": "2026-12-21T08:24:29.875Z",
+  "roomEnteredAt": "2026-12-26T17:01:18.049Z",
   "completed": false,
   "opened": true,
   "profileFingerprint": "b7652bb847ff91e115d5131aca65c0ca1c620ac3e184ff435496e9b430c00a4a",
@@ -79,6 +79,26 @@
       "report": ".pipeline/runs/feature--accounts/2026-12-26T17-00-47.081Z-DocumentationMaintenance.txt",
       "kind": "documentation",
       "at": "2026-12-26T17:00:47.081Z"
+    },
+    {
+      "gate": "RequirementsCompliance",
+      "room": "requirements",
+      "verdict": "GatePassed",
+      "summary": "ValidationRun::RequirementsCompliance passed",
+      "openItems": [],
+      "report": ".pipeline/runs/feature--accounts/2026-12-26T17-01-16.922Z-RequirementsCompliance.txt",
+      "kind": "gate",
+      "at": "2026-12-26T17:01:16.925Z"
+    },
+    {
+      "gate": "DocumentationMaintenance",
+      "room": "requirements",
+      "verdict": "GatePassed",
+      "summary": "ValidationRun::DocumentationMaintenance passed",
+      "openItems": [],
+      "report": ".pipeline/runs/feature--accounts/2026-12-26T17-01-18.049Z-DocumentationMaintenance.txt",
+      "kind": "documentation",
+      "at": "2026-12-26T17:01:18.049Z"
     }
   ],
   "parked": [
@@ -111,9 +131,9 @@
       "item": "Pin two details of the Accounts rules: the day a 3-month block ends when that date does not exist (ACC-BR-10), and which characters count as special (ACC-BR-03)",
       "raisedBy": "agent",
       "date": "2026-12-26T16:16:01.071Z",
-      "status": "parked",
+      "status": "taken",
       "resolution": null,
-      "resolvedOn": null
+      "resolvedOn": "2026-12-26T17:03:59.014Z"
     }
   ],
   "slices": [],
@@ -178,6 +198,28 @@
       "at": "2026-12-26T17:00:47.081Z",
       "event": "documentation",
       "detail": "Requirements · GateFailed"
+    },
+    {
+      "at": "2026-12-26T17:01:16.925Z",
+      "event": "gate",
+      "detail": "Requirements · GatePassed"
+    },
+    {
+      "at": "2026-12-26T17:01:18.049Z",
+      "event": "documentation",
+      "detail": "Requirements · GatePassed"
+    },
+    {
+      "at": "2026-12-26T17:01:18.049Z",
+      "event": "advance",
+      "detail": "entered Design",
+      "head": "19d939bd95aa5310196d2d2a6e44aae4ebf12000",
+      "room": "design"
+    },
+    {
+      "at": "2026-12-26T17:03:59.014Z",
+      "event": "park-take",
+      "detail": "PARK-003"
     }
   ]
 }

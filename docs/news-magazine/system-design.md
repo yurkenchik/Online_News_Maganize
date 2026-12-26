@@ -1,4 +1,4 @@
-> **Status:** draft · **Created:** 2026-12-18 · **Last updated at:** 2026-12-19 · **Last updated by:** yurkenchik
+> **Status:** draft · **Created:** 2026-12-18 · **Last updated at:** 2026-12-26 · **Last updated by:** yurkenchik
 > **Feature:** NEWS · **Fragment:** system-design.
 
 # Online News Magazine — System Design (system scope)
@@ -29,7 +29,7 @@ The Approach column below names, for each module, which of these behaviours it u
 
 **Accounts vs. User profile** (OWNER-STATED 2026-12-18): Accounts carries the **operational** responsibility — the person's roles, the Administrator levels, blocking — and is the module almost every other module depends on; **Subscriptions works with Accounts, not with User profile**. User profile is how a person **shows up** to other people and keeps their **personal settings**. Accounts depends on no module (`NEWS-FR-02`).
 
-**The block screen outlives the token** (OWNER-STATED 2026-12-18, PARK-008): the first time a blocked person is shown the block reason, the browser receives a long-lived **"blocked" mark**. While the mark is there, the magazine shows only the block reason — with or without a token, so a blocked person never turns back into a Visitor once the token expires or they sign out (`NEWS-BR-11`). Clearing the browser's data removes the mark: the accepted limit of NEWS-BTL-03. A block always has a valid reason, so this is not softened.
+**The block screen outlives the token** (OWNER-STATED 2026-12-18, PARK-008): the first time a blocked person is shown the block reason, the browser receives a long-lived **"blocked" mark**. While the mark is there, the magazine shows only the block reason — with or without a token, so a blocked person never turns back into a Visitor once the token expires or they sign out (`NEWS-BR-11`). Clearing the browser's data removes the mark: the accepted limit of NEWS-BTL-03. The mark ends when the blocked account is deleted, 3 months after the block (ACC-DEC-16, OWNER-STATED 2026-12-26). A block always has a valid reason, so this is not softened.
 
 **System Administrators** (OWNER-STATED 2026-12-18, PARK-006): they never come from the app — the first one is created by a **seed script** when an environment is set up; the app refuses to create, change, block or delete any System Administrator (`NEWS-BR-23`). The script's details are left to the build.
 
@@ -40,7 +40,7 @@ The Approach column below names, for each module, which of these behaviours it u
 - **Events, for something that happened that another module must act on:** the owning module raises the event after saving, and the receivers act in their own boundary. Example: an account was created in Accounts, so Accounts raises `accounts.created` and User profile creates that person's profile. Raising an event makes Accounts depend on no module (`NEWS-FR-02`): it does not know who receives it.
 - **A demand is also an event:** a module that needs work outside its boundary asks the module that owns that work, which completes it. Editorial demands a staff alert; **only Notifications sends anything** (C-01). Mixing these responsibilities would erase the domain boundaries.
 
-Deleting an account, which other modules must react to, is a cross-module rule left to the module runs (`BUSINESS_ANALYSIS.md` §6).
+**Deleting an account** (OWNER-STATED 2026-12-26, NEWS-DEC-71): Accounts raises `accounts.deleted` with the account ID only, and answers "deleted" when a module asks about that ID. Each module then does its own part in its own run: User profile erases the profile, Editorial shows "Former author", Engagement shows "deleted user". The details are in [`../accounts/system-design.md`](../accounts/system-design.md).
 
 ## 2. Boundaries, dependencies and features — SD-01, SD-05
 
@@ -86,6 +86,7 @@ OWNER-STATED 2026-12-19 — **common rule for an unavailable dependency:** no re
 | 3 | any module | Accounts | reads the current data about a person (roles, Administrator level, block, active Editor count) when it needs it | sync (read) | OWNER-STATED |
 | 4 | Editorial | Notifications | demands a staff alert (an Editor's review window missed; no active Editor), which Notifications sends to the Administrators and the Author | async (event) | OWNER-STATED 2026-12-19 (C-01) |
 | 5 | Accounts | User profile | `accounts.created`: an account was created, so User profile creates that person's profile | async (event) | OWNER-STATED 2026-12-19 (C-03) |
+| 6 | Accounts | User profile | `accounts.deleted`: an account was deleted, so User profile erases that person's profile | async (event) | OWNER-STATED 2026-12-26 (NEWS-DEC-71) |
 
 **Editor count drops to 1 or 0** (PARK-001, OWNER-STATED 2026-12-18 — no design beyond the requirements): Editorial reads the active Editor count from Accounts at the moment it decides (submit, approve, a scheduled 48-hour job), so no stored count can go stale; the outcomes are those of `NEWS-BR-03` and `NEWS-BR-22` (lone Editor publishes marked; no Editor: articles wait, Administrator and Author told, clock paused).
 
@@ -140,6 +141,8 @@ Each invariant has **one guardian**: the module that owns what the rule protects
 | 2 | Publish an article | Raise "article published" (saved with the publication, outbox) | The publication stands; a failing receiver (e.g. Notifications) is retried for up to 24 hours, then set aside with a CloudWatch alarm (consistency rule, §3) |
 | 1 | Create an account | Save the account (sign-up, or by an Administrator) | Nothing created and no event saved (one transaction with the event); the requester gets the error |
 | 2 | Create an account | Raise `accounts.created` (saved with the account, outbox) | The account stands; User profile is retried for up to 24 hours, then the event is set aside with a CloudWatch alarm (consistency rule, §3) |
+| 1 | Delete an account | Erase the account's personal data | Nothing erased and no event saved (one transaction with the event); the requester gets the error |
+| 2 | Delete an account | Raise `accounts.deleted` (saved with the deletion, outbox) | The deletion stands; User profile is retried for up to 24 hours, then the event is set aside with a CloudWatch alarm (consistency rule, §3) |
 
 **Events**
 
@@ -147,6 +150,7 @@ Each invariant has **one guardian**: the module that owns what the rule protects
 |-------|---------|------------------|------------|
 | Article published | article ID, author, section and topics, breaking-news mark, publication time — enough for Notifications to choose the readers who follow it without reading Editorial's data | v1 | OWNER-STATED 2026-12-19 |
 | `accounts.created` | account ID, roles, creation time — the data User profile needs to create the profile | v1 | OWNER-STATED 2026-12-19 (C-03) |
+| `accounts.deleted` | account ID, deletion time — no personal data | v1 | OWNER-STATED 2026-12-26 (NEWS-DEC-71) |
 | Staff alert demanded | the reason (review window missed / no active Editor), article ID, who must be told (the Administrators, the Author), time | v1 | OWNER-STATED 2026-12-19 (C-01) |
 
 **Scheduled actions** (OWNER-STATED): time windows are enforced by **system schedulers** that do an action at a set time — e.g. the Editor's 48-hour review window (`NEWS-BR-22`).

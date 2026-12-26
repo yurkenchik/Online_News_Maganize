@@ -1,4 +1,4 @@
-> **Status:** agreed · **Created:** 2026-12-19 · **Last updated at:** 2026-12-19 · **Last updated by:** yurkenchik
+> **Status:** agreed · **Created:** 2026-12-19 · **Last updated at:** 2026-12-26 · **Last updated by:** yurkenchik
 > **Feature:** NEWS · **Fragment:** happy-path.
 
 # Online News Magazine — Happy Path
@@ -27,7 +27,7 @@
   Administrator's request ──► per-request check reads status and roles from Accounts
       ──► Accounts creates each staff account (refuses Administrator + Editor/Author) ──► `accounts.created` ──► profiles created
   ```
-- **Outcome:** the magazine has an Author and an active Editor, each with a profile. Accounts records the accounts and roles.
+- **Outcome:** the magazine has an Author and an active Editor, each with a profile. Accounts records the accounts and roles. At their first sign-in each is offered to change the password they were given (ACC-BR-06).
 - **Requirement(s):** NEWS-BR-05, NEWS-BR-13 · NEWS-DEC-58 · design I-5, I-6 — OWNER-STATED
 - **Covered by:** NEWS-BR-13-E2E-TST-02
 

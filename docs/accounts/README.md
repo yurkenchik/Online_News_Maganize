@@ -2,7 +2,7 @@
 
 | Field | Value |
 |---|---|
-| **Status** | requirements agreed, design next — 2026-12-26 |
+| **Status** | design, draft — 2026-12-26 |
 | **Feature code** | `ACC` |
 | **Owning repo(s)** | `online-news-magazine` (this repo) |
 | **Last updated at** | 2026-12-26 |
@@ -21,9 +21,13 @@ The module that knows who a person is: signing up and in, staff accounts and rol
 | `REQUIREMENTS.md` | Accounts requirements (`ACC-BR-NN`, `ACC-FR-NN`), risks and re-validation ledger |
 | `DECISIONS.md` | Decision log (`ACC-DEC-NN`) and open questions (`ACC-Q-NN`) |
 | `BLOCKERS.md` | Blockers and accepted risks (`ACC-BTL-NN`) with owner and next step |
+| `system-design.md` | How Accounts behaves: components, invariants, effects, events |
+| `core-design.md` | The one-page version: the few concepts to know first |
+| `happy-path.md` | The success scenarios, step by step |
 
 ## History
 
+- 2026-12-26: Design room — system design, core and success scenarios drafted; month end, special characters, other devices and the deletion event decided (ACC-DEC-23..26).
 - 2026-12-26: both review rounds passed by the owner on every requirement; Requirements gate passed.
 - 2026-12-26: glossary, business analysis and risk register added.
 - 2026-12-26: owner's review of the draft — no current password on a change, a person without roles, erasure on deletion, seeder re-run (ACC-DEC-19..22); ACC-BTL-03 accepted, ACC-BTL-04 logged.

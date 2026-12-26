@@ -1,4 +1,4 @@
-> **Status:** agreed · **Created:** 2026-12-19 · **Last updated at:** 2026-12-19 · **Last updated by:** yurkenchik
+> **Status:** agreed · **Created:** 2026-12-19 · **Last updated at:** 2026-12-26 · **Last updated by:** yurkenchik
 > **Feature:** NEWS · **Fragment:** core-design.
 
 # Online News Magazine — Core
@@ -31,7 +31,7 @@ The one module that holds an invariant on every path. A rule about content lives
 
 ### Per-request account check
 - Every request reads the person's status (active or blocked) and roles from Accounts. The 24-hour JWT is only trusted for who the person is.
-- A long-lived browser mark keeps a blocked person on the block screen once their token is gone (`NEWS-BR-11`).
+- A long-lived browser mark keeps a blocked person on the block screen once their token is gone (`NEWS-BR-11`), until the account is deleted 3 months after the block (ACC-DEC-16).
 
 `OWNER-STATED`
 

@@ -31,6 +31,10 @@
 | ACC-DEC-20 | 2026-12-26 | A person left with no role can sign in, change their password and delete their account; otherwise they do only what a Visitor may | The account still belongs to the person | — | review 2026-12-26 | OWNER-STATED |
 | ACC-DEC-21 | 2026-12-26 | Deleting an account erases its email and password; the records of its history keep only the account ID | The history must survive without personal data | — | review 2026-12-26 | OWNER-STATED |
 | ACC-DEC-22 | 2026-12-26 | Running the seeder again changes and erases nothing, without exception | Setting up an environment twice must be harmless | — | review 2026-12-26 | OWNER-STATED |
+| ACC-DEC-23 | 2026-12-26 | A blocked account is deleted on the same day of the month 3 months later; when that month has no such day, on its last day | It is how calendars usually count months | The first day of the next month | PARK-003 (Design) | OWNER-STATED |
+| ACC-DEC-24 | 2026-12-26 | A special character is any visible symbol that is neither a letter nor a digit. A space is allowed in a password but does not count as one | Refuses no good password | Refusing spaces; a short fixed list of symbols | PARK-003 (Design) | OWNER-STATED |
+| ACC-DEC-25 | 2026-12-26 | Changing a password signs the person out on every other device; the device used for the change stays signed in | It removes anyone who had learned the old password | Leaving other devices signed in for up to 24 hours | Design room | OWNER-STATED |
+| ACC-DEC-26 | 2026-12-26 | Accounts announces a deletion with an event that carries only the account ID and the time, and also answers when a module asks about an ID | User profile must erase the person's name and picture, and nobody would tell it otherwise | Only answering when asked | Design room | OWNER-STATED |
 
 ## 2. Open questions
 
