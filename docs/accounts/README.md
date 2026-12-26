@@ -16,11 +16,15 @@ The module that knows who a person is: signing up and in, staff accounts and rol
 | File | Purpose |
 |------|---------|
 | `README.md` | Entry point: status, this file map, History |
+| `CONTEXT.md` | Glossary of the Accounts terms |
+| `BUSINESS_ANALYSIS.md` | Actors, use cases, business rules, scope |
 | `REQUIREMENTS.md` | Accounts requirements (`ACC-BR-NN`, `ACC-FR-NN`), risks and re-validation ledger |
 | `DECISIONS.md` | Decision log (`ACC-DEC-NN`) and open questions (`ACC-Q-NN`) |
+| `BLOCKERS.md` | Blockers and accepted risks (`ACC-BTL-NN`) with owner and next step |
 
 ## History
 
+- 2026-12-26: glossary, business analysis and risk register added.
 - 2026-12-26: owner's review of the draft — no current password on a change, a person without roles, erasure on deletion, seeder re-run (ACC-DEC-19..22); ACC-BTL-03 accepted, ACC-BTL-04 logged.
 - 2026-12-26: ACC-Q-01..03 answered — no unblocking (ACC-BR-07 retired), roles kept as they are when one is taken away (ACC-BR-11), password change at any time (ACC-BR-12).
 - 2026-12-25: workspace created as a sibling of the system workspace (NEWS-DEC-06); requirements drafted from the owner's answers, ACC-Q-01..03 opened.
