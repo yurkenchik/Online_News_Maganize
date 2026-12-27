@@ -10,11 +10,11 @@
     "final"
   ],
   "ladderOverrideReason": null,
-  "room": "architecture",
-  "mode": null,
+  "room": "testing",
+  "mode": "blue",
   "slice": null,
   "startedAt": "2026-12-21T08:24:23.499Z",
-  "roomEnteredAt": "2026-12-27T07:48:35.149Z",
+  "roomEnteredAt": "2026-12-27T15:14:00.578Z",
   "completed": false,
   "opened": true,
   "profileFingerprint": "b7652bb847ff91e115d5131aca65c0ca1c620ac3e184ff435496e9b430c00a4a",
@@ -119,6 +119,26 @@
       "report": ".pipeline/runs/feature--accounts/2026-12-27T07-48-35.148Z-DocumentationMaintenance.txt",
       "kind": "documentation",
       "at": "2026-12-27T07:48:35.149Z"
+    },
+    {
+      "gate": "Architecture",
+      "room": "architecture",
+      "verdict": "GatePassed",
+      "summary": "ValidationRun::Architecture passed",
+      "openItems": [],
+      "report": ".pipeline/runs/feature--accounts/2026-12-27T15-13-59.254Z-Architecture.txt",
+      "kind": "gate",
+      "at": "2026-12-27T15:13:59.256Z"
+    },
+    {
+      "gate": "DocumentationMaintenance",
+      "room": "architecture",
+      "verdict": "GatePassed",
+      "summary": "ValidationRun::DocumentationMaintenance passed",
+      "openItems": [],
+      "report": ".pipeline/runs/feature--accounts/2026-12-27T15-14-00.578Z-DocumentationMaintenance.txt",
+      "kind": "documentation",
+      "at": "2026-12-27T15:14:00.578Z"
     }
   ],
   "parked": [
@@ -156,8 +176,69 @@
       "resolvedOn": "2026-12-26T17:03:59.014Z"
     }
   ],
-  "slices": [],
-  "violations": [],
+  "slices": [
+    {
+      "id": "ACC-BR-01",
+      "startedAt": "2026-12-27T15:16:48.081Z",
+      "requirementHash": "96dbb0ce583683bb8edeb3d58292a885ad163a283e6e65e307414b33bc5fbd07",
+      "redRunId": "RUN-001",
+      "redTestHash": "c32d72925debb1afdd8c5c98dbf727190b084bdd36aab761c08f35b850f6c95a",
+      "greenRunId": "RUN-002",
+      "fullRunId": "RUN-003",
+      "doneAt": "2026-12-27T15:21:28.200Z",
+      "reproImpossible": false
+    }
+  ],
+  "violations": [
+    {
+      "id": "VIO-001",
+      "at": "2026-12-27T15:16:57.377Z",
+      "path": ".pipeline/evidence/feature--accounts/testing/coverage-map.json",
+      "room": "testing",
+      "mode": "green",
+      "command": "export JAVA_HOME=~/Library/Java/JavaVirtualMachines/temurin-23.0.2/Contents/Home && ./gradlew spotlessApply -q && .pipeline/bin/pipeline test",
+      "reason": "pipeline state, attestations, run records and gate reports are written by the engine or the human only (the command was not read as a plain engine call: 'export' is neither an engine call nor a read-only filter (cd, head, tail, grep, jq, sort, wc, cut, cat, uniq, tr, nl, column, echo, true))",
+      "status": "open",
+      "resolution": null,
+      "resolvedOn": null
+    },
+    {
+      "id": "VIO-002",
+      "at": "2026-12-27T15:16:57.377Z",
+      "path": ".pipeline/evidence/feature--accounts/testing/runs/RUN-001.json",
+      "room": "testing",
+      "mode": "green",
+      "command": "export JAVA_HOME=~/Library/Java/JavaVirtualMachines/temurin-23.0.2/Contents/Home && ./gradlew spotlessApply -q && .pipeline/bin/pipeline test",
+      "reason": "pipeline state, attestations, run records and gate reports are written by the engine or the human only (the command was not read as a plain engine call: 'export' is neither an engine call nor a read-only filter (cd, head, tail, grep, jq, sort, wc, cut, cat, uniq, tr, nl, column, echo, true))",
+      "status": "open",
+      "resolution": null,
+      "resolvedOn": null
+    },
+    {
+      "id": "VIO-003",
+      "at": "2026-12-27T15:16:57.377Z",
+      "path": ".pipeline/state/feature--accounts.json",
+      "room": "testing",
+      "mode": "green",
+      "command": "export JAVA_HOME=~/Library/Java/JavaVirtualMachines/temurin-23.0.2/Contents/Home && ./gradlew spotlessApply -q && .pipeline/bin/pipeline test",
+      "reason": "pipeline state, attestations, run records and gate reports are written by the engine or the human only (the command was not read as a plain engine call: 'export' is neither an engine call nor a read-only filter (cd, head, tail, grep, jq, sort, wc, cut, cat, uniq, tr, nl, column, echo, true))",
+      "status": "open",
+      "resolution": null,
+      "resolvedOn": null
+    },
+    {
+      "id": "VIO-004",
+      "at": "2026-12-27T15:16:57.377Z",
+      "path": "src/test/java/com/onlinenewsmagazine/accounts/ACCBR01SignUpTest.java",
+      "room": "testing",
+      "mode": "green",
+      "command": "export JAVA_HOME=~/Library/Java/JavaVirtualMachines/temurin-23.0.2/Contents/Home && ./gradlew spotlessApply -q && .pipeline/bin/pipeline test",
+      "reason": "a test path, refused in Testing · Green — any change to a test of the slice sends it back to Blue (FW-DEC-15)",
+      "status": "open",
+      "resolution": null,
+      "resolvedOn": null
+    }
+  ],
   "alignments": [],
   "history": [
     {
@@ -262,6 +343,43 @@
       "at": "2026-12-27T14:37:56.619Z",
       "event": "park-take",
       "detail": "PARK-001"
+    },
+    {
+      "at": "2026-12-27T15:13:59.256Z",
+      "event": "gate",
+      "detail": "Architecture · GatePassed"
+    },
+    {
+      "at": "2026-12-27T15:14:00.578Z",
+      "event": "documentation",
+      "detail": "Architecture · GatePassed"
+    },
+    {
+      "at": "2026-12-27T15:14:00.578Z",
+      "event": "advance",
+      "detail": "entered Testing",
+      "head": "b3b340ba0bcb09d816e14d57002737c772818817",
+      "room": "testing"
+    },
+    {
+      "at": "2026-12-27T15:16:48.081Z",
+      "event": "slice",
+      "detail": "ACC-BR-01 opened in blue"
+    },
+    {
+      "at": "2026-12-27T15:16:56.972Z",
+      "event": "mode",
+      "detail": "green: red run RUN-001 recorded for ACC-BR-01 — Green is open"
+    },
+    {
+      "at": "2026-12-27T15:16:57.377Z",
+      "event": "violation",
+      "detail": "VIO-001 .pipeline/evidence/feature--accounts/testing/coverage-map.json, VIO-002 .pipeline/evidence/feature--accounts/testing/runs/RUN-001.json, VIO-003 .pipeline/state/feature--accounts.json, VIO-004 src/test/java/com/onlinenewsmagazine/accounts/ACCBR01SignUpTest.java"
+    },
+    {
+      "at": "2026-12-27T15:21:28.200Z",
+      "event": "mode",
+      "detail": "blue: ACC-BR-01 done — slice and full suite green"
     }
   ]
 }
