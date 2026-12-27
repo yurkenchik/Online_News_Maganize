@@ -5,7 +5,7 @@
 | **Status** | architecture — 2026-12-20 |
 | **Feature code** | `NEWS` |
 | **Owning repo(s)** | `online-news-magazine` (this repo) |
-| **Last updated at** | 2026-12-26 |
+| **Last updated at** | 2026-12-27 |
 
 ## What this capability is
 
@@ -32,6 +32,7 @@ This is the **system-scope** workspace: the module map, shared actors, cross-mod
 
 ## History
 
+- 2026-12-27: web pages, database access and the build order of `platform` decided (NEWS-DEC-72..74); `ARCHITECTURE.md` brought in line with Accounts.
 - 2026-12-26: finishing by 2026-12-30 — every module thin, two combined runs after Accounts (NEWS-DEC-70).
 - 2026-12-26: `accounts.deleted` added to the system design (NEWS-DEC-71).
 - 2026-12-26: Accounts workspace opened (`docs/accounts/`, `feature/accounts`); NEWS-BR-13 and UC-02 reworded to creating staff accounts (NEWS-DEC-58), NEWS-BTL-03 accepted, decision index completed to NEWS-DEC-69.

@@ -1,17 +1,19 @@
 > **Status:** draft — Architecture room, `infra/system-architecture`.
-> **Created:** 2026-12-20 · **Last updated at:** 2026-12-20 · **Last updated by:** yurkenchik · **Feature:** NEWS · **Fragment:** ARCHITECTURE.
+> **Created:** 2026-12-20 · **Last updated at:** 2026-12-27 · **Last updated by:** yurkenchik · **Feature:** NEWS · **Fragment:** ARCHITECTURE.
 
 # Online News Magazine — Architecture
 
 - **Vector:** java-spring-boot · **Base package / alias root:** `com.onlinenewsmagazine.<context>`, package-by-layer-within-context (`domain / application / infrastructure / presentation`)
 - **Requirements:** [`REQUIREMENTS.md`](./REQUIREMENTS.md) · **System design:** [`system-design.md`](./system-design.md)
-- **Status:** draft · **Last updated at:** 2026-12-20
+- **Status:** draft · **Last updated at:** 2026-12-27
 
 > Approval is not a field here. The human attests in `.pipeline/attestations/infra--system-architecture/architecture/architecture-approval.md` after this doc's last change (ARC-171); any later edit makes that attestation stale.
 
 **Inputs and scope** (OWNER-STATED 2026-12-20). This architecture continues `analysis/system-scope` (PR #4): its design (`system-design.md`, NEWS-DEC-59..61) and the items it carried forward. These are PARK-012, PARK-013 and PARK-014 in `ROADMAP.md`, plus the Traceability section of the design-authorship attestation. They are settled here as NEWS-DEC-62..66. The first implementation is the **architecture backbone** for all ten contexts. **Accounts** and **platform** carry the full detail: Accounts is the pivot module and the template the other modules copy. The other eight modules carry only what the system design already fixes; everything else in them is decided in their own `feature/<module>` run. Accounts itself gets only what `analysis/system-scope` settled. What it leaves open goes to `feature/accounts` (§6).
 
-**Provenance.** Every row restates the owner's decisions and design, or the agent's drafting that the owner confirmed on 2026-12-20 (OWNER-STATED).
+**Updated in `feature/accounts` (2026-12-27).** The full detail of `accounts` is now in [`../accounts/ARCHITECTURE.md`](../accounts/ARCHITECTURE.md). This document keeps what other modules rely on. Rows added or changed on that day are drafted by the agent (ASSUMED ⏳) unless they name an owner's decision; the owner's approval accepts them.
+
+**Provenance.** Every other row restates the owner's decisions and design, or the agent's drafting that the owner confirmed on 2026-12-20 (OWNER-STATED).
 
 ---
 
@@ -22,10 +24,10 @@ The nine modules of the module map (`BUSINESS_ANALYSIS.md` §0.4, `system-design
 | Context | Purpose (one line) | Layers present | Depends on | Through (published contract) |
 |---------|--------------------|----------------|------------|------------------------------|
 | `platform` | Shared operational mechanisms with no business rules: edge security, idempotency, rate limit, request ID and logging, outbox dispatch, scheduling, health checks, feature gate | domain · application · infrastructure · presentation | — | — |
-| `accounts` | The operational truth about each person: account, roles, Administrator level, block | domain · application · infrastructure · presentation | platform | platform SPI: `OutboxWriter`, `AccountStandingSource` (implemented here) |
+| `accounts` | The operational truth about each person: account, roles, Administrator level, block | domain · application · infrastructure · presentation | platform | platform SPI: `OutboxWriter`, `ScheduledActions`, `EdgeCookies`, `AccountStandingSource` (implemented here) |
 | `editorial` | Everything before readers see an article; decides whether and when an article is published | domain · application · infrastructure · presentation | accounts · platform | accounts `CountActiveEditors` query · platform SPI: `OutboxWriter`, `ScheduledActions` |
 | `newsfeed` | What readers see of published articles: home page, leads, breaking news, sections, search, archive | domain · application · infrastructure · presentation | editorial · platform | editorial `GetPublishedArticles` query · platform feature gate |
-| `userprofile` | How a person shows up to others and their own settings; one profile per person | domain · application · infrastructure · presentation | accounts · newsfeed · platform | accounts `AccountCreatedV1` event contract · newsfeed `GetArticleAvailability` query · platform SPI: `DomainEventReceiver` |
+| `userprofile` | How a person shows up to others and their own settings; one profile per person | domain · application · infrastructure · presentation | accounts · newsfeed · platform | accounts `AccountCreatedV1`, `AccountDeletedV1` event contracts · newsfeed `GetArticleAvailability` query · platform SPI: `DomainEventReceiver` |
 | `personalisation` | Recommendations computed ahead of time from favourites, views and likes | domain · application · infrastructure · presentation | userprofile · engagement · platform | userprofile `GetFavourites` query · engagement `GetReaderInteractions` query · platform SPI: `ScheduledActions` |
 | `engagement` | Comments, ratings and likes on published articles | domain · application · infrastructure · presentation | editorial · platform | editorial `GetPublicationState` query · platform SPI: `OutboxWriter` |
 | `notifications` | Sends breaking news, digests, favourite-author news and staff alerts as each Reader chose; the only module that sends | domain · application · infrastructure · presentation | editorial · userprofile · platform | editorial `ArticlePublishedV1`, `StaffAlertDemandedV1` event contracts · userprofile `GetNotificationChoices` query · platform SPI: `DomainEventReceiver`, `ScheduledActions` |
@@ -74,7 +76,8 @@ Storage follows NEWS-DEC-63: PostgreSQL schema per module, MongoDB collections w
 | `ScheduledActionHandler` | in-process module API — SPI, each handler declares the action kinds it handles | one adapter per scheduled use-case, in the owning module | — |
 | `HealthProbe` | external API / DB reachability | one probe per component and external service | — |
 | `AlarmSignal` | logging → CloudWatch alarm (locally an ERROR log) | `LogMetricAlarmSignal` | — |
-| `TokenVerifier` | signature check (library) | `JwtTokenVerifier` | decided in `feature/accounts` |
+| `TokenVerifier` | signature check (library) | `JwtTokenVerifier` | Nimbus |
+| `BlockMarkSeal` | signing and signature check (library) | `JwtBlockMarkSeal` | Nimbus |
 | `Clock` | clock | `java.time.Clock` bean from the composition root | — |
 | `IdGenerator` | ID generator | shared `IdGenerator` bean from the composition root | — |
 
@@ -92,13 +95,13 @@ None: `platform` raises no business events; it carries other contexts' events.
 
 **Presentation** (OWNER-STATED 2026-12-20): servlet filters in this order — request ID (`X-Request-Id`, created if absent, put in the log context), rate limit (one limit per client), authentication (`AuthenticateRequest`), feature gate (a disabled module's paths answer an explicit "not available"), idempotency (`RecordIdempotentResponse`) — plus the one `@ControllerAdvice` error mapper (§4).
 
-### 2.2 `accounts` — full detail (the template module)
+### 2.2 `accounts` — the template module; full detail in `../accounts/ARCHITECTURE.md` §2.1
 
 **Aggregates — AR-06, AR-15, AR-19**
 
 | Aggregate root | Invariants it protects | References other aggregates by id |
 |----------------|------------------------|-----------------------------------|
-| `Account` | I-5 Administrator never combined with Editor or Author · I-6 only an Administrator makes someone staff; a System Administrator is never created, changed, blocked or deleted from the app · I-7 a blocked account is blocked whatever its roles, and carries its block reason · status is active or blocked only · every status and role change is recorded with who, when and why (`NEWS-FR-04`, NEWS-DEC-65) | — |
+| `Account` | I-5 Administrator never combined with Editor or Author · I-6 only an Administrator makes someone staff; a System Administrator is never created, changed, blocked or deleted from the app · I-7 a blocked account is blocked whatever its roles, and carries its block reason · an existing account is active or blocked only, and a deleted one keeps only its ID · every status and role change is recorded with who, when and why (`NEWS-FR-04`, NEWS-DEC-65) | — |
 
 **Use-cases — AR-06, AR-07, AR-16**
 
@@ -108,10 +111,13 @@ None: `platform` raises no business events; it carries other contexts' events.
 | `CreateStaffAccount` | write | `Account` | `Idempotency-Key` | HTTP (Administrator only — NEWS-DEC-58) | n/a |
 | `SetRoles` | write | `Account` | `Idempotency-Key` | HTTP `PUT /v1/accounts/{accountId}/roles` | n/a |
 | `BlockAccount` | write | `Account` | `Idempotency-Key` | HTTP `POST /v1/accounts/{accountId}/blocks` (the body carries the reason) | n/a |
+| `ChangePassword` | write | `Account` | `Idempotency-Key` | HTTP `PUT /v1/accounts/me/password` | n/a |
+| `DeleteOwnAccount` | write | `Account` | `Idempotency-Key` | HTTP `DELETE /v1/accounts/me` | n/a |
+| `DeleteDueAccount` | write | `Account` | scheduled action ID | schedule (3 months after a block) | n/a |
 | `SignIn` | read (issues a token, changes nothing) | — | n/a | HTTP (email and password → one JWT living 24 hours) | n/a |
 | `GetAccountStanding` | read — published | — | n/a | in-process (the edge check, every signed-in request) | n/a |
 | `CountActiveEditors` | read — published | — | n/a | in-process (Editorial) | n/a |
-| `GetAccount` | read — published | — | n/a | in-process (any module; the neutral provider form) | n/a |
+| `GetAccount` | read — published | — | n/a | in-process (any module; the neutral provider form: existing, deleted or unknown) | n/a |
 
 **Ports → adapters — AR-03, AR-04, AR-11, AR-13**
 
@@ -119,8 +125,9 @@ None: `platform` raises no business events; it carries other contexts' events.
 |-------------------------|---------------------------------------------------------------------------|--------------------------|--------------------------|
 | `AccountRepository` | DB (schema `accounts`, with the status and role history) | `AccountRepositoryAdapter` | PostgreSQL |
 | `AccountEventOutbox` | DB (outbox in schema `accounts`, same transaction) | `AccountEventOutboxAdapter` (uses platform `OutboxWriter`) | — |
-| `PasswordHasher` | hashing (library) | `PasswordHasherAdapter` | decided in `feature/accounts` |
-| `TokenIssuer` | signing (library) | `JwtTokenIssuer` | decided in `feature/accounts` |
+| `AccountDeletionSchedule` | DB, through platform's scheduler | `AccountDeletionScheduleAdapter` (uses platform `ScheduledActions`) | — |
+| `PasswordHasher` | hashing (library) | `Argon2PasswordHasher` | BouncyCastle |
+| `TokenIssuer` | signing (library) | `JwtTokenIssuer` | Nimbus |
 | `Clock` | clock | `java.time.Clock` bean from the composition root | — |
 | `IdGenerator` | ID generator | shared `IdGenerator` bean from the composition root | — |
 
@@ -136,13 +143,15 @@ None: `platform` raises no business events; it carries other contexts' events.
 |--------------------|---------------------|----------------------------|-----------|
 | `AccountCreated` (`accounts.created` v1: account ID, roles, creation time) | `Account` | `SignUp` | userprofile `CreateProfile` |
 | `AccountCreated` (`accounts.created` v1) | `Account` | `CreateStaffAccount` | userprofile `CreateProfile` |
+| `AccountDeleted` (`accounts.deleted` v1: account ID, deletion time) | `Account` | `DeleteOwnAccount` | userprofile (NEWS-DEC-71) |
+| `AccountDeleted` (`accounts.deleted` v1) | `Account` | `DeleteDueAccount` | userprofile (NEWS-DEC-71) |
 
-**One account per email** spans accounts, so no single aggregate can hold it: the unique email constraint of `AccountRepository` holds it, and `SignUp` and `CreateStaffAccount` check it before saving (ARC-061, ARC-063). Email normalisation is decided in `feature/accounts` (OWNER-STATED 2026-12-20).
+**One account per email** spans accounts, so no single aggregate can hold it: the unique email constraint of `AccountRepository` holds it, and `SignUp` and `CreateStaffAccount` check it before saving (ARC-061, ARC-063). Emails are compared exactly as written, letter case included (ACC-DEC-03).
 
 **Accounts also owns** (OWNER-STATED, `system-design.md` §1):
-- **The block screen:** the blocked browser mark is set by Accounts' presentation the first time a blocked person sees the reason.
+- **The block reason:** the browser mark itself is made and read by platform's edge (`EdgeCookies`, `BlockMarkSeal`); Accounts only asks for it when a blocked person signs in (ACC-DEC-29).
 - **The published `AccountStandingSource` adapter** that platform's edge check calls.
-- **Exclusions** (outside the app): the System Administrator seed script and the details of PARK-006 and PARK-010.
+- **The seeder** (outside the running magazine): the same application started by the operator, without a web server (ACC-DEC-13).
 
 ### 2.3 `editorial` — fixed by the design; the rest in `feature/editorial`
 
@@ -440,10 +449,12 @@ The composition root is also the **only feature-aware code** (ISO-005, ISO-015).
 
 ## 4. Cross-cutting placement — AR-09, AR-17
 
-- **Authentication / coarse authorization at the edge:** platform's authentication filter (presentation) verifies the JWT, then reads status and roles fresh through `AccountStandingSource` on every signed-in request, with no cache (NEWS-DEC-62). A blocked account gets 403 with its block reason, and the browser mark is set. A request without a token passes as a Visitor and never calls Accounts. The result is an `Actor` that controllers put on every command (ARC-077); nothing reads a global security context below presentation. Each module checks its own roles in its use-cases, and ownership again in the use-case or repository (ARC-155). A resource the caller may not see answers 404 (ARC-114) (OWNER-STATED 2026-12-20).
+- **Authentication / coarse authorization at the edge:** platform's authentication filter (presentation) verifies the JWT, then reads status and roles fresh through `AccountStandingSource` on every signed-in request, with no cache (NEWS-DEC-62). A blocked account gets 403 with its block reason, and the browser mark is set. A request with neither a token nor a mark passes as a Visitor and never calls Accounts; one with a mark asks Accounts whether that account is still blocked. The full table is in `../accounts/ARCHITECTURE.md` §4 (ACC-DEC-29). The result is an `Actor` that controllers put on every command (ARC-077); nothing reads a global security context below presentation. Each module checks its own roles in its use-cases, and ownership again in the use-case or repository (ARC-155). A resource the caller may not see answers 404 (ARC-114) (OWNER-STATED 2026-12-20).
 - **Error contract** (domain errors → transport): every context throws `DomainException` subclasses carrying a stable code and a retryable flag; invariant errors are kept apart from workflow errors (ARC-108). Platform's single `@ControllerAdvice` maps codes to the statuses of `system-design.md` §7 (201, 400/422, 403, 404, 409, 429, 503) with a message the requester's kind of user understands and no internals (ARC-113). An unavailable dependency gives 503 with no retry inside the request; a failure deep in a chain is carried to the requester (`system-design.md` §2, §3) (OWNER-STATED 2026-12-20).
 - **Configuration & boot validation:** typed `@ConfigurationProperties` per context, validated at startup; secrets and connection strings only from the environment, never from committed files (FMT-049, FMT-050); the composition root fails startup on missing wiring (ARC-119) (OWNER-STATED 2026-12-20).
 - **Logging and tracing:** the domain and application log through the shared `OperationLog` port (ARC-012). Platform's adapter writes one JSON object per entry (short title plus body), carrying the request ID and no sensitive data; it is pretty-printed locally (`system-design.md` §7) (OWNER-STATED 2026-12-20).
+- **Web pages:** plain HTML, CSS and JavaScript in `src/main/resources/static`, calling the REST API; the files hold no data, so the edge check covers every page (OWNER-STATED 2026-12-27, NEWS-DEC-72).
+- **Relational database access:** explicit SQL through Spring's JDBC client in the vendor folder, tables created by Flyway scripts, one folder per module (NEWS-DEC-73).
 - **Rate limiting:** one limit per client in a platform filter, with the per-client counters in memory in the one server. It is the only stateful singleton (ARC-121), kept on purpose: spreading the counts out would lose the single entry point (OWNER-STATED 2026-12-20, NEWS-DEC-68).
 - **Health checks and alarms:** platform runs every `HealthProbe` hourly. A failed probe, a set-aside delivery and a failed scheduled action each write one ERROR entry with a fixed title, which CloudWatch turns into an alarm (locally, the log entry is the signal) (`system-design.md` §7) (OWNER-STATED 2026-12-20).
 - **Vendor code:** a class that names a vendor (MongoDB, PostgreSQL drivers, AWS SDK, the JWT library) lives under `<context>/infrastructure/vendors/<vendor>/` (AR-11). Connection settings come only from the environment, so no committed file outside that folder names a vendor (OWNER-STATED 2026-12-20, NEWS-DEC-69).
@@ -465,6 +476,9 @@ The composition root is also the **only feature-aware code** (ISO-005, ISO-015).
 | NEWS-DEC-67 | 2026-12-20 | What `platform` is | an architecture-only shared module outside the business module map; modules plug into its SPI, it depends on no context | a business module; platform calling modules | yes |
 | NEWS-DEC-68 | 2026-12-20 | Rate-limit counters | in memory in the one server | a shared store | no |
 | NEWS-DEC-69 | 2026-12-20 | Vendor placement | vendor-naming classes under `infrastructure/vendors/<vendor>/`, connection settings from the environment | vendor names anywhere in production code | no |
+| NEWS-DEC-72 | 2026-12-27 | How web pages are built | plain HTML and JavaScript calling the REST API | Thymeleaf; React | no |
+| NEWS-DEC-73 | 2026-12-27 | How PostgreSQL is accessed | explicit SQL with Spring's JDBC client, Flyway scripts | JPA / Hibernate | no |
+| NEWS-DEC-74 | 2026-12-27 | How much of `platform` each run builds | only what its modules use | all of it before Accounts | no |
 
 ---
 
@@ -476,7 +490,7 @@ The composition root is also the **only feature-aware code** (ISO-005, ISO-015).
 - **To Milestone 5** (what code and tests must prove), starting in `feature/accounts`:
   - **ArchUnit rules to add** (the Architecture room may not write test paths):
     - ports are interfaces under `domain` and adapters sit under `infrastructure` (AR-03);
-    - a context reaches another only through the callee's `application.published` package, and only from the caller's `infrastructure` (AR-02);
+    - a context reaches another only through the callee's `application.published` package, and only from the caller's `infrastructure` (AR-02); a caller's `presentation` may also use `platform.application.published`;
     - `platform` depends on no context;
     - `accounts` depends on no business module (`NEWS-FR-02`);
     - vendor classes sit only under `infrastructure/vendors/<vendor>/` (AR-11).
@@ -484,11 +498,12 @@ The composition root is also the **only feature-aware code** (ISO-005, ISO-015).
   - **One `FeatureRemovalTest` per flagged module** (TS-18, ISO-024).
   - **Tests for the outbox:** a delivery is marked done only after the receiver commits, a repeated event changes nothing, and a delivery is set aside after 24 hours (with the faked clock).
   - **Tests for status history:** every transition writes exactly one `StatusChange` in the same transaction.
-- **To `feature/accounts`** (left open by `analysis/system-scope`; trade-offs taken there, not here):
+- **To `feature/accounts`** (left open by `analysis/system-scope`) — all settled on 2026-12-27 in [`../accounts/ARCHITECTURE.md`](../accounts/ARCHITECTURE.md) and ACC-DEC-01..29:
   - the password hashing algorithm, and how the JWT is signed (algorithm, key storage, rotation);
   - the System Administrator seed script (PARK-006);
   - the staff-account rules (PARK-010);
   - the blocked browser mark (its form and lifetime);
   - unblocking and account deletion, which `analysis/system-scope` did not settle;
   - email rules (normalisation, uniqueness, whether email is verified).
+- **To the Editorial and News feed run** (NEWS-DEC-74): the MongoDB outbox, the feature gate, the hourly health checks, `CountActiveEditors`.
 - **To each other `feature/<module>` run:** the use-cases, aggregates and events beyond those fixed in §2, and the store of `subscriptions`.

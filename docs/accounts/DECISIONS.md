@@ -1,5 +1,5 @@
 > **Status:** living log — append only, never rewrite history · **Feature:** ACC · **Fragment:** DECISIONS.
-> **Created:** 2026-12-25 · **Last updated at:** 2026-12-26 · **Last updated by:** yurkenchik
+> **Created:** 2026-12-25 · **Last updated at:** 2026-12-27 · **Last updated by:** yurkenchik
 
 # Accounts — Decisions
 
@@ -35,6 +35,9 @@
 | ACC-DEC-24 | 2026-12-26 | A special character is any visible symbol that is neither a letter nor a digit. A space is allowed in a password but does not count as one | Refuses no good password | Refusing spaces; a short fixed list of symbols | PARK-003 (Design) | OWNER-STATED |
 | ACC-DEC-25 | 2026-12-26 | Changing a password signs the person out on every other device; the device used for the change stays signed in | It removes anyone who had learned the old password | Leaving other devices signed in for up to 24 hours | Design room | OWNER-STATED |
 | ACC-DEC-26 | 2026-12-26 | Accounts announces a deletion with an event that carries only the account ID and the time, and also answers when a module asks about an ID | User profile must erase the person's name and picture, and nobody would tell it otherwise | Only answering when asked | Design room | OWNER-STATED |
+| ACC-DEC-27 | 2026-12-27 | Passwords are stored as Argon2id hashes, each with its own random salt | The strongest common choice, and it takes passwords of any practical length | bcrypt, which uses only the first 72 bytes | Architecture room | OWNER-STATED |
+| ACC-DEC-28 | 2026-12-27 | The sign-in token is kept in a cookie that page scripts can't read and other sites can't use, and is signed with one secret key from the environment. Replacing the key signs everyone out | There is only one server, so one key is enough, and a harmful script can't steal the token | A key pair; keeping the token in the browser's storage | Architecture room | OWNER-STATED |
+| ACC-DEC-29 | 2026-12-27 | The one check at the edge also compares the sign-in number and reads the block mark, asking Accounts through the interface it already uses | One place decides who may pass, so no request can go around it | A second check inside Accounts | Architecture room | ASSUMED ⏳ (agent; accepted by the owner's approval of `ARCHITECTURE.md`) |
 
 ## 2. Open questions
 

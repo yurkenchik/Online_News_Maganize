@@ -2,10 +2,10 @@
 
 | Field | Value |
 |---|---|
-| **Status** | design, draft — 2026-12-26 |
+| **Status** | architecture, draft — 2026-12-27 |
 | **Feature code** | `ACC` |
 | **Owning repo(s)** | `online-news-magazine` (this repo) |
-| **Last updated at** | 2026-12-26 |
+| **Last updated at** | 2026-12-27 |
 
 ## What this capability is
 
@@ -24,9 +24,11 @@ The module that knows who a person is: signing up and in, staff accounts and rol
 | `system-design.md` | How Accounts behaves: components, invariants, effects, events |
 | `core-design.md` | The one-page version: the few concepts to know first |
 | `happy-path.md` | The success scenarios, step by step |
+| `ARCHITECTURE.md` | The code shape: aggregate, use-cases, ports, edge check, web pages |
 
 ## History
 
+- 2026-12-27: Architecture room — password storage, sign-in token and edge check decided (ACC-DEC-27..29); design approved by the owner.
 - 2026-12-26: Design room — system design, core and success scenarios drafted; month end, special characters, other devices and the deletion event decided (ACC-DEC-23..26).
 - 2026-12-26: both review rounds passed by the owner on every requirement; Requirements gate passed.
 - 2026-12-26: glossary, business analysis and risk register added.
