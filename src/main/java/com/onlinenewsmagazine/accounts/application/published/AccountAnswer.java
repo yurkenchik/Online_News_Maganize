@@ -6,7 +6,7 @@ import com.onlinenewsmagazine.shared.Role;
 import java.util.Optional;
 import java.util.Set;
 
-/** The three possible answers about an account ID; only an existing account has any data (ACC-FR-03). */
+/** The three possible answers about an account ID; only an existing account has any data (ACC-DEC-26). */
 public sealed interface AccountAnswer {
 
     AccountId accountId();

@@ -1,9 +1,20 @@
 spring:
   application:
     name: online-news-magazine
+  datasource:
+    url: ${DATABASE_URL}
+    username: ${DATABASE_USER}
+    password: ${DATABASE_PASSWORD}
+  flyway:
+    locations: classpath:db/migration/accounts
   mvc:
     problemdetails:
       enabled: true          # RFC-7807 ProblemDetail for framework-raised exceptions
+
+magazine:
+  edge:
+    signing-key: ${TOKEN_SIGNING_KEY}
+    secure-cookies: ${SECURE_COOKIES:true}   # false only for local development over plain HTTP
 
 server:
   port: 8080

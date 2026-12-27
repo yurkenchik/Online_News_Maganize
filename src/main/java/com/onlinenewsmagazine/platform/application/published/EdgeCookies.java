@@ -8,6 +8,9 @@ import com.onlinenewsmagazine.shared.AccountId;
  */
 public interface EdgeCookies {
 
+    String TOKEN = "magazine_token";
+    String BLOCK_MARK = "magazine_block";
+
     String signedIn(String token);
 
     String signedOut();

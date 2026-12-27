@@ -1,0 +1,40 @@
+package com.onlinenewsmagazine.accounts.application.usecase;
+
+import com.onlinenewsmagazine.accounts.application.result.AccountView;
+import com.onlinenewsmagazine.accounts.domain.entity.Account;
+import com.onlinenewsmagazine.accounts.domain.port.PasswordHasher;
+import com.onlinenewsmagazine.accounts.domain.repository.AccountRepository;
+import com.onlinenewsmagazine.accounts.domain.vo.EmailAddress;
+import com.onlinenewsmagazine.accounts.domain.vo.NewPassword;
+import com.onlinenewsmagazine.shared.AccountId;
+import com.onlinenewsmagazine.shared.IdGenerator;
+import java.time.Clock;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
+/** ACC-BR-01: a Visitor opens an account with an email and a password, and nothing else. */
+@Service
+public class SignUp {
+
+    private final AccountRepository accounts;
+    private final PasswordHasher passwords;
+    private final IdGenerator ids;
+    private final Clock clock;
+
+    public SignUp(AccountRepository accounts, PasswordHasher passwords, IdGenerator ids, Clock clock) {
+        this.accounts = accounts;
+        this.passwords = passwords;
+        this.ids = ids;
+        this.clock = clock;
+    }
+
+    @Transactional
+    public AccountView execute(String email, String password) {
+        EmailAddress address = new EmailAddress(email);
+        NewPassword accepted = new NewPassword(password);
+        Account account =
+                Account.signUp(new AccountId(ids.newId()), address, passwords.hash(accepted), clock.instant());
+        accounts.save(account);
+        return AccountView.of(account);
+    }
+}

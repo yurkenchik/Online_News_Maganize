@@ -2,6 +2,7 @@ package com.onlinenewsmagazine;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
+import org.springframework.boot.autoconfigure.security.servlet.UserDetailsServiceAutoConfiguration;
 
 /**
  * Online news magazine service entrypoint.
@@ -10,7 +11,8 @@ import org.springframework.boot.autoconfigure.SpringBootApplication;
  * domain / application / infrastructure / presentation}) per the pipeline's ARC rule-set. The
  * entrypoint conventionally sits in the root package.
  */
-@SpringBootApplication
+@SpringBootApplication(
+        exclude = UserDetailsServiceAutoConfiguration.class) // people are in Accounts, not in the framework
 public class OnlineNewsMagazineApplication {
 
     public static void main(String[] args) {
