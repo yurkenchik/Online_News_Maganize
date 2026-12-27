@@ -1,0 +1,92 @@
+{
+  "AR-02": {
+    "constraintId": "AR-02",
+    "verdict": "pass",
+    "concern": null,
+    "at": "2026-12-27T14:41:01.217Z"
+  },
+  "AR-04": {
+    "constraintId": "AR-04",
+    "verdict": "pass",
+    "concern": null,
+    "at": "2026-12-27T14:41:02.060Z"
+  },
+  "AR-05": {
+    "constraintId": "AR-05",
+    "verdict": "pass",
+    "concern": null,
+    "at": "2026-12-27T14:41:02.867Z"
+  },
+  "AR-06": {
+    "constraintId": "AR-06",
+    "verdict": "pass",
+    "concern": null,
+    "at": "2026-12-27T14:41:03.689Z"
+  },
+  "AR-08": {
+    "constraintId": "AR-08",
+    "verdict": "pass",
+    "concern": null,
+    "at": "2026-12-27T14:41:04.499Z"
+  },
+  "AR-10": {
+    "constraintId": "AR-10",
+    "verdict": "pass",
+    "concern": null,
+    "at": "2026-12-27T14:41:05.334Z"
+  },
+  "AR-11": {
+    "constraintId": "AR-11",
+    "verdict": "pass",
+    "concern": null,
+    "at": "2026-12-27T14:41:06.143Z"
+  },
+  "AR-12": {
+    "constraintId": "AR-12",
+    "verdict": "pass",
+    "concern": null,
+    "at": "2026-12-27T14:41:06.963Z"
+  },
+  "AR-13": {
+    "constraintId": "AR-13",
+    "verdict": "pass",
+    "concern": null,
+    "at": "2026-12-27T14:41:07.784Z"
+  },
+  "AR-14": {
+    "constraintId": "AR-14",
+    "verdict": "pass",
+    "concern": null,
+    "at": "2026-12-27T14:41:08.608Z"
+  },
+  "AR-15": {
+    "constraintId": "AR-15",
+    "verdict": "pass",
+    "concern": null,
+    "at": "2026-12-27T14:41:09.410Z"
+  },
+  "AR-16": {
+    "constraintId": "AR-16",
+    "verdict": "pass",
+    "concern": null,
+    "at": "2026-12-27T14:41:10.227Z"
+  },
+  "AR-17": {
+    "constraintId": "AR-17",
+    "verdict": "pass",
+    "concern": null,
+    "at": "2026-12-27T14:41:11.055Z"
+  },
+  "AR-18": {
+    "constraintId": "AR-18",
+    "verdict": "pass",
+    "concern": null,
+    "at": "2026-12-27T14:41:11.866Z"
+  },
+  "AR-19": {
+    "constraintId": "AR-19",
+    "verdict": "pass",
+    "concern": null,
+    "at": "2026-12-27T14:41:13.352Z"
+  }
+}
