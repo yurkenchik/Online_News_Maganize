@@ -1,5 +1,5 @@
 > **Status:** live profile for `online-news-magazine`.
-> **Last updated at:** 2026-12-15 · Template: framework `milestones/06-pipeline-rules/profiles/pipeline.profile.template.md` @ v0.1.0.
+> **Last updated at:** 2026-12-27 · Template: framework `milestones/06-pipeline-rules/profiles/pipeline.profile.template.md` @ v0.1.0.
 
 # Pipeline Profile — `online-news-magazine`
 
@@ -26,7 +26,7 @@ Online news magazine. A Java / Spring Boot service (Gradle). Product scope and b
 | Base package / import alias root | `com.onlinenewsmagazine.<context>` — package-by-layer-within-context (`domain / application / infrastructure / presentation`); `shared` + the Spring Boot entrypoint (root package) carved out of the placement rule |
 | Test paths (globs) | `src/test/**` — writable in Blue / Red (Milestone 5, Layer 1) |
 | Production paths (globs) | `src/main/**` — writable in Green only |
-| Slice test command | `./gradlew test --tests "*{slice}*"` — run by `pipeline test` for the open slice; `{slice}` is replaced by the requirement ID (ENG-FR-16) |
+| Slice test command | `IFS=-; set -- $(echo {slice}); ./gradlew test --tests "*$1$2$3*"` — run by `pipeline test` for the open slice; `{slice}` is replaced by the requirement ID (ENG-FR-16). Java names can't hold hyphens, so the test class of `ACC-BR-01` starts with `ACCBR01` |
 | Full-suite command | `./gradlew test` — must pass for a slice to leave Green (ENG-FR-16) |
 | Base branch | `main` — what the history checks diff against (G6, OP-V4) |
 
