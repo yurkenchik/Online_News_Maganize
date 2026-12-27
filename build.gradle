@@ -15,7 +15,7 @@ description = 'Online news magazine.'
 
 java {
     toolchain {
-        // Pinned to 21 (LTS) to match the CI image; Gradle auto-provisions if absent.
+        // Pinned to 21 (LTS) to match CI. An installed JDK 21 is required: Gradle does not download one.
         languageVersion = JavaLanguageVersion.of(21)
     }
 }
