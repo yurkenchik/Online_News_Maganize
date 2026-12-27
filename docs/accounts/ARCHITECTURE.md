@@ -62,6 +62,7 @@
 
 - **Signing out** is `DELETE /v1/accounts/sessions/current`: it only clears the browser's cookie, so it has no use-case.
 - **`FindAccountByEmail`** exists because an Administrator knows a person by their email, while roles and blocks are set by account ID. The list of all people stays on the roadmap.
+- **`BlockAccount` also saves the planned deletion** in the same transaction, although `ScheduledAction` is an aggregate of platform. Like the outbox, it is a record of work to do, not a second business decision, and without it a block could exist with no deletion (A-3). `DeleteDueAccount` later runs in a transaction of its own.
 - **Changing the password also answers the first-password offer;** `KeepFirstPassword` is the other answer (ACC-BR-06).
 
 **Ports → adapters — AR-03, AR-04, AR-11, AR-13**
@@ -98,7 +99,7 @@ Accounts also implements two interfaces of platform in its infrastructure: `Acco
 
 ### 2.2 `platform` — what this run builds or changes
 
-The full block is `../news-magazine/ARCHITECTURE.md` §2.1. This run builds its PostgreSQL side only; the MongoDB side comes with Editorial, its first user.
+The full block is `../news-magazine/ARCHITECTURE.md` §2.1. This run builds its PostgreSQL side only; the MongoDB side comes with Editorial, its first user. It also builds three parts that keep no aggregate: the request ID and JSON logging, the per-client rate limit (its counters in memory, NEWS-DEC-68), and the one error mapper. For the rate limit and the idempotency key, a client is the signed-in account, or the network address for a Visitor.
 
 **Aggregates — AR-06, AR-15, AR-19**
 
