@@ -46,7 +46,7 @@ public class CreateStaffAccount {
             throw new EmailTakenException();
         }
         Account account = Account.createStaff(
-                new AccountId(ids.newId()), address, passwords.hash(accepted), roles, clock.instant());
+                new AccountId(ids.newId()), address, passwords.hash(accepted), roles, actor, clock.instant());
         accounts.save(account);
         account.takeEvents().forEach(events::raise);
         return AccountView.of(account);

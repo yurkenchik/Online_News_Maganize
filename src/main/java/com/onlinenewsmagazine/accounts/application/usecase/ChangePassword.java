@@ -32,7 +32,7 @@ public class ChangePassword {
     public String execute(String newPassword, Actor actor) {
         NewPassword accepted = new NewPassword(newPassword);
         Account account = accounts.findById(actor.accountId()).orElseThrow(AccountNotFoundException::new);
-        account.changePassword(passwords.hash(accepted));
+        account.changePassword(passwords.hash(accepted), clock.instant());
         accounts.save(account);
         return tokens.issue(account.id(), account.signInNumber(), account.status(), account.roles(), clock.instant());
     }

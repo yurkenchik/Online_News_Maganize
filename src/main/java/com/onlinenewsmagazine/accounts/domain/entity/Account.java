@@ -1,5 +1,6 @@
 package com.onlinenewsmagazine.accounts.domain.entity;
 
+import com.onlinenewsmagazine.accounts.domain.enums.AccountAction;
 import com.onlinenewsmagazine.accounts.domain.enums.AccountStatus;
 import com.onlinenewsmagazine.accounts.domain.enums.OpenedBy;
 import com.onlinenewsmagazine.accounts.domain.error.AlreadyBlockedException;
@@ -9,6 +10,7 @@ import com.onlinenewsmagazine.accounts.domain.error.SignedUpNeverStaffException;
 import com.onlinenewsmagazine.accounts.domain.event.AccountCreated;
 import com.onlinenewsmagazine.accounts.domain.event.AccountDeleted;
 import com.onlinenewsmagazine.accounts.domain.event.AccountEvent;
+import com.onlinenewsmagazine.accounts.domain.vo.AccountChange;
 import com.onlinenewsmagazine.accounts.domain.vo.Block;
 import com.onlinenewsmagazine.accounts.domain.vo.BlockReason;
 import com.onlinenewsmagazine.accounts.domain.vo.EmailAddress;
@@ -17,6 +19,7 @@ import com.onlinenewsmagazine.shared.AccountId;
 import com.onlinenewsmagazine.shared.Actor;
 import com.onlinenewsmagazine.shared.AdministratorLevel;
 import com.onlinenewsmagazine.shared.Role;
+import com.onlinenewsmagazine.shared.StatusChange;
 import java.time.Instant;
 import java.time.LocalDate;
 import java.time.ZoneOffset;
@@ -45,6 +48,7 @@ public final class Account {
     private boolean firstPasswordOffer;
     private Optional<Block> block;
     private final List<AccountEvent> events = new ArrayList<>();
+    private final List<AccountChange> changes = new ArrayList<>();
 
     private Account(
             AccountId id,
@@ -75,14 +79,23 @@ public final class Account {
 
     /** ACC-BR-01: whoever signs up is a Reader, whatever else they asked for. */
     public static Account signUp(AccountId id, EmailAddress email, PasswordHash passwordHash, Instant now) {
-        return open(id, OpenedBy.SIGN_UP, now, email, passwordHash, Set.of(Role.READER), Optional.empty());
+        return open(
+                id, OpenedBy.SIGN_UP, Optional.of(id), now, email, passwordHash, Set.of(Role.READER), Optional.empty());
     }
 
     /** ACC-BR-05: an Administrator opens a staff account; the caller has already asked requireMayGive. */
     public static Account createStaff(
-            AccountId id, EmailAddress email, PasswordHash passwordHash, Set<Role> roles, Instant now) {
+            AccountId id, EmailAddress email, PasswordHash passwordHash, Set<Role> roles, Actor actor, Instant now) {
         requireStaffRoles(roles);
-        return open(id, OpenedBy.ADMINISTRATOR, now, email, passwordHash, roles, levelFor(roles));
+        return open(
+                id,
+                OpenedBy.ADMINISTRATOR,
+                Optional.of(actor.accountId()),
+                now,
+                email,
+                passwordHash,
+                roles,
+                levelFor(roles));
     }
 
     /** ACC-FR-02: only the seeder opens an account this way, never the running magazine. */
@@ -91,6 +104,7 @@ public final class Account {
         return open(
                 id,
                 OpenedBy.SEEDER,
+                Optional.empty(),
                 now,
                 email,
                 passwordHash,
@@ -101,6 +115,7 @@ public final class Account {
     private static Account open(
             AccountId id,
             OpenedBy openedBy,
+            Optional<AccountId> actor,
             Instant now,
             EmailAddress email,
             PasswordHash passwordHash,
@@ -120,6 +135,7 @@ public final class Account {
                 openedBy == OpenedBy.ADMINISTRATOR,
                 Optional.empty());
         account.events.add(new AccountCreated(id, account.roles, now));
+        account.record(AccountAction.OPENED, Optional.empty(), actor, Optional.empty(), now);
         return account;
     }
 
@@ -174,19 +190,24 @@ public final class Account {
     }
 
     /** ACC-DEC-25: the sign-in number goes up with the password, so every older token is refused. */
-    public void changePassword(PasswordHash newPassword) {
+    public void changePassword(PasswordHash newPassword, Instant now) {
         passwordHash = Optional.of(newPassword);
         signInNumber++;
         firstPasswordOffer = false;
+        record(AccountAction.PASSWORD_CHANGED, Optional.of(id), now);
     }
 
     /** ACC-BR-06: the other answer to the offer is a new password. */
-    public void keepFirstPassword() {
+    public void keepFirstPassword(Instant now) {
+        if (!firstPasswordOffer) {
+            return;
+        }
         firstPasswordOffer = false;
+        record(AccountAction.FIRST_PASSWORD_KEPT, Optional.of(id), now);
     }
 
     /** Sets exactly these roles, for an Administrator allowed to govern this person. */
-    public void setRoles(Set<Role> wanted, Actor actor) {
+    public void setRoles(Set<Role> wanted, Actor actor, Instant now) {
         requireGovernedBy(actor);
         requireMayGive(actor, wanted);
         requireNotBlocked();
@@ -198,16 +219,21 @@ public final class Account {
         both.addAll(roles);
         both.addAll(wanted);
         requireHeldTogether(both);
+        if (roles.equals(wanted)) {
+            return;
+        }
         roles = Set.copyOf(wanted);
         administratorLevel = levelFor(wanted);
+        record(AccountAction.ROLES_CHANGED, Optional.of(actor.accountId()), now);
     }
 
     /** ACC-DEC-15: a block is final; its reason is all the person sees until the account is deleted. */
     public void block(String reason, Actor actor, Instant now) {
         requireGovernedBy(actor);
         requireNotBlocked();
-        block = Optional.of(Block.startingAt(now, new BlockReason(reason)));
-        become(AccountStatus.BLOCKED);
+        BlockReason given = new BlockReason(reason);
+        block = Optional.of(Block.startingAt(now, given));
+        become(AccountStatus.BLOCKED, AccountAction.BLOCKED, Optional.of(actor.accountId()), Optional.of(given), now);
     }
 
     /** ACC-BR-10: the system deletes a blocked account on its due day, and no other. */
@@ -216,7 +242,7 @@ public final class Account {
         if (block.filter(current -> current.isDueOn(today)).isEmpty()) {
             throw new IllegalStateException("Account " + id.value() + " is not due for deletion");
         }
-        delete(now);
+        delete(Optional.empty(), now);
     }
 
     /** ACC-BR-09: the holder's own wish; a System Administrator is managed only outside the application. */
@@ -225,23 +251,46 @@ public final class Account {
             throw new NotAllowedException();
         }
         requireNotBlocked();
-        delete(now);
+        delete(Optional.of(id), now);
     }
 
     /** ACC-DEC-21: the email and the password are erased at once; only the ID is remembered. */
-    private void delete(Instant now) {
-        become(AccountStatus.DELETED);
+    private void delete(Optional<AccountId> actor, Instant now) {
+        become(AccountStatus.DELETED, AccountAction.DELETED, actor, Optional.empty(), now);
         email = Optional.empty();
         passwordHash = Optional.empty();
         firstPasswordOffer = false;
         events.add(new AccountDeleted(id, now));
     }
 
-    private void become(AccountStatus next) {
+    private void become(
+            AccountStatus next,
+            AccountAction action,
+            Optional<AccountId> actor,
+            Optional<BlockReason> reason,
+            Instant now) {
         if (!status.mayBecome(next)) {
             throw new IllegalStateException("An account that is " + status + " can't become " + next);
         }
+        AccountStatus before = status;
         status = next;
+        record(action, Optional.of(before), actor, reason, now);
+    }
+
+    /** An action that leaves the status as it is. */
+    private void record(AccountAction action, Optional<AccountId> actor, Instant now) {
+        record(action, Optional.of(status), actor, Optional.empty(), now);
+    }
+
+    /** A-7: every change leaves one record. */
+    private void record(
+            AccountAction action,
+            Optional<AccountStatus> before,
+            Optional<AccountId> actor,
+            Optional<BlockReason> reason,
+            Instant now) {
+        changes.add(new AccountChange(
+                action, new StatusChange<>(before, status, now, actor, reason.map(BlockReason::value)), roles));
     }
 
     private void requireNotBlocked() {
@@ -274,6 +323,13 @@ public final class Account {
 
     private static boolean isSystemAdministrator(Actor actor) {
         return actor.administratorLevel().equals(Optional.of(AdministratorLevel.SYSTEM));
+    }
+
+    /** The history records still to be saved with the account; each is handed out once. */
+    public List<AccountChange> takeChanges() {
+        List<AccountChange> taken = List.copyOf(changes);
+        changes.clear();
+        return taken;
     }
 
     /** What happened to the account and is still to be announced; each event is handed out once. */

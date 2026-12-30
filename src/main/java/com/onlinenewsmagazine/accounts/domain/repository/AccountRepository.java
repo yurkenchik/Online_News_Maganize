@@ -22,7 +22,8 @@ public interface AccountRepository {
 
     boolean hasSystemAdministrator();
 
-    /** Refuses with EmailTakenException when another account has the same email, also at the same moment;
+    /** Saves the account and its new history records together.
+     *  Refuses with EmailTakenException when another account has the same email, also at the same moment;
      *  likewise with SystemAdministratorExistsException for a second System Administrator. */
     void save(Account account);
 }

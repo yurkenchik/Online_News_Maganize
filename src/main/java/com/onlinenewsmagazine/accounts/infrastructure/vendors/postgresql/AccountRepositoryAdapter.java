@@ -7,6 +7,7 @@ import com.onlinenewsmagazine.accounts.domain.error.AccountChangedMeanwhileExcep
 import com.onlinenewsmagazine.accounts.domain.error.EmailTakenException;
 import com.onlinenewsmagazine.accounts.domain.error.SystemAdministratorExistsException;
 import com.onlinenewsmagazine.accounts.domain.repository.AccountRepository;
+import com.onlinenewsmagazine.accounts.domain.vo.AccountChange;
 import com.onlinenewsmagazine.accounts.domain.vo.Block;
 import com.onlinenewsmagazine.accounts.domain.vo.BlockReason;
 import com.onlinenewsmagazine.accounts.domain.vo.EmailAddress;
@@ -14,6 +15,7 @@ import com.onlinenewsmagazine.accounts.domain.vo.PasswordHash;
 import com.onlinenewsmagazine.shared.AccountId;
 import com.onlinenewsmagazine.shared.AdministratorLevel;
 import com.onlinenewsmagazine.shared.Role;
+import com.onlinenewsmagazine.shared.StatusChange;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Types;
@@ -95,6 +97,7 @@ public final class AccountRepositoryAdapter implements AccountRepository {
             } else {
                 update(account);
             }
+            account.takeChanges().forEach(change -> append(account.id(), change));
         } catch (DuplicateKeyException duplicate) {
             throw String.valueOf(duplicate.getMessage()).contains("account_one_system_administrator")
                     ? new SystemAdministratorExistsException()
@@ -136,6 +139,29 @@ public final class AccountRepositoryAdapter implements AccountRepository {
         }
     }
 
+    private void append(AccountId accountId, AccountChange change) {
+        StatusChange<AccountStatus> status = change.status();
+        database.sql(
+                        """
+                        INSERT INTO accounts.account_history (account_id, action, actor_id, at, reason,
+                            status_before, status_after, roles)
+                        VALUES (:accountId, :action, :actorId, :at, :reason, :before, :after, :roles)
+                        """)
+                .param("accountId", accountId.value())
+                .param("action", change.action().name())
+                .param("actorId", status.actor().map(AccountId::value).orElse(null), Types.OTHER)
+                .param("at", status.at().atOffset(ZoneOffset.UTC))
+                .param("reason", status.reason().orElse(null))
+                .param("before", status.from().map(Enum::name).orElse(null))
+                .param("after", status.to().name())
+                .param("roles", joined(change.roles()))
+                .update();
+    }
+
+    private static String joined(Set<Role> roles) {
+        return roles.stream().map(Role::name).sorted().collect(Collectors.joining(","));
+    }
+
     private JdbcClient.StatementSpec withState(Account account, String sql) {
         return database.sql(sql)
                 .param("id", account.id().value())
@@ -143,9 +169,7 @@ public final class AccountRepositoryAdapter implements AccountRepository {
                 .param(
                         "passwordHash",
                         account.passwordHash().map(PasswordHash::value).orElse(null))
-                .param(
-                        "roles",
-                        account.roles().stream().map(Role::name).sorted().collect(Collectors.joining(",")))
+                .param("roles", joined(account.roles()))
                 .param(
                         "administratorLevel",
                         account.administratorLevel().map(Enum::name).orElse(null))

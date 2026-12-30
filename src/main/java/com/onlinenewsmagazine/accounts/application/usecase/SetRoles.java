@@ -7,6 +7,7 @@ import com.onlinenewsmagazine.accounts.domain.repository.AccountRepository;
 import com.onlinenewsmagazine.shared.AccountId;
 import com.onlinenewsmagazine.shared.Actor;
 import com.onlinenewsmagazine.shared.Role;
+import java.time.Clock;
 import java.util.Set;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -16,16 +17,18 @@ import org.springframework.transaction.annotation.Transactional;
 public class SetRoles {
 
     private final AccountRepository accounts;
+    private final Clock clock;
 
-    public SetRoles(AccountRepository accounts) {
+    public SetRoles(AccountRepository accounts, Clock clock) {
         this.accounts = accounts;
+        this.clock = clock;
     }
 
     @Transactional
     public AccountView execute(AccountId accountId, Set<Role> roles, Actor actor) {
         Account.requireAdministrator(actor);
         Account account = accounts.findById(accountId).orElseThrow(AccountNotFoundException::new);
-        account.setRoles(roles, actor);
+        account.setRoles(roles, actor, clock.instant());
         accounts.save(account);
         return AccountView.of(account);
     }
