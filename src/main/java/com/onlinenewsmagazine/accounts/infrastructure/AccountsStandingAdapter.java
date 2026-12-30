@@ -19,16 +19,14 @@ public final class AccountsStandingAdapter implements AccountStandingSource {
 
     @Override
     public Optional<AccountStanding> standingOf(AccountId accountId) {
-        return accounts.findById(accountId)
-                .filter(account -> account.status() != AccountStatus.DELETED)
-                .map(AccountsStandingAdapter::toStanding);
+        return accounts.findById(accountId).map(AccountsStandingAdapter::toStanding);
     }
 
     private static AccountStanding toStanding(Account account) {
         return new AccountStanding(
                 account.id(),
                 account.status() == AccountStatus.BLOCKED,
-                Optional.empty(),
+                account.block().map(block -> block.reason().value()),
                 account.roles(),
                 account.signInNumber(),
                 account.administratorLevel());

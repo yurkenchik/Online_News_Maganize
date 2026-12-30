@@ -1,6 +1,7 @@
 package com.onlinenewsmagazine.accounts.presentation;
 
 import com.onlinenewsmagazine.accounts.application.result.AccountView;
+import com.onlinenewsmagazine.accounts.application.usecase.BlockAccount;
 import com.onlinenewsmagazine.accounts.application.usecase.CreateStaffAccount;
 import com.onlinenewsmagazine.accounts.application.usecase.FindAccountByEmail;
 import com.onlinenewsmagazine.accounts.application.usecase.SetRoles;
@@ -27,11 +28,17 @@ class StaffController {
     private final CreateStaffAccount createStaffAccount;
     private final SetRoles setRoles;
     private final FindAccountByEmail findAccountByEmail;
+    private final BlockAccount blockAccount;
 
-    StaffController(CreateStaffAccount createStaffAccount, SetRoles setRoles, FindAccountByEmail findAccountByEmail) {
+    StaffController(
+            CreateStaffAccount createStaffAccount,
+            SetRoles setRoles,
+            FindAccountByEmail findAccountByEmail,
+            BlockAccount blockAccount) {
         this.createStaffAccount = createStaffAccount;
         this.setRoles = setRoles;
         this.findAccountByEmail = findAccountByEmail;
+        this.blockAccount = blockAccount;
     }
 
     @GetMapping(params = "email")
@@ -43,6 +50,12 @@ class StaffController {
     @ResponseStatus(HttpStatus.CREATED)
     AccountView createStaff(@RequestBody StaffAccountRequest request, Actor actor) {
         return createStaffAccount.execute(request.email(), request.password(), request.roles(), actor);
+    }
+
+    @PostMapping("/{accountId}/blocks")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    void block(@PathVariable UUID accountId, @RequestBody BlockRequest request, Actor actor) {
+        blockAccount.execute(new AccountId(accountId), request.reason(), actor);
     }
 
     @PutMapping("/{accountId}/roles")

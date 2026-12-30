@@ -27,9 +27,17 @@ public class AuthenticateRequest {
 
     private EdgeDecision decide(VerifiedToken token) {
         return accounts.standingOf(token.accountId())
-                .filter(standing -> standing.signInNumber() == token.signInNumber())
-                .<EdgeDecision>map(standing -> new EdgeDecision.Person(actorOf(standing)))
+                .map(standing -> decide(standing, token))
                 .orElseGet(EdgeDecision.SignedOutElsewhere::new);
+    }
+
+    private static EdgeDecision decide(AccountStanding standing, VerifiedToken token) {
+        if (standing.blocked()) {
+            return new EdgeDecision.Blocked(standing.blockReason().orElse(""));
+        }
+        return standing.signInNumber() == token.signInNumber()
+                ? new EdgeDecision.Person(actorOf(standing))
+                : new EdgeDecision.SignedOutElsewhere();
     }
 
     private static Actor actorOf(AccountStanding standing) {

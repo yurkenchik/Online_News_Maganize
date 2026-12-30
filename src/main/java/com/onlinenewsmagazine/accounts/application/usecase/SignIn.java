@@ -3,6 +3,7 @@ package com.onlinenewsmagazine.accounts.application.usecase;
 import com.onlinenewsmagazine.accounts.application.result.AccountView;
 import com.onlinenewsmagazine.accounts.application.result.SignedIn;
 import com.onlinenewsmagazine.accounts.domain.entity.Account;
+import com.onlinenewsmagazine.accounts.domain.error.BlockedException;
 import com.onlinenewsmagazine.accounts.domain.error.EmailNotValidException;
 import com.onlinenewsmagazine.accounts.domain.error.WrongSignInDetailsException;
 import com.onlinenewsmagazine.accounts.domain.port.PasswordHasher;
@@ -37,8 +38,11 @@ public class SignIn {
         Optional<Account> found = findByEmail(email);
         // An unknown email costs one check too, so the time taken doesn't tell which emails have an account.
         boolean matches =
-                passwords.matches(password, found.map(Account::passwordHash).orElse(nobodysPassword));
+                passwords.matches(password, found.flatMap(Account::passwordHash).orElse(nobodysPassword));
         Account account = found.filter(known -> matches).orElseThrow(WrongSignInDetailsException::new);
+        account.block().ifPresent(block -> {
+            throw new BlockedException(block.reason());
+        });
         String token =
                 tokens.issue(account.id(), account.signInNumber(), account.status(), account.roles(), clock.instant());
         return new SignedIn(AccountView.of(account), token);

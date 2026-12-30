@@ -11,9 +11,11 @@ import com.onlinenewsmagazine.platform.application.published.EdgeCookies;
 import com.onlinenewsmagazine.platform.domain.port.AccountStandingSource;
 import com.onlinenewsmagazine.platform.domain.port.TokenVerifier;
 import com.onlinenewsmagazine.platform.infrastructure.EdgeCookiesAdapter;
+import com.onlinenewsmagazine.platform.infrastructure.OperationLogAdapter;
 import com.onlinenewsmagazine.platform.infrastructure.vendors.nimbus.JwtBlockMarkSeal;
 import com.onlinenewsmagazine.platform.infrastructure.vendors.nimbus.JwtTokenVerifier;
 import com.onlinenewsmagazine.shared.IdGenerator;
+import com.onlinenewsmagazine.shared.OperationLog;
 import java.time.Clock;
 import java.util.UUID;
 import org.springframework.boot.context.properties.EnableConfigurationProperties;
@@ -37,6 +39,11 @@ public class CompositionRoot {
     @Bean
     public IdGenerator idGenerator() {
         return UUID::randomUUID;
+    }
+
+    @Bean
+    public OperationLog operationLog() {
+        return new OperationLogAdapter();
     }
 
     @Bean

@@ -11,6 +11,9 @@ public sealed interface EdgeDecision {
     /** The request goes on as this person. */
     record Person(Actor actor) implements EdgeDecision {}
 
+    /** A blocked person: all they get is the reason (NEWS-DEC-48). */
+    record Blocked(String reason) implements EdgeDecision {}
+
     /** The token no longer opens anything: the account is gone, or its password changed elsewhere (ACC-DEC-25). */
     record SignedOutElsewhere() implements EdgeDecision {}
 }

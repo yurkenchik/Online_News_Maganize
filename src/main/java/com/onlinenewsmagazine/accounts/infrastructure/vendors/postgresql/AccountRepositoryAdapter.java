@@ -7,6 +7,8 @@ import com.onlinenewsmagazine.accounts.domain.error.AccountChangedMeanwhileExcep
 import com.onlinenewsmagazine.accounts.domain.error.EmailTakenException;
 import com.onlinenewsmagazine.accounts.domain.error.SystemAdministratorExistsException;
 import com.onlinenewsmagazine.accounts.domain.repository.AccountRepository;
+import com.onlinenewsmagazine.accounts.domain.vo.Block;
+import com.onlinenewsmagazine.accounts.domain.vo.BlockReason;
 import com.onlinenewsmagazine.accounts.domain.vo.EmailAddress;
 import com.onlinenewsmagazine.accounts.domain.vo.PasswordHash;
 import com.onlinenewsmagazine.shared.AccountId;
@@ -14,8 +16,11 @@ import com.onlinenewsmagazine.shared.AdministratorLevel;
 import com.onlinenewsmagazine.shared.Role;
 import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.sql.Types;
+import java.time.LocalDate;
 import java.time.ZoneOffset;
 import java.util.Arrays;
+import java.util.List;
 import java.util.Optional;
 import java.util.Set;
 import java.util.UUID;
@@ -29,7 +34,7 @@ public final class AccountRepositoryAdapter implements AccountRepository {
     private static final String SELECT =
             """
             SELECT id, opened_by, opened_at, version, email, password_hash, roles, administrator_level, status,
-                sign_in_number, first_password_offer
+                sign_in_number, first_password_offer, block_reason, blocked_at, delete_on
             FROM accounts.account
             """;
 
@@ -41,7 +46,7 @@ public final class AccountRepositoryAdapter implements AccountRepository {
 
     @Override
     public Optional<Account> findById(AccountId accountId) {
-        return database.sql(SELECT + "WHERE id = :id")
+        return database.sql(SELECT + "WHERE id = :id AND status <> 'DELETED'")
                 .param("id", accountId.value())
                 .query(AccountRepositoryAdapter::toAccount)
                 .optional();
@@ -53,6 +58,18 @@ public final class AccountRepositoryAdapter implements AccountRepository {
                 .param("email", email.value())
                 .query(AccountRepositoryAdapter::toAccount)
                 .optional();
+    }
+
+    @Override
+    public List<AccountId> findDueForDeletion(LocalDate today) {
+        return database
+                .sql("SELECT id FROM accounts.account WHERE status = 'BLOCKED' AND delete_on <= :today")
+                .param("today", today)
+                .query(UUID.class)
+                .list()
+                .stream()
+                .map(AccountId::new)
+                .toList();
     }
 
     @Override
@@ -82,9 +99,11 @@ public final class AccountRepositoryAdapter implements AccountRepository {
                         account,
                         """
                         INSERT INTO accounts.account (id, opened_by, opened_at, version, email, password_hash, roles,
-                            administrator_level, status, sign_in_number, first_password_offer)
+                            administrator_level, status, sign_in_number, first_password_offer, block_reason, blocked_at,
+                            delete_on)
                         VALUES (:id, :openedBy, :openedAt, 1, :email, :passwordHash, :roles,
-                            :administratorLevel, :status, :signInNumber, :firstPasswordOffer)
+                            :administratorLevel, :status, :signInNumber, :firstPasswordOffer, :blockReason, :blockedAt,
+                            :deleteOn)
                         """)
                 .param("openedBy", account.openedBy().name())
                 .param("openedAt", account.openedAt().atOffset(ZoneOffset.UTC))
@@ -98,7 +117,8 @@ public final class AccountRepositoryAdapter implements AccountRepository {
                         UPDATE accounts.account
                         SET version = version + 1, email = :email, password_hash = :passwordHash, roles = :roles,
                             administrator_level = :administratorLevel, status = :status,
-                            sign_in_number = :signInNumber, first_password_offer = :firstPasswordOffer
+                            sign_in_number = :signInNumber, first_password_offer = :firstPasswordOffer,
+                            block_reason = :blockReason, blocked_at = :blockedAt, delete_on = :deleteOn
                         WHERE id = :id AND version = :version
                         """)
                 .param("version", account.version())
@@ -111,8 +131,10 @@ public final class AccountRepositoryAdapter implements AccountRepository {
     private JdbcClient.StatementSpec withState(Account account, String sql) {
         return database.sql(sql)
                 .param("id", account.id().value())
-                .param("email", account.email().value())
-                .param("passwordHash", account.passwordHash().value())
+                .param("email", account.email().map(EmailAddress::value).orElse(null))
+                .param(
+                        "passwordHash",
+                        account.passwordHash().map(PasswordHash::value).orElse(null))
                 .param(
                         "roles",
                         account.roles().stream().map(Role::name).sorted().collect(Collectors.joining(",")))
@@ -121,7 +143,17 @@ public final class AccountRepositoryAdapter implements AccountRepository {
                         account.administratorLevel().map(Enum::name).orElse(null))
                 .param("status", account.status().name())
                 .param("signInNumber", account.signInNumber())
-                .param("firstPasswordOffer", account.firstPasswordOffer());
+                .param("firstPasswordOffer", account.firstPasswordOffer())
+                .param(
+                        "blockReason",
+                        account.block().map(block -> block.reason().value()).orElse(null))
+                .param(
+                        "blockedAt",
+                        account.block()
+                                .map(block -> block.at().atOffset(ZoneOffset.UTC))
+                                .orElse(null),
+                        Types.TIMESTAMP_WITH_TIMEZONE)
+                .param("deleteOn", account.block().map(Block::deleteOn).orElse(null), Types.DATE);
     }
 
     private static Account toAccount(ResultSet row, int rowNumber) throws SQLException {
@@ -136,7 +168,18 @@ public final class AccountRepositoryAdapter implements AccountRepository {
                 Optional.ofNullable(row.getString("administrator_level")).map(AdministratorLevel::valueOf),
                 AccountStatus.valueOf(row.getString("status")),
                 row.getLong("sign_in_number"),
-                row.getBoolean("first_password_offer"));
+                row.getBoolean("first_password_offer"),
+                blockOf(row));
+    }
+
+    private static Optional<Block> blockOf(ResultSet row) throws SQLException {
+        String reason = row.getString("block_reason");
+        return reason == null
+                ? Optional.empty()
+                : Optional.of(new Block(
+                        new BlockReason(reason),
+                        row.getTimestamp("blocked_at").toInstant(),
+                        row.getObject("delete_on", LocalDate.class)));
     }
 
     private static Set<Role> rolesOf(String joined) {

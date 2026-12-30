@@ -47,6 +47,8 @@ final class AuthenticationFilter extends OncePerRequestFilter {
                 request.setAttribute(ACTOR, person.actor());
                 chain.doFilter(request, response);
             }
+            case EdgeDecision.Blocked blocked -> refuse(
+                    response, HttpStatus.FORBIDDEN, new ErrorAnswer("blocked", blocked.reason(), List.of()));
             case EdgeDecision.SignedOutElsewhere gone -> {
                 response.addHeader(HttpHeaders.SET_COOKIE, cookies.signedOut());
                 refuse(

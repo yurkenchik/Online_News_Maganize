@@ -2,9 +2,12 @@ package com.onlinenewsmagazine.accounts.domain.entity;
 
 import com.onlinenewsmagazine.accounts.domain.enums.AccountStatus;
 import com.onlinenewsmagazine.accounts.domain.enums.OpenedBy;
+import com.onlinenewsmagazine.accounts.domain.error.AlreadyBlockedException;
 import com.onlinenewsmagazine.accounts.domain.error.NotAllowedException;
 import com.onlinenewsmagazine.accounts.domain.error.RolesNotValidException;
 import com.onlinenewsmagazine.accounts.domain.error.SignedUpNeverStaffException;
+import com.onlinenewsmagazine.accounts.domain.vo.Block;
+import com.onlinenewsmagazine.accounts.domain.vo.BlockReason;
 import com.onlinenewsmagazine.accounts.domain.vo.EmailAddress;
 import com.onlinenewsmagazine.accounts.domain.vo.PasswordHash;
 import com.onlinenewsmagazine.shared.AccountId;
@@ -12,6 +15,7 @@ import com.onlinenewsmagazine.shared.Actor;
 import com.onlinenewsmagazine.shared.AdministratorLevel;
 import com.onlinenewsmagazine.shared.Role;
 import java.time.Instant;
+import java.time.LocalDate;
 import java.util.Collections;
 import java.util.EnumSet;
 import java.util.Optional;
@@ -26,13 +30,14 @@ public final class Account {
     private final OpenedBy openedBy;
     private final Instant openedAt;
     private final long version;
-    private EmailAddress email;
-    private PasswordHash passwordHash;
+    private Optional<EmailAddress> email;
+    private Optional<PasswordHash> passwordHash;
     private Set<Role> roles;
     private Optional<AdministratorLevel> administratorLevel;
     private AccountStatus status;
     private long signInNumber;
     private boolean firstPasswordOffer;
+    private Optional<Block> block;
 
     private Account(
             AccountId id,
@@ -45,18 +50,20 @@ public final class Account {
             Optional<AdministratorLevel> administratorLevel,
             AccountStatus status,
             long signInNumber,
-            boolean firstPasswordOffer) {
+            boolean firstPasswordOffer,
+            Optional<Block> block) {
         this.id = id;
         this.openedBy = openedBy;
         this.openedAt = openedAt;
         this.version = version;
-        this.email = email;
-        this.passwordHash = passwordHash;
+        this.email = Optional.of(email);
+        this.passwordHash = Optional.of(passwordHash);
         this.roles = Set.copyOf(roles);
         this.administratorLevel = administratorLevel;
         this.status = status;
         this.signInNumber = signInNumber;
         this.firstPasswordOffer = firstPasswordOffer;
+        this.block = block;
     }
 
     /** ACC-BR-01: whoever signs up is a Reader, whatever else they asked for. */
@@ -103,7 +110,8 @@ public final class Account {
                 level,
                 AccountStatus.ACTIVE,
                 1,
-                openedBy == OpenedBy.ADMINISTRATOR);
+                openedBy == OpenedBy.ADMINISTRATOR,
+                Optional.empty());
     }
 
     /** Rebuilds a saved account; nothing happens to it. */
@@ -118,7 +126,8 @@ public final class Account {
             Optional<AdministratorLevel> administratorLevel,
             AccountStatus status,
             long signInNumber,
-            boolean firstPasswordOffer) {
+            boolean firstPasswordOffer,
+            Optional<Block> block) {
         return new Account(
                 id,
                 openedBy,
@@ -130,7 +139,8 @@ public final class Account {
                 administratorLevel,
                 status,
                 signInNumber,
-                firstPasswordOffer);
+                firstPasswordOffer,
+                block);
     }
 
     /** Any Administrator hands out Author and Editor; only a System Administrator hands out Administrator. */
@@ -156,7 +166,7 @@ public final class Account {
 
     /** ACC-DEC-25: the sign-in number goes up with the password, so every older token is refused. */
     public void changePassword(PasswordHash newPassword) {
-        passwordHash = newPassword;
+        passwordHash = Optional.of(newPassword);
         signInNumber++;
         firstPasswordOffer = false;
     }
@@ -170,6 +180,7 @@ public final class Account {
     public void setRoles(Set<Role> wanted, Actor actor) {
         requireGovernedBy(actor);
         requireMayGive(actor, wanted);
+        requireNotBlocked();
         if (openedBy == OpenedBy.SIGN_UP && wanted.stream().anyMatch(role -> role != Role.READER)) {
             throw new SignedUpNeverStaffException();
         }
@@ -180,6 +191,43 @@ public final class Account {
         requireHeldTogether(both);
         roles = Set.copyOf(wanted);
         administratorLevel = levelFor(wanted);
+    }
+
+    /** ACC-DEC-15: a block is final; its reason is all the person sees until the account is deleted. */
+    public void block(String reason, Actor actor, Instant now) {
+        requireGovernedBy(actor);
+        requireNotBlocked();
+        block = Optional.of(Block.startingAt(now, new BlockReason(reason)));
+        become(AccountStatus.BLOCKED);
+    }
+
+    /** ACC-BR-10: the system deletes a blocked account on its due day, and no other. */
+    public void deleteWhenDue(LocalDate today) {
+        if (block.filter(current -> current.isDueOn(today)).isEmpty()) {
+            throw new IllegalStateException("Account " + id.value() + " is not due for deletion");
+        }
+        delete();
+    }
+
+    /** ACC-DEC-21: the email and the password are erased at once; only the ID is remembered. */
+    private void delete() {
+        become(AccountStatus.DELETED);
+        email = Optional.empty();
+        passwordHash = Optional.empty();
+        firstPasswordOffer = false;
+    }
+
+    private void become(AccountStatus next) {
+        if (!status.mayBecome(next)) {
+            throw new IllegalStateException("An account that is " + status + " can't become " + next);
+        }
+        status = next;
+    }
+
+    private void requireNotBlocked() {
+        if (status == AccountStatus.BLOCKED) {
+            throw new AlreadyBlockedException();
+        }
     }
 
     /** NEWS-DEC-47: nobody governs a System Administrator here, and only one of them governs an Administrator. */
@@ -222,11 +270,13 @@ public final class Account {
         return version;
     }
 
-    public EmailAddress email() {
+    /** Empty once the account is deleted. */
+    public Optional<EmailAddress> email() {
         return email;
     }
 
-    public PasswordHash passwordHash() {
+    /** Empty once the account is deleted. */
+    public Optional<PasswordHash> passwordHash() {
         return passwordHash;
     }
 
@@ -245,6 +295,10 @@ public final class Account {
     /** Whether a staff member still has to answer the offer to replace the password they were given. */
     public boolean firstPasswordOffer() {
         return firstPasswordOffer;
+    }
+
+    public Optional<Block> block() {
+        return block;
     }
 
     public long signInNumber() {
