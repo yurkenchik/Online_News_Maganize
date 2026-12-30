@@ -44,6 +44,22 @@ public final class Browser {
         return send("DELETE", path, null, newKey());
     }
 
+    /** What a form on another site can send: any text, but never as JSON. */
+    public int postAs(String contentType, String path, String body) {
+        try {
+            HttpRequest request = HttpRequest.newBuilder(URI.create(baseUrl + path))
+                    .header("Content-Type", contentType)
+                    .POST(BodyPublishers.ofString(body))
+                    .build();
+            return HTTP.send(request, BodyHandlers.discarding()).statusCode();
+        } catch (IOException failure) {
+            throw new IllegalStateException(failure);
+        } catch (InterruptedException interrupted) {
+            Thread.currentThread().interrupt();
+            throw new IllegalStateException(interrupted);
+        }
+    }
+
     /** Sends a request under a key the test chose, so the same request can be repeated. */
     public Answer send(String method, String path, Object body, String idempotencyKey) {
         try {

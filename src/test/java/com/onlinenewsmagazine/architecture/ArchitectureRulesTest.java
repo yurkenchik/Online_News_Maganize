@@ -1,5 +1,7 @@
 package com.onlinenewsmagazine.architecture;
 
+import static com.tngtech.archunit.core.domain.JavaClass.Predicates.resideInAPackage;
+import static com.tngtech.archunit.core.domain.JavaClass.Predicates.resideOutsideOfPackage;
 import static com.tngtech.archunit.lang.syntax.ArchRuleDefinition.classes;
 import static com.tngtech.archunit.lang.syntax.ArchRuleDefinition.fields;
 import static com.tngtech.archunit.lang.syntax.ArchRuleDefinition.noClasses;
@@ -9,6 +11,8 @@ import com.tngtech.archunit.core.domain.JavaClasses;
 import com.tngtech.archunit.core.importer.ClassFileImporter;
 import com.tngtech.archunit.core.importer.ImportOption;
 import com.tngtech.archunit.lang.ArchRule;
+import java.util.List;
+import java.util.Map;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 
@@ -45,6 +49,18 @@ class ArchitectureRulesTest {
 
     private static final String BASE_PACKAGE = "com.onlinenewsmagazine";
 
+    private static final List<String> CONTEXTS = List.of(
+            "accounts",
+            "advertising",
+            "editorial",
+            "engagement",
+            "newsfeed",
+            "notifications",
+            "personalisation",
+            "platform",
+            "subscriptions",
+            "userprofile");
+
     private static JavaClasses classesUnderTest;
 
     @BeforeAll
@@ -59,9 +75,6 @@ class ArchitectureRulesTest {
     void layers_only_depend_inward() {
         ArchRule rule = layeredArchitecture()
                 .consideringOnlyDependenciesInLayers()
-                // Bootstrap: layers are still empty, and layeredArchitecture() checks for that on its own
-                // (archunit.properties does not cover it). Remove once the first bounded context lands.
-                .withOptionalLayers(true)
                 .layer("Domain")
                 .definedBy("..domain..")
                 .layer("Application")
@@ -160,5 +173,141 @@ class ArchitectureRulesTest {
                 .resideInAnyPackage("..domain..", "..application..", "..infrastructure..", "..presentation..")
                 .because("ARC-160: package-by-layer-within-context — no orphan packages.")
                 .check(classesUnderTest);
+    }
+
+    // AR-02 — a context reaches another one only from its infrastructure, and only through what is published.
+    @Test
+    void contexts_meet_only_through_published_contracts() {
+        for (String caller : contextsWithCode()) {
+            for (String callee : contextsWithCode()) {
+                if (caller.equals(callee) || callee.equals("platform")) {
+                    continue;
+                }
+                noClasses()
+                        .that()
+                        .resideInAPackage(inside(caller))
+                        .and()
+                        .resideOutsideOfPackage(inside(caller + ".infrastructure"))
+                        .should()
+                        .dependOnClassesThat()
+                        .resideInAPackage(inside(callee))
+                        .because("AR-02: only the infrastructure of " + caller + " talks to " + callee)
+                        .check(classesUnderTest);
+                noClasses()
+                        .that()
+                        .resideInAPackage(inside(caller))
+                        .should()
+                        .dependOnClassesThat(resideInAPackage(inside(callee))
+                                .and(resideOutsideOfPackage(inside(callee + ".application.published"))))
+                        .because("AR-02: " + callee + " is used only through application.published")
+                        .check(classesUnderTest);
+            }
+        }
+    }
+
+    // AR-02 — platform serves the modules: its ports are implemented in their infrastructure, and their
+    // presentation uses only what platform publishes.
+    @Test
+    void platform_is_used_through_its_ports_and_published_contracts() {
+        for (String caller : contextsWithCode()) {
+            if (caller.equals("platform")) {
+                continue;
+            }
+            noClasses()
+                    .that()
+                    .resideInAnyPackage(inside(caller + ".domain"), inside(caller + ".application"))
+                    .should()
+                    .dependOnClassesThat()
+                    .resideInAPackage(inside("platform"))
+                    .check(classesUnderTest);
+            noClasses()
+                    .that()
+                    .resideInAPackage(inside(caller + ".presentation"))
+                    .should()
+                    .dependOnClassesThat(resideInAPackage(inside("platform"))
+                            .and(resideOutsideOfPackage(inside("platform.application.published"))))
+                    .check(classesUnderTest);
+            noClasses()
+                    .that()
+                    .resideInAPackage(inside(caller + ".infrastructure"))
+                    .should()
+                    .dependOnClassesThat()
+                    .resideInAnyPackage(
+                            inside("platform.infrastructure"),
+                            inside("platform.presentation"),
+                            inside("platform.application.usecase"))
+                    .check(classesUnderTest);
+        }
+    }
+
+    // NEWS-FR-02 — platform knows no module, and Accounts knows no other business module.
+    @Test
+    void platform_and_accounts_know_no_business_module() {
+        noClasses()
+                .that()
+                .resideInAPackage(inside("platform"))
+                .should()
+                .dependOnClassesThat()
+                .resideInAnyPackage(CONTEXTS.stream()
+                        .filter(context -> !context.equals("platform"))
+                        .map(ArchitectureRulesTest::inside)
+                        .toArray(String[]::new))
+                .check(classesUnderTest);
+        noClasses()
+                .that()
+                .resideInAPackage(inside("accounts"))
+                .should()
+                .dependOnClassesThat()
+                .resideInAnyPackage(CONTEXTS.stream()
+                        .filter(context -> !context.equals("platform") && !context.equals("accounts"))
+                        .map(ArchitectureRulesTest::inside)
+                        .toArray(String[]::new))
+                .check(classesUnderTest);
+    }
+
+    // AR-03 — ports and repositories are interfaces of the domain; adapters sit in the infrastructure.
+    @Test
+    void ports_are_in_the_domain_and_adapters_in_the_infrastructure() {
+        classes()
+                .that()
+                .resideInAnyPackage("..domain.port..", "..domain.repository..")
+                .should()
+                .beInterfaces()
+                .check(classesUnderTest);
+        classes()
+                .that()
+                .haveSimpleNameEndingWith("Adapter")
+                .should()
+                .resideInAPackage("..infrastructure..")
+                .check(classesUnderTest);
+    }
+
+    // AR-11 — a vendor's classes are seen only in that vendor's folder; the composition root wires them.
+    @Test
+    void vendor_classes_stay_in_their_vendor_folder() {
+        Map<String, String> folderOfVendor = Map.of(
+                "com.nimbusds..", "..infrastructure.vendors.nimbus..",
+                "org.bouncycastle..", "..infrastructure.vendors.bouncycastle..",
+                "org.springframework.jdbc..", "..infrastructure.vendors.postgresql..");
+        folderOfVendor.forEach((vendor, folder) -> noClasses()
+                .that()
+                .resideOutsideOfPackages(folder, BASE_PACKAGE)
+                .should()
+                .dependOnClassesThat()
+                .resideInAPackage(vendor)
+                .because("AR-11: " + vendor + " belongs in " + folder)
+                .check(classesUnderTest));
+    }
+
+    private static String inside(String path) {
+        return BASE_PACKAGE + "." + path + "..";
+    }
+
+    /** A module joins these rules with its first class. */
+    private static List<String> contextsWithCode() {
+        return CONTEXTS.stream()
+                .filter(context -> classesUnderTest.stream()
+                        .anyMatch(type -> type.getPackageName().startsWith(BASE_PACKAGE + "." + context + ".")))
+                .toList();
     }
 }

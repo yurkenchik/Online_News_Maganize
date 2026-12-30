@@ -7,7 +7,13 @@ import com.onlinenewsmagazine.support.Browser;
 import com.onlinenewsmagazine.support.MagazineTest;
 import java.time.Duration;
 import java.util.List;
+import java.util.Map;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.ValueSource;
+import org.springframework.boot.test.system.CapturedOutput;
+import org.springframework.boot.test.system.OutputCaptureExtension;
 
 /** ACC-BR-04: a person signs in with their email and password. */
 class ACCBR04SignInTest extends MagazineTest {
@@ -109,5 +115,34 @@ class ACCBR04SignInTest extends MagazineTest {
         }
 
         assertThat(signIn(reader, email, GOOD_PASSWORD).status()).isEqualTo(201);
+    }
+
+    // ACC-BR-04-E2E-TST-02
+    @ParameterizedTest
+    @ValueSource(strings = {"text/plain", "application/x-www-form-urlencoded", "multipart/form-data; boundary=x"})
+    void only_json_is_accepted_so_a_form_on_another_site_cannot_sign_anyone_in(String contentType) {
+        String email = newEmail();
+        signUp(newBrowser(), email, GOOD_PASSWORD);
+        String credentials = "{\"email\":\"" + email + "\",\"password\":\"" + GOOD_PASSWORD + "\"}";
+
+        assertThat(newBrowser().postAs(contentType, "/v1/accounts/sessions", credentials))
+                .isEqualTo(415);
+        assertThat(newBrowser().postAs("application/json", "/v1/accounts/sessions", credentials))
+                .isEqualTo(201);
+    }
+
+    // ACC-BR-04-E2E-TST-01
+    @Test
+    @ExtendWith(OutputCaptureExtension.class)
+    void no_log_line_holds_a_password_a_token_or_a_hash(CapturedOutput output) {
+        Browser reader = signedInReader();
+        String token = reader.cookies().get("magazine_token");
+        signIn(newBrowser(), me(reader).text("email"), "Wrong-Paper-9");
+        reader.put("/v1/accounts/me/password", Map.of("newPassword", "Evening-Paper-2"));
+        reader.delete("/v1/accounts/me");
+
+        assertThat(output.getAll())
+                .contains("A module failed to handle an event") // the log is really captured
+                .doesNotContain(GOOD_PASSWORD, "Wrong-Paper-9", "Evening-Paper-2", token, "argon2");
     }
 }

@@ -70,8 +70,7 @@ const magazine = (() => {
 
     function explain(answer) {
         const body = answer.body || {};
-        const details = body.details && body.details.length ? ' Missing: ' + body.details.join('; ') + '.' : '';
-        return (body.message || body.detail || 'Something went wrong. Please try again.') + details;
+        return body.message || body.detail || 'Something went wrong. Please try again.';
     }
 
     /**
