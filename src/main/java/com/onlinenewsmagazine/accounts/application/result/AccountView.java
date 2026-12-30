@@ -9,13 +9,18 @@ import java.util.UUID;
 
 /** What a person sees of an account. */
 public record AccountView(
-        UUID accountId, String email, List<Role> roles, Optional<AdministratorLevel> administratorLevel) {
+        UUID accountId,
+        String email,
+        List<Role> roles,
+        Optional<AdministratorLevel> administratorLevel,
+        boolean firstPasswordOffer) {
 
     public static AccountView of(Account account) {
         return new AccountView(
                 account.id().value(),
                 account.email().value(),
                 account.roles().stream().sorted().toList(),
-                account.administratorLevel());
+                account.administratorLevel(),
+                account.firstPasswordOffer());
     }
 }

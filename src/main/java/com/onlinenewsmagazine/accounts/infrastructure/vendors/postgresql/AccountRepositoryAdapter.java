@@ -29,7 +29,7 @@ public final class AccountRepositoryAdapter implements AccountRepository {
     private static final String SELECT =
             """
             SELECT id, opened_by, opened_at, version, email, password_hash, roles, administrator_level, status,
-                sign_in_number
+                sign_in_number, first_password_offer
             FROM accounts.account
             """;
 
@@ -82,9 +82,9 @@ public final class AccountRepositoryAdapter implements AccountRepository {
                         account,
                         """
                         INSERT INTO accounts.account (id, opened_by, opened_at, version, email, password_hash, roles,
-                            administrator_level, status, sign_in_number)
+                            administrator_level, status, sign_in_number, first_password_offer)
                         VALUES (:id, :openedBy, :openedAt, 1, :email, :passwordHash, :roles,
-                            :administratorLevel, :status, :signInNumber)
+                            :administratorLevel, :status, :signInNumber, :firstPasswordOffer)
                         """)
                 .param("openedBy", account.openedBy().name())
                 .param("openedAt", account.openedAt().atOffset(ZoneOffset.UTC))
@@ -98,7 +98,7 @@ public final class AccountRepositoryAdapter implements AccountRepository {
                         UPDATE accounts.account
                         SET version = version + 1, email = :email, password_hash = :passwordHash, roles = :roles,
                             administrator_level = :administratorLevel, status = :status,
-                            sign_in_number = :signInNumber
+                            sign_in_number = :signInNumber, first_password_offer = :firstPasswordOffer
                         WHERE id = :id AND version = :version
                         """)
                 .param("version", account.version())
@@ -120,7 +120,8 @@ public final class AccountRepositoryAdapter implements AccountRepository {
                         "administratorLevel",
                         account.administratorLevel().map(Enum::name).orElse(null))
                 .param("status", account.status().name())
-                .param("signInNumber", account.signInNumber());
+                .param("signInNumber", account.signInNumber())
+                .param("firstPasswordOffer", account.firstPasswordOffer());
     }
 
     private static Account toAccount(ResultSet row, int rowNumber) throws SQLException {
@@ -134,7 +135,8 @@ public final class AccountRepositoryAdapter implements AccountRepository {
                 rolesOf(row.getString("roles")),
                 Optional.ofNullable(row.getString("administrator_level")).map(AdministratorLevel::valueOf),
                 AccountStatus.valueOf(row.getString("status")),
-                row.getLong("sign_in_number"));
+                row.getLong("sign_in_number"),
+                row.getBoolean("first_password_offer"));
     }
 
     private static Set<Role> rolesOf(String joined) {

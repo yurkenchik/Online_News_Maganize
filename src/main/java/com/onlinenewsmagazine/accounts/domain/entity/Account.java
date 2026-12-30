@@ -32,6 +32,7 @@ public final class Account {
     private Optional<AdministratorLevel> administratorLevel;
     private AccountStatus status;
     private long signInNumber;
+    private boolean firstPasswordOffer;
 
     private Account(
             AccountId id,
@@ -43,7 +44,8 @@ public final class Account {
             Set<Role> roles,
             Optional<AdministratorLevel> administratorLevel,
             AccountStatus status,
-            long signInNumber) {
+            long signInNumber,
+            boolean firstPasswordOffer) {
         this.id = id;
         this.openedBy = openedBy;
         this.openedAt = openedAt;
@@ -54,6 +56,7 @@ public final class Account {
         this.administratorLevel = administratorLevel;
         this.status = status;
         this.signInNumber = signInNumber;
+        this.firstPasswordOffer = firstPasswordOffer;
     }
 
     /** ACC-BR-01: whoever signs up is a Reader, whatever else they asked for. */
@@ -89,7 +92,18 @@ public final class Account {
             PasswordHash passwordHash,
             Set<Role> roles,
             Optional<AdministratorLevel> level) {
-        return new Account(id, openedBy, now, 0, email, passwordHash, roles, level, AccountStatus.ACTIVE, 1);
+        return new Account(
+                id,
+                openedBy,
+                now,
+                0,
+                email,
+                passwordHash,
+                roles,
+                level,
+                AccountStatus.ACTIVE,
+                1,
+                openedBy == OpenedBy.ADMINISTRATOR);
     }
 
     /** Rebuilds a saved account; nothing happens to it. */
@@ -103,9 +117,20 @@ public final class Account {
             Set<Role> roles,
             Optional<AdministratorLevel> administratorLevel,
             AccountStatus status,
-            long signInNumber) {
+            long signInNumber,
+            boolean firstPasswordOffer) {
         return new Account(
-                id, openedBy, openedAt, version, email, passwordHash, roles, administratorLevel, status, signInNumber);
+                id,
+                openedBy,
+                openedAt,
+                version,
+                email,
+                passwordHash,
+                roles,
+                administratorLevel,
+                status,
+                signInNumber,
+                firstPasswordOffer);
     }
 
     /** Any Administrator hands out Author and Editor; only a System Administrator hands out Administrator. */
@@ -133,6 +158,12 @@ public final class Account {
     public void changePassword(PasswordHash newPassword) {
         passwordHash = newPassword;
         signInNumber++;
+        firstPasswordOffer = false;
+    }
+
+    /** ACC-BR-06: the other answer to the offer is a new password. */
+    public void keepFirstPassword() {
+        firstPasswordOffer = false;
     }
 
     /** Sets exactly these roles, for an Administrator allowed to govern this person. */
@@ -209,6 +240,11 @@ public final class Account {
 
     public AccountStatus status() {
         return status;
+    }
+
+    /** Whether a staff member still has to answer the offer to replace the password they were given. */
+    public boolean firstPasswordOffer() {
+        return firstPasswordOffer;
     }
 
     public long signInNumber() {
