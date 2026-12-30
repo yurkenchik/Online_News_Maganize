@@ -21,7 +21,7 @@ class ACCBR09DeleteOwnAccountTest extends MagazineTest {
     @ParameterizedTest
     @ValueSource(strings = {"READER", "AUTHOR", "EDITOR", "ADMINISTRATOR"})
     void whoever_deletes_their_account_is_signed_out_everywhere_and_erased(String role) {
-        Browser phone = role.equals("READER") ? signedInReader() : staffMember(role);
+        Browser phone = personWith(role);
         String email = me(phone).text("email");
         String accountId = me(phone).text("accountId");
         Browser laptop = signedIn(email);

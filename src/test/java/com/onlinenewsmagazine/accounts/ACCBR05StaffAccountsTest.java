@@ -5,6 +5,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 import com.onlinenewsmagazine.support.Answer;
 import com.onlinenewsmagazine.support.Browser;
 import com.onlinenewsmagazine.support.MagazineTest;
+import java.util.Collections;
 import java.util.List;
 import java.util.Map;
 import org.junit.jupiter.api.Test;
@@ -55,6 +56,20 @@ class ACCBR05StaffAccountsTest extends MagazineTest {
                         .post("/v1/accounts/staff", credentials(newEmail(), GOOD_PASSWORD))
                         .status())
                 .isEqualTo(422);
+    }
+
+    // ACC-BR-05-E2E-TST-01
+    @Test
+    void a_role_list_with_an_empty_entry_is_refused() {
+        Browser administrator = systemAdministrator();
+        String authorId = createStaff(administrator, newEmail(), "AUTHOR").text("accountId");
+        List<String> emptyEntry = Collections.singletonList(null);
+
+        Answer creating = administrator.post(
+                "/v1/accounts/staff", Map.of("email", newEmail(), "password", GOOD_PASSWORD, "roles", emptyEntry));
+        Answer changing = administrator.put("/v1/accounts/" + authorId + "/roles", Map.of("roles", emptyEntry));
+
+        assertThat(List.of(creating.status(), changing.status())).containsOnly(400);
     }
 
     // ACC-BR-05-E2E-TST-02

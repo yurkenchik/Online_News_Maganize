@@ -19,7 +19,7 @@ class ACCBR12ChangePasswordTest extends MagazineTest {
     @ParameterizedTest
     @ValueSource(strings = {"READER", "AUTHOR", "EDITOR", "ADMINISTRATOR"})
     void only_the_new_password_works_and_this_device_stays_signed_in(String role) {
-        Browser person = role.equals("READER") ? signedInReader() : staffMember(role);
+        Browser person = personWith(role);
         String email = me(person).text("email");
 
         assertThat(changePassword(person, NEW_PASSWORD).status()).isEqualTo(204);

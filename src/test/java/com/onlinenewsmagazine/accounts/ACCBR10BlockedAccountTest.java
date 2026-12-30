@@ -82,7 +82,7 @@ class ACCBR10BlockedAccountTest extends MagazineTest {
     @ParameterizedTest
     @ValueSource(strings = {"READER", "AUTHOR", "EDITOR", "ADMINISTRATOR"})
     void a_blocked_person_of_any_role_gets_only_the_reason(String role) {
-        Browser person = role.equals("READER") ? signedInReader() : staffMember(role);
+        Browser person = personWith(role);
         String email = me(person).text("email");
 
         assertThat(block(systemAdministrator(), email, REASON).status()).isEqualTo(204);

@@ -87,6 +87,11 @@ public abstract class MagazineTest {
         return signedIn(email);
     }
 
+    /** A signed-in person who holds this one role: Readers sign up themselves, the others are created. */
+    protected Browser personWith(String role) {
+        return role.equals("READER") ? signedInReader() : staffMember(role);
+    }
+
     protected Browser signedInReader() {
         String email = newEmail();
         signUp(newBrowser(), email, GOOD_PASSWORD);

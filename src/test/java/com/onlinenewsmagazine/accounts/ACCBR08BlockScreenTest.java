@@ -8,8 +8,6 @@ import com.onlinenewsmagazine.support.MagazineTest;
 import java.time.Duration;
 import java.time.Instant;
 import org.junit.jupiter.api.Test;
-import org.junit.jupiter.params.ParameterizedTest;
-import org.junit.jupiter.params.provider.ValueSource;
 
 /** ACC-BR-08: the block screen lasts until the blocked account is deleted. */
 class ACCBR08BlockScreenTest extends MagazineTest {
@@ -19,24 +17,21 @@ class ACCBR08BlockScreenTest extends MagazineTest {
     private static final String REASON = "Insulted other readers";
 
     // ACC-BR-08-E2E-TST-01, NEWS-BR-11-E2E-TST-05
-    @ParameterizedTest
-    @ValueSource(booleans = {true, false})
-    void days_later_and_not_signed_in_the_browser_still_shows_only_the_reason(boolean sawItWhileSigningIn) {
-        Browser browser = signedInReader();
-        String email = me(browser).text("email");
+    @Test
+    void whoever_was_signed_in_when_blocked_still_sees_only_the_reason_days_later() {
+        assertStillBlockedDaysLater(browserWithBlockScreen());
+    }
+
+    // ACC-BR-08-E2E-TST-01, NEWS-BR-11-E2E-TST-05
+    @Test
+    void whoever_learned_of_the_block_while_signing_in_still_sees_only_the_reason_days_later() {
+        String email = newEmail();
+        signUp(newBrowser(), email, GOOD_PASSWORD);
         block(systemAdministrator(), email, REASON);
-        if (sawItWhileSigningIn) {
-            browser = newBrowser();
-            signIn(browser, email, GOOD_PASSWORD);
-        } else {
-            me(browser);
-        }
+        Browser browser = newBrowser();
+        signIn(browser, email, GOOD_PASSWORD);
 
-        browser.dropCookie(TOKEN);
-        clock.setTo(clock.instant().plus(Duration.ofDays(30)));
-
-        assertBlocked(me(browser));
-        assertBlocked(signUp(browser, newEmail(), GOOD_PASSWORD));
+        assertStillBlockedDaysLater(browser);
     }
 
     // ACC-BR-08-E2E-TST-01
@@ -112,6 +107,14 @@ class ACCBR08BlockScreenTest extends MagazineTest {
         me(browser);
         browser.dropCookie(TOKEN);
         return browser;
+    }
+
+    private void assertStillBlockedDaysLater(Browser notSignedIn) {
+        assertThat(notSignedIn.cookies()).doesNotContainKey(TOKEN);
+        clock.setTo(clock.instant().plus(Duration.ofDays(30)));
+
+        assertBlocked(me(notSignedIn));
+        assertBlocked(signUp(notSignedIn, newEmail(), GOOD_PASSWORD));
     }
 
     private static void assertBlocked(Answer answer) {
