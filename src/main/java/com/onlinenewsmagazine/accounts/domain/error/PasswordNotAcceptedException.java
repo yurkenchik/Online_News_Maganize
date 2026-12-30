@@ -11,7 +11,7 @@ public final class PasswordNotAcceptedException extends DomainException {
         super(
                 "accounts.password-not-accepted",
                 ErrorKind.NOT_VALID,
-                "This password can't be used: " + String.join(", ", brokenParts) + ".",
+                "This password can't be used. It needs: " + String.join(", ", brokenParts) + ".",
                 false,
                 brokenParts);
     }
