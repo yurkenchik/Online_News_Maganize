@@ -1,0 +1,18 @@
+ValidationRun::RequirementsCompliance   branch=feature/accounts   stage=Requirements
+ RC-01  One source of truth for the requirement c…mechanical   L2      GatePassed
+ RC-02  Every requirement is identified, and no I…mechanical   L2      GatePassed
+ RC-03  Exactly one classification                mechanical+judgment L2      GatePassed
+ RC-04  Every requirement has Acceptance and Testsmechanical   L2      GatePassed
+ RC-05  Acceptance is testable                    judgment     L3/4    TradeOffApplied     trade-off: Both details are parked for Design as PARK-003 and will be decided there
+ RC-06  No contradiction or open question left un…evidence     L2      GatePassed          27 question(s), all dispositioned
+ RC-07  The human narrated the major scenarios un…attestation  L1+L2   GatePassed
+ RC-09  At least two re-validation rounds, reset …mechanical+evidence L2      GatePassed
+ RC-10  New scope enters as a new requirement     mechanical+judgment L2      GatePassed          resolved by the human: The changes are clarifications under recorded decisions and I re-confirmed them, NEWS-BR-13 on 2026-12-26
+ RC-11  Each requirement is complete: owner, valu…mechanical+judgment         GatePassed
+ RC-12  Each requirement is well-formed: outcomes…judgment             GatePassed
+ RC-13  Negotiation was a real stress test        judgment             GatePassed
+ RC-14  Re-validation had distinct lenses, was re…evidence+judgment         GatePassed
+ RC-15  Every business requirement predicts a mea…evidence+judgment         TradeOffApplied     trade-off: ACC-BR-03, 04, 06 and 08 are measured by their end-to-end tests instead of the account records
+ RC-16  Scope and lifecycle are explicit: decisio…mechanical+judgment         TradeOffApplied     trade-off: NEWS-BR-08 and NEWS-BR-10 were cut by NEWS-DEC-56, and the NEWS-DEC-58 row is only a cross-reference
+ RC-17  Hardening set (advisory)                  mechanical+judgment         NeedsConsideration  mechanical validator not built (G6)
+VERDICT: GatePassed  →  Requirements gate passed

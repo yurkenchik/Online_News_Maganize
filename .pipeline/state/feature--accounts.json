@@ -10,14 +10,14 @@
     "final"
   ],
   "ladderOverrideReason": null,
-  "room": "design",
+  "room": "architecture",
   "mode": null,
   "slice": null,
   "startedAt": "2026-12-21T08:24:23.499Z",
-  "roomEnteredAt": "2026-12-30T13:18:58.989Z",
+  "roomEnteredAt": "2026-12-30T13:23:49.468Z",
   "completed": false,
   "opened": true,
-  "profileFingerprint": "b7652bb847ff91e115d5131aca65c0ca1c620ac3e184ff435496e9b430c00a4a",
+  "profileFingerprint": "13ea4f55d9f0f2b1ac55d5f1caa217649b93022f23cc25a13ab16887cf0bb72d",
   "returnTo": "testing",
   "escapes": [
     {
@@ -150,6 +150,110 @@
       "report": ".pipeline/runs/feature--accounts/2026-12-27T15-14-00.578Z-DocumentationMaintenance.txt",
       "kind": "documentation",
       "at": "2026-12-27T15:14:00.578Z"
+    },
+    {
+      "gate": "RunStart",
+      "room": "design",
+      "verdict": "GatePassed",
+      "summary": "ValidationRun::RunStart passed",
+      "openItems": [],
+      "report": ".pipeline/runs/feature--accounts/2026-12-30T13-23-33.173Z-RunStart.txt",
+      "kind": "runStart",
+      "at": "2026-12-30T13:23:33.177Z"
+    },
+    {
+      "gate": "RequirementsCompliance",
+      "room": "requirements",
+      "verdict": "GatePassed",
+      "summary": "ValidationRun::RequirementsCompliance passed",
+      "openItems": [],
+      "report": ".pipeline/runs/feature--accounts/2026-12-30T13-23-35.082Z-RequirementsCompliance.txt",
+      "kind": "gate",
+      "at": "2026-12-30T13:23:35.082Z"
+    },
+    {
+      "gate": "DocumentationMaintenance",
+      "room": "requirements",
+      "verdict": "NeedsConsideration",
+      "summary": "ValidationRun::DocumentationMaintenance: 0 Blocking failed, 0 Should-fix failed, 1 NeedsConsideration open",
+      "openItems": [
+        "DM-04"
+      ],
+      "report": ".pipeline/runs/feature--accounts/2026-12-30T13-23-36.399Z-DocumentationMaintenance.txt",
+      "kind": "documentation",
+      "at": "2026-12-30T13:23:36.399Z"
+    },
+    {
+      "gate": "RunStart",
+      "room": "design",
+      "verdict": "GatePassed",
+      "summary": "ValidationRun::RunStart passed",
+      "openItems": [],
+      "report": ".pipeline/runs/feature--accounts/2026-12-30T13-23-44.619Z-RunStart.txt",
+      "kind": "runStart",
+      "at": "2026-12-30T13:23:44.621Z"
+    },
+    {
+      "gate": "RequirementsCompliance",
+      "room": "requirements",
+      "verdict": "GatePassed",
+      "summary": "ValidationRun::RequirementsCompliance passed",
+      "openItems": [],
+      "report": ".pipeline/runs/feature--accounts/2026-12-30T13-23-46.436Z-RequirementsCompliance.txt",
+      "kind": "gate",
+      "at": "2026-12-30T13:23:46.437Z"
+    },
+    {
+      "gate": "DocumentationMaintenance",
+      "room": "requirements",
+      "verdict": "GatePassed",
+      "summary": "ValidationRun::DocumentationMaintenance passed",
+      "openItems": [],
+      "report": ".pipeline/runs/feature--accounts/2026-12-30T13-23-47.732Z-DocumentationMaintenance.txt",
+      "kind": "documentation",
+      "at": "2026-12-30T13:23:47.732Z"
+    },
+    {
+      "gate": "SystemDesign",
+      "room": "design",
+      "verdict": "GatePassed",
+      "summary": "ValidationRun::SystemDesign passed",
+      "openItems": [],
+      "report": ".pipeline/runs/feature--accounts/2026-12-30T13-23-48.069Z-SystemDesign.txt",
+      "kind": "gate",
+      "at": "2026-12-30T13:23:48.070Z"
+    },
+    {
+      "gate": "DocumentationMaintenance",
+      "room": "design",
+      "verdict": "GatePassed",
+      "summary": "ValidationRun::DocumentationMaintenance passed",
+      "openItems": [],
+      "report": ".pipeline/runs/feature--accounts/2026-12-30T13-23-49.467Z-DocumentationMaintenance.txt",
+      "kind": "documentation",
+      "at": "2026-12-30T13:23:49.468Z"
+    },
+    {
+      "gate": "Architecture",
+      "room": "architecture",
+      "verdict": "GatePassed",
+      "summary": "ValidationRun::Architecture passed",
+      "openItems": [],
+      "report": ".pipeline/runs/feature--accounts/2026-12-30T13-23-58.669Z-Architecture.txt",
+      "kind": "gate",
+      "at": "2026-12-30T13:23:58.670Z"
+    },
+    {
+      "gate": "DocumentationMaintenance",
+      "room": "architecture",
+      "verdict": "GateFailed",
+      "summary": "ValidationRun::DocumentationMaintenance: 1 Blocking failed, 0 Should-fix failed, 1 NeedsConsideration open",
+      "openItems": [
+        "DM-04"
+      ],
+      "report": ".pipeline/runs/feature--accounts/2026-12-30T13-23-59.940Z-DocumentationMaintenance.txt",
+      "kind": "documentation",
+      "at": "2026-12-30T13:23:59.941Z"
     }
   ],
   "parked": [
@@ -434,6 +538,68 @@
       "at": "2026-12-30T13:21:00.897Z",
       "event": "park",
       "detail": "PARK-004 for the roadmap: Production-grade shared parts: saved events with retries (outbox), idempotency keys, a rate limit per client, JSON logs with a request ID (NEWS-DEC-75)"
+    },
+    {
+      "at": "2026-12-30T13:23:33.177Z",
+      "event": "runStart",
+      "detail": "Run start · GatePassed"
+    },
+    {
+      "at": "2026-12-30T13:23:35.082Z",
+      "event": "gate",
+      "detail": "Requirements · GatePassed"
+    },
+    {
+      "at": "2026-12-30T13:23:36.399Z",
+      "event": "documentation",
+      "detail": "Requirements · NeedsConsideration"
+    },
+    {
+      "at": "2026-12-30T13:23:44.621Z",
+      "event": "runStart",
+      "detail": "Run start · GatePassed"
+    },
+    {
+      "at": "2026-12-30T13:23:46.437Z",
+      "event": "gate",
+      "detail": "Requirements · GatePassed"
+    },
+    {
+      "at": "2026-12-30T13:23:47.732Z",
+      "event": "documentation",
+      "detail": "Requirements · GatePassed"
+    },
+    {
+      "at": "2026-12-30T13:23:47.732Z",
+      "event": "profile",
+      "detail": "changed profile accepted after re-running RunStart and the passed gates"
+    },
+    {
+      "at": "2026-12-30T13:23:48.070Z",
+      "event": "gate",
+      "detail": "Design · GatePassed"
+    },
+    {
+      "at": "2026-12-30T13:23:49.468Z",
+      "event": "documentation",
+      "detail": "Design · GatePassed"
+    },
+    {
+      "at": "2026-12-30T13:23:49.468Z",
+      "event": "advance",
+      "detail": "entered Architecture",
+      "head": "0ba9adaaf01422f1e0a413f72a30cb8bae328151",
+      "room": "architecture"
+    },
+    {
+      "at": "2026-12-30T13:23:58.670Z",
+      "event": "gate",
+      "detail": "Architecture · GatePassed"
+    },
+    {
+      "at": "2026-12-30T13:23:59.941Z",
+      "event": "documentation",
+      "detail": "Architecture · GateFailed"
     }
   ]
 }
