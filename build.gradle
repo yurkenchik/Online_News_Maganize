@@ -11,6 +11,8 @@ plugins {
 
 // The version Spring Boot 3.3 manages is too old for the API of Docker 29.
 ext['testcontainers.version'] = '1.21.4'
+// The managed driver, 42.7.4, can't reach localhost while a proxy is set, which the no-network check does.
+ext['postgresql.version'] = '42.7.13'
 
 group = 'com.onlinenewsmagazine'
 version = '0.0.1-SNAPSHOT'
