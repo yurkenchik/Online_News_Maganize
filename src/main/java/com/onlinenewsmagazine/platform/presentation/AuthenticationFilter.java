@@ -1,7 +1,8 @@
 package com.onlinenewsmagazine.platform.presentation;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
 import com.onlinenewsmagazine.platform.application.command.AuthenticateRequestCommand;
+import com.onlinenewsmagazine.platform.application.error.BlockedAtTheEdgeException;
+import com.onlinenewsmagazine.platform.application.error.SignedOutElsewhereException;
 import com.onlinenewsmagazine.platform.application.published.EdgeCookies;
 import com.onlinenewsmagazine.platform.application.result.EdgeDecision;
 import com.onlinenewsmagazine.platform.application.result.EdgeOutcome;
@@ -12,12 +13,10 @@ import jakarta.servlet.http.Cookie;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import java.io.IOException;
-import java.util.List;
 import java.util.Optional;
 import org.springframework.http.HttpHeaders;
-import org.springframework.http.HttpStatus;
-import org.springframework.http.MediaType;
 import org.springframework.web.filter.OncePerRequestFilter;
+import org.springframework.web.servlet.HandlerExceptionResolver;
 import org.springframework.web.util.WebUtils;
 
 /** The one check at the edge: every API request learns who is asking before anything else runs (NEWS-DEC-62). */
@@ -27,13 +26,15 @@ final class AuthenticationFilter extends OncePerRequestFilter {
 
     private final AuthenticateRequestUseCase authenticateRequestUseCase;
     private final EdgeCookies edgeCookies;
-    private final ObjectMapper objectMapper;
+    private final HandlerExceptionResolver handlerExceptionResolver;
 
     AuthenticationFilter(
-            AuthenticateRequestUseCase authenticateRequestUseCase, EdgeCookies edgeCookies, ObjectMapper objectMapper) {
+            AuthenticateRequestUseCase authenticateRequestUseCase,
+            EdgeCookies edgeCookies,
+            HandlerExceptionResolver handlerExceptionResolver) {
         this.authenticateRequestUseCase = authenticateRequestUseCase;
         this.edgeCookies = edgeCookies;
-        this.objectMapper = objectMapper;
+        this.handlerExceptionResolver = handlerExceptionResolver;
     }
 
     @Override
@@ -44,8 +45,14 @@ final class AuthenticationFilter extends OncePerRequestFilter {
     @Override
     protected void doFilterInternal(HttpServletRequest request, HttpServletResponse response, FilterChain chain)
             throws ServletException, IOException {
-        EdgeOutcome outcome = authenticateRequestUseCase.execute(new AuthenticateRequestCommand(
-                cookie(request, EdgeCookies.TOKEN), cookie(request, EdgeCookies.BLOCK_MARK)));
+        EdgeOutcome outcome;
+        try {
+            outcome = authenticateRequestUseCase.execute(new AuthenticateRequestCommand(
+                    cookie(request, EdgeCookies.TOKEN), cookie(request, EdgeCookies.BLOCK_MARK)));
+        } catch (RuntimeException failure) {
+            refuse(request, response, failure);
+            return;
+        }
         if (outcome.blockEnded()) {
             response.addHeader(HttpHeaders.SET_COOKIE, edgeCookies.blockEnded());
         }
@@ -57,23 +64,20 @@ final class AuthenticationFilter extends OncePerRequestFilter {
             }
             case EdgeDecision.Blocked blocked -> {
                 response.addHeader(HttpHeaders.SET_COOKIE, edgeCookies.blocked(blocked.accountId()));
-                refuse(response, HttpStatus.FORBIDDEN, new ErrorResponse("blocked", blocked.reason(), List.of()));
+                refuse(request, response, new BlockedAtTheEdgeException(blocked.reason()));
             }
             case EdgeDecision.SignedOutElsewhere gone -> {
                 response.addHeader(HttpHeaders.SET_COOKIE, edgeCookies.signedOut());
-                refuse(
-                        response,
-                        HttpStatus.UNAUTHORIZED,
-                        new ErrorResponse(
-                                "platform.signed-out", "You were signed out. Please sign in again.", List.of()));
+                refuse(request, response, new SignedOutElsewhereException());
             }
         }
     }
 
-    private void refuse(HttpServletResponse response, HttpStatus status, ErrorResponse answer) throws IOException {
-        response.setStatus(status.value());
-        response.setContentType(MediaType.APPLICATION_JSON_VALUE);
-        objectMapper.writeValue(response.getOutputStream(), answer);
+    /** The filter runs before the controllers, so it hands its refusals to the same ErrorMapper itself. */
+    private void refuse(HttpServletRequest request, HttpServletResponse response, RuntimeException refusal) {
+        if (handlerExceptionResolver.resolveException(request, response, null, refusal) == null) {
+            throw refusal;
+        }
     }
 
     private static Optional<String> cookie(HttpServletRequest request, String name) {

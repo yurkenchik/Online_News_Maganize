@@ -49,7 +49,7 @@ class ACCFR03DeletionMadeKnownTest extends MagazineTest {
         awaitDeleted(email);
 
         assertThat(ask(accountId)).isEqualTo(new AccountAnswer.Deleted(accountId));
-        assertThat(receivedEvents.of("accounts.deleted", accountId.value().toString()))
+        assertThat(receivedEvents.awaitOf("accounts.deleted", accountId.value().toString()))
                 .hasSize(1);
     }
 
@@ -79,7 +79,7 @@ class ACCFR03DeletionMadeKnownTest extends MagazineTest {
 
         reader.delete("/v1/accounts/me");
 
-        assertThat(receivedEvents.of("accounts.deleted", accountId))
+        assertThat(receivedEvents.awaitOf("accounts.deleted", accountId))
                 .singleElement()
                 .satisfies(event -> {
                     assertThat(event.eventId()).isNotBlank();
@@ -96,17 +96,21 @@ class ACCFR03DeletionMadeKnownTest extends MagazineTest {
         String email = newEmail();
         String reader = signUp(newBrowser(), email, GOOD_PASSWORD).text("accountId");
         String author = createStaff(systemAdministrator(), newEmail(), "AUTHOR").text("accountId");
+        receivedEvents.awaitOf("accounts.created", author);
         int before = receivedEvents.count();
 
         signUp(newBrowser(), email, GOOD_PASSWORD);
 
-        assertThat(receivedEvents.count()).isEqualTo(before);
-        assertThat(receivedEvents.of("accounts.created", reader))
+        // Events arrive in order: once the next account's event is here, a refused one's would be too.
+        String next = signUp(newBrowser(), newEmail(), GOOD_PASSWORD).text("accountId");
+        receivedEvents.awaitOf("accounts.created", next);
+        assertThat(receivedEvents.count()).isEqualTo(before + 1);
+        assertThat(receivedEvents.awaitOf("accounts.created", reader))
                 .singleElement()
                 .satisfies(event -> assertThat(ReceivedEvents.payload(event).path("roles"))
                         .extracting(role -> role.asText())
                         .containsExactly("READER"));
-        assertThat(receivedEvents.of("accounts.created", author)).hasSize(1);
+        assertThat(receivedEvents.awaitOf("accounts.created", author)).hasSize(1);
     }
 
     private AccountAnswer ask(AccountId accountId) {

@@ -1,9 +1,12 @@
 package com.onlinenewsmagazine.support;
 
+import static org.awaitility.Awaitility.await;
+
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.onlinenewsmagazine.platform.domain.port.DomainEventReceiver;
 import com.onlinenewsmagazine.platform.domain.vo.DomainEventEnvelope;
+import java.time.Duration;
 import java.util.List;
 import java.util.Set;
 import java.util.concurrent.CopyOnWriteArrayList;
@@ -35,6 +38,12 @@ public final class ReceivedEvents implements DomainEventReceiver {
                 .filter(event -> event.eventType().equals(type))
                 .filter(event -> payload(event).path("accountId").asText().equals(accountId))
                 .toList();
+    }
+
+    /** Events arrive a moment after the answer: waits for the first one, then answers all there are. */
+    public List<DomainEventEnvelope> awaitOf(String type, String accountId) {
+        await().atMost(Duration.ofSeconds(5)).until(() -> !of(type, accountId).isEmpty());
+        return of(type, accountId);
     }
 
     public int count() {

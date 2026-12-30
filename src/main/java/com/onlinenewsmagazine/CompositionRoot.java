@@ -6,21 +6,21 @@ import com.onlinenewsmagazine.accounts.domain.port.PasswordHasher;
 import com.onlinenewsmagazine.accounts.domain.port.TokenIssuer;
 import com.onlinenewsmagazine.accounts.domain.repository.AccountRepository;
 import com.onlinenewsmagazine.accounts.infrastructure.AccountEventsAdapter;
+import com.onlinenewsmagazine.accounts.infrastructure.TokenIssuerAdapter;
 import com.onlinenewsmagazine.accounts.infrastructure.vendors.bouncycastle.Argon2PasswordHasher;
-import com.onlinenewsmagazine.accounts.infrastructure.vendors.nimbus.JwtTokenIssuer;
 import com.onlinenewsmagazine.accounts.infrastructure.vendors.postgresql.AccountRepositoryAdapter;
 import com.onlinenewsmagazine.accounts.infrastructure.vendors.postgresql.AccountsStandingAdapter;
 import com.onlinenewsmagazine.platform.application.published.EdgeCookies;
 import com.onlinenewsmagazine.platform.application.published.EventPublisher;
+import com.onlinenewsmagazine.platform.application.published.SignInTokenSigner;
 import com.onlinenewsmagazine.platform.domain.port.AccountStandingSource;
 import com.onlinenewsmagazine.platform.domain.port.BlockMarkSeal;
 import com.onlinenewsmagazine.platform.domain.port.DomainEventReceiver;
-import com.onlinenewsmagazine.platform.domain.port.TokenVerifier;
 import com.onlinenewsmagazine.platform.infrastructure.EdgeCookiesAdapter;
 import com.onlinenewsmagazine.platform.infrastructure.InProcessEventPublisher;
 import com.onlinenewsmagazine.platform.infrastructure.OperationLogAdapter;
 import com.onlinenewsmagazine.platform.infrastructure.vendors.nimbus.JwtBlockMarkSeal;
-import com.onlinenewsmagazine.platform.infrastructure.vendors.nimbus.JwtTokenVerifier;
+import com.onlinenewsmagazine.platform.infrastructure.vendors.nimbus.JwtSignInTokenCodec;
 import com.onlinenewsmagazine.shared.IdGenerator;
 import com.onlinenewsmagazine.shared.OperationLog;
 import java.time.Clock;
@@ -81,13 +81,13 @@ public class CompositionRoot {
     }
 
     @Bean
-    public TokenIssuer tokenIssuer(EdgeSettings edgeSettings) {
-        return new JwtTokenIssuer(edgeSettings.keyBytes());
+    public TokenIssuer tokenIssuer(SignInTokenSigner signInTokenSigner) {
+        return new TokenIssuerAdapter(signInTokenSigner);
     }
 
     @Bean
-    public TokenVerifier tokenVerifier(EdgeSettings edgeSettings, Clock clock) {
-        return new JwtTokenVerifier(edgeSettings.keyBytes(), clock);
+    public JwtSignInTokenCodec signInTokenCodec(EdgeSettings edgeSettings, Clock clock) {
+        return new JwtSignInTokenCodec(edgeSettings.keyBytes(), clock);
     }
 
     @Bean
