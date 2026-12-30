@@ -51,6 +51,8 @@ dependencies {
 
 tasks.named('test') {
     useJUnitPlatform()
+    // Test classes run side by side; every fork has its own server and its own throwaway database.
+    maxParallelForks = Math.min(3, Math.max(1, Runtime.runtime.availableProcessors().intdiv(2)))
     // The settings the server reads from its environment; the jdbc:tc address starts the throwaway database.
     environment 'DATABASE_URL', 'jdbc:tc:postgresql:16-alpine:///magazine'
     environment 'DATABASE_USER', 'test'
