@@ -10,15 +10,15 @@
     "final"
   ],
   "ladderOverrideReason": null,
-  "room": "architecture",
-  "mode": null,
+  "room": "testing",
+  "mode": "blue",
   "slice": null,
   "startedAt": "2026-12-21T08:24:23.499Z",
-  "roomEnteredAt": "2026-12-30T13:23:49.468Z",
+  "roomEnteredAt": "2026-12-30T13:29:14.788Z",
   "completed": false,
   "opened": true,
   "profileFingerprint": "13ea4f55d9f0f2b1ac55d5f1caa217649b93022f23cc25a13ab16887cf0bb72d",
-  "returnTo": "testing",
+  "returnTo": null,
   "escapes": [
     {
       "id": "ESC-001",
@@ -28,7 +28,7 @@
       "reason": "Owner simplified the design: daily deletion task instead of a scheduler, in-process events without outbox and retries, idempotency keys and rate limit moved to\n  the roadmap",
       "trigger": null,
       "modeAtEscape": "blue",
-      "returnedOn": null
+      "returnedOn": "2026-12-30T13:29:14.788Z"
     }
   ],
   "gates": [
@@ -254,6 +254,48 @@
       "report": ".pipeline/runs/feature--accounts/2026-12-30T13-23-59.940Z-DocumentationMaintenance.txt",
       "kind": "documentation",
       "at": "2026-12-30T13:23:59.941Z"
+    },
+    {
+      "gate": "Architecture",
+      "room": "architecture",
+      "verdict": "GatePassed",
+      "summary": "ValidationRun::Architecture passed",
+      "openItems": [],
+      "report": ".pipeline/runs/feature--accounts/2026-12-30T13-29-03.251Z-Architecture.txt",
+      "kind": "gate",
+      "at": "2026-12-30T13:29:03.255Z"
+    },
+    {
+      "gate": "DocumentationMaintenance",
+      "room": "architecture",
+      "verdict": "NeedsConsideration",
+      "summary": "ValidationRun::DocumentationMaintenance: 0 Blocking failed, 0 Should-fix failed, 1 NeedsConsideration open",
+      "openItems": [
+        "DM-04"
+      ],
+      "report": ".pipeline/runs/feature--accounts/2026-12-30T13-29-04.522Z-DocumentationMaintenance.txt",
+      "kind": "documentation",
+      "at": "2026-12-30T13:29:04.523Z"
+    },
+    {
+      "gate": "Architecture",
+      "room": "architecture",
+      "verdict": "GatePassed",
+      "summary": "ValidationRun::Architecture passed",
+      "openItems": [],
+      "report": ".pipeline/runs/feature--accounts/2026-12-30T13-29-13.503Z-Architecture.txt",
+      "kind": "gate",
+      "at": "2026-12-30T13:29:13.505Z"
+    },
+    {
+      "gate": "DocumentationMaintenance",
+      "room": "architecture",
+      "verdict": "GatePassed",
+      "summary": "ValidationRun::DocumentationMaintenance passed",
+      "openItems": [],
+      "report": ".pipeline/runs/feature--accounts/2026-12-30T13-29-14.788Z-DocumentationMaintenance.txt",
+      "kind": "documentation",
+      "at": "2026-12-30T13:29:14.788Z"
     }
   ],
   "parked": [
@@ -600,6 +642,33 @@
       "at": "2026-12-30T13:23:59.941Z",
       "event": "documentation",
       "detail": "Architecture · GateFailed"
+    },
+    {
+      "at": "2026-12-30T13:29:03.255Z",
+      "event": "gate",
+      "detail": "Architecture · GatePassed"
+    },
+    {
+      "at": "2026-12-30T13:29:04.523Z",
+      "event": "documentation",
+      "detail": "Architecture · NeedsConsideration"
+    },
+    {
+      "at": "2026-12-30T13:29:13.505Z",
+      "event": "gate",
+      "detail": "Architecture · GatePassed"
+    },
+    {
+      "at": "2026-12-30T13:29:14.788Z",
+      "event": "documentation",
+      "detail": "Architecture · GatePassed"
+    },
+    {
+      "at": "2026-12-30T13:29:14.788Z",
+      "event": "advance",
+      "detail": "entered Testing (returned from Escape)",
+      "head": "db28417942c00ad2d8794801ecc4795499c61bd1",
+      "room": "testing"
     }
   ]
 }
