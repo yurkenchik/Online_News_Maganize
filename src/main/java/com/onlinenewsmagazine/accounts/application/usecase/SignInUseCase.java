@@ -1,5 +1,6 @@
 package com.onlinenewsmagazine.accounts.application.usecase;
 
+import com.onlinenewsmagazine.accounts.application.command.SignInCommand;
 import com.onlinenewsmagazine.accounts.application.result.AccountView;
 import com.onlinenewsmagazine.accounts.application.result.SignedIn;
 import com.onlinenewsmagazine.accounts.domain.entity.Account;
@@ -18,7 +19,7 @@ import org.springframework.stereotype.Service;
 
 /** ACC-BR-04: recognises a returning person by their email and password, and gives their browser a token. */
 @Service
-public class SignIn {
+public class SignInUseCase {
 
     private final AccountRepository accounts;
     private final PasswordHasher passwords;
@@ -26,7 +27,7 @@ public class SignIn {
     private final Clock clock;
     private final PasswordHash nobodysPassword;
 
-    public SignIn(AccountRepository accounts, PasswordHasher passwords, TokenIssuer tokens, Clock clock) {
+    public SignInUseCase(AccountRepository accounts, PasswordHasher passwords, TokenIssuer tokens, Clock clock) {
         this.accounts = accounts;
         this.passwords = passwords;
         this.tokens = tokens;
@@ -34,11 +35,11 @@ public class SignIn {
         this.nobodysPassword = passwords.hash(new NewPassword("Nobody-has-1"));
     }
 
-    public SignedIn execute(String email, String password) {
-        Optional<Account> found = findByEmail(email);
+    public SignedIn execute(SignInCommand command) {
+        Optional<Account> found = findByEmail(command.email());
         // An unknown email costs one check too, so the time taken doesn't tell which emails have an account.
-        boolean matches =
-                passwords.matches(password, found.flatMap(Account::passwordHash).orElse(nobodysPassword));
+        boolean matches = passwords.matches(
+                command.password(), found.flatMap(Account::passwordHash).orElse(nobodysPassword));
         Account account = found.filter(known -> matches).orElseThrow(WrongSignInDetailsException::new);
         account.block().ifPresent(block -> {
             throw new BlockedException(account.id(), block.reason());

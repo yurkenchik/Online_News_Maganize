@@ -1,10 +1,10 @@
 package com.onlinenewsmagazine.accounts.presentation;
 
-import com.onlinenewsmagazine.accounts.application.result.AccountView;
-import com.onlinenewsmagazine.accounts.application.usecase.ChangePassword;
-import com.onlinenewsmagazine.accounts.application.usecase.DeleteOwnAccount;
-import com.onlinenewsmagazine.accounts.application.usecase.GetOwnAccount;
-import com.onlinenewsmagazine.accounts.application.usecase.KeepFirstPassword;
+import com.onlinenewsmagazine.accounts.application.command.ChangePasswordCommand;
+import com.onlinenewsmagazine.accounts.application.usecase.ChangePasswordUseCase;
+import com.onlinenewsmagazine.accounts.application.usecase.DeleteOwnAccountUseCase;
+import com.onlinenewsmagazine.accounts.application.usecase.GetOwnAccountUseCase;
+import com.onlinenewsmagazine.accounts.application.usecase.KeepFirstPasswordUseCase;
 import com.onlinenewsmagazine.platform.application.published.EdgeCookies;
 import com.onlinenewsmagazine.shared.Actor;
 import org.springframework.http.HttpHeaders;
@@ -23,39 +23,39 @@ import org.springframework.web.bind.annotation.RestController;
 @RequestMapping("/v1/accounts/me")
 class OwnAccountController {
 
-    private final GetOwnAccount getOwnAccount;
-    private final ChangePassword changePassword;
-    private final KeepFirstPassword keepFirstPassword;
-    private final DeleteOwnAccount deleteOwnAccount;
+    private final GetOwnAccountUseCase getOwnAccountUseCase;
+    private final ChangePasswordUseCase changePasswordUseCase;
+    private final KeepFirstPasswordUseCase keepFirstPasswordUseCase;
+    private final DeleteOwnAccountUseCase deleteOwnAccountUseCase;
     private final EdgeCookies cookies;
 
     OwnAccountController(
-            GetOwnAccount getOwnAccount,
-            ChangePassword changePassword,
-            KeepFirstPassword keepFirstPassword,
-            DeleteOwnAccount deleteOwnAccount,
+            GetOwnAccountUseCase getOwnAccountUseCase,
+            ChangePasswordUseCase changePasswordUseCase,
+            KeepFirstPasswordUseCase keepFirstPasswordUseCase,
+            DeleteOwnAccountUseCase deleteOwnAccountUseCase,
             EdgeCookies cookies) {
-        this.getOwnAccount = getOwnAccount;
-        this.changePassword = changePassword;
-        this.keepFirstPassword = keepFirstPassword;
-        this.deleteOwnAccount = deleteOwnAccount;
+        this.getOwnAccountUseCase = getOwnAccountUseCase;
+        this.changePasswordUseCase = changePasswordUseCase;
+        this.keepFirstPasswordUseCase = keepFirstPasswordUseCase;
+        this.deleteOwnAccountUseCase = deleteOwnAccountUseCase;
         this.cookies = cookies;
     }
 
     @GetMapping
-    AccountView me(Actor actor) {
-        return getOwnAccount.execute(actor);
+    AccountResponse me(Actor actor) {
+        return AccountResponse.of(getOwnAccountUseCase.execute(actor));
     }
 
     @PutMapping("/first-password-offer")
     @ResponseStatus(HttpStatus.NO_CONTENT)
-    void keepFirstPassword(@RequestBody FirstPasswordAnswer keep, Actor actor) {
-        keepFirstPassword.execute(actor);
+    void keepFirstPassword(@RequestBody FirstPasswordOfferRequest request, Actor actor) {
+        keepFirstPasswordUseCase.execute(actor);
     }
 
     @DeleteMapping
     ResponseEntity<Void> delete(Actor actor) {
-        deleteOwnAccount.execute(actor);
+        deleteOwnAccountUseCase.execute(actor);
         return ResponseEntity.noContent()
                 .header(HttpHeaders.SET_COOKIE, cookies.signedOut())
                 .build();
@@ -63,7 +63,7 @@ class OwnAccountController {
 
     @PutMapping("/password")
     ResponseEntity<Void> changePassword(@RequestBody NewPasswordRequest request, Actor actor) {
-        String token = changePassword.execute(request.newPassword(), actor);
+        String token = changePasswordUseCase.execute(new ChangePasswordCommand(request.newPassword(), actor));
         return ResponseEntity.noContent()
                 .header(HttpHeaders.SET_COOKIE, cookies.signedIn(token))
                 .build();

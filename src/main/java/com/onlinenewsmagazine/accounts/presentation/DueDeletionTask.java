@@ -1,7 +1,7 @@
 package com.onlinenewsmagazine.accounts.presentation;
 
-import com.onlinenewsmagazine.accounts.application.usecase.DeleteDueAccount;
-import com.onlinenewsmagazine.accounts.application.usecase.FindDueAccounts;
+import com.onlinenewsmagazine.accounts.application.usecase.DeleteDueAccountUseCase;
+import com.onlinenewsmagazine.accounts.application.usecase.FindDueAccountsUseCase;
 import com.onlinenewsmagazine.shared.AccountId;
 import com.onlinenewsmagazine.shared.OperationLog;
 import java.util.Map;
@@ -18,26 +18,29 @@ import org.springframework.stereotype.Component;
 @EnableScheduling
 class DueDeletionTask {
 
-    private final FindDueAccounts findDueAccounts;
-    private final DeleteDueAccount deleteDueAccount;
+    private final FindDueAccountsUseCase findDueAccountsUseCase;
+    private final DeleteDueAccountUseCase deleteDueAccountUseCase;
     private final OperationLog log;
 
-    DueDeletionTask(FindDueAccounts findDueAccounts, DeleteDueAccount deleteDueAccount, OperationLog log) {
-        this.findDueAccounts = findDueAccounts;
-        this.deleteDueAccount = deleteDueAccount;
+    DueDeletionTask(
+            FindDueAccountsUseCase findDueAccountsUseCase,
+            DeleteDueAccountUseCase deleteDueAccountUseCase,
+            OperationLog log) {
+        this.findDueAccountsUseCase = findDueAccountsUseCase;
+        this.deleteDueAccountUseCase = deleteDueAccountUseCase;
         this.log = log;
     }
 
     @Scheduled(cron = "${magazine.accounts.deletion-schedule}", zone = "UTC")
     @EventListener(ApplicationReadyEvent.class)
     public void deleteDueAccounts() {
-        findDueAccounts.execute().forEach(this::delete);
+        findDueAccountsUseCase.execute().forEach(this::delete);
     }
 
     /** One failure doesn't stop the others; the account is found again at the next run. */
     private void delete(AccountId accountId) {
         try {
-            deleteDueAccount.execute(accountId);
+            deleteDueAccountUseCase.execute(accountId);
             log.info("Blocked account deleted on its due day", Map.of("accountId", accountId.value()));
         } catch (RuntimeException failure) {
             log.error(

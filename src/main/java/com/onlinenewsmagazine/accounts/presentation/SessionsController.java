@@ -1,8 +1,8 @@
 package com.onlinenewsmagazine.accounts.presentation;
 
-import com.onlinenewsmagazine.accounts.application.result.AccountView;
+import com.onlinenewsmagazine.accounts.application.command.SignInCommand;
 import com.onlinenewsmagazine.accounts.application.result.SignedIn;
-import com.onlinenewsmagazine.accounts.application.usecase.SignIn;
+import com.onlinenewsmagazine.accounts.application.usecase.SignInUseCase;
 import com.onlinenewsmagazine.accounts.domain.error.BlockedException;
 import com.onlinenewsmagazine.platform.application.published.EdgeCookies;
 import jakarta.servlet.http.HttpServletResponse;
@@ -20,19 +20,19 @@ import org.springframework.web.bind.annotation.RestController;
 @RequestMapping("/v1/accounts/sessions")
 class SessionsController {
 
-    private final SignIn signIn;
+    private final SignInUseCase signInUseCase;
     private final EdgeCookies cookies;
 
-    SessionsController(SignIn signIn, EdgeCookies cookies) {
-        this.signIn = signIn;
+    SessionsController(SignInUseCase signInUseCase, EdgeCookies cookies) {
+        this.signInUseCase = signInUseCase;
         this.cookies = cookies;
     }
 
     @PostMapping
-    ResponseEntity<AccountView> signIn(@RequestBody Credentials credentials, HttpServletResponse response) {
+    ResponseEntity<AccountResponse> signIn(@RequestBody SignInRequest request, HttpServletResponse response) {
         SignedIn signedIn;
         try {
-            signedIn = signIn.execute(credentials.email(), credentials.password());
+            signedIn = signInUseCase.execute(new SignInCommand(request.email(), request.password()));
         } catch (BlockedException blocked) {
             // This browser keeps showing the reason from now on, signed in or not (ACC-DEC-09).
             response.addHeader(HttpHeaders.SET_COOKIE, cookies.blocked(blocked.accountId()));
@@ -40,7 +40,7 @@ class SessionsController {
         }
         return ResponseEntity.status(HttpStatus.CREATED)
                 .header(HttpHeaders.SET_COOKIE, cookies.signedIn(signedIn.token()))
-                .body(signedIn.account());
+                .body(AccountResponse.of(signedIn.account()));
     }
 
     @DeleteMapping("/current")

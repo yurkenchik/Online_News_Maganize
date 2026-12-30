@@ -1,10 +1,13 @@
 package com.onlinenewsmagazine.accounts.presentation;
 
-import com.onlinenewsmagazine.accounts.application.result.AccountView;
-import com.onlinenewsmagazine.accounts.application.usecase.BlockAccount;
-import com.onlinenewsmagazine.accounts.application.usecase.CreateStaffAccount;
-import com.onlinenewsmagazine.accounts.application.usecase.FindAccountByEmail;
-import com.onlinenewsmagazine.accounts.application.usecase.SetRoles;
+import com.onlinenewsmagazine.accounts.application.command.BlockAccountCommand;
+import com.onlinenewsmagazine.accounts.application.command.CreateStaffAccountCommand;
+import com.onlinenewsmagazine.accounts.application.command.FindAccountByEmailQuery;
+import com.onlinenewsmagazine.accounts.application.command.SetRolesCommand;
+import com.onlinenewsmagazine.accounts.application.usecase.BlockAccountUseCase;
+import com.onlinenewsmagazine.accounts.application.usecase.CreateStaffAccountUseCase;
+import com.onlinenewsmagazine.accounts.application.usecase.FindAccountByEmailUseCase;
+import com.onlinenewsmagazine.accounts.application.usecase.SetRolesUseCase;
 import com.onlinenewsmagazine.accounts.domain.error.RolesNotValidException;
 import com.onlinenewsmagazine.shared.AccountId;
 import com.onlinenewsmagazine.shared.Actor;
@@ -25,44 +28,46 @@ import org.springframework.web.bind.annotation.RestController;
 @RequestMapping("/v1/accounts")
 class StaffController {
 
-    private final CreateStaffAccount createStaffAccount;
-    private final SetRoles setRoles;
-    private final FindAccountByEmail findAccountByEmail;
-    private final BlockAccount blockAccount;
+    private final CreateStaffAccountUseCase createStaffAccountUseCase;
+    private final SetRolesUseCase setRolesUseCase;
+    private final FindAccountByEmailUseCase findAccountByEmailUseCase;
+    private final BlockAccountUseCase blockAccountUseCase;
 
     StaffController(
-            CreateStaffAccount createStaffAccount,
-            SetRoles setRoles,
-            FindAccountByEmail findAccountByEmail,
-            BlockAccount blockAccount) {
-        this.createStaffAccount = createStaffAccount;
-        this.setRoles = setRoles;
-        this.findAccountByEmail = findAccountByEmail;
-        this.blockAccount = blockAccount;
+            CreateStaffAccountUseCase createStaffAccountUseCase,
+            SetRolesUseCase setRolesUseCase,
+            FindAccountByEmailUseCase findAccountByEmailUseCase,
+            BlockAccountUseCase blockAccountUseCase) {
+        this.createStaffAccountUseCase = createStaffAccountUseCase;
+        this.setRolesUseCase = setRolesUseCase;
+        this.findAccountByEmailUseCase = findAccountByEmailUseCase;
+        this.blockAccountUseCase = blockAccountUseCase;
     }
 
     @GetMapping(params = "email")
-    AccountView find(@RequestParam String email, Actor actor) {
-        return findAccountByEmail.execute(email, actor);
+    AccountResponse find(@RequestParam String email, Actor actor) {
+        return AccountResponse.of(findAccountByEmailUseCase.execute(new FindAccountByEmailQuery(email, actor)));
     }
 
     @PostMapping("/staff")
     @ResponseStatus(HttpStatus.CREATED)
-    AccountView createStaff(@RequestBody StaffAccountRequest request, Actor actor) {
-        return createStaffAccount.execute(request.email(), request.password(), request.roles(), actor);
+    AccountResponse createStaff(@RequestBody StaffAccountRequest request, Actor actor) {
+        return AccountResponse.of(createStaffAccountUseCase.execute(
+                new CreateStaffAccountCommand(request.email(), request.password(), request.roles(), actor)));
     }
 
     @PostMapping("/{accountId}/blocks")
     @ResponseStatus(HttpStatus.NO_CONTENT)
     void block(@PathVariable UUID accountId, @RequestBody BlockRequest request, Actor actor) {
-        blockAccount.execute(new AccountId(accountId), request.reason(), actor);
+        blockAccountUseCase.execute(new BlockAccountCommand(new AccountId(accountId), request.reason(), actor));
     }
 
     @PutMapping("/{accountId}/roles")
-    AccountView setRoles(@PathVariable UUID accountId, @RequestBody RolesRequest request, Actor actor) {
+    AccountResponse setRoles(@PathVariable UUID accountId, @RequestBody RolesRequest request, Actor actor) {
         if (request.roles() == null) {
             throw new RolesNotValidException("Say which roles the person holds; an empty list takes all away.");
         }
-        return setRoles.execute(new AccountId(accountId), request.roles(), actor);
+        return AccountResponse.of(
+                setRolesUseCase.execute(new SetRolesCommand(new AccountId(accountId), request.roles(), actor)));
     }
 }

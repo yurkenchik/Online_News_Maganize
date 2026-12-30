@@ -1,7 +1,7 @@
 package com.onlinenewsmagazine.accounts.presentation;
 
-import com.onlinenewsmagazine.accounts.application.result.AccountView;
-import com.onlinenewsmagazine.accounts.application.usecase.SignUp;
+import com.onlinenewsmagazine.accounts.application.command.SignUpCommand;
+import com.onlinenewsmagazine.accounts.application.usecase.SignUpUseCase;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
@@ -14,15 +14,15 @@ import org.springframework.web.bind.annotation.RestController;
 @RequestMapping("/v1/accounts")
 class AccountsController {
 
-    private final SignUp signUp;
+    private final SignUpUseCase signUpUseCase;
 
-    AccountsController(SignUp signUp) {
-        this.signUp = signUp;
+    AccountsController(SignUpUseCase signUpUseCase) {
+        this.signUpUseCase = signUpUseCase;
     }
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    AccountView signUp(@RequestBody Credentials credentials) {
-        return signUp.execute(credentials.email(), credentials.password());
+    AccountResponse signUp(@RequestBody SignUpRequest request) {
+        return AccountResponse.of(signUpUseCase.execute(new SignUpCommand(request.email(), request.password())));
     }
 }

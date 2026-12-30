@@ -1,5 +1,6 @@
 package com.onlinenewsmagazine.accounts.application.usecase;
 
+import com.onlinenewsmagazine.accounts.application.command.SignUpCommand;
 import com.onlinenewsmagazine.accounts.application.result.AccountView;
 import com.onlinenewsmagazine.accounts.domain.entity.Account;
 import com.onlinenewsmagazine.accounts.domain.error.EmailTakenException;
@@ -9,17 +10,14 @@ import com.onlinenewsmagazine.accounts.domain.repository.AccountRepository;
 import com.onlinenewsmagazine.accounts.domain.vo.EmailAddress;
 import com.onlinenewsmagazine.accounts.domain.vo.NewPassword;
 import com.onlinenewsmagazine.shared.AccountId;
-import com.onlinenewsmagazine.shared.Actor;
 import com.onlinenewsmagazine.shared.IdGenerator;
-import com.onlinenewsmagazine.shared.Role;
 import java.time.Clock;
-import java.util.Set;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-/** ACC-BR-05: an Administrator opens an account for a staff member, with a first password and roles. */
+/** ACC-BR-01: a Visitor opens an account with an email and a password, and nothing else. */
 @Service
-public class CreateStaffAccount {
+public class SignUpUseCase {
 
     private final AccountRepository accounts;
     private final AccountEvents events;
@@ -27,7 +25,7 @@ public class CreateStaffAccount {
     private final IdGenerator ids;
     private final Clock clock;
 
-    public CreateStaffAccount(
+    public SignUpUseCase(
             AccountRepository accounts, AccountEvents events, PasswordHasher passwords, IdGenerator ids, Clock clock) {
         this.accounts = accounts;
         this.events = events;
@@ -37,16 +35,14 @@ public class CreateStaffAccount {
     }
 
     @Transactional
-    public AccountView execute(String email, String password, Set<Role> roles, Actor actor) {
-        Account.requireMayGive(actor, roles);
-        Account.requireStaffRoles(roles);
-        EmailAddress address = new EmailAddress(email);
-        NewPassword accepted = new NewPassword(password);
+    public AccountView execute(SignUpCommand command) {
+        EmailAddress address = new EmailAddress(command.email());
+        NewPassword accepted = new NewPassword(command.password());
         if (accounts.findByEmail(address).isPresent()) {
             throw new EmailTakenException();
         }
-        Account account = Account.createStaff(
-                new AccountId(ids.newId()), address, passwords.hash(accepted), roles, actor, clock.instant());
+        Account account =
+                Account.signUp(new AccountId(ids.newId()), address, passwords.hash(accepted), clock.instant());
         accounts.save(account);
         account.takeEvents().forEach(events::raise);
         return AccountView.of(account);

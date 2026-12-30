@@ -17,15 +17,15 @@ import org.springframework.web.bind.annotation.RestControllerAdvice;
 class ErrorMapper {
 
     @ExceptionHandler
-    ResponseEntity<ErrorAnswer> refused(DomainException refusal) {
+    ResponseEntity<ErrorResponse> refused(DomainException refusal) {
         return ResponseEntity.status(statusOf(refusal.kind()))
-                .body(new ErrorAnswer(refusal.code(), refusal.getMessage(), refusal.details()));
+                .body(new ErrorResponse(refusal.code(), refusal.getMessage(), refusal.details()));
     }
 
     @ExceptionHandler
-    ResponseEntity<ErrorAnswer> notReadable(HttpMessageNotReadableException broken) {
+    ResponseEntity<ErrorResponse> notReadable(HttpMessageNotReadableException broken) {
         return ResponseEntity.badRequest()
-                .body(new ErrorAnswer("platform.not-readable", "The request could not be read.", List.of()));
+                .body(new ErrorResponse("platform.not-readable", "The request could not be read.", List.of()));
     }
 
     private static HttpStatus statusOf(ErrorKind kind) {

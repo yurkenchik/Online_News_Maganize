@@ -1,8 +1,8 @@
 package com.onlinenewsmagazine.accounts.application.usecase;
 
-import com.onlinenewsmagazine.accounts.application.result.AccountView;
+import com.onlinenewsmagazine.accounts.application.command.SeedSystemAdministratorCommand;
 import com.onlinenewsmagazine.accounts.domain.entity.Account;
-import com.onlinenewsmagazine.accounts.domain.error.EmailTakenException;
+import com.onlinenewsmagazine.accounts.domain.error.SystemAdministratorExistsException;
 import com.onlinenewsmagazine.accounts.domain.port.AccountEvents;
 import com.onlinenewsmagazine.accounts.domain.port.PasswordHasher;
 import com.onlinenewsmagazine.accounts.domain.repository.AccountRepository;
@@ -14,9 +14,9 @@ import java.time.Clock;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-/** ACC-BR-01: a Visitor opens an account with an email and a password, and nothing else. */
+/** ACC-FR-02: gives an environment its one System Administrator; only the operator's seeder calls it. */
 @Service
-public class SignUp {
+public class SeedSystemAdministratorUseCase {
 
     private final AccountRepository accounts;
     private final AccountEvents events;
@@ -24,7 +24,7 @@ public class SignUp {
     private final IdGenerator ids;
     private final Clock clock;
 
-    public SignUp(
+    public SeedSystemAdministratorUseCase(
             AccountRepository accounts, AccountEvents events, PasswordHasher passwords, IdGenerator ids, Clock clock) {
         this.accounts = accounts;
         this.events = events;
@@ -34,16 +34,15 @@ public class SignUp {
     }
 
     @Transactional
-    public AccountView execute(String email, String password) {
-        EmailAddress address = new EmailAddress(email);
-        NewPassword accepted = new NewPassword(password);
-        if (accounts.findByEmail(address).isPresent()) {
-            throw new EmailTakenException();
+    public void execute(SeedSystemAdministratorCommand command) {
+        if (accounts.hasSystemAdministrator()) {
+            throw new SystemAdministratorExistsException();
         }
-        Account account =
-                Account.signUp(new AccountId(ids.newId()), address, passwords.hash(accepted), clock.instant());
+        EmailAddress address = new EmailAddress(command.email());
+        NewPassword accepted = new NewPassword(command.password());
+        Account account = Account.seedSystemAdministrator(
+                new AccountId(ids.newId()), address, passwords.hash(accepted), clock.instant());
         accounts.save(account);
         account.takeEvents().forEach(events::raise);
-        return AccountView.of(account);
     }
 }

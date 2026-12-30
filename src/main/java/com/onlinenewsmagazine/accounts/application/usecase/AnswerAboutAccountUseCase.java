@@ -10,18 +10,18 @@ import org.springframework.stereotype.Service;
 
 /** ACC-FR-03: answers any module about an account ID: existing, deleted or unknown (ACC-DEC-26). */
 @Service
-public class AnswerAboutAccount implements GetAccount {
+public class AnswerAboutAccountUseCase implements GetAccount {
 
     private final AccountRepository accounts;
 
-    public AnswerAboutAccount(AccountRepository accounts) {
+    public AnswerAboutAccountUseCase(AccountRepository accounts) {
         this.accounts = accounts;
     }
 
     @Override
     public AccountAnswer execute(AccountId accountId) {
         return accounts.findById(accountId)
-                .map(AnswerAboutAccount::existing)
+                .map(AnswerAboutAccountUseCase::existing)
                 .orElseGet(() -> accounts.wasDeleted(accountId)
                         ? new AccountAnswer.Deleted(accountId)
                         : new AccountAnswer.Unknown(accountId));

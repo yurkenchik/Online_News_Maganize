@@ -1,10 +1,11 @@
 package com.onlinenewsmagazine.platform.presentation;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.onlinenewsmagazine.platform.application.command.AuthenticateRequestCommand;
 import com.onlinenewsmagazine.platform.application.published.EdgeCookies;
 import com.onlinenewsmagazine.platform.application.result.EdgeDecision;
 import com.onlinenewsmagazine.platform.application.result.EdgeOutcome;
-import com.onlinenewsmagazine.platform.application.usecase.AuthenticateRequest;
+import com.onlinenewsmagazine.platform.application.usecase.AuthenticateRequestUseCase;
 import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.Cookie;
@@ -24,12 +25,13 @@ final class AuthenticationFilter extends OncePerRequestFilter {
 
     static final String ACTOR = "magazine.actor";
 
-    private final AuthenticateRequest authenticate;
+    private final AuthenticateRequestUseCase authenticateRequestUseCase;
     private final EdgeCookies cookies;
     private final ObjectMapper json;
 
-    AuthenticationFilter(AuthenticateRequest authenticate, EdgeCookies cookies, ObjectMapper json) {
-        this.authenticate = authenticate;
+    AuthenticationFilter(
+            AuthenticateRequestUseCase authenticateRequestUseCase, EdgeCookies cookies, ObjectMapper json) {
+        this.authenticateRequestUseCase = authenticateRequestUseCase;
         this.cookies = cookies;
         this.json = json;
     }
@@ -42,8 +44,8 @@ final class AuthenticationFilter extends OncePerRequestFilter {
     @Override
     protected void doFilterInternal(HttpServletRequest request, HttpServletResponse response, FilterChain chain)
             throws ServletException, IOException {
-        EdgeOutcome outcome =
-                authenticate.execute(cookie(request, EdgeCookies.TOKEN), cookie(request, EdgeCookies.BLOCK_MARK));
+        EdgeOutcome outcome = authenticateRequestUseCase.execute(new AuthenticateRequestCommand(
+                cookie(request, EdgeCookies.TOKEN), cookie(request, EdgeCookies.BLOCK_MARK)));
         if (outcome.blockEnded()) {
             response.addHeader(HttpHeaders.SET_COOKIE, cookies.blockEnded());
         }
@@ -55,20 +57,20 @@ final class AuthenticationFilter extends OncePerRequestFilter {
             }
             case EdgeDecision.Blocked blocked -> {
                 response.addHeader(HttpHeaders.SET_COOKIE, cookies.blocked(blocked.accountId()));
-                refuse(response, HttpStatus.FORBIDDEN, new ErrorAnswer("blocked", blocked.reason(), List.of()));
+                refuse(response, HttpStatus.FORBIDDEN, new ErrorResponse("blocked", blocked.reason(), List.of()));
             }
             case EdgeDecision.SignedOutElsewhere gone -> {
                 response.addHeader(HttpHeaders.SET_COOKIE, cookies.signedOut());
                 refuse(
                         response,
                         HttpStatus.UNAUTHORIZED,
-                        new ErrorAnswer(
+                        new ErrorResponse(
                                 "platform.signed-out", "You were signed out. Please sign in again.", List.of()));
             }
         }
     }
 
-    private void refuse(HttpServletResponse response, HttpStatus status, ErrorAnswer answer) throws IOException {
+    private void refuse(HttpServletResponse response, HttpStatus status, ErrorResponse answer) throws IOException {
         response.setStatus(status.value());
         response.setContentType(MediaType.APPLICATION_JSON_VALUE);
         json.writeValue(response.getOutputStream(), answer);

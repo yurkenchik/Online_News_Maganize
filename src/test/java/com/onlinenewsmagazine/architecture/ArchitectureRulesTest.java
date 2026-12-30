@@ -1,16 +1,22 @@
 package com.onlinenewsmagazine.architecture;
 
 import static com.tngtech.archunit.core.domain.JavaClass.Predicates.resideInAPackage;
+import static com.tngtech.archunit.core.domain.JavaClass.Predicates.resideInAnyPackage;
 import static com.tngtech.archunit.core.domain.JavaClass.Predicates.resideOutsideOfPackage;
 import static com.tngtech.archunit.lang.syntax.ArchRuleDefinition.classes;
 import static com.tngtech.archunit.lang.syntax.ArchRuleDefinition.fields;
+import static com.tngtech.archunit.lang.syntax.ArchRuleDefinition.methods;
 import static com.tngtech.archunit.lang.syntax.ArchRuleDefinition.noClasses;
 import static com.tngtech.archunit.library.Architectures.layeredArchitecture;
 
 import com.tngtech.archunit.core.domain.JavaClasses;
+import com.tngtech.archunit.core.domain.JavaMethod;
 import com.tngtech.archunit.core.importer.ClassFileImporter;
 import com.tngtech.archunit.core.importer.ImportOption;
+import com.tngtech.archunit.lang.ArchCondition;
 import com.tngtech.archunit.lang.ArchRule;
+import com.tngtech.archunit.lang.ConditionEvents;
+import com.tngtech.archunit.lang.SimpleConditionEvent;
 import java.util.List;
 import java.util.Map;
 import org.junit.jupiter.api.BeforeAll;
@@ -297,6 +303,69 @@ class ArchitectureRulesTest {
                 .resideInAPackage(vendor)
                 .because("AR-11: " + vendor + " belongs in " + folder)
                 .check(classesUnderTest));
+    }
+
+    // FMT-015 / FMT-017 — a name shows its responsibility: use cases, their inputs, and what controllers receive.
+    @Test
+    void names_show_the_responsibility() {
+        classes()
+                .that()
+                .resideInAPackage("..application.usecase..")
+                .should()
+                .haveSimpleNameEndingWith("UseCase")
+                .check(classesUnderTest);
+        classes()
+                .that()
+                .resideInAPackage("..application.command..")
+                .should()
+                .haveSimpleNameEndingWith("Command")
+                .orShould()
+                .haveSimpleNameEndingWith("Query")
+                .check(classesUnderTest);
+    }
+
+    // ARC-153 / ARC-156 — what a controller receives and answers is defined in presentation, never further inside.
+    @Test
+    void controllers_speak_only_in_contracts_of_the_presentation() {
+        methods()
+                .that()
+                .areDeclaredInClassesThat()
+                .areAnnotatedWith("org.springframework.web.bind.annotation.RestController")
+                .should(answerWithoutInnerTypes())
+                .check(classesUnderTest);
+        methods()
+                .that()
+                .areMetaAnnotatedWith("org.springframework.web.bind.annotation.RequestMapping")
+                .should(receiveBodiesNamedRequest())
+                .check(classesUnderTest);
+    }
+
+    private static ArchCondition<JavaMethod> answerWithoutInnerTypes() {
+        return new ArchCondition<>("answer without types of the application or the domain") {
+            @Override
+            public void check(JavaMethod method, ConditionEvents events) {
+                method.getReturnType().getAllInvolvedRawTypes().stream()
+                        .filter(type -> resideInAnyPackage("..application..", "..domain..")
+                                .test(type))
+                        .forEach(type -> events.add(SimpleConditionEvent.violated(
+                                method, method.getFullName() + " answers with " + type.getName())));
+            }
+        };
+    }
+
+    private static ArchCondition<JavaMethod> receiveBodiesNamedRequest() {
+        return new ArchCondition<>("receive bodies whose name ends with Request") {
+            @Override
+            public void check(JavaMethod method, ConditionEvents events) {
+                method.getParameters().stream()
+                        .filter(body -> body.isAnnotatedWith("org.springframework.web.bind.annotation.RequestBody"))
+                        .filter(body -> !body.getRawType().getSimpleName().endsWith("Request"))
+                        .forEach(body -> events.add(SimpleConditionEvent.violated(
+                                method,
+                                method.getFullName() + " receives "
+                                        + body.getRawType().getName())));
+            }
+        };
     }
 
     private static String inside(String path) {

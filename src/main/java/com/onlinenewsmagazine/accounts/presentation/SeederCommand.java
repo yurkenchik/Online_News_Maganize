@@ -1,6 +1,7 @@
 package com.onlinenewsmagazine.accounts.presentation;
 
-import com.onlinenewsmagazine.accounts.application.usecase.SeedSystemAdministrator;
+import com.onlinenewsmagazine.accounts.application.command.SeedSystemAdministratorCommand;
+import com.onlinenewsmagazine.accounts.application.usecase.SeedSystemAdministratorUseCase;
 import com.onlinenewsmagazine.accounts.domain.error.SystemAdministratorExistsException;
 import com.onlinenewsmagazine.shared.DomainException;
 import org.springframework.boot.ApplicationArguments;
@@ -16,19 +17,20 @@ import org.springframework.stereotype.Component;
 @EnableConfigurationProperties(SeedSettings.class)
 class SeederCommand implements ApplicationRunner, ExitCodeGenerator {
 
-    private final SeedSystemAdministrator seed;
+    private final SeedSystemAdministratorUseCase seedSystemAdministratorUseCase;
     private final SeedSettings settings;
     private int exitCode;
 
-    SeederCommand(SeedSystemAdministrator seed, SeedSettings settings) {
-        this.seed = seed;
+    SeederCommand(SeedSystemAdministratorUseCase seedSystemAdministratorUseCase, SeedSettings settings) {
+        this.seedSystemAdministratorUseCase = seedSystemAdministratorUseCase;
         this.settings = settings;
     }
 
     @Override
     public void run(ApplicationArguments arguments) {
         try {
-            seed.execute(settings.email(), settings.password());
+            seedSystemAdministratorUseCase.execute(
+                    new SeedSystemAdministratorCommand(settings.email(), settings.password()));
             System.out.println("The System Administrator was created.");
         } catch (SystemAdministratorExistsException alreadyThere) {
             System.out.println(alreadyThere.getMessage());

@@ -1,5 +1,6 @@
 package com.onlinenewsmagazine.platform.application.usecase;
 
+import com.onlinenewsmagazine.platform.application.command.AuthenticateRequestCommand;
 import com.onlinenewsmagazine.platform.application.result.EdgeDecision;
 import com.onlinenewsmagazine.platform.application.result.EdgeOutcome;
 import com.onlinenewsmagazine.platform.domain.port.AccountStandingSource;
@@ -14,26 +15,26 @@ import org.springframework.stereotype.Service;
 
 /** Decides who is asking: the token says who, Accounts says what they may do right now (NEWS-DEC-62). */
 @Service
-public class AuthenticateRequest {
+public class AuthenticateRequestUseCase {
 
     private final TokenVerifier tokens;
     private final BlockMarkSeal marks;
     private final AccountStandingSource accounts;
 
-    public AuthenticateRequest(TokenVerifier tokens, BlockMarkSeal marks, AccountStandingSource accounts) {
+    public AuthenticateRequestUseCase(TokenVerifier tokens, BlockMarkSeal marks, AccountStandingSource accounts) {
         this.tokens = tokens;
         this.marks = marks;
         this.accounts = accounts;
     }
 
     /** ACC-BR-08: a block mark counts first, whatever else was sent; once its account is gone, only the token counts. */
-    public EdgeOutcome execute(Optional<String> token, Optional<String> blockMark) {
-        Optional<AccountId> marked = blockMark.flatMap(marks::open);
+    public EdgeOutcome execute(AuthenticateRequestCommand command) {
+        Optional<AccountId> marked = command.blockMark().flatMap(marks::open);
         Optional<AccountStanding> stillBlocked =
                 marked.flatMap(accounts::standingOf).filter(AccountStanding::blocked);
         return stillBlocked
                 .map(standing -> new EdgeOutcome(blocked(standing), false))
-                .orElseGet(() -> new EdgeOutcome(decide(token), marked.isPresent()));
+                .orElseGet(() -> new EdgeOutcome(decide(command.token()), marked.isPresent()));
     }
 
     private EdgeDecision decide(Optional<String> token) {

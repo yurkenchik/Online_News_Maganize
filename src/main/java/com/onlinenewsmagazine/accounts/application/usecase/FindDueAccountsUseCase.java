@@ -9,12 +9,12 @@ import org.springframework.stereotype.Service;
 
 /** The blocked accounts whose due day has come, those of missed days included (ACC-DEC-30). */
 @Service
-public class FindDueAccounts {
+public class FindDueAccountsUseCase {
 
     private final AccountRepository accounts;
     private final Clock clock;
 
-    public FindDueAccounts(AccountRepository accounts, Clock clock) {
+    public FindDueAccountsUseCase(AccountRepository accounts, Clock clock) {
         this.accounts = accounts;
         this.clock = clock;
     }

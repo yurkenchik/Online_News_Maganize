@@ -7,11 +7,11 @@ import org.springframework.stereotype.Service;
 
 /** Shows a signed-in person their own account. */
 @Service
-public class GetOwnAccount {
+public class GetOwnAccountUseCase {
 
     private final AccountRepository accounts;
 
-    public GetOwnAccount(AccountRepository accounts) {
+    public GetOwnAccountUseCase(AccountRepository accounts) {
         this.accounts = accounts;
     }
 

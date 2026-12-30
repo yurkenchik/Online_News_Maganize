@@ -9,13 +9,13 @@ import org.springframework.transaction.annotation.Transactional;
 
 /** ACC-BR-10: the system deletes one blocked account whose due day has come, in a transaction of its own. */
 @Service
-public class DeleteDueAccount {
+public class DeleteDueAccountUseCase {
 
     private final AccountRepository accounts;
     private final AccountEvents events;
     private final Clock clock;
 
-    public DeleteDueAccount(AccountRepository accounts, AccountEvents events, Clock clock) {
+    public DeleteDueAccountUseCase(AccountRepository accounts, AccountEvents events, Clock clock) {
         this.accounts = accounts;
         this.events = events;
         this.clock = clock;
