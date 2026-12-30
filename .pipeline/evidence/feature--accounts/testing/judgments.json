@@ -91,15 +91,15 @@
   },
   "TS-28": {
     "constraintId": "TS-28",
-    "verdict": "concern",
-    "concern": "accounts/presentation controllers return the application's AccountView directly as JSON; ARC-156 wants the response shape defined in presentation",
-    "at": "2026-12-30T20:39:31.945Z"
+    "verdict": "pass",
+    "concern": null,
+    "at": "2026-12-30T20:50:46.414Z"
   },
   "TS-30": {
     "constraintId": "TS-30",
-    "verdict": "concern",
-    "concern": "use cases are named SignUp, SignIn and so on, as in the approved ARCHITECTURE.md; FMT-015 wants the suffix UseCase",
-    "at": "2026-12-30T20:39:32.745Z"
+    "verdict": "pass",
+    "concern": null,
+    "at": "2026-12-30T20:50:47.309Z"
   },
   "TS-32": {
     "constraintId": "TS-32",
