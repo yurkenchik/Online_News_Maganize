@@ -399,6 +399,17 @@
       "fullRunId": "RUN-015",
       "doneAt": "2026-12-30T13:35:05.521Z",
       "reproImpossible": false
+    },
+    {
+      "id": "ACC-BR-05",
+      "startedAt": "2026-12-30T13:35:52.630Z",
+      "requirementHash": "dac6e62bd6f35bf42c32451c38793c3357e89fe0e095c43d5624320643c3dc66",
+      "redRunId": "RUN-016",
+      "redTestHash": "eb4d5b9d86b85bccf6a7375a0b6b66f537cca11913d494d1a32c5b220fc05a63",
+      "greenRunId": "RUN-017",
+      "fullRunId": "RUN-018",
+      "doneAt": "2026-12-30T13:37:47.306Z",
+      "reproImpossible": false
     }
   ],
   "violations": [
@@ -451,7 +462,76 @@
       "resolvedOn": "2026-12-30T13:19:00.023Z"
     }
   ],
-  "alignments": [],
+  "alignments": [
+    {
+      "startedAt": "2026-12-30T13:37:56.637Z",
+      "fromRunId": "RUN-018",
+      "before": {
+        "requirements": [
+          "ACC-BR-01",
+          "ACC-BR-02",
+          "ACC-BR-03",
+          "ACC-BR-04",
+          "ACC-BR-05",
+          "ACC-FR-02"
+        ],
+        "wrappers": [
+          "ACC-BR-01-E2E-TST-01",
+          "ACC-BR-01-E2E-TST-02",
+          "ACC-BR-01-E2E-TST-03",
+          "ACC-BR-02-E2E-TST-01",
+          "ACC-BR-02-E2E-TST-02",
+          "ACC-BR-02-E2E-TST-03",
+          "ACC-BR-03-E2E-TST-01",
+          "ACC-BR-03-E2E-TST-02",
+          "ACC-BR-03-E2E-TST-03",
+          "ACC-BR-04-E2E-TST-01",
+          "ACC-BR-04-E2E-TST-02",
+          "ACC-BR-04-E2E-TST-03",
+          "ACC-BR-05-E2E-TST-01",
+          "ACC-BR-05-E2E-TST-02",
+          "ACC-BR-05-E2E-TST-03",
+          "ACC-BR-05-E2E-TST-04",
+          "ACC-FR-02-INT-TST-01",
+          "ACC-FR-02-INT-TST-02",
+          "ACC-FR-02-INT-TST-03"
+        ]
+      },
+      "endedAt": "2026-12-30T13:38:07.357Z",
+      "endRunId": "RUN-019",
+      "after": {
+        "requirements": [
+          "ACC-BR-01",
+          "ACC-BR-02",
+          "ACC-BR-03",
+          "ACC-BR-04",
+          "ACC-BR-05",
+          "ACC-FR-02"
+        ],
+        "wrappers": [
+          "ACC-BR-01-E2E-TST-01",
+          "ACC-BR-01-E2E-TST-02",
+          "ACC-BR-01-E2E-TST-03",
+          "ACC-BR-02-E2E-TST-01",
+          "ACC-BR-02-E2E-TST-02",
+          "ACC-BR-02-E2E-TST-03",
+          "ACC-BR-03-E2E-TST-01",
+          "ACC-BR-03-E2E-TST-02",
+          "ACC-BR-03-E2E-TST-03",
+          "ACC-BR-04-E2E-TST-01",
+          "ACC-BR-04-E2E-TST-02",
+          "ACC-BR-04-E2E-TST-03",
+          "ACC-BR-05-E2E-TST-01",
+          "ACC-BR-05-E2E-TST-02",
+          "ACC-BR-05-E2E-TST-03",
+          "ACC-BR-05-E2E-TST-04",
+          "ACC-FR-02-INT-TST-01",
+          "ACC-FR-02-INT-TST-02",
+          "ACC-FR-02-INT-TST-03"
+        ]
+      }
+    }
+  ],
   "history": [
     {
       "at": "2026-12-21T08:24:23.499Z",
@@ -773,6 +853,31 @@
       "at": "2026-12-30T13:35:05.521Z",
       "event": "mode",
       "detail": "blue: ACC-FR-02 done — slice and full suite green"
+    },
+    {
+      "at": "2026-12-30T13:35:52.630Z",
+      "event": "slice",
+      "detail": "ACC-BR-05 opened in blue"
+    },
+    {
+      "at": "2026-12-30T13:36:06.583Z",
+      "event": "mode",
+      "detail": "green: red run RUN-016 recorded for ACC-BR-05 — Green is open"
+    },
+    {
+      "at": "2026-12-30T13:37:47.306Z",
+      "event": "mode",
+      "detail": "blue: ACC-BR-05 done — slice and full suite green"
+    },
+    {
+      "at": "2026-12-30T13:37:56.637Z",
+      "event": "mode",
+      "detail": "alignment: alignment pass started"
+    },
+    {
+      "at": "2026-12-30T13:38:07.357Z",
+      "event": "mode",
+      "detail": "blue: alignment ended on a green full suite"
     }
   ]
 }

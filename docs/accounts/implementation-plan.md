@@ -26,7 +26,7 @@ VERIFIED 2026-12-27 for the finished rows (`pipeline test` runs); the rest is th
 | 3 | The password rule | ACC-BR-03 | ACC-BR-03-E2E-TST-01..03 | ✅ done 2026-12-30 |
 | 4 | Refused sign-ins, the protected cookie | ACC-BR-04 | ACC-BR-04-E2E-TST-01..03 | ✅ done 2026-12-30 |
 | 5 | The seeder | ACC-FR-02 | ACC-FR-02-INT-TST-01..03 | ✅ done 2026-12-30 |
-| 6 | Staff accounts | ACC-BR-05 | ACC-BR-05-E2E-TST-01..04 | tests and full suite green |
+| 6 | Staff accounts | ACC-BR-05 | ACC-BR-05-E2E-TST-01..04 | ✅ done 2026-12-30 |
 | 7 | Taking roles away | ACC-BR-11 | ACC-BR-11-E2E-TST-01..03 | tests and full suite green |
 | 8 | Changing a password, signing out other devices | ACC-BR-12 | ACC-BR-12-E2E-TST-01..03 | tests and full suite green |
 | 9 | The first-password offer | ACC-BR-06 | ACC-BR-06-E2E-TST-01..04 | tests and full suite green |
