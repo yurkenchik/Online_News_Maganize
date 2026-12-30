@@ -476,6 +476,17 @@
       "fullRunId": "RUN-039",
       "doneAt": "2026-12-30T13:51:39.679Z",
       "reproImpossible": false
+    },
+    {
+      "id": "ACC-FR-03",
+      "startedAt": "2026-12-30T13:51:50.270Z",
+      "requirementHash": "ac460124fc5e54c30c76f352a5d6dca7ce7520e810ca72e009b0ed76df270e22",
+      "redRunId": "RUN-040",
+      "redTestHash": "afbf067023adeb231cd738d65e32cd4f9ece916db22b045f3a3df0c00a021092",
+      "greenRunId": "RUN-041",
+      "fullRunId": "RUN-042",
+      "doneAt": "2026-12-30T16:33:27.468Z",
+      "reproImpossible": false
     }
   ],
   "violations": [
@@ -526,6 +537,54 @@
       "status": "resolved",
       "resolution": "Formatter and engine ran in one command; only run records and formatting changed",
       "resolvedOn": "2026-12-30T13:19:00.023Z"
+    },
+    {
+      "id": "VIO-005",
+      "at": "2026-12-30T16:33:27.932Z",
+      "path": ".pipeline/evidence/feature--accounts/testing/coverage-map.json",
+      "room": "testing",
+      "mode": "blue",
+      "command": "time JAVA_HOME=~/Library/Java/JavaVirtualMachines/temurin-23.0.2/Contents/Home .pipeline/bin/pipeline test",
+      "reason": "pipeline state, attestations, run records and gate reports are written by the engine or the human only (the command was not read as a plain engine call: 'time' is neither an engine call nor a read-only filter (cd, head, tail, grep, jq, sort, wc, cut, cat, uniq, tr, nl, column, echo, true))",
+      "status": "open",
+      "resolution": null,
+      "resolvedOn": null
+    },
+    {
+      "id": "VIO-006",
+      "at": "2026-12-30T16:33:27.932Z",
+      "path": ".pipeline/evidence/feature--accounts/testing/runs/RUN-041.json",
+      "room": "testing",
+      "mode": "blue",
+      "command": "time JAVA_HOME=~/Library/Java/JavaVirtualMachines/temurin-23.0.2/Contents/Home .pipeline/bin/pipeline test",
+      "reason": "pipeline state, attestations, run records and gate reports are written by the engine or the human only (the command was not read as a plain engine call: 'time' is neither an engine call nor a read-only filter (cd, head, tail, grep, jq, sort, wc, cut, cat, uniq, tr, nl, column, echo, true))",
+      "status": "open",
+      "resolution": null,
+      "resolvedOn": null
+    },
+    {
+      "id": "VIO-007",
+      "at": "2026-12-30T16:33:27.932Z",
+      "path": ".pipeline/evidence/feature--accounts/testing/runs/RUN-042.json",
+      "room": "testing",
+      "mode": "blue",
+      "command": "time JAVA_HOME=~/Library/Java/JavaVirtualMachines/temurin-23.0.2/Contents/Home .pipeline/bin/pipeline test",
+      "reason": "pipeline state, attestations, run records and gate reports are written by the engine or the human only (the command was not read as a plain engine call: 'time' is neither an engine call nor a read-only filter (cd, head, tail, grep, jq, sort, wc, cut, cat, uniq, tr, nl, column, echo, true))",
+      "status": "open",
+      "resolution": null,
+      "resolvedOn": null
+    },
+    {
+      "id": "VIO-008",
+      "at": "2026-12-30T16:33:27.932Z",
+      "path": ".pipeline/state/feature--accounts.json",
+      "room": "testing",
+      "mode": "blue",
+      "command": "time JAVA_HOME=~/Library/Java/JavaVirtualMachines/temurin-23.0.2/Contents/Home .pipeline/bin/pipeline test",
+      "reason": "pipeline state, attestations, run records and gate reports are written by the engine or the human only (the command was not read as a plain engine call: 'time' is neither an engine call nor a read-only filter (cd, head, tail, grep, jq, sort, wc, cut, cat, uniq, tr, nl, column, echo, true))",
+      "status": "open",
+      "resolution": null,
+      "resolvedOn": null
     }
   ],
   "alignments": [
@@ -1034,6 +1093,26 @@
       "at": "2026-12-30T13:51:39.679Z",
       "event": "mode",
       "detail": "blue: ACC-BR-09 done — slice and full suite green"
+    },
+    {
+      "at": "2026-12-30T13:51:50.270Z",
+      "event": "slice",
+      "detail": "ACC-FR-03 opened in blue"
+    },
+    {
+      "at": "2026-12-30T13:52:25.509Z",
+      "event": "mode",
+      "detail": "green: red run RUN-040 recorded for ACC-FR-03 — Green is open"
+    },
+    {
+      "at": "2026-12-30T16:33:27.468Z",
+      "event": "mode",
+      "detail": "blue: ACC-FR-03 done — slice and full suite green"
+    },
+    {
+      "at": "2026-12-30T16:33:27.932Z",
+      "event": "violation",
+      "detail": "VIO-005 .pipeline/evidence/feature--accounts/testing/coverage-map.json, VIO-006 .pipeline/evidence/feature--accounts/testing/runs/RUN-041.json, VIO-007 .pipeline/evidence/feature--accounts/testing/runs/RUN-042.json, VIO-008 .pipeline/state/feature--accounts.json"
     }
   ]
 }
