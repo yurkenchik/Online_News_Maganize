@@ -421,6 +421,17 @@
       "fullRunId": "RUN-022",
       "doneAt": "2026-12-30T13:39:37.154Z",
       "reproImpossible": false
+    },
+    {
+      "id": "ACC-BR-12",
+      "startedAt": "2026-12-30T13:39:58.543Z",
+      "requirementHash": "85b590a29c26f3d2b991c3eb5c16b7ffc963749ee20ecc7e5f4d53cb9ca04b81",
+      "redRunId": "RUN-023",
+      "redTestHash": "969b0bfe755b046668c7c2230c7cb87b3ad148a1fb5693d4b705d9f24c71e6b3",
+      "greenRunId": "RUN-024",
+      "fullRunId": "RUN-025",
+      "doneAt": "2026-12-30T13:41:28.984Z",
+      "reproImpossible": false
     }
   ],
   "violations": [
@@ -904,6 +915,21 @@
       "at": "2026-12-30T13:39:37.154Z",
       "event": "mode",
       "detail": "blue: ACC-BR-11 done — slice and full suite green"
+    },
+    {
+      "at": "2026-12-30T13:39:58.543Z",
+      "event": "slice",
+      "detail": "ACC-BR-12 opened in blue"
+    },
+    {
+      "at": "2026-12-30T13:40:10.460Z",
+      "event": "mode",
+      "detail": "green: red run RUN-023 recorded for ACC-BR-12 — Green is open"
+    },
+    {
+      "at": "2026-12-30T13:41:28.984Z",
+      "event": "mode",
+      "detail": "blue: ACC-BR-12 done — slice and full suite green"
     }
   ]
 }

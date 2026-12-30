@@ -89,8 +89,14 @@
     },
     {
       "id": "ACC-BR-12",
-      "tests": [],
-      "code": []
+      "tests": [
+        "ACC-BR-12-E2E-TST-01",
+        "ACC-BR-12-E2E-TST-02",
+        "ACC-BR-12-E2E-TST-03"
+      ],
+      "code": [
+        "src/main/java/com/onlinenewsmagazine/accounts/application/usecase/ChangePassword.java:14"
+      ]
     },
     {
       "id": "ACC-FR-01",
@@ -253,15 +259,14 @@
     }
   ],
   "orphans": [],
-  "computedAt": "2026-12-30T13:39:37.155Z",
-  "lastRunId": "RUN-022",
+  "computedAt": "2026-12-30T13:41:28.985Z",
+  "lastRunId": "RUN-025",
   "uncovered": [
     "ACC-BR-06",
     "ACC-BR-08",
     "ACC-BR-09",
     "ACC-BR-10",
     "ACC-BR-11",
-    "ACC-BR-12",
     "ACC-FR-01",
     "ACC-FR-03",
     "NEWS-BR-01",
