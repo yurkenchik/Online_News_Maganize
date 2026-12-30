@@ -209,6 +209,15 @@ public final class Account {
         delete();
     }
 
+    /** ACC-BR-09: the holder's own wish; a System Administrator is managed only outside the application. */
+    public void deleteByHolder() {
+        if (isSystemAdministrator()) {
+            throw new NotAllowedException();
+        }
+        requireNotBlocked();
+        delete();
+    }
+
     /** ACC-DEC-21: the email and the password are erased at once; only the ID is remembered. */
     private void delete() {
         become(AccountStatus.DELETED);
@@ -233,8 +242,7 @@ public final class Account {
     /** NEWS-DEC-47: nobody governs a System Administrator here, and only one of them governs an Administrator. */
     private void requireGovernedBy(Actor actor) {
         requireAdministrator(actor);
-        boolean systemAdministrator = administratorLevel.equals(Optional.of(AdministratorLevel.SYSTEM));
-        if (systemAdministrator || (administratorLevel.isPresent() && !isSystemAdministrator(actor))) {
+        if (isSystemAdministrator() || (administratorLevel.isPresent() && !isSystemAdministrator(actor))) {
             throw new NotAllowedException();
         }
     }
@@ -247,6 +255,10 @@ public final class Account {
 
     private static Optional<AdministratorLevel> levelFor(Set<Role> roles) {
         return roles.contains(Role.ADMINISTRATOR) ? Optional.of(AdministratorLevel.HUMAN) : Optional.empty();
+    }
+
+    private boolean isSystemAdministrator() {
+        return administratorLevel.equals(Optional.of(AdministratorLevel.SYSTEM));
     }
 
     private static boolean isSystemAdministrator(Actor actor) {

@@ -2,6 +2,7 @@ package com.onlinenewsmagazine.accounts.presentation;
 
 import com.onlinenewsmagazine.accounts.application.result.AccountView;
 import com.onlinenewsmagazine.accounts.application.usecase.ChangePassword;
+import com.onlinenewsmagazine.accounts.application.usecase.DeleteOwnAccount;
 import com.onlinenewsmagazine.accounts.application.usecase.GetOwnAccount;
 import com.onlinenewsmagazine.accounts.application.usecase.KeepFirstPassword;
 import com.onlinenewsmagazine.platform.application.published.EdgeCookies;
@@ -9,6 +10,7 @@ import com.onlinenewsmagazine.shared.Actor;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
@@ -24,16 +26,19 @@ class OwnAccountController {
     private final GetOwnAccount getOwnAccount;
     private final ChangePassword changePassword;
     private final KeepFirstPassword keepFirstPassword;
+    private final DeleteOwnAccount deleteOwnAccount;
     private final EdgeCookies cookies;
 
     OwnAccountController(
             GetOwnAccount getOwnAccount,
             ChangePassword changePassword,
             KeepFirstPassword keepFirstPassword,
+            DeleteOwnAccount deleteOwnAccount,
             EdgeCookies cookies) {
         this.getOwnAccount = getOwnAccount;
         this.changePassword = changePassword;
         this.keepFirstPassword = keepFirstPassword;
+        this.deleteOwnAccount = deleteOwnAccount;
         this.cookies = cookies;
     }
 
@@ -46,6 +51,14 @@ class OwnAccountController {
     @ResponseStatus(HttpStatus.NO_CONTENT)
     void keepFirstPassword(@RequestBody FirstPasswordAnswer keep, Actor actor) {
         keepFirstPassword.execute(actor);
+    }
+
+    @DeleteMapping
+    ResponseEntity<Void> delete(Actor actor) {
+        deleteOwnAccount.execute(actor);
+        return ResponseEntity.noContent()
+                .header(HttpHeaders.SET_COOKIE, cookies.signedOut())
+                .build();
     }
 
     @PutMapping("/password")
