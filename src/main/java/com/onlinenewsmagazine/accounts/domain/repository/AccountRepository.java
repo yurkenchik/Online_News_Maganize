@@ -13,6 +13,9 @@ public interface AccountRepository {
     /** Existing accounts only: a deleted one is not found. */
     Optional<Account> findById(AccountId accountId);
 
+    /** Whether an account with this ID existed and was deleted. */
+    boolean wasDeleted(AccountId accountId);
+
     Optional<Account> findByEmail(EmailAddress email);
 
     List<AccountId> findDueForDeletion(LocalDate today);

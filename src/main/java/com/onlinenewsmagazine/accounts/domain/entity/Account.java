@@ -6,6 +6,9 @@ import com.onlinenewsmagazine.accounts.domain.error.AlreadyBlockedException;
 import com.onlinenewsmagazine.accounts.domain.error.NotAllowedException;
 import com.onlinenewsmagazine.accounts.domain.error.RolesNotValidException;
 import com.onlinenewsmagazine.accounts.domain.error.SignedUpNeverStaffException;
+import com.onlinenewsmagazine.accounts.domain.event.AccountCreated;
+import com.onlinenewsmagazine.accounts.domain.event.AccountDeleted;
+import com.onlinenewsmagazine.accounts.domain.event.AccountEvent;
 import com.onlinenewsmagazine.accounts.domain.vo.Block;
 import com.onlinenewsmagazine.accounts.domain.vo.BlockReason;
 import com.onlinenewsmagazine.accounts.domain.vo.EmailAddress;
@@ -16,8 +19,11 @@ import com.onlinenewsmagazine.shared.AdministratorLevel;
 import com.onlinenewsmagazine.shared.Role;
 import java.time.Instant;
 import java.time.LocalDate;
+import java.time.ZoneOffset;
+import java.util.ArrayList;
 import java.util.Collections;
 import java.util.EnumSet;
+import java.util.List;
 import java.util.Optional;
 import java.util.Set;
 
@@ -38,6 +44,7 @@ public final class Account {
     private long signInNumber;
     private boolean firstPasswordOffer;
     private Optional<Block> block;
+    private final List<AccountEvent> events = new ArrayList<>();
 
     private Account(
             AccountId id,
@@ -99,7 +106,7 @@ public final class Account {
             PasswordHash passwordHash,
             Set<Role> roles,
             Optional<AdministratorLevel> level) {
-        return new Account(
+        Account account = new Account(
                 id,
                 openedBy,
                 now,
@@ -112,6 +119,8 @@ public final class Account {
                 1,
                 openedBy == OpenedBy.ADMINISTRATOR,
                 Optional.empty());
+        account.events.add(new AccountCreated(id, account.roles, now));
+        return account;
     }
 
     /** Rebuilds a saved account; nothing happens to it. */
@@ -202,28 +211,30 @@ public final class Account {
     }
 
     /** ACC-BR-10: the system deletes a blocked account on its due day, and no other. */
-    public void deleteWhenDue(LocalDate today) {
+    public void deleteWhenDue(Instant now) {
+        LocalDate today = LocalDate.ofInstant(now, ZoneOffset.UTC);
         if (block.filter(current -> current.isDueOn(today)).isEmpty()) {
             throw new IllegalStateException("Account " + id.value() + " is not due for deletion");
         }
-        delete();
+        delete(now);
     }
 
     /** ACC-BR-09: the holder's own wish; a System Administrator is managed only outside the application. */
-    public void deleteByHolder() {
+    public void deleteByHolder(Instant now) {
         if (isSystemAdministrator()) {
             throw new NotAllowedException();
         }
         requireNotBlocked();
-        delete();
+        delete(now);
     }
 
     /** ACC-DEC-21: the email and the password are erased at once; only the ID is remembered. */
-    private void delete() {
+    private void delete(Instant now) {
         become(AccountStatus.DELETED);
         email = Optional.empty();
         passwordHash = Optional.empty();
         firstPasswordOffer = false;
+        events.add(new AccountDeleted(id, now));
     }
 
     private void become(AccountStatus next) {
@@ -263,6 +274,13 @@ public final class Account {
 
     private static boolean isSystemAdministrator(Actor actor) {
         return actor.administratorLevel().equals(Optional.of(AdministratorLevel.SYSTEM));
+    }
+
+    /** What happened to the account and is still to be announced; each event is handed out once. */
+    public List<AccountEvent> takeEvents() {
+        List<AccountEvent> taken = List.copyOf(events);
+        events.clear();
+        return taken;
     }
 
     public AccountId id() {

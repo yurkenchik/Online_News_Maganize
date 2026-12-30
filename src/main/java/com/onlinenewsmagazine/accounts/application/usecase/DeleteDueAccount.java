@@ -1,9 +1,9 @@
 package com.onlinenewsmagazine.accounts.application.usecase;
 
+import com.onlinenewsmagazine.accounts.domain.port.AccountEvents;
 import com.onlinenewsmagazine.accounts.domain.repository.AccountRepository;
 import com.onlinenewsmagazine.shared.AccountId;
 import java.time.Clock;
-import java.time.LocalDate;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -12,10 +12,12 @@ import org.springframework.transaction.annotation.Transactional;
 public class DeleteDueAccount {
 
     private final AccountRepository accounts;
+    private final AccountEvents events;
     private final Clock clock;
 
-    public DeleteDueAccount(AccountRepository accounts, Clock clock) {
+    public DeleteDueAccount(AccountRepository accounts, AccountEvents events, Clock clock) {
         this.accounts = accounts;
+        this.events = events;
         this.clock = clock;
     }
 
@@ -23,8 +25,9 @@ public class DeleteDueAccount {
     @Transactional
     public void execute(AccountId accountId) {
         accounts.findById(accountId).ifPresent(account -> {
-            account.deleteWhenDue(LocalDate.now(clock));
+            account.deleteWhenDue(clock.instant());
             accounts.save(account);
+            account.takeEvents().forEach(events::raise);
         });
     }
 }

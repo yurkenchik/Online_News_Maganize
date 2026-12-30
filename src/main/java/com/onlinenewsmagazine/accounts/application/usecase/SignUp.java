@@ -3,6 +3,7 @@ package com.onlinenewsmagazine.accounts.application.usecase;
 import com.onlinenewsmagazine.accounts.application.result.AccountView;
 import com.onlinenewsmagazine.accounts.domain.entity.Account;
 import com.onlinenewsmagazine.accounts.domain.error.EmailTakenException;
+import com.onlinenewsmagazine.accounts.domain.port.AccountEvents;
 import com.onlinenewsmagazine.accounts.domain.port.PasswordHasher;
 import com.onlinenewsmagazine.accounts.domain.repository.AccountRepository;
 import com.onlinenewsmagazine.accounts.domain.vo.EmailAddress;
@@ -18,12 +19,15 @@ import org.springframework.transaction.annotation.Transactional;
 public class SignUp {
 
     private final AccountRepository accounts;
+    private final AccountEvents events;
     private final PasswordHasher passwords;
     private final IdGenerator ids;
     private final Clock clock;
 
-    public SignUp(AccountRepository accounts, PasswordHasher passwords, IdGenerator ids, Clock clock) {
+    public SignUp(
+            AccountRepository accounts, AccountEvents events, PasswordHasher passwords, IdGenerator ids, Clock clock) {
         this.accounts = accounts;
+        this.events = events;
         this.passwords = passwords;
         this.ids = ids;
         this.clock = clock;
@@ -39,6 +43,7 @@ public class SignUp {
         Account account =
                 Account.signUp(new AccountId(ids.newId()), address, passwords.hash(accepted), clock.instant());
         accounts.save(account);
+        account.takeEvents().forEach(events::raise);
         return AccountView.of(account);
     }
 }

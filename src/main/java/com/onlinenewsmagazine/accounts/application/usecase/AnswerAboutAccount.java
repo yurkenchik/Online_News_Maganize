@@ -1,0 +1,34 @@
+package com.onlinenewsmagazine.accounts.application.usecase;
+
+import com.onlinenewsmagazine.accounts.application.published.AccountAnswer;
+import com.onlinenewsmagazine.accounts.application.published.GetAccount;
+import com.onlinenewsmagazine.accounts.domain.entity.Account;
+import com.onlinenewsmagazine.accounts.domain.enums.AccountStatus;
+import com.onlinenewsmagazine.accounts.domain.repository.AccountRepository;
+import com.onlinenewsmagazine.shared.AccountId;
+import org.springframework.stereotype.Service;
+
+/** Answers any module about an account ID: existing, deleted or unknown (ACC-DEC-26). */
+@Service
+public class AnswerAboutAccount implements GetAccount {
+
+    private final AccountRepository accounts;
+
+    public AnswerAboutAccount(AccountRepository accounts) {
+        this.accounts = accounts;
+    }
+
+    @Override
+    public AccountAnswer execute(AccountId accountId) {
+        return accounts.findById(accountId)
+                .map(AnswerAboutAccount::existing)
+                .orElseGet(() -> accounts.wasDeleted(accountId)
+                        ? new AccountAnswer.Deleted(accountId)
+                        : new AccountAnswer.Unknown(accountId));
+    }
+
+    private static AccountAnswer existing(Account account) {
+        return new AccountAnswer.Existing(
+                account.id(), account.status() == AccountStatus.BLOCKED, account.roles(), account.administratorLevel());
+    }
+}

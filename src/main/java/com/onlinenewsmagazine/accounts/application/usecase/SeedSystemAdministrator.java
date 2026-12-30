@@ -2,6 +2,7 @@ package com.onlinenewsmagazine.accounts.application.usecase;
 
 import com.onlinenewsmagazine.accounts.domain.entity.Account;
 import com.onlinenewsmagazine.accounts.domain.error.SystemAdministratorExistsException;
+import com.onlinenewsmagazine.accounts.domain.port.AccountEvents;
 import com.onlinenewsmagazine.accounts.domain.port.PasswordHasher;
 import com.onlinenewsmagazine.accounts.domain.repository.AccountRepository;
 import com.onlinenewsmagazine.accounts.domain.vo.EmailAddress;
@@ -17,12 +18,15 @@ import org.springframework.transaction.annotation.Transactional;
 public class SeedSystemAdministrator {
 
     private final AccountRepository accounts;
+    private final AccountEvents events;
     private final PasswordHasher passwords;
     private final IdGenerator ids;
     private final Clock clock;
 
-    public SeedSystemAdministrator(AccountRepository accounts, PasswordHasher passwords, IdGenerator ids, Clock clock) {
+    public SeedSystemAdministrator(
+            AccountRepository accounts, AccountEvents events, PasswordHasher passwords, IdGenerator ids, Clock clock) {
         this.accounts = accounts;
+        this.events = events;
         this.passwords = passwords;
         this.ids = ids;
         this.clock = clock;
@@ -35,7 +39,9 @@ public class SeedSystemAdministrator {
         }
         EmailAddress address = new EmailAddress(email);
         NewPassword accepted = new NewPassword(password);
-        accounts.save(Account.seedSystemAdministrator(
-                new AccountId(ids.newId()), address, passwords.hash(accepted), clock.instant()));
+        Account account = Account.seedSystemAdministrator(
+                new AccountId(ids.newId()), address, passwords.hash(accepted), clock.instant());
+        accounts.save(account);
+        account.takeEvents().forEach(events::raise);
     }
 }

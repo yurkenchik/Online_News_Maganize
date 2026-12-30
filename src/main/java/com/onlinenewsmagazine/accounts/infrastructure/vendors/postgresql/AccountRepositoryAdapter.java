@@ -53,6 +53,14 @@ public final class AccountRepositoryAdapter implements AccountRepository {
     }
 
     @Override
+    public boolean wasDeleted(AccountId accountId) {
+        return database.sql("SELECT EXISTS (SELECT 1 FROM accounts.account WHERE id = :id AND status = 'DELETED')")
+                .param("id", accountId.value())
+                .query(Boolean.class)
+                .single();
+    }
+
+    @Override
     public Optional<Account> findByEmail(EmailAddress email) {
         return database.sql(SELECT + "WHERE email = :email")
                 .param("email", email.value())
