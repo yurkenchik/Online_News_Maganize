@@ -35,9 +35,9 @@ VERIFIED 2026-12-27 for the finished rows (`pipeline test` runs); the rest is th
 | 12 | Deleting one's own account | ACC-BR-09 | ACC-BR-09-E2E-TST-01..04 | ✅ done 2026-12-30 |
 | 13 | Deletion made known to other modules | ACC-FR-03 | ACC-FR-03-INT-TST-01..02 | ✅ done 2026-12-30 |
 | 14 | The history of every change | ACC-FR-01 | ACC-FR-01-INT-TST-01..03 | ✅ done 2026-12-30 |
-| 15 | Accounts as the system asks for them | NEWS-BR-13 | NEWS-BR-13-E2E-TST-01..02 | tests and full suite green |
+| 15 | Accounts as the system asks for them | NEWS-BR-13 | NEWS-BR-13-E2E-TST-01..02 | ✅ done 2026-12-30 |
 
-The web pages and the start script follow in alignment passes, with their own tests. Idempotency keys, the rate limit and request IDs are no longer built (NEWS-DEC-75).
+The web pages came with row 15; the start script and the architecture rules follow in alignment passes. Idempotency keys, the rate limit and request IDs are no longer built (NEWS-DEC-75).
 
 ## 3. Ordering rationale
 
