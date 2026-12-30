@@ -29,6 +29,7 @@ The module that knows who a person is: signing up and in, staff accounts and rol
 
 ## History
 
+- 2026-12-30: architecture cut to what was agreed with the owner: no outbox, idempotency keys, rate limit or scheduler (NEWS-DEC-75, ACC-DEC-30).
 - 2026-12-30: back to the Design room — architecture reviewed with the owner; daily deletion task, start script for the seeder (ACC-DEC-30, ACC-DEC-31).
 - 2026-12-27: Testing room — architecture approved by the owner; build plan written, signing up (ACC-BR-01) built.
 - 2026-12-27: Architecture room — password storage, sign-in token and edge check decided (ACC-DEC-27..29); design approved by the owner.

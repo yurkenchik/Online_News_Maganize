@@ -32,6 +32,7 @@ This is the **system-scope** workspace: the module map, shared actors, cross-mod
 
 ## History
 
+- 2026-12-30: `ARCHITECTURE.md` and the `platform` skeleton cut to match (NEWS-DEC-75).
 - 2026-12-30: shared technical parts reduced to basic logging and in-process events, no general scheduler (NEWS-DEC-75, NEWS-DEC-76).
 - 2026-12-27: web pages, database access and the build order of `platform` decided (NEWS-DEC-72..74); `ARCHITECTURE.md` brought in line with Accounts.
 - 2026-12-26: finishing by 2026-12-30 — every module thin, two combined runs after Accounts (NEWS-DEC-70).

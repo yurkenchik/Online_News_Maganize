@@ -2,5 +2,5 @@ package com.onlinenewsmagazine.platform.domain.vo;
 
 import java.time.Instant;
 
-/** An event as the outbox stores and the dispatcher delivers it (NEWS-DEC-64). */
+/** An event on its way from the module that raised it to its receivers (NEWS-DEC-75). */
 public record DomainEventEnvelope(String eventId, String eventType, int version, Instant occurredAt, String payload) {}

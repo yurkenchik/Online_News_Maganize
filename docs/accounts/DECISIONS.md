@@ -40,6 +40,7 @@
 | ACC-DEC-29 | 2026-12-27 | The one check at the edge also compares the sign-in number and reads the block mark, asking Accounts through the interface it already uses | One place decides who may pass, so no request can go around it | A second check inside Accounts | Architecture room | ASSUMED ⏳ (agent; accepted by the owner's approval of `ARCHITECTURE.md`) |
 | ACC-DEC-30 | 2026-12-30 | The due day of a blocked account is saved with the block, and a small daily task deletes the accounts that are due | The same result with far less code | A general scheduler that stores one job for each block | Architecture review with the owner | OWNER-STATED |
 | ACC-DEC-31 | 2026-12-30 | The seeder stays separate from the magazine; one start script runs the seeder, then the magazine | ACC-FR-02 and NEWS-BR-23 stay as they are, and the demo is still one command | Creating the System Administrator when the magazine starts | Architecture review with the owner | ASSUMED ⏳ (agent; the owner sent the run back on this proposal without objecting) |
+| ACC-DEC-32 | 2026-12-30 | Requests forged by other sites are stopped by the cookie's `SameSite=Strict` and by accepting only JSON bodies | The idempotency header was the second barrier and is gone (NEWS-DEC-75); JSON takes its place with no extra code | A separate anti-forgery token on every form | Architecture room | ASSUMED ⏳ (agent) |
 
 ## 2. Open questions
 
