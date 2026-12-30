@@ -2,6 +2,7 @@ package com.onlinenewsmagazine.accounts.application.usecase;
 
 import com.onlinenewsmagazine.accounts.application.result.AccountView;
 import com.onlinenewsmagazine.accounts.domain.entity.Account;
+import com.onlinenewsmagazine.accounts.domain.error.EmailTakenException;
 import com.onlinenewsmagazine.accounts.domain.port.PasswordHasher;
 import com.onlinenewsmagazine.accounts.domain.repository.AccountRepository;
 import com.onlinenewsmagazine.accounts.domain.vo.EmailAddress;
@@ -32,6 +33,9 @@ public class SignUp {
     public AccountView execute(String email, String password) {
         EmailAddress address = new EmailAddress(email);
         NewPassword accepted = new NewPassword(password);
+        if (accounts.findByEmail(address).isPresent()) {
+            throw new EmailTakenException();
+        }
         Account account =
                 Account.signUp(new AccountId(ids.newId()), address, passwords.hash(accepted), clock.instant());
         accounts.save(account);

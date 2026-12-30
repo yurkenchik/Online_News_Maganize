@@ -12,5 +12,6 @@ public interface AccountRepository {
 
     Optional<Account> findByEmail(EmailAddress email);
 
+    /** Refuses with EmailTakenException when another account has the same email, also at the same moment. */
     void save(Account account);
 }

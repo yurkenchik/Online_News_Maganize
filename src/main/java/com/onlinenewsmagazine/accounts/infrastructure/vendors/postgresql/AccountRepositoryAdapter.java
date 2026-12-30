@@ -2,6 +2,7 @@ package com.onlinenewsmagazine.accounts.infrastructure.vendors.postgresql;
 
 import com.onlinenewsmagazine.accounts.domain.entity.Account;
 import com.onlinenewsmagazine.accounts.domain.enums.AccountStatus;
+import com.onlinenewsmagazine.accounts.domain.error.EmailTakenException;
 import com.onlinenewsmagazine.accounts.domain.repository.AccountRepository;
 import com.onlinenewsmagazine.accounts.domain.vo.EmailAddress;
 import com.onlinenewsmagazine.accounts.domain.vo.PasswordHash;
@@ -15,6 +16,7 @@ import java.util.Optional;
 import java.util.Set;
 import java.util.UUID;
 import java.util.stream.Collectors;
+import org.springframework.dao.DuplicateKeyException;
 import org.springframework.jdbc.core.simple.JdbcClient;
 
 /** Accounts in the PostgreSQL schema "accounts" (NEWS-DEC-63, NEWS-DEC-73). */
@@ -47,6 +49,14 @@ public final class AccountRepositoryAdapter implements AccountRepository {
 
     @Override
     public void save(Account account) {
+        try {
+            insert(account);
+        } catch (DuplicateKeyException duplicate) {
+            throw new EmailTakenException();
+        }
+    }
+
+    private void insert(Account account) {
         database.sql(
                         """
                         INSERT INTO accounts.account
