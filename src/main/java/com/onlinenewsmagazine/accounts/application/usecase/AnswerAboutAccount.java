@@ -8,7 +8,7 @@ import com.onlinenewsmagazine.accounts.domain.repository.AccountRepository;
 import com.onlinenewsmagazine.shared.AccountId;
 import org.springframework.stereotype.Service;
 
-/** Answers any module about an account ID: existing, deleted or unknown (ACC-DEC-26). */
+/** ACC-FR-03: answers any module about an account ID: existing, deleted or unknown (ACC-DEC-26). */
 @Service
 public class AnswerAboutAccount implements GetAccount {
 

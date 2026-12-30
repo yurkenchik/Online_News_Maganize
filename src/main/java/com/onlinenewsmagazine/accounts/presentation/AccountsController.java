@@ -9,7 +9,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
 
-/** Opening an account. */
+/** NEWS-BR-13: anybody can open an account for themselves. */
 @RestController
 @RequestMapping("/v1/accounts")
 class AccountsController {

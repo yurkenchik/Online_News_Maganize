@@ -206,7 +206,7 @@ public final class Account {
         record(AccountAction.FIRST_PASSWORD_KEPT, Optional.of(id), now);
     }
 
-    /** Sets exactly these roles, for an Administrator allowed to govern this person. */
+    /** ACC-BR-11: sets exactly these roles, for an Administrator allowed to govern this person. */
     public void setRoles(Set<Role> wanted, Actor actor, Instant now) {
         requireGovernedBy(actor);
         requireMayGive(actor, wanted);
@@ -282,7 +282,7 @@ public final class Account {
         record(action, Optional.of(status), actor, Optional.empty(), now);
     }
 
-    /** A-7: every change leaves one record. */
+    /** ACC-FR-01: every change leaves one record. */
     private void record(
             AccountAction action,
             Optional<AccountStatus> before,

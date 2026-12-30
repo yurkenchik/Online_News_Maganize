@@ -79,7 +79,7 @@ class ACCBR05StaffAccountsTest extends MagazineTest {
 
         assertThat(refused.status()).isEqualTo(403);
         assertThat(refused.text("code")).isEqualTo("accounts.not-allowed");
-        assertThat(me(signedIn(email)).status()).isEqualTo(401);
+        assertThat(signIn(newBrowser(), email, GOOD_PASSWORD).status()).isEqualTo(401);
     }
 
     // ACC-BR-05-E2E-TST-03

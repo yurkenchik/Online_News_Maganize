@@ -1,7 +1,11 @@
 package com.onlinenewsmagazine;
 
+import static org.assertj.core.api.Assertions.assertThat;
+
 import org.junit.jupiter.api.Test;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.context.ApplicationContext;
 import org.springframework.test.context.ActiveProfiles;
 
 /** Backbone smoke test — proves the Spring context boots. */
@@ -10,7 +14,7 @@ import org.springframework.test.context.ActiveProfiles;
 class OnlineNewsMagazineApplicationTests {
 
     @Test
-    void contextLoads() {
-        // Fails if any bean fails to wire.
+    void contextLoads(@Autowired ApplicationContext application) {
+        assertThat(application.getBeansOfType(CompositionRoot.class)).hasSize(1);
     }
 }

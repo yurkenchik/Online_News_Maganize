@@ -26,7 +26,7 @@ public class AuthenticateRequest {
         this.accounts = accounts;
     }
 
-    /** A block mark counts first, whatever else was sent; once its account is gone, only the token counts. */
+    /** ACC-BR-08: a block mark counts first, whatever else was sent; once its account is gone, only the token counts. */
     public EdgeOutcome execute(Optional<String> token, Optional<String> blockMark) {
         Optional<AccountId> marked = blockMark.flatMap(marks::open);
         Optional<AccountStanding> stillBlocked =

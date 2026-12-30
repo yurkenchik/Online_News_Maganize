@@ -1,5 +1,6 @@
 package com.onlinenewsmagazine.support;
 
+import static org.assertj.core.api.Assertions.assertThat;
 import static org.awaitility.Awaitility.await;
 
 import java.net.URLEncoder;
@@ -94,7 +95,7 @@ public abstract class MagazineTest {
 
     protected Browser signedIn(String email) {
         Browser person = newBrowser();
-        signIn(person, email, GOOD_PASSWORD);
+        assertThat(signIn(person, email, GOOD_PASSWORD).status()).isEqualTo(201);
         return person;
     }
 
