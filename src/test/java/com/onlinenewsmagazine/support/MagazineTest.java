@@ -1,5 +1,7 @@
 package com.onlinenewsmagazine.support;
 
+import java.net.URLEncoder;
+import java.nio.charset.StandardCharsets;
 import java.util.List;
 import java.util.Map;
 import java.util.UUID;
@@ -87,6 +89,11 @@ public abstract class MagazineTest {
         Browser person = newBrowser();
         signIn(person, email, GOOD_PASSWORD);
         return person;
+    }
+
+    /** How an Administrator looks a person up. */
+    protected static Answer find(Browser administrator, String email) {
+        return administrator.get("/v1/accounts?email=" + URLEncoder.encode(email, StandardCharsets.UTF_8));
     }
 
     protected static Answer me(Browser person) {
