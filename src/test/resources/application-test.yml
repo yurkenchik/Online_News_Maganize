@@ -7,3 +7,8 @@ logging:
   level:
     root: WARN
     com.onlinenewsmagazine: INFO
+
+# The daily deletion task runs every second in tests; the faked clock decides which day it is.
+magazine:
+  accounts:
+    deletion-schedule: "* * * * * *"

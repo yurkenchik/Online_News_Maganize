@@ -96,6 +96,11 @@ public abstract class MagazineTest {
         return administrator.get("/v1/accounts?email=" + URLEncoder.encode(email, StandardCharsets.UTF_8));
     }
 
+    protected static Answer block(Browser administrator, String email, String reason) {
+        String accountId = find(administrator, email).text("accountId");
+        return administrator.post("/v1/accounts/" + accountId + "/blocks", Map.of("reason", reason));
+    }
+
     protected static Answer me(Browser person) {
         return person.get("/v1/accounts/me");
     }
