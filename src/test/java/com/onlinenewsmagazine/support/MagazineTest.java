@@ -16,6 +16,7 @@ import org.springframework.boot.test.web.server.LocalServerPort;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Import;
 import org.springframework.context.annotation.Primary;
+import org.springframework.core.annotation.Order;
 import org.springframework.test.context.ActiveProfiles;
 
 /** Runs the whole magazine and meets it over HTTP, the way a person does (system-design.md §6). */
@@ -33,6 +34,9 @@ public abstract class MagazineTest {
 
     @Autowired
     protected AdjustableClock clock;
+
+    @Autowired
+    protected ReceivedEvents events;
 
     @BeforeEach
     void startAtRealTime() {
@@ -121,6 +125,18 @@ public abstract class MagazineTest {
         @Primary
         AdjustableClock adjustableClock() {
             return new AdjustableClock();
+        }
+
+        @Bean
+        @Order(1)
+        ReceivedEvents.BrokenReceiver brokenReceiver() {
+            return new ReceivedEvents.BrokenReceiver();
+        }
+
+        @Bean
+        @Order(2)
+        ReceivedEvents receivedEvents() {
+            return new ReceivedEvents();
         }
     }
 }
