@@ -185,6 +185,17 @@
       "status": "taken",
       "resolution": null,
       "resolvedOn": "2026-12-26T17:03:59.014Z"
+    },
+    {
+      "id": "PARK-004",
+      "raisedIn": "design",
+      "belongsTo": "roadmap",
+      "item": "Production-grade shared parts: saved events with retries (outbox), idempotency keys, a rate limit per client, JSON logs with a request ID (NEWS-DEC-75)",
+      "raisedBy": "agent",
+      "date": "2026-12-30T13:21:00.897Z",
+      "status": "parked",
+      "resolution": null,
+      "resolvedOn": null
     }
   ],
   "slices": [
@@ -418,6 +429,11 @@
       "at": "2026-12-30T13:19:00.023Z",
       "event": "violation-resolve",
       "detail": "VIO-004: Formatter and engine ran in one command; only run records and formatting changed"
+    },
+    {
+      "at": "2026-12-30T13:21:00.897Z",
+      "event": "park",
+      "detail": "PARK-004 for the roadmap: Production-grade shared parts: saved events with retries (outbox), idempotency keys, a rate limit per client, JSON logs with a request ID (NEWS-DEC-75)"
     }
   ]
 }
