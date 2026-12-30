@@ -9,7 +9,7 @@
       ],
       "code": [
         "src/main/java/com/onlinenewsmagazine/accounts/application/usecase/SignUp.java:16",
-        "src/main/java/com/onlinenewsmagazine/accounts/domain/entity/Account.java:59"
+        "src/main/java/com/onlinenewsmagazine/accounts/domain/entity/Account.java:62"
       ]
     },
     {
@@ -55,13 +55,21 @@
       ],
       "code": [
         "src/main/java/com/onlinenewsmagazine/accounts/application/usecase/CreateStaffAccount.java:19",
-        "src/main/java/com/onlinenewsmagazine/accounts/domain/entity/Account.java:64"
+        "src/main/java/com/onlinenewsmagazine/accounts/domain/entity/Account.java:67"
       ]
     },
     {
       "id": "ACC-BR-06",
-      "tests": [],
-      "code": []
+      "tests": [
+        "ACC-BR-06-E2E-TST-01",
+        "ACC-BR-06-E2E-TST-02",
+        "ACC-BR-06-E2E-TST-03",
+        "ACC-BR-06-E2E-TST-04"
+      ],
+      "code": [
+        "src/main/java/com/onlinenewsmagazine/accounts/application/usecase/KeepFirstPassword.java:10",
+        "src/main/java/com/onlinenewsmagazine/accounts/domain/entity/Account.java:164"
+      ]
     },
     {
       "id": "ACC-BR-08",
@@ -112,7 +120,7 @@
       ],
       "code": [
         "src/main/java/com/onlinenewsmagazine/accounts/application/usecase/SeedSystemAdministrator.java:15",
-        "src/main/java/com/onlinenewsmagazine/accounts/domain/entity/Account.java:71"
+        "src/main/java/com/onlinenewsmagazine/accounts/domain/entity/Account.java:74"
       ]
     },
     {
@@ -259,10 +267,9 @@
     }
   ],
   "orphans": [],
-  "computedAt": "2026-12-30T13:41:28.985Z",
-  "lastRunId": "RUN-025",
+  "computedAt": "2026-12-30T13:43:29.077Z",
+  "lastRunId": "RUN-029",
   "uncovered": [
-    "ACC-BR-06",
     "ACC-BR-08",
     "ACC-BR-09",
     "ACC-BR-10",
