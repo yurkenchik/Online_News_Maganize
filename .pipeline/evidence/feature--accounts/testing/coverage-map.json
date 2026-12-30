@@ -73,7 +73,10 @@
     },
     {
       "id": "ACC-BR-08",
-      "tests": [],
+      "tests": [
+        "ACC-BR-08-E2E-TST-01",
+        "ACC-BR-08-E2E-TST-02"
+      ],
       "code": []
     },
     {
@@ -187,6 +190,7 @@
         "NEWS-BR-11-E2E-TST-02",
         "NEWS-BR-11-E2E-TST-03",
         "NEWS-BR-11-E2E-TST-04",
+        "NEWS-BR-11-E2E-TST-05",
         "NEWS-BR-11-E2E-TST-06"
       ],
       "code": []
@@ -284,8 +288,8 @@
     }
   ],
   "orphans": [],
-  "computedAt": "2026-12-30T13:47:03.397Z",
-  "lastRunId": "RUN-032",
+  "computedAt": "2026-12-30T13:49:51.604Z",
+  "lastRunId": "RUN-036",
   "uncovered": [
     "ACC-BR-08",
     "ACC-BR-09",
