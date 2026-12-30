@@ -41,7 +41,7 @@ public class SignIn {
                 passwords.matches(password, found.flatMap(Account::passwordHash).orElse(nobodysPassword));
         Account account = found.filter(known -> matches).orElseThrow(WrongSignInDetailsException::new);
         account.block().ifPresent(block -> {
-            throw new BlockedException(block.reason());
+            throw new BlockedException(account.id(), block.reason());
         });
         String token =
                 tokens.issue(account.id(), account.signInNumber(), account.status(), account.roles(), clock.instant());

@@ -35,6 +35,11 @@ public final class EdgeCookiesAdapter implements EdgeCookies {
         return cookie(BLOCK_MARK, marks.seal(accountId), TEN_YEARS);
     }
 
+    @Override
+    public String blockEnded() {
+        return cookie(BLOCK_MARK, "", Duration.ZERO);
+    }
+
     private String cookie(String name, String value, Duration lifetime) {
         return ResponseCookie.from(name, value)
                 .httpOnly(true)

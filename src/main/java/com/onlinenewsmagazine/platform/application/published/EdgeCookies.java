@@ -16,4 +16,6 @@ public interface EdgeCookies {
     String signedOut();
 
     String blocked(AccountId accountId);
+
+    String blockEnded();
 }

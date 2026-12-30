@@ -3,6 +3,7 @@ package com.onlinenewsmagazine.platform.presentation;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.onlinenewsmagazine.platform.application.published.EdgeCookies;
 import com.onlinenewsmagazine.platform.application.result.EdgeDecision;
+import com.onlinenewsmagazine.platform.application.result.EdgeOutcome;
 import com.onlinenewsmagazine.platform.application.usecase.AuthenticateRequest;
 import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
@@ -41,14 +42,21 @@ final class AuthenticationFilter extends OncePerRequestFilter {
     @Override
     protected void doFilterInternal(HttpServletRequest request, HttpServletResponse response, FilterChain chain)
             throws ServletException, IOException {
-        switch (authenticate.execute(cookie(request, EdgeCookies.TOKEN))) {
+        EdgeOutcome outcome =
+                authenticate.execute(cookie(request, EdgeCookies.TOKEN), cookie(request, EdgeCookies.BLOCK_MARK));
+        if (outcome.blockEnded()) {
+            response.addHeader(HttpHeaders.SET_COOKIE, cookies.blockEnded());
+        }
+        switch (outcome.decision()) {
             case EdgeDecision.Visitor visitor -> chain.doFilter(request, response);
             case EdgeDecision.Person person -> {
                 request.setAttribute(ACTOR, person.actor());
                 chain.doFilter(request, response);
             }
-            case EdgeDecision.Blocked blocked -> refuse(
-                    response, HttpStatus.FORBIDDEN, new ErrorAnswer("blocked", blocked.reason(), List.of()));
+            case EdgeDecision.Blocked blocked -> {
+                response.addHeader(HttpHeaders.SET_COOKIE, cookies.blocked(blocked.accountId()));
+                refuse(response, HttpStatus.FORBIDDEN, new ErrorAnswer("blocked", blocked.reason(), List.of()));
+            }
             case EdgeDecision.SignedOutElsewhere gone -> {
                 response.addHeader(HttpHeaders.SET_COOKIE, cookies.signedOut());
                 refuse(

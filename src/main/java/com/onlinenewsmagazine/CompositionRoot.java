@@ -9,6 +9,7 @@ import com.onlinenewsmagazine.accounts.infrastructure.vendors.nimbus.JwtTokenIss
 import com.onlinenewsmagazine.accounts.infrastructure.vendors.postgresql.AccountRepositoryAdapter;
 import com.onlinenewsmagazine.platform.application.published.EdgeCookies;
 import com.onlinenewsmagazine.platform.domain.port.AccountStandingSource;
+import com.onlinenewsmagazine.platform.domain.port.BlockMarkSeal;
 import com.onlinenewsmagazine.platform.domain.port.TokenVerifier;
 import com.onlinenewsmagazine.platform.infrastructure.EdgeCookiesAdapter;
 import com.onlinenewsmagazine.platform.infrastructure.OperationLogAdapter;
@@ -72,7 +73,12 @@ public class CompositionRoot {
     }
 
     @Bean
-    public EdgeCookies edgeCookies(EdgeSettings settings) {
-        return new EdgeCookiesAdapter(new JwtBlockMarkSeal(settings.keyBytes()), settings.secureCookies());
+    public BlockMarkSeal blockMarkSeal(EdgeSettings settings) {
+        return new JwtBlockMarkSeal(settings.keyBytes());
+    }
+
+    @Bean
+    public EdgeCookies edgeCookies(BlockMarkSeal marks, EdgeSettings settings) {
+        return new EdgeCookiesAdapter(marks, settings.secureCookies());
     }
 }
