@@ -14,6 +14,7 @@ OWNER-STATED 2026-12-19 (`system-design.md` §6): HTTP and PostgreSQL are real, 
 | HTTP (`/v1/accounts/…`) | each requirement is proved the way a person meets it |
 | The seeder command | the operator meets it there |
 | `GetAccount` | the only thing other modules see |
+| The tables of `accounts` (ASSUMED ⏳) | only for what no person or module can see: the history and the erased email and password |
 
 ## 2. Slices
 
