@@ -6,10 +6,8 @@ import com.onlinenewsmagazine.accounts.domain.entity.Account;
 import com.onlinenewsmagazine.accounts.domain.enums.AccountStatus;
 import com.onlinenewsmagazine.accounts.domain.repository.AccountRepository;
 import com.onlinenewsmagazine.shared.AccountId;
-import org.springframework.stereotype.Service;
 
 /** ACC-FR-03: answers any module about an account ID: existing, deleted or unknown (ACC-DEC-26). */
-@Service
 public class AnswerAboutAccountUseCase implements GetAccount {
 
     private final AccountRepository accountRepository;

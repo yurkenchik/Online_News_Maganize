@@ -11,12 +11,10 @@ import com.onlinenewsmagazine.accounts.domain.vo.EmailAddress;
 import com.onlinenewsmagazine.accounts.domain.vo.NewPassword;
 import com.onlinenewsmagazine.shared.AccountId;
 import com.onlinenewsmagazine.shared.IdGenerator;
+import com.onlinenewsmagazine.shared.InOneTransaction;
 import java.time.Clock;
-import org.springframework.stereotype.Service;
-import org.springframework.transaction.annotation.Transactional;
 
 /** ACC-BR-05: an Administrator opens an account for a staff member, with a first password and roles. */
-@Service
 public class CreateStaffAccountUseCase {
 
     private final AccountRepository accountRepository;
@@ -38,7 +36,7 @@ public class CreateStaffAccountUseCase {
         this.clock = clock;
     }
 
-    @Transactional
+    @InOneTransaction
     public AccountView execute(CreateStaffAccountCommand command) {
         // The account checks this itself; asked here too, so a refusal comes before the slow hashing.
         Account.requireMayGive(command.actor(), command.roles());

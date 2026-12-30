@@ -15,10 +15,8 @@ import com.onlinenewsmagazine.accounts.domain.vo.NewPassword;
 import com.onlinenewsmagazine.accounts.domain.vo.PasswordHash;
 import java.time.Clock;
 import java.util.Optional;
-import org.springframework.stereotype.Service;
 
 /** ACC-BR-04: recognises a returning person by their email and password, and gives their browser a token. */
-@Service
 public class SignInUseCase {
 
     private final AccountRepository accountRepository;

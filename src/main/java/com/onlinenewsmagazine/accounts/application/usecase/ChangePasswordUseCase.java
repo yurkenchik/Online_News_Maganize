@@ -7,12 +7,10 @@ import com.onlinenewsmagazine.accounts.domain.port.PasswordHasher;
 import com.onlinenewsmagazine.accounts.domain.port.TokenIssuer;
 import com.onlinenewsmagazine.accounts.domain.repository.AccountRepository;
 import com.onlinenewsmagazine.accounts.domain.vo.NewPassword;
+import com.onlinenewsmagazine.shared.InOneTransaction;
 import java.time.Clock;
-import org.springframework.stereotype.Service;
-import org.springframework.transaction.annotation.Transactional;
 
 /** ACC-BR-12: a person replaces their own password; it acts on nobody else's account. */
-@Service
 public class ChangePasswordUseCase {
 
     private final AccountRepository accountRepository;
@@ -29,7 +27,7 @@ public class ChangePasswordUseCase {
     }
 
     /** Answers a new token for this device; every older one stops working (ACC-DEC-25). */
-    @Transactional
+    @InOneTransaction
     public String execute(ChangePasswordCommand command) {
         NewPassword newPassword = new NewPassword(command.newPassword());
         Account account =

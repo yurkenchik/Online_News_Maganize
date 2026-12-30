@@ -5,12 +5,10 @@ import com.onlinenewsmagazine.accounts.domain.entity.Account;
 import com.onlinenewsmagazine.accounts.domain.port.AccountEvents;
 import com.onlinenewsmagazine.accounts.domain.repository.AccountRepository;
 import com.onlinenewsmagazine.shared.Actor;
+import com.onlinenewsmagazine.shared.InOneTransaction;
 import java.time.Clock;
-import org.springframework.stereotype.Service;
-import org.springframework.transaction.annotation.Transactional;
 
 /** ACC-BR-09: a person ends their own account for good; it acts on nobody else's. */
-@Service
 public class DeleteOwnAccountUseCase {
 
     private final AccountRepository accountRepository;
@@ -23,7 +21,7 @@ public class DeleteOwnAccountUseCase {
         this.clock = clock;
     }
 
-    @Transactional
+    @InOneTransaction
     public void execute(Actor actor) {
         Account account = accountRepository.findById(actor.accountId()).orElseThrow(AccountNotFoundException::new);
         account.deleteByHolder(clock.instant());

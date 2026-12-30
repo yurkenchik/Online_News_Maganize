@@ -10,12 +10,10 @@ import com.onlinenewsmagazine.accounts.domain.vo.EmailAddress;
 import com.onlinenewsmagazine.accounts.domain.vo.NewPassword;
 import com.onlinenewsmagazine.shared.AccountId;
 import com.onlinenewsmagazine.shared.IdGenerator;
+import com.onlinenewsmagazine.shared.InOneTransaction;
 import java.time.Clock;
-import org.springframework.stereotype.Service;
-import org.springframework.transaction.annotation.Transactional;
 
 /** ACC-FR-02: gives an environment its one System Administrator; only the operator's seeder calls it. */
-@Service
 public class SeedSystemAdministratorUseCase {
 
     private final AccountRepository accountRepository;
@@ -37,7 +35,7 @@ public class SeedSystemAdministratorUseCase {
         this.clock = clock;
     }
 
-    @Transactional
+    @InOneTransaction
     public void execute(SeedSystemAdministratorCommand command) {
         if (accountRepository.hasSystemAdministrator()) {
             throw new SystemAdministratorExistsException();

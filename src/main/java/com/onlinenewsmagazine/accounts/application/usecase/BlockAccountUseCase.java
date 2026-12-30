@@ -4,12 +4,10 @@ import com.onlinenewsmagazine.accounts.application.command.BlockAccountCommand;
 import com.onlinenewsmagazine.accounts.application.error.AccountNotFoundException;
 import com.onlinenewsmagazine.accounts.domain.entity.Account;
 import com.onlinenewsmagazine.accounts.domain.repository.AccountRepository;
+import com.onlinenewsmagazine.shared.InOneTransaction;
 import java.time.Clock;
-import org.springframework.stereotype.Service;
-import org.springframework.transaction.annotation.Transactional;
 
 /** An Administrator blocks a person for a reason; the due day of the deletion is saved with the block. */
-@Service
 public class BlockAccountUseCase {
 
     private final AccountRepository accountRepository;
@@ -20,7 +18,7 @@ public class BlockAccountUseCase {
         this.clock = clock;
     }
 
-    @Transactional
+    @InOneTransaction
     public void execute(BlockAccountCommand command) {
         Account.requireAdministrator(command.actor());
         Account account = accountRepository.findById(command.accountId()).orElseThrow(AccountNotFoundException::new);

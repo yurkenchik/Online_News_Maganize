@@ -5,12 +5,10 @@ import com.onlinenewsmagazine.accounts.application.error.AccountNotFoundExceptio
 import com.onlinenewsmagazine.accounts.application.result.AccountView;
 import com.onlinenewsmagazine.accounts.domain.entity.Account;
 import com.onlinenewsmagazine.accounts.domain.repository.AccountRepository;
+import com.onlinenewsmagazine.shared.InOneTransaction;
 import java.time.Clock;
-import org.springframework.stereotype.Service;
-import org.springframework.transaction.annotation.Transactional;
 
 /** An Administrator decides which roles a staff member holds. */
-@Service
 public class SetRolesUseCase {
 
     private final AccountRepository accountRepository;
@@ -21,7 +19,7 @@ public class SetRolesUseCase {
         this.clock = clock;
     }
 
-    @Transactional
+    @InOneTransaction
     public AccountView execute(SetRolesCommand command) {
         Account.requireAdministrator(command.actor());
         Account account = accountRepository.findById(command.accountId()).orElseThrow(AccountNotFoundException::new);

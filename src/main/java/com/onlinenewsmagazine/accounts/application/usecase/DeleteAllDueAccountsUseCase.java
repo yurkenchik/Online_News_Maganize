@@ -6,13 +6,11 @@ import com.onlinenewsmagazine.shared.OperationLog;
 import java.time.Clock;
 import java.time.LocalDate;
 import java.util.Map;
-import org.springframework.stereotype.Service;
 
 /**
  * ACC-BR-10: deletes every blocked account whose due day has come, those of missed days included (ACC-DEC-30). Each
  * goes in a transaction of its own, so one failure doesn't stop the others; it is found again at the next run.
  */
-@Service
 public class DeleteAllDueAccountsUseCase {
 
     private final AccountRepository accountRepository;

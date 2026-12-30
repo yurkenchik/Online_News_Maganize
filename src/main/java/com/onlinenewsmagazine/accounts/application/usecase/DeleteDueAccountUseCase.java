@@ -3,12 +3,10 @@ package com.onlinenewsmagazine.accounts.application.usecase;
 import com.onlinenewsmagazine.accounts.domain.port.AccountEvents;
 import com.onlinenewsmagazine.accounts.domain.repository.AccountRepository;
 import com.onlinenewsmagazine.shared.AccountId;
+import com.onlinenewsmagazine.shared.InOneTransaction;
 import java.time.Clock;
-import org.springframework.stereotype.Service;
-import org.springframework.transaction.annotation.Transactional;
 
 /** ACC-BR-10: the system deletes one blocked account whose due day has come, in a transaction of its own. */
-@Service
 public class DeleteDueAccountUseCase {
 
     private final AccountRepository accountRepository;
@@ -22,7 +20,7 @@ public class DeleteDueAccountUseCase {
     }
 
     /** An account that is already deleted is left as it is. */
-    @Transactional
+    @InOneTransaction
     public void execute(AccountId accountId) {
         accountRepository.findById(accountId).ifPresent(account -> {
             account.deleteWhenDue(clock.instant());

@@ -11,12 +11,10 @@ import com.onlinenewsmagazine.accounts.domain.vo.EmailAddress;
 import com.onlinenewsmagazine.accounts.domain.vo.NewPassword;
 import com.onlinenewsmagazine.shared.AccountId;
 import com.onlinenewsmagazine.shared.IdGenerator;
+import com.onlinenewsmagazine.shared.InOneTransaction;
 import java.time.Clock;
-import org.springframework.stereotype.Service;
-import org.springframework.transaction.annotation.Transactional;
 
 /** ACC-BR-01: a Visitor opens an account with an email and a password, and nothing else. */
-@Service
 public class SignUpUseCase {
 
     private final AccountRepository accountRepository;
@@ -38,7 +36,7 @@ public class SignUpUseCase {
         this.clock = clock;
     }
 
-    @Transactional
+    @InOneTransaction
     public AccountView execute(SignUpCommand command) {
         EmailAddress emailAddress = new EmailAddress(command.email());
         NewPassword newPassword = new NewPassword(command.password());

@@ -11,10 +11,8 @@ import com.onlinenewsmagazine.platform.domain.vo.VerifiedToken;
 import com.onlinenewsmagazine.shared.AccountId;
 import com.onlinenewsmagazine.shared.Actor;
 import java.util.Optional;
-import org.springframework.stereotype.Service;
 
 /** Decides who is asking: the token says who, Accounts says what they may do right now (NEWS-DEC-62). */
-@Service
 public class AuthenticateRequestUseCase {
 
     private final TokenVerifier tokenVerifier;

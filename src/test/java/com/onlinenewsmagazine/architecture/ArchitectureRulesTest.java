@@ -328,6 +328,18 @@ class ArchitectureRulesTest {
                 .check(classesUnderTest);
     }
 
+    // ARC-010 — the application layer knows no framework: not for wiring, and not for transactions.
+    @Test
+    void application_knows_no_framework() {
+        noClasses()
+                .that()
+                .resideInAPackage("..application..")
+                .should()
+                .dependOnClassesThat()
+                .resideInAnyPackage("org.springframework..", "jakarta..", "com.fasterxml..")
+                .check(classesUnderTest);
+    }
+
     // FMT-093 — a collaborator is named for its role (idGenerator), never by a bare noun (ids).
     @Test
     void collaborators_are_named_for_their_role() {
