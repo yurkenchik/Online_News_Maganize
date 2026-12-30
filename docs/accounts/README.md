@@ -5,7 +5,7 @@
 | **Status** | being built — 2026-12-27 |
 | **Feature code** | `ACC` |
 | **Owning repo(s)** | `online-news-magazine` (this repo) |
-| **Last updated at** | 2026-12-27 |
+| **Last updated at** | 2026-12-30 |
 
 ## What this capability is
 
@@ -29,6 +29,7 @@ The module that knows who a person is: signing up and in, staff accounts and rol
 
 ## History
 
+- 2026-12-30: back to the Design room — architecture reviewed with the owner; daily deletion task, start script for the seeder (ACC-DEC-30, ACC-DEC-31).
 - 2026-12-27: Testing room — architecture approved by the owner; build plan written, signing up (ACC-BR-01) built.
 - 2026-12-27: Architecture room — password storage, sign-in token and edge check decided (ACC-DEC-27..29); design approved by the owner.
 - 2026-12-26: Design room — system design, core and success scenarios drafted; month end, special characters, other devices and the deletion event decided (ACC-DEC-23..26).

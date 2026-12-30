@@ -1,11 +1,11 @@
-> **Status:** agreed · **Created:** 2026-12-19 · **Last updated at:** 2026-12-26 · **Last updated by:** yurkenchik
+> **Status:** agreed · **Created:** 2026-12-19 · **Last updated at:** 2026-12-30 · **Last updated by:** yurkenchik
 > **Feature:** NEWS · **Fragment:** core-design.
 
 # Online News Magazine — Core
 
 ## 1. TL;DR
 
-An online news magazine built as **one server: a DDD modular monolith** of nine modules (bounded contexts). **Accounts** is the foundation every module reads, and it is built first. Modules talk by **queries** for current state and by **events** for what happened. One **consistency rule** keeps the system whole when any step fails: outbox, retries, idempotent receivers, sagas. OWNER-STATED
+An online news magazine built as **one server: a DDD modular monolith** of nine modules (bounded contexts). **Accounts** is the foundation every module reads, and it is built first. Modules talk by **queries** for current state and by **events** for what happened. One **consistency rule** covers failures: each change is saved whole, events are raised only after it, and a request that crosses modules undoes its steps when one fails. OWNER-STATED
 
 ## 2. Why?
 
@@ -25,7 +25,7 @@ The one module that holds an invariant on every path. A rule about content lives
 
 ### Query and event
 - **A query** reads the owning module's current state at the moment of a decision.
-- **An event** says something happened, or demands work from the module that owns it. It is saved with the change that caused it and delivered until it succeeds (NEWS-DEC-60, NEWS-DEC-61).
+- **An event** says something happened, or demands work from the module that owns it. It is raised inside the server after the change is saved, and is not repeated if its receiver fails (NEWS-DEC-60, NEWS-DEC-75).
 
 `OWNER-STATED`
 

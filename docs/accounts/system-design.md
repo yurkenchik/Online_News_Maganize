@@ -1,9 +1,9 @@
-> **Status:** draft · **Created:** 2026-12-26 · **Last updated at:** 2026-12-26 · **Last updated by:** yurkenchik
+> **Status:** draft · **Created:** 2026-12-26 · **Last updated at:** 2026-12-30 · **Last updated by:** yurkenchik
 > **Feature:** ACC · **Fragment:** system-design.
 
 # Accounts — System Design
 
-> How Accounts behaves. The conventions of the whole system (one server, queries and events, outbox, idempotency, logging) are in [`../news-magazine/system-design.md`](../news-magazine/system-design.md) and are not repeated. **OWNER-STATED** marks the owner's answers of 2026-12-18 to 2026-12-26. **ASSUMED ⏳** marks a detail the agent proposes; the owner's approval of this document (`pipeline approve`) accepts it.
+> How Accounts behaves. The conventions of the whole system (one server, queries and events, logging) are in [`../news-magazine/system-design.md`](../news-magazine/system-design.md) and are not repeated. **OWNER-STATED** marks the owner's answers of 2026-12-18 to 2026-12-30. **ASSUMED ⏳** marks a detail the agent proposes; the owner's approval of this document (`pipeline approve`) accepts it.
 
 ## 1. Component map — SD-01
 
@@ -33,7 +33,7 @@
 
 | Dependency | Needed by (component) | Failure story | Provenance |
 |------------|-----------------------|---------------|------------|
-| PostgreSQL | Accounts | requests that need a person fail with an explicit error, and nothing is half-saved; a deletion that was due meanwhile runs as soon as the database is back | OWNER-STATED 2026-12-19 (`../news-magazine/system-design.md` §2) |
+| PostgreSQL | Accounts | requests that need a person fail with an explicit error, and nothing is half-saved; a deletion that was due meanwhile runs at the next daily run | OWNER-STATED 2026-12-19 (`../news-magazine/system-design.md` §2) |
 
 **Features** (ISO-020): none. Accounts is the foundation, has no flag and cannot be switched off (OWNER-STATED 2026-12-19).
 
@@ -44,13 +44,13 @@
 | 1 | Accounts pages | Accounts | sign up, sign in, change password, delete own account; for an Administrator: create a staff account, set roles, block | sync |
 | 2 | Account check | Accounts | reads the account's status, roles and sign-in number, on every request that carries a token | sync |
 | 3 | Account check | Accounts | asks whether the account named in a block mark is still blocked, on every request that carries a mark | sync |
-| 4 | Accounts | the scheduler | asks for the deletion of a blocked account on its due day | sync (saved with the block) |
-| 5 | the scheduler | Accounts | the due day came: delete this account | async |
+| 4 | Accounts | Accounts | keeps the due day of the deletion with the blocked account | sync (saved with the block) |
+| 5 | the daily task | Accounts | delete every blocked account whose due day has come | async (once a day, and when the server starts) |
 | 6 | Accounts | any module that listens | `accounts.created`, `accounts.deleted` | async (event) |
 | 7 | any module | Accounts | asks about an account ID: existing, deleted, or never known | sync |
 | 8 | Seeder | Accounts | create the first System Administrator, unless there is one | sync |
 
-OWNER-STATED 2026-12-18..26 for the flows; row 3 is ASSUMED ⏳.
+OWNER-STATED 2026-12-18..30 for the flows (rows 4 and 5: ACC-DEC-30); row 3, and running the daily task at server start, are ASSUMED ⏳.
 
 **The block screen, visit by visit** (OWNER-STATED for the behaviour, ACC-DEC-09, ACC-DEC-16):
 1. A blocked person signs in with the right password, or makes any request while signed in. They get only the reason, and the browser gets the mark.
@@ -67,15 +67,15 @@ I-5, I-6 and I-7 of the system design stay as they are there; here they are only
 |-----------|------------------------------|----------------------------|------------|
 | **A-1** No two existing accounts have exactly the same email, letter case included | Accounts | sign-up, staff creation and the Seeder all save through Accounts, and its store refuses a duplicate even when two requests arrive together | OWNER-STATED (ACC-BR-02) |
 | **A-2** Every password ever accepted meets the one rule | Accounts | a password can only be made through the one rule, used by sign-up, staff creation, password change and the Seeder alike | OWNER-STATED (ACC-BR-03) |
-| **A-3** A blocked account never becomes active again, and is deleted on its due day | Accounts | the state machine has no way back, and the deletion is scheduled in the same step as the block | OWNER-STATED (ACC-BR-10) |
-| **A-4** Only the holder deletes an active account; a System Administrator's is never deleted | Accounts | the deletion acts only on the requester's own account, and refuses a System Administrator; the scheduled one acts only on a blocked account that is due | OWNER-STATED (ACC-BR-09) |
+| **A-3** A blocked account never becomes active again, and is deleted on its due day | Accounts | the state machine has no way back, the due day is saved in the same step as the block, and the daily task finds every account that is due, also after a missed day | OWNER-STATED (ACC-BR-10) |
+| **A-4** Only the holder deletes an active account; a System Administrator's is never deleted | Accounts | the deletion acts only on the requester's own account, and refuses a System Administrator; the daily task acts only on a blocked account that is due | OWNER-STATED (ACC-BR-09) |
 | **A-5** A password is changed only by the account's holder | Accounts | the change acts only on the requester's own account; no other action accepts a password for an existing account | OWNER-STATED (ACC-BR-12) |
 | **A-6** Taking a role away adds or removes no other role | Accounts | roles are changed only inside the account, one at a time | OWNER-STATED (ACC-BR-11) |
 | **A-7** Every change has a record, and no record holds a password or a deleted person's email | Accounts | the record is saved in the same step as the change, and has a place only for the account's ID | OWNER-STATED (ACC-FR-01) |
 | **A-8** Whoever is blocked, deleted or holds an old token does nothing | Account check | it runs before every action and reads the current state; no answer is remembered between requests | OWNER-STATED (NEWS-BR-11, ACC-BR-09, ACC-DEC-25) |
 | **A-9** There is at most one seeded System Administrator, whatever the number of runs | Seeder | it looks first, and does nothing but say so when one exists | OWNER-STATED (ACC-FR-02) |
 
-**The due day** (OWNER-STATED, ACC-DEC-23): the same day of the month, 3 months later; when that month has no such day, its last day (30 November → 28 or 29 February). The deletion happens at the start of that day, in UTC (ASSUMED ⏳).
+**The due day** (OWNER-STATED, ACC-DEC-23): the same day of the month, 3 months later; when that month has no such day, its last day (30 November → 28 or 29 February). The daily task runs at the start of each day, in UTC (ASSUMED ⏳).
 
 **A special character** (OWNER-STATED, ACC-DEC-24): any visible symbol that is neither a letter nor a digit. A space is allowed in a password but does not count as one.
 
@@ -83,19 +83,19 @@ I-5, I-6 and I-7 of the system design stay as they are there; here they are only
 
 **Effect order** (ARC-087)
 
-All effects of one use-case below are saved in **one transaction** (NEWS-DEC-61), unless a row says otherwise.
+All effects of one use-case below are saved in **one transaction**, unless a row says otherwise.
 
 | # | Use-case | Effect | Failure semantics if the next step crashes |
 |---|----------|--------|--------------------------------------------|
 | 1 | Create an account | save the account | nothing is saved, the requester gets the error |
 | 2 | Create an account | save the history record | nothing is saved, the requester gets the error |
-| 3 | Create an account | save `accounts.created` to be sent | the account stands; sending is retried for up to 24 hours, then set aside with an alarm |
+| 3 | Create an account | raise `accounts.created` (after the transaction) | the account stands; the event is lost and the failure is logged as an error |
 | 1 | Block an account | save the blocked status with its reason | nothing is saved, the Administrator gets the error |
 | 2 | Block an account | save the history record | nothing is saved, the Administrator gets the error |
-| 3 | Block an account | schedule the deletion on the due day | nothing is saved, so no block exists without its deletion |
+| 3 | Block an account | save the due day of the deletion | nothing is saved, so no block exists without its due day |
 | 1 | Delete an account | erase the email and password, keep the ID as deleted | nothing is saved, the account still exists |
 | 2 | Delete an account | save the history record | nothing is saved, the account still exists |
-| 3 | Delete an account | save `accounts.deleted` to be sent | the deletion stands; sending is retried for up to 24 hours, then set aside with an alarm |
+| 3 | Delete an account | raise `accounts.deleted` (after the transaction) | the deletion stands; the event is lost and the failure is logged as an error |
 | 1 | Change a password | save the new password with a higher sign-in number | nothing is saved, the old password still works |
 | 2 | Change a password | save the history record | nothing is saved, the old password still works |
 | 3 | Change a password | give this device a new token (after the transaction) | the new password works; the person signs in again |
@@ -109,7 +109,7 @@ All effects of one use-case below are saved in **one transaction** (NEWS-DEC-61)
 
 `accounts.created` is unchanged (OWNER-STATED 2026-12-19); `accounts.deleted` is new (OWNER-STATED 2026-12-26, ACC-DEC-26).
 
-**Events can arrive out of order** (ASSUMED ⏳): a retried `accounts.created` may come after `accounts.deleted`. A receiver that creates something for an account first asks Accounts whether the account still exists, so nothing is created for a deleted person.
+**An event can be lost** when the server stops at the wrong moment, or when a receiver fails (OWNER-STATED 2026-12-30, NEWS-DEC-75). Accounts itself stays right: a module can always ask it whether an account exists, was deleted or was never known (§3, row 7).
 
 ## 6. Seams under test — SD-06
 
@@ -129,7 +129,7 @@ OWNER-STATED 2026-12-19 for the choice of real or faked (`../news-magazine/syste
 | Component | Responsibility | Owns (writes) / Reads | Approach | Seen at | Provenance |
 |-----------|----------------|-----------------------|----------|---------|------------|
 | Accounts | the truth about each account | owns accounts, their history, their events | layered / hexagonal | `src/main/java/com/onlinenewsmagazine/accounts` (empty skeleton) | VERIFIED 2026-12-26 |
-| Shared mechanisms (`platform`) | events, scheduling, idempotency, request checks | owns deliveries and scheduled actions | layered / hexagonal | `src/main/java/com/onlinenewsmagazine/platform` (contracts only) | VERIFIED 2026-12-26 |
+| Shared mechanisms (`platform`) | the account check, events, errors | owns no data | layered / hexagonal | `src/main/java/com/onlinenewsmagazine/platform` (contracts only) | VERIFIED 2026-12-26 |
 
 **Patterns**
 
@@ -137,8 +137,8 @@ OWNER-STATED 2026-12-19 for the choice of real or faked (`../news-magazine/syste
 |---------|-----------------------|---------|------------|
 | Who is asking | one check at the edge, fresh on every request | `docs/news-magazine/ARCHITECTURE.md` §4 | OWNER-STATED (NEWS-DEC-62) |
 | Status history | each change saved with its record | `src/main/java/com/onlinenewsmagazine/shared/StatusChange.java` | OWNER-STATED (NEWS-DEC-65) |
-| Telling other modules | outbox, retries, receivers that ignore repeats | `src/main/java/com/onlinenewsmagazine/platform/application/published/OutboxWriter.java` | OWNER-STATED (NEWS-DEC-61, NEWS-DEC-64) |
-| Acting at a later time | the general scheduler | `src/main/java/com/onlinenewsmagazine/platform/application/published/ScheduledActions.java` | OWNER-STATED (`../news-magazine/system-design.md` §7) |
+| Telling other modules | in-process events raised after the change is saved (Observer) | none yet | OWNER-STATED (NEWS-DEC-75) |
+| Acting at a later time | the date is kept with the record, and a regular task handles what is due | none yet | OWNER-STATED (ACC-DEC-30, NEWS-DEC-76) |
 
 ## 8. Carried forward to Architecture — SD-09
 

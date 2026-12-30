@@ -1,4 +1,4 @@
-> **Status:** draft · **Created:** 2026-12-26 · **Last updated at:** 2026-12-26 · **Last updated by:** yurkenchik
+> **Status:** draft · **Created:** 2026-12-26 · **Last updated at:** 2026-12-30 · **Last updated by:** yurkenchik
 > **Feature:** ACC · **Fragment:** core-design.
 
 # Accounts — Core
@@ -30,7 +30,7 @@ What a browser keeps after showing the block screen. It keeps the screen up with
 Raised by a password change, so that every other device must sign in again (ACC-DEC-25). `OWNER-STATED`
 
 ### Due day
-The day a blocked account is deleted: 3 months after the block, or the last day of a shorter month (ACC-DEC-23). `OWNER-STATED`
+The day a blocked account is deleted: 3 months after the block, or the last day of a shorter month (ACC-DEC-23). It is saved with the block, and a daily task deletes every account that is due (ACC-DEC-30). `OWNER-STATED`
 
 ## 4. Impact
 

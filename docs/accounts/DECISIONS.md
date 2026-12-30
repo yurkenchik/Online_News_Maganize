@@ -1,5 +1,5 @@
 > **Status:** living log — append only, never rewrite history · **Feature:** ACC · **Fragment:** DECISIONS.
-> **Created:** 2026-12-25 · **Last updated at:** 2026-12-27 · **Last updated by:** yurkenchik
+> **Created:** 2026-12-25 · **Last updated at:** 2026-12-30 · **Last updated by:** yurkenchik
 
 # Accounts — Decisions
 
@@ -38,6 +38,8 @@
 | ACC-DEC-27 | 2026-12-27 | Passwords are stored as Argon2id hashes, each with its own random salt | The strongest common choice, and it takes passwords of any practical length | bcrypt, which uses only the first 72 bytes | Architecture room | OWNER-STATED |
 | ACC-DEC-28 | 2026-12-27 | The sign-in token is kept in a cookie that page scripts can't read and other sites can't use, and is signed with one secret key from the environment. Replacing the key signs everyone out | There is only one server, so one key is enough, and a harmful script can't steal the token | A key pair; keeping the token in the browser's storage | Architecture room | OWNER-STATED |
 | ACC-DEC-29 | 2026-12-27 | The one check at the edge also compares the sign-in number and reads the block mark, asking Accounts through the interface it already uses | One place decides who may pass, so no request can go around it | A second check inside Accounts | Architecture room | ASSUMED ⏳ (agent; accepted by the owner's approval of `ARCHITECTURE.md`) |
+| ACC-DEC-30 | 2026-12-30 | The due day of a blocked account is saved with the block, and a small daily task deletes the accounts that are due | The same result with far less code | A general scheduler that stores one job for each block | Architecture review with the owner | OWNER-STATED |
+| ACC-DEC-31 | 2026-12-30 | The seeder stays separate from the magazine; one start script runs the seeder, then the magazine | ACC-FR-02 and NEWS-BR-23 stay as they are, and the demo is still one command | Creating the System Administrator when the magazine starts | Architecture review with the owner | ASSUMED ⏳ (agent; the owner sent the run back on this proposal without objecting) |
 
 ## 2. Open questions
 

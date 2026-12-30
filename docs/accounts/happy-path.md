@@ -1,4 +1,4 @@
-> **Status:** draft · **Created:** 2026-12-26 · **Last updated at:** 2026-12-26 · **Last updated by:** yurkenchik
+> **Status:** draft · **Created:** 2026-12-26 · **Last updated at:** 2026-12-30 · **Last updated by:** yurkenchik
 > **Feature:** ACC · **Fragment:** happy-path.
 
 # Accounts — Happy Path
@@ -11,7 +11,7 @@
 - **Trigger:** sends an email and a password (request)
 - **Flow:**
   ```
-  email + password ──► both rules checked ──► account, record and `accounts.created` saved together ──► sign in ──► one token for 24 hours
+  email + password ──► both rules checked ──► account and record saved together ──► `accounts.created` raised ──► sign in ──► one token for 24 hours
   ```
 - **Outcome:** the person is a Reader. Accounts recorded the account.
 - **Requirement(s):** ACC-BR-01, ACC-BR-02, ACC-BR-03, ACC-BR-04 — OWNER-STATED
@@ -36,9 +36,9 @@
 - **Trigger:** the Administrator blocks a Reader and gives a reason (request)
 - **Flow:**
   ```
-  block + reason ──► status, record and the deletion on the due day saved together
+  block + reason ──► status, record and the due day of the deletion saved together
       ──► the person's next request shows only the reason; the browser keeps the mark
-      ──► due day ──► account deleted, `accounts.deleted` sent ──► the next visit clears the mark
+      ──► due day ──► the daily task deletes the account, `accounts.deleted` raised ──► the next visit clears the mark
   ```
 - **Outcome:** the email is free again, and that browser reads as a Visitor. Only the ID stays in the history.
 - **Requirement(s):** NEWS-BR-11, ACC-BR-08, ACC-BR-10, ACC-FR-01 — OWNER-STATED
@@ -74,7 +74,7 @@
 - **Trigger:** deletes their own account (request)
 - **Flow:**
   ```
-  delete ──► email and password erased, `accounts.deleted` saved ──► every device is signed out
+  delete ──► email and password erased ──► `accounts.deleted` raised ──► every device is signed out
       ──► another module asks about the ID ──► "deleted", with no personal data
   ```
 - **Outcome:** the account no longer exists; what the person wrote can be shown without naming them.
