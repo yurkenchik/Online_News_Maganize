@@ -9,7 +9,7 @@
       ],
       "code": [
         "src/main/java/com/onlinenewsmagazine/accounts/application/usecase/SignUp.java:17",
-        "src/main/java/com/onlinenewsmagazine/accounts/domain/entity/Account.java:76"
+        "src/main/java/com/onlinenewsmagazine/accounts/domain/entity/Account.java:80"
       ]
     },
     {
@@ -55,7 +55,7 @@
       ],
       "code": [
         "src/main/java/com/onlinenewsmagazine/accounts/application/usecase/CreateStaffAccount.java:20",
-        "src/main/java/com/onlinenewsmagazine/accounts/domain/entity/Account.java:81"
+        "src/main/java/com/onlinenewsmagazine/accounts/domain/entity/Account.java:86"
       ]
     },
     {
@@ -67,8 +67,8 @@
         "ACC-BR-06-E2E-TST-04"
       ],
       "code": [
-        "src/main/java/com/onlinenewsmagazine/accounts/application/usecase/KeepFirstPassword.java:10",
-        "src/main/java/com/onlinenewsmagazine/accounts/domain/entity/Account.java:183"
+        "src/main/java/com/onlinenewsmagazine/accounts/application/usecase/KeepFirstPassword.java:11",
+        "src/main/java/com/onlinenewsmagazine/accounts/domain/entity/Account.java:200"
       ]
     },
     {
@@ -89,7 +89,7 @@
       ],
       "code": [
         "src/main/java/com/onlinenewsmagazine/accounts/application/usecase/DeleteOwnAccount.java:12",
-        "src/main/java/com/onlinenewsmagazine/accounts/domain/entity/Account.java:222"
+        "src/main/java/com/onlinenewsmagazine/accounts/domain/entity/Account.java:248"
       ]
     },
     {
@@ -102,7 +102,7 @@
       ],
       "code": [
         "src/main/java/com/onlinenewsmagazine/accounts/application/usecase/DeleteDueAccount.java:10",
-        "src/main/java/com/onlinenewsmagazine/accounts/domain/entity/Account.java:213"
+        "src/main/java/com/onlinenewsmagazine/accounts/domain/entity/Account.java:239"
       ]
     },
     {
@@ -127,7 +127,11 @@
     },
     {
       "id": "ACC-FR-01",
-      "tests": [],
+      "tests": [
+        "ACC-FR-01-INT-TST-01",
+        "ACC-FR-01-INT-TST-02",
+        "ACC-FR-01-INT-TST-03"
+      ],
       "code": []
     },
     {
@@ -139,7 +143,7 @@
       ],
       "code": [
         "src/main/java/com/onlinenewsmagazine/accounts/application/usecase/SeedSystemAdministrator.java:16",
-        "src/main/java/com/onlinenewsmagazine/accounts/domain/entity/Account.java:88"
+        "src/main/java/com/onlinenewsmagazine/accounts/domain/entity/Account.java:101"
       ]
     },
     {
@@ -299,8 +303,8 @@
     }
   ],
   "orphans": [],
-  "computedAt": "2026-12-30T16:33:27.469Z",
-  "lastRunId": "RUN-042",
+  "computedAt": "2026-12-30T16:36:21.943Z",
+  "lastRunId": "RUN-045",
   "uncovered": [
     "ACC-BR-08",
     "ACC-BR-11",

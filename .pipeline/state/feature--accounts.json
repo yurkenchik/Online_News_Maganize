@@ -487,6 +487,17 @@
       "fullRunId": "RUN-042",
       "doneAt": "2026-12-30T16:33:27.468Z",
       "reproImpossible": false
+    },
+    {
+      "id": "ACC-FR-01",
+      "startedAt": "2026-12-30T16:33:43.464Z",
+      "requirementHash": "fec8818a437fc173f5a06319c3e9eca47f8aebc1492c831ac2b8b2f4720c7981",
+      "redRunId": "RUN-043",
+      "redTestHash": "b9f37542b72bea94a83c8f8e5be6e00656139653cb4e61bf923d6731ab380375",
+      "greenRunId": "RUN-044",
+      "fullRunId": "RUN-045",
+      "doneAt": "2026-12-30T16:36:21.942Z",
+      "reproImpossible": false
     }
   ],
   "violations": [
@@ -1113,6 +1124,21 @@
       "at": "2026-12-30T16:33:27.932Z",
       "event": "violation",
       "detail": "VIO-005 .pipeline/evidence/feature--accounts/testing/coverage-map.json, VIO-006 .pipeline/evidence/feature--accounts/testing/runs/RUN-041.json, VIO-007 .pipeline/evidence/feature--accounts/testing/runs/RUN-042.json, VIO-008 .pipeline/state/feature--accounts.json"
+    },
+    {
+      "at": "2026-12-30T16:33:43.464Z",
+      "event": "slice",
+      "detail": "ACC-FR-01 opened in blue"
+    },
+    {
+      "at": "2026-12-30T16:34:57.432Z",
+      "event": "mode",
+      "detail": "green: red run RUN-043 recorded for ACC-FR-01 — Green is open"
+    },
+    {
+      "at": "2026-12-30T16:36:21.942Z",
+      "event": "mode",
+      "detail": "blue: ACC-FR-01 done — slice and full suite green"
     }
   ]
 }
