@@ -14,7 +14,7 @@ import org.springframework.test.context.ActiveProfiles;
 class OnlineNewsMagazineApplicationTests {
 
     @Test
-    void contextLoads(@Autowired ApplicationContext application) {
-        assertThat(application.getBeansOfType(CompositionRoot.class)).hasSize(1);
+    void contextLoads(@Autowired ApplicationContext applicationContext) {
+        assertThat(applicationContext.getBeansOfType(CompositionRoot.class)).hasSize(1);
     }
 }

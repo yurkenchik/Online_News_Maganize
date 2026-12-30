@@ -27,8 +27,8 @@ class EdgeConfiguration implements WebMvcConfigurer {
     SecurityFilterChain edge(
             HttpSecurity http,
             AuthenticateRequestUseCase authenticateRequestUseCase,
-            EdgeCookies cookies,
-            ObjectMapper json)
+            EdgeCookies edgeCookies,
+            ObjectMapper objectMapper)
             throws Exception {
         return http.csrf(AbstractHttpConfigurer::disable)
                 .formLogin(AbstractHttpConfigurer::disable)
@@ -37,7 +37,8 @@ class EdgeConfiguration implements WebMvcConfigurer {
                 .sessionManagement(sessions -> sessions.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .authorizeHttpRequests(requests -> requests.anyRequest().permitAll())
                 .addFilterBefore(
-                        new AuthenticationFilter(authenticateRequestUseCase, cookies, json), AuthorizationFilter.class)
+                        new AuthenticationFilter(authenticateRequestUseCase, edgeCookies, objectMapper),
+                        AuthorizationFilter.class)
                 .build();
     }
 

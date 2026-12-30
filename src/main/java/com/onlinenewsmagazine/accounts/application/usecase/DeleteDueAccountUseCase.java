@@ -11,23 +11,23 @@ import org.springframework.transaction.annotation.Transactional;
 @Service
 public class DeleteDueAccountUseCase {
 
-    private final AccountRepository accounts;
-    private final AccountEvents events;
+    private final AccountRepository accountRepository;
+    private final AccountEvents accountEvents;
     private final Clock clock;
 
-    public DeleteDueAccountUseCase(AccountRepository accounts, AccountEvents events, Clock clock) {
-        this.accounts = accounts;
-        this.events = events;
+    public DeleteDueAccountUseCase(AccountRepository accountRepository, AccountEvents accountEvents, Clock clock) {
+        this.accountRepository = accountRepository;
+        this.accountEvents = accountEvents;
         this.clock = clock;
     }
 
     /** An account that is already deleted is left as it is. */
     @Transactional
     public void execute(AccountId accountId) {
-        accounts.findById(accountId).ifPresent(account -> {
+        accountRepository.findById(accountId).ifPresent(account -> {
             account.deleteWhenDue(clock.instant());
-            accounts.save(account);
-            account.takeEvents().forEach(events::raise);
+            accountRepository.save(account);
+            account.takeEvents().forEach(accountEvents::raise);
         });
     }
 }

@@ -37,7 +37,7 @@ public abstract class MagazineTest {
     protected AdjustableClock clock;
 
     @Autowired
-    protected ReceivedEvents events;
+    protected ReceivedEvents receivedEvents;
 
     @BeforeEach
     void startAtRealTime() {

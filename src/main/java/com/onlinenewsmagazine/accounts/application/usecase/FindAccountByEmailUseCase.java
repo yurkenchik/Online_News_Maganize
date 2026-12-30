@@ -12,15 +12,16 @@ import org.springframework.stereotype.Service;
 @Service
 public class FindAccountByEmailUseCase {
 
-    private final AccountRepository accounts;
+    private final AccountRepository accountRepository;
 
-    public FindAccountByEmailUseCase(AccountRepository accounts) {
-        this.accounts = accounts;
+    public FindAccountByEmailUseCase(AccountRepository accountRepository) {
+        this.accountRepository = accountRepository;
     }
 
     public AccountView execute(FindAccountByEmailQuery query) {
         Account.requireAdministrator(query.actor());
-        return accounts.findByEmail(new EmailAddress(query.email()))
+        return accountRepository
+                .findByEmail(new EmailAddress(query.email()))
                 .map(AccountView::of)
                 .orElseThrow(AccountNotFoundException::new);
     }

@@ -9,13 +9,16 @@ import org.springframework.stereotype.Service;
 @Service
 public class GetOwnAccountUseCase {
 
-    private final AccountRepository accounts;
+    private final AccountRepository accountRepository;
 
-    public GetOwnAccountUseCase(AccountRepository accounts) {
-        this.accounts = accounts;
+    public GetOwnAccountUseCase(AccountRepository accountRepository) {
+        this.accountRepository = accountRepository;
     }
 
     public AccountView execute(Actor actor) {
-        return accounts.findById(actor.accountId()).map(AccountView::of).orElseThrow();
+        return accountRepository
+                .findById(actor.accountId())
+                .map(AccountView::of)
+                .orElseThrow();
     }
 }

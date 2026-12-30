@@ -14,16 +14,16 @@ public final class Argon2PasswordHasher implements PasswordHasher {
     private static final int MEMORY_KIB = 19 * 1024;
     private static final int PASSES = 2;
 
-    private final Argon2PasswordEncoder encoder =
+    private final Argon2PasswordEncoder argon2PasswordEncoder =
             new Argon2PasswordEncoder(SALT_BYTES, HASH_BYTES, LANES, MEMORY_KIB, PASSES);
 
     @Override
     public PasswordHash hash(NewPassword password) {
-        return new PasswordHash(encoder.encode(password.value()));
+        return new PasswordHash(argon2PasswordEncoder.encode(password.value()));
     }
 
     @Override
     public boolean matches(String candidate, PasswordHash hash) {
-        return candidate != null && encoder.matches(candidate, hash.value());
+        return candidate != null && argon2PasswordEncoder.matches(candidate, hash.value());
     }
 }

@@ -21,7 +21,7 @@ class ACCFR01HistoryTest extends MagazineTest {
     private static final String REASON = "Insulted other readers";
 
     @Autowired
-    private JdbcClient database;
+    private JdbcClient jdbcClient;
 
     // ACC-FR-01-INT-TST-01
     @Test
@@ -83,7 +83,7 @@ class ACCFR01HistoryTest extends MagazineTest {
         for (String attempt : List.of(
                 "UPDATE accounts.account_history SET reason = 'other' WHERE account_id = :id",
                 "DELETE FROM accounts.account_history WHERE account_id = :id")) {
-            assertThatThrownBy(() -> database.sql(attempt).param("id", id).update())
+            assertThatThrownBy(() -> jdbcClient.sql(attempt).param("id", id).update())
                     .isInstanceOf(DataAccessException.class);
         }
         assertThat(historyOf(id.toString())).hasSize(1);
@@ -117,7 +117,8 @@ class ACCFR01HistoryTest extends MagazineTest {
         reader.put("/v1/accounts/me/password", Map.of("newPassword", "Evening-Paper-2"));
         reader.delete("/v1/accounts/me");
 
-        List<String> everything = database.sql("SELECT h::text FROM accounts.account_history h WHERE account_id = :id")
+        List<String> everything = jdbcClient
+                .sql("SELECT h::text FROM accounts.account_history h WHERE account_id = :id")
                 .param("id", UUID.fromString(id))
                 .query(String.class)
                 .list();
@@ -128,7 +129,8 @@ class ACCFR01HistoryTest extends MagazineTest {
     }
 
     private List<Entry> historyOf(String accountId) {
-        return database.sql("SELECT * FROM accounts.account_history WHERE account_id = :id ORDER BY id")
+        return jdbcClient
+                .sql("SELECT * FROM accounts.account_history WHERE account_id = :id ORDER BY id")
                 .param("id", UUID.fromString(accountId))
                 .query((row, number) -> new Entry(
                         row.getString("action"),

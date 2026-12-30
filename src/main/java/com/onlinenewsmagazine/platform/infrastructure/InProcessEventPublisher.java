@@ -16,18 +16,20 @@ import org.springframework.transaction.support.TransactionTemplate;
 /** Hands events over inside this server, after the sender's change is saved (NEWS-DEC-77). */
 public final class InProcessEventPublisher implements EventPublisher {
 
-    private final Supplier<List<DomainEventReceiver>> receivers;
-    private final TransactionTemplate ownTransaction;
-    private final OperationLog log;
+    private final Supplier<List<DomainEventReceiver>> domainEventReceivers;
+    private final TransactionTemplate ownTransactionTemplate;
+    private final OperationLog operationLog;
 
     /** The receivers are asked for at each event, so a receiver may itself depend on the sender's module. */
     public InProcessEventPublisher(
-            Supplier<List<DomainEventReceiver>> receivers, PlatformTransactionManager transactions, OperationLog log) {
-        this.receivers = receivers;
-        this.log = log;
+            Supplier<List<DomainEventReceiver>> domainEventReceivers,
+            PlatformTransactionManager transactionManager,
+            OperationLog operationLog) {
+        this.domainEventReceivers = domainEventReceivers;
+        this.operationLog = operationLog;
         // The sender's transaction is over but still attached to the thread: joining it would lose the changes.
-        this.ownTransaction = new TransactionTemplate(transactions);
-        this.ownTransaction.setPropagationBehavior(TransactionDefinition.PROPAGATION_REQUIRES_NEW);
+        this.ownTransactionTemplate = new TransactionTemplate(transactionManager);
+        this.ownTransactionTemplate.setPropagationBehavior(TransactionDefinition.PROPAGATION_REQUIRES_NEW);
     }
 
     @Override
@@ -45,16 +47,16 @@ public final class InProcessEventPublisher implements EventPublisher {
     }
 
     private void handOver(DomainEventEnvelope event) {
-        receivers.get().stream()
+        domainEventReceivers.get().stream()
                 .filter(receiver -> receiver.handledEventTypes().contains(event.eventType()))
                 .forEach(receiver -> handOver(event, receiver));
     }
 
     private void handOver(DomainEventEnvelope event, DomainEventReceiver receiver) {
         try {
-            ownTransaction.executeWithoutResult(transaction -> receiver.receive(event));
+            ownTransactionTemplate.executeWithoutResult(transaction -> receiver.receive(event));
         } catch (RuntimeException failure) {
-            log.error(
+            operationLog.error(
                     "A module failed to handle an event",
                     Map.of(
                             "receiver", receiver.name(),

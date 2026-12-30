@@ -11,15 +11,15 @@ import java.util.Optional;
 /** Answers the edge check from the current state of the account, never from memory (NEWS-DEC-62). */
 public final class AccountsStandingAdapter implements AccountStandingSource {
 
-    private final AccountRepository accounts;
+    private final AccountRepository accountRepository;
 
-    public AccountsStandingAdapter(AccountRepository accounts) {
-        this.accounts = accounts;
+    public AccountsStandingAdapter(AccountRepository accountRepository) {
+        this.accountRepository = accountRepository;
     }
 
     @Override
     public Optional<AccountStanding> standingOf(AccountId accountId) {
-        return accounts.findById(accountId).map(AccountsStandingAdapter::toStanding);
+        return accountRepository.findById(accountId).map(AccountsStandingAdapter::toStanding);
     }
 
     private static AccountStanding toStanding(Account account) {

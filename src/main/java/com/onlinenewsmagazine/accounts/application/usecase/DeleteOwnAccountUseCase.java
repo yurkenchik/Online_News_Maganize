@@ -13,21 +13,21 @@ import org.springframework.transaction.annotation.Transactional;
 @Service
 public class DeleteOwnAccountUseCase {
 
-    private final AccountRepository accounts;
-    private final AccountEvents events;
+    private final AccountRepository accountRepository;
+    private final AccountEvents accountEvents;
     private final Clock clock;
 
-    public DeleteOwnAccountUseCase(AccountRepository accounts, AccountEvents events, Clock clock) {
-        this.accounts = accounts;
-        this.events = events;
+    public DeleteOwnAccountUseCase(AccountRepository accountRepository, AccountEvents accountEvents, Clock clock) {
+        this.accountRepository = accountRepository;
+        this.accountEvents = accountEvents;
         this.clock = clock;
     }
 
     @Transactional
     public void execute(Actor actor) {
-        Account account = accounts.findById(actor.accountId()).orElseThrow(AccountNotFoundException::new);
+        Account account = accountRepository.findById(actor.accountId()).orElseThrow(AccountNotFoundException::new);
         account.deleteByHolder(clock.instant());
-        accounts.save(account);
-        account.takeEvents().forEach(events::raise);
+        accountRepository.save(account);
+        account.takeEvents().forEach(accountEvents::raise);
     }
 }

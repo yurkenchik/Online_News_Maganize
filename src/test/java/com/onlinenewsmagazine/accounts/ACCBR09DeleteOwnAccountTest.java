@@ -15,7 +15,7 @@ import org.springframework.jdbc.core.simple.JdbcClient;
 class ACCBR09DeleteOwnAccountTest extends MagazineTest {
 
     @Autowired
-    private JdbcClient database;
+    private JdbcClient jdbcClient;
 
     // ACC-BR-09-E2E-TST-01
     @ParameterizedTest
@@ -32,7 +32,8 @@ class ACCBR09DeleteOwnAccountTest extends MagazineTest {
         assertThat(me(laptop).status()).isEqualTo(401);
         assertThat(laptop.cookies()).isEmpty();
         assertThat(signIn(newBrowser(), email, GOOD_PASSWORD).status()).isEqualTo(401);
-        assertThat(database.sql("SELECT num_nulls(email, password_hash) FROM accounts.account WHERE id = :id")
+        assertThat(jdbcClient
+                        .sql("SELECT num_nulls(email, password_hash) FROM accounts.account WHERE id = :id")
                         .param("id", UUID.fromString(accountId))
                         .query(Integer.class)
                         .single())

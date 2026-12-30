@@ -17,32 +17,34 @@ import org.springframework.stereotype.Service;
 @Service
 public class AuthenticateRequestUseCase {
 
-    private final TokenVerifier tokens;
-    private final BlockMarkSeal marks;
-    private final AccountStandingSource accounts;
+    private final TokenVerifier tokenVerifier;
+    private final BlockMarkSeal blockMarkSeal;
+    private final AccountStandingSource accountStandingSource;
 
-    public AuthenticateRequestUseCase(TokenVerifier tokens, BlockMarkSeal marks, AccountStandingSource accounts) {
-        this.tokens = tokens;
-        this.marks = marks;
-        this.accounts = accounts;
+    public AuthenticateRequestUseCase(
+            TokenVerifier tokenVerifier, BlockMarkSeal blockMarkSeal, AccountStandingSource accountStandingSource) {
+        this.tokenVerifier = tokenVerifier;
+        this.blockMarkSeal = blockMarkSeal;
+        this.accountStandingSource = accountStandingSource;
     }
 
     /** ACC-BR-08: a block mark counts first, whatever else was sent; once its account is gone, only the token counts. */
     public EdgeOutcome execute(AuthenticateRequestCommand command) {
-        Optional<AccountId> marked = command.blockMark().flatMap(marks::open);
+        Optional<AccountId> marked = command.blockMark().flatMap(blockMarkSeal::open);
         Optional<AccountStanding> stillBlocked =
-                marked.flatMap(accounts::standingOf).filter(AccountStanding::blocked);
+                marked.flatMap(accountStandingSource::standingOf).filter(AccountStanding::blocked);
         return stillBlocked
                 .map(standing -> new EdgeOutcome(blocked(standing), false))
                 .orElseGet(() -> new EdgeOutcome(decide(command.token()), marked.isPresent()));
     }
 
     private EdgeDecision decide(Optional<String> token) {
-        return token.flatMap(tokens::verify).map(this::decide).orElseGet(EdgeDecision.Visitor::new);
+        return token.flatMap(tokenVerifier::verify).map(this::decide).orElseGet(EdgeDecision.Visitor::new);
     }
 
     private EdgeDecision decide(VerifiedToken token) {
-        return accounts.standingOf(token.accountId())
+        return accountStandingSource
+                .standingOf(token.accountId())
                 .map(standing -> decide(standing, token))
                 .orElseGet(EdgeDecision.SignedOutElsewhere::new);
     }

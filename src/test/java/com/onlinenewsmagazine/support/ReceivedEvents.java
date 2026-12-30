@@ -11,7 +11,7 @@ import java.util.concurrent.CopyOnWriteArrayList;
 /** Stands in for the other modules: it keeps every event Accounts raises. */
 public final class ReceivedEvents implements DomainEventReceiver {
 
-    private static final ObjectMapper JSON = new ObjectMapper();
+    private static final ObjectMapper OBJECT_MAPPER = new ObjectMapper();
 
     private final List<DomainEventEnvelope> received = new CopyOnWriteArrayList<>();
 
@@ -43,7 +43,7 @@ public final class ReceivedEvents implements DomainEventReceiver {
 
     public static JsonNode payload(DomainEventEnvelope event) {
         try {
-            return JSON.readTree(event.payload());
+            return OBJECT_MAPPER.readTree(event.payload());
         } catch (com.fasterxml.jackson.core.JsonProcessingException broken) {
             throw new IllegalStateException(broken);
         }

@@ -27,19 +27,19 @@ class OwnAccountController {
     private final ChangePasswordUseCase changePasswordUseCase;
     private final KeepFirstPasswordUseCase keepFirstPasswordUseCase;
     private final DeleteOwnAccountUseCase deleteOwnAccountUseCase;
-    private final EdgeCookies cookies;
+    private final EdgeCookies edgeCookies;
 
     OwnAccountController(
             GetOwnAccountUseCase getOwnAccountUseCase,
             ChangePasswordUseCase changePasswordUseCase,
             KeepFirstPasswordUseCase keepFirstPasswordUseCase,
             DeleteOwnAccountUseCase deleteOwnAccountUseCase,
-            EdgeCookies cookies) {
+            EdgeCookies edgeCookies) {
         this.getOwnAccountUseCase = getOwnAccountUseCase;
         this.changePasswordUseCase = changePasswordUseCase;
         this.keepFirstPasswordUseCase = keepFirstPasswordUseCase;
         this.deleteOwnAccountUseCase = deleteOwnAccountUseCase;
-        this.cookies = cookies;
+        this.edgeCookies = edgeCookies;
     }
 
     @GetMapping
@@ -57,7 +57,7 @@ class OwnAccountController {
     ResponseEntity<Void> delete(Actor actor) {
         deleteOwnAccountUseCase.execute(actor);
         return ResponseEntity.noContent()
-                .header(HttpHeaders.SET_COOKIE, cookies.signedOut())
+                .header(HttpHeaders.SET_COOKIE, edgeCookies.signedOut())
                 .build();
     }
 
@@ -65,7 +65,7 @@ class OwnAccountController {
     ResponseEntity<Void> changePassword(@RequestBody NewPasswordRequest request, Actor actor) {
         String token = changePasswordUseCase.execute(new ChangePasswordCommand(request.newPassword(), actor));
         return ResponseEntity.noContent()
-                .header(HttpHeaders.SET_COOKIE, cookies.signedIn(token))
+                .header(HttpHeaders.SET_COOKIE, edgeCookies.signedIn(token))
                 .build();
     }
 }

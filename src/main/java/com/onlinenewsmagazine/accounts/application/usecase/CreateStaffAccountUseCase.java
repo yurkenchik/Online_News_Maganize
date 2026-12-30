@@ -19,18 +19,22 @@ import org.springframework.transaction.annotation.Transactional;
 @Service
 public class CreateStaffAccountUseCase {
 
-    private final AccountRepository accounts;
-    private final AccountEvents events;
-    private final PasswordHasher passwords;
-    private final IdGenerator ids;
+    private final AccountRepository accountRepository;
+    private final AccountEvents accountEvents;
+    private final PasswordHasher passwordHasher;
+    private final IdGenerator idGenerator;
     private final Clock clock;
 
     public CreateStaffAccountUseCase(
-            AccountRepository accounts, AccountEvents events, PasswordHasher passwords, IdGenerator ids, Clock clock) {
-        this.accounts = accounts;
-        this.events = events;
-        this.passwords = passwords;
-        this.ids = ids;
+            AccountRepository accountRepository,
+            AccountEvents accountEvents,
+            PasswordHasher passwordHasher,
+            IdGenerator idGenerator,
+            Clock clock) {
+        this.accountRepository = accountRepository;
+        this.accountEvents = accountEvents;
+        this.passwordHasher = passwordHasher;
+        this.idGenerator = idGenerator;
         this.clock = clock;
     }
 
@@ -38,20 +42,20 @@ public class CreateStaffAccountUseCase {
     public AccountView execute(CreateStaffAccountCommand command) {
         Account.requireMayGive(command.actor(), command.roles());
         Account.requireStaffRoles(command.roles());
-        EmailAddress address = new EmailAddress(command.email());
-        NewPassword accepted = new NewPassword(command.password());
-        if (accounts.findByEmail(address).isPresent()) {
+        EmailAddress emailAddress = new EmailAddress(command.email());
+        NewPassword newPassword = new NewPassword(command.password());
+        if (accountRepository.findByEmail(emailAddress).isPresent()) {
             throw new EmailTakenException();
         }
         Account account = Account.createStaff(
-                new AccountId(ids.newId()),
-                address,
-                passwords.hash(accepted),
+                new AccountId(idGenerator.newId()),
+                emailAddress,
+                passwordHasher.hash(newPassword),
                 command.roles(),
                 command.actor(),
                 clock.instant());
-        accounts.save(account);
-        account.takeEvents().forEach(events::raise);
+        accountRepository.save(account);
+        account.takeEvents().forEach(accountEvents::raise);
         return AccountView.of(account);
     }
 }

@@ -26,14 +26,14 @@ final class AuthenticationFilter extends OncePerRequestFilter {
     static final String ACTOR = "magazine.actor";
 
     private final AuthenticateRequestUseCase authenticateRequestUseCase;
-    private final EdgeCookies cookies;
-    private final ObjectMapper json;
+    private final EdgeCookies edgeCookies;
+    private final ObjectMapper objectMapper;
 
     AuthenticationFilter(
-            AuthenticateRequestUseCase authenticateRequestUseCase, EdgeCookies cookies, ObjectMapper json) {
+            AuthenticateRequestUseCase authenticateRequestUseCase, EdgeCookies edgeCookies, ObjectMapper objectMapper) {
         this.authenticateRequestUseCase = authenticateRequestUseCase;
-        this.cookies = cookies;
-        this.json = json;
+        this.edgeCookies = edgeCookies;
+        this.objectMapper = objectMapper;
     }
 
     @Override
@@ -47,7 +47,7 @@ final class AuthenticationFilter extends OncePerRequestFilter {
         EdgeOutcome outcome = authenticateRequestUseCase.execute(new AuthenticateRequestCommand(
                 cookie(request, EdgeCookies.TOKEN), cookie(request, EdgeCookies.BLOCK_MARK)));
         if (outcome.blockEnded()) {
-            response.addHeader(HttpHeaders.SET_COOKIE, cookies.blockEnded());
+            response.addHeader(HttpHeaders.SET_COOKIE, edgeCookies.blockEnded());
         }
         switch (outcome.decision()) {
             case EdgeDecision.Visitor visitor -> chain.doFilter(request, response);
@@ -56,11 +56,11 @@ final class AuthenticationFilter extends OncePerRequestFilter {
                 chain.doFilter(request, response);
             }
             case EdgeDecision.Blocked blocked -> {
-                response.addHeader(HttpHeaders.SET_COOKIE, cookies.blocked(blocked.accountId()));
+                response.addHeader(HttpHeaders.SET_COOKIE, edgeCookies.blocked(blocked.accountId()));
                 refuse(response, HttpStatus.FORBIDDEN, new ErrorResponse("blocked", blocked.reason(), List.of()));
             }
             case EdgeDecision.SignedOutElsewhere gone -> {
-                response.addHeader(HttpHeaders.SET_COOKIE, cookies.signedOut());
+                response.addHeader(HttpHeaders.SET_COOKIE, edgeCookies.signedOut());
                 refuse(
                         response,
                         HttpStatus.UNAUTHORIZED,
@@ -73,7 +73,7 @@ final class AuthenticationFilter extends OncePerRequestFilter {
     private void refuse(HttpServletResponse response, HttpStatus status, ErrorResponse answer) throws IOException {
         response.setStatus(status.value());
         response.setContentType(MediaType.APPLICATION_JSON_VALUE);
-        json.writeValue(response.getOutputStream(), answer);
+        objectMapper.writeValue(response.getOutputStream(), answer);
     }
 
     private static Optional<String> cookie(HttpServletRequest request, String name) {

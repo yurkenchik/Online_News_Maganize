@@ -9,8 +9,11 @@ import static com.tngtech.archunit.lang.syntax.ArchRuleDefinition.methods;
 import static com.tngtech.archunit.lang.syntax.ArchRuleDefinition.noClasses;
 import static com.tngtech.archunit.library.Architectures.layeredArchitecture;
 
+import com.tngtech.archunit.core.domain.JavaClass;
 import com.tngtech.archunit.core.domain.JavaClasses;
+import com.tngtech.archunit.core.domain.JavaField;
 import com.tngtech.archunit.core.domain.JavaMethod;
+import com.tngtech.archunit.core.domain.JavaModifier;
 import com.tngtech.archunit.core.importer.ClassFileImporter;
 import com.tngtech.archunit.core.importer.ImportOption;
 import com.tngtech.archunit.lang.ArchCondition;
@@ -18,6 +21,7 @@ import com.tngtech.archunit.lang.ArchRule;
 import com.tngtech.archunit.lang.ConditionEvents;
 import com.tngtech.archunit.lang.SimpleConditionEvent;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
@@ -322,6 +326,44 @@ class ArchitectureRulesTest {
                 .orShould()
                 .haveSimpleNameEndingWith("Query")
                 .check(classesUnderTest);
+    }
+
+    // FMT-093 — a collaborator is named for its role (idGenerator), never by a bare noun (ids).
+    @Test
+    void collaborators_are_named_for_their_role() {
+        fields().that()
+                .areDeclaredInClassesThat()
+                .resideOutsideOfPackage("..domain..")
+                .and()
+                .areDeclaredInClassesThat()
+                .areNotRecords()
+                .and()
+                .areNotStatic()
+                .and()
+                .doNotHaveModifier(JavaModifier.SYNTHETIC)
+                .should(endWithTheNameOfTheirType())
+                .check(classesUnderTest);
+    }
+
+    private static ArchCondition<JavaField> endWithTheNameOfTheirType() {
+        return new ArchCondition<>("end with the name of their type") {
+            @Override
+            public void check(JavaField field, ConditionEvents events) {
+                JavaClass type = field.getRawType();
+                boolean collaborator =
+                        resideInAnyPackage(BASE_PACKAGE + "..", "org.springframework..", "com.fasterxml.jackson..")
+                                        .test(type)
+                                && !type.isEnum()
+                                && !resideInAPackage("..domain.vo..").test(type);
+                if (collaborator
+                        && !field.getName()
+                                .toLowerCase(Locale.ROOT)
+                                .endsWith(type.getSimpleName().toLowerCase(Locale.ROOT))) {
+                    events.add(SimpleConditionEvent.violated(
+                            field, field.getFullName() + " is a " + type.getSimpleName()));
+                }
+            }
+        };
     }
 
     // ARC-153 / ARC-156 — what a controller receives and answers is defined in presentation, never further inside.

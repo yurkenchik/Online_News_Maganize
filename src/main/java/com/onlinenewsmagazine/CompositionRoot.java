@@ -56,19 +56,23 @@ public class CompositionRoot {
     }
 
     @Bean
-    public AccountRepository accountRepository(JdbcClient database) {
-        return new AccountRepositoryAdapter(database);
+    public AccountRepository accountRepository(JdbcClient jdbcClient) {
+        return new AccountRepositoryAdapter(jdbcClient);
     }
 
     @Bean
     public EventPublisher eventPublisher(
-            ObjectProvider<DomainEventReceiver> receivers, PlatformTransactionManager transactions, OperationLog log) {
-        return new InProcessEventPublisher(() -> receivers.orderedStream().toList(), transactions, log);
+            ObjectProvider<DomainEventReceiver> domainEventReceivers,
+            PlatformTransactionManager transactionManager,
+            OperationLog operationLog) {
+        return new InProcessEventPublisher(
+                () -> domainEventReceivers.orderedStream().toList(), transactionManager, operationLog);
     }
 
     @Bean
-    public AccountEvents accountEvents(EventPublisher publisher, IdGenerator ids, ObjectMapper json) {
-        return new AccountEventsAdapter(publisher, ids, json);
+    public AccountEvents accountEvents(
+            EventPublisher eventPublisher, IdGenerator idGenerator, ObjectMapper objectMapper) {
+        return new AccountEventsAdapter(eventPublisher, idGenerator, objectMapper);
     }
 
     @Bean
@@ -77,27 +81,27 @@ public class CompositionRoot {
     }
 
     @Bean
-    public TokenIssuer tokenIssuer(EdgeSettings settings) {
-        return new JwtTokenIssuer(settings.keyBytes());
+    public TokenIssuer tokenIssuer(EdgeSettings edgeSettings) {
+        return new JwtTokenIssuer(edgeSettings.keyBytes());
     }
 
     @Bean
-    public TokenVerifier tokenVerifier(EdgeSettings settings, Clock clock) {
-        return new JwtTokenVerifier(settings.keyBytes(), clock);
+    public TokenVerifier tokenVerifier(EdgeSettings edgeSettings, Clock clock) {
+        return new JwtTokenVerifier(edgeSettings.keyBytes(), clock);
     }
 
     @Bean
-    public AccountStandingSource accountStandingSource(AccountRepository accounts) {
-        return new AccountsStandingAdapter(accounts);
+    public AccountStandingSource accountStandingSource(AccountRepository accountRepository) {
+        return new AccountsStandingAdapter(accountRepository);
     }
 
     @Bean
-    public BlockMarkSeal blockMarkSeal(EdgeSettings settings) {
-        return new JwtBlockMarkSeal(settings.keyBytes());
+    public BlockMarkSeal blockMarkSeal(EdgeSettings edgeSettings) {
+        return new JwtBlockMarkSeal(edgeSettings.keyBytes());
     }
 
     @Bean
-    public EdgeCookies edgeCookies(BlockMarkSeal marks, EdgeSettings settings) {
-        return new EdgeCookiesAdapter(marks, settings.secureCookies());
+    public EdgeCookies edgeCookies(BlockMarkSeal blockMarkSeal, EdgeSettings edgeSettings) {
+        return new EdgeCookiesAdapter(blockMarkSeal, edgeSettings.secureCookies());
     }
 }

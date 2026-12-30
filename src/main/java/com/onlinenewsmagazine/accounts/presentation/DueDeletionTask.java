@@ -20,15 +20,15 @@ class DueDeletionTask {
 
     private final FindDueAccountsUseCase findDueAccountsUseCase;
     private final DeleteDueAccountUseCase deleteDueAccountUseCase;
-    private final OperationLog log;
+    private final OperationLog operationLog;
 
     DueDeletionTask(
             FindDueAccountsUseCase findDueAccountsUseCase,
             DeleteDueAccountUseCase deleteDueAccountUseCase,
-            OperationLog log) {
+            OperationLog operationLog) {
         this.findDueAccountsUseCase = findDueAccountsUseCase;
         this.deleteDueAccountUseCase = deleteDueAccountUseCase;
-        this.log = log;
+        this.operationLog = operationLog;
     }
 
     @Scheduled(cron = "${magazine.accounts.deletion-schedule}", zone = "UTC")
@@ -41,9 +41,9 @@ class DueDeletionTask {
     private void delete(AccountId accountId) {
         try {
             deleteDueAccountUseCase.execute(accountId);
-            log.info("Blocked account deleted on its due day", Map.of("accountId", accountId.value()));
+            operationLog.info("Blocked account deleted on its due day", Map.of("accountId", accountId.value()));
         } catch (RuntimeException failure) {
-            log.error(
+            operationLog.error(
                     "A due account could not be deleted",
                     Map.of("accountId", accountId.value(), "failure", String.valueOf(failure.getMessage())));
         }

@@ -18,19 +18,19 @@ import org.springframework.stereotype.Component;
 class SeederCommand implements ApplicationRunner, ExitCodeGenerator {
 
     private final SeedSystemAdministratorUseCase seedSystemAdministratorUseCase;
-    private final SeedSettings settings;
+    private final SeedSettings seedSettings;
     private int exitCode;
 
-    SeederCommand(SeedSystemAdministratorUseCase seedSystemAdministratorUseCase, SeedSettings settings) {
+    SeederCommand(SeedSystemAdministratorUseCase seedSystemAdministratorUseCase, SeedSettings seedSettings) {
         this.seedSystemAdministratorUseCase = seedSystemAdministratorUseCase;
-        this.settings = settings;
+        this.seedSettings = seedSettings;
     }
 
     @Override
     public void run(ApplicationArguments arguments) {
         try {
             seedSystemAdministratorUseCase.execute(
-                    new SeedSystemAdministratorCommand(settings.email(), settings.password()));
+                    new SeedSystemAdministratorCommand(seedSettings.email(), seedSettings.password()));
             System.out.println("The System Administrator was created.");
         } catch (SystemAdministratorExistsException alreadyThere) {
             System.out.println(alreadyThere.getMessage());

@@ -23,12 +23,13 @@ import org.springframework.jdbc.core.simple.JdbcClient;
 class ACCFR02SeederTest extends MagazineTest {
 
     @Autowired
-    private JdbcClient database;
+    private JdbcClient jdbcClient;
 
     @BeforeEach
     @AfterEach
     void an_environment_without_administrators() {
-        database.sql("DELETE FROM accounts.account WHERE roles = 'ADMINISTRATOR'")
+        jdbcClient
+                .sql("DELETE FROM accounts.account WHERE roles = 'ADMINISTRATOR'")
                 .update();
     }
 

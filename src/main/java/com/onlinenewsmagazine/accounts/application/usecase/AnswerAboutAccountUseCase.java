@@ -12,17 +12,18 @@ import org.springframework.stereotype.Service;
 @Service
 public class AnswerAboutAccountUseCase implements GetAccount {
 
-    private final AccountRepository accounts;
+    private final AccountRepository accountRepository;
 
-    public AnswerAboutAccountUseCase(AccountRepository accounts) {
-        this.accounts = accounts;
+    public AnswerAboutAccountUseCase(AccountRepository accountRepository) {
+        this.accountRepository = accountRepository;
     }
 
     @Override
     public AccountAnswer execute(AccountId accountId) {
-        return accounts.findById(accountId)
+        return accountRepository
+                .findById(accountId)
                 .map(AnswerAboutAccountUseCase::existing)
-                .orElseGet(() -> accounts.wasDeleted(accountId)
+                .orElseGet(() -> accountRepository.wasDeleted(accountId)
                         ? new AccountAnswer.Deleted(accountId)
                         : new AccountAnswer.Unknown(accountId));
     }

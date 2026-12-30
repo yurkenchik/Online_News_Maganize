@@ -19,14 +19,14 @@ import java.util.stream.Collectors;
 /** Turns what happened in Accounts into its published event contracts. */
 public final class AccountEventsAdapter implements AccountEvents {
 
-    private final EventPublisher publisher;
-    private final IdGenerator ids;
-    private final ObjectMapper json;
+    private final EventPublisher eventPublisher;
+    private final IdGenerator idGenerator;
+    private final ObjectMapper objectMapper;
 
-    public AccountEventsAdapter(EventPublisher publisher, IdGenerator ids, ObjectMapper json) {
-        this.publisher = publisher;
-        this.ids = ids;
-        this.json = json;
+    public AccountEventsAdapter(EventPublisher eventPublisher, IdGenerator idGenerator, ObjectMapper objectMapper) {
+        this.eventPublisher = eventPublisher;
+        this.idGenerator = idGenerator;
+        this.objectMapper = objectMapper;
     }
 
     @Override
@@ -50,8 +50,12 @@ public final class AccountEventsAdapter implements AccountEvents {
 
     private void publish(String type, int version, Instant occurredAt, Object contract) {
         try {
-            publisher.publish(new DomainEventEnvelope(
-                    ids.newId().toString(), type, version, occurredAt, json.writeValueAsString(contract)));
+            eventPublisher.publish(new DomainEventEnvelope(
+                    idGenerator.newId().toString(),
+                    type,
+                    version,
+                    occurredAt,
+                    objectMapper.writeValueAsString(contract)));
         } catch (JsonProcessingException impossible) {
             throw new IllegalStateException("The event " + type + " can't be written as JSON", impossible);
         }

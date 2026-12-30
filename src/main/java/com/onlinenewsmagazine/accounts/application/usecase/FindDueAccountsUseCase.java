@@ -11,15 +11,15 @@ import org.springframework.stereotype.Service;
 @Service
 public class FindDueAccountsUseCase {
 
-    private final AccountRepository accounts;
+    private final AccountRepository accountRepository;
     private final Clock clock;
 
-    public FindDueAccountsUseCase(AccountRepository accounts, Clock clock) {
-        this.accounts = accounts;
+    public FindDueAccountsUseCase(AccountRepository accountRepository, Clock clock) {
+        this.accountRepository = accountRepository;
         this.clock = clock;
     }
 
     public List<AccountId> execute() {
-        return accounts.findDueForDeletion(LocalDate.now(clock));
+        return accountRepository.findDueForDeletion(LocalDate.now(clock));
     }
 }

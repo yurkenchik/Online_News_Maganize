@@ -21,11 +21,11 @@ import org.springframework.web.bind.annotation.RestController;
 class SessionsController {
 
     private final SignInUseCase signInUseCase;
-    private final EdgeCookies cookies;
+    private final EdgeCookies edgeCookies;
 
-    SessionsController(SignInUseCase signInUseCase, EdgeCookies cookies) {
+    SessionsController(SignInUseCase signInUseCase, EdgeCookies edgeCookies) {
         this.signInUseCase = signInUseCase;
-        this.cookies = cookies;
+        this.edgeCookies = edgeCookies;
     }
 
     @PostMapping
@@ -35,18 +35,18 @@ class SessionsController {
             signedIn = signInUseCase.execute(new SignInCommand(request.email(), request.password()));
         } catch (BlockedException blocked) {
             // This browser keeps showing the reason from now on, signed in or not (ACC-DEC-09).
-            response.addHeader(HttpHeaders.SET_COOKIE, cookies.blocked(blocked.accountId()));
+            response.addHeader(HttpHeaders.SET_COOKIE, edgeCookies.blocked(blocked.accountId()));
             throw blocked;
         }
         return ResponseEntity.status(HttpStatus.CREATED)
-                .header(HttpHeaders.SET_COOKIE, cookies.signedIn(signedIn.token()))
+                .header(HttpHeaders.SET_COOKIE, edgeCookies.signedIn(signedIn.token()))
                 .body(AccountResponse.of(signedIn.account()));
     }
 
     @DeleteMapping("/current")
     ResponseEntity<Void> signOut() {
         return ResponseEntity.noContent()
-                .header(HttpHeaders.SET_COOKIE, cookies.signedOut())
+                .header(HttpHeaders.SET_COOKIE, edgeCookies.signedOut())
                 .build();
     }
 }

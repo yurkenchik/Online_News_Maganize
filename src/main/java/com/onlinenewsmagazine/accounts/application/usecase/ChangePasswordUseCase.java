@@ -15,26 +15,28 @@ import org.springframework.transaction.annotation.Transactional;
 @Service
 public class ChangePasswordUseCase {
 
-    private final AccountRepository accounts;
-    private final PasswordHasher passwords;
-    private final TokenIssuer tokens;
+    private final AccountRepository accountRepository;
+    private final PasswordHasher passwordHasher;
+    private final TokenIssuer tokenIssuer;
     private final Clock clock;
 
     public ChangePasswordUseCase(
-            AccountRepository accounts, PasswordHasher passwords, TokenIssuer tokens, Clock clock) {
-        this.accounts = accounts;
-        this.passwords = passwords;
-        this.tokens = tokens;
+            AccountRepository accountRepository, PasswordHasher passwordHasher, TokenIssuer tokenIssuer, Clock clock) {
+        this.accountRepository = accountRepository;
+        this.passwordHasher = passwordHasher;
+        this.tokenIssuer = tokenIssuer;
         this.clock = clock;
     }
 
     /** Answers a new token for this device; every older one stops working (ACC-DEC-25). */
     @Transactional
     public String execute(ChangePasswordCommand command) {
-        NewPassword accepted = new NewPassword(command.newPassword());
-        Account account = accounts.findById(command.actor().accountId()).orElseThrow(AccountNotFoundException::new);
-        account.changePassword(passwords.hash(accepted), clock.instant());
-        accounts.save(account);
-        return tokens.issue(account.id(), account.signInNumber(), account.status(), account.roles(), clock.instant());
+        NewPassword newPassword = new NewPassword(command.newPassword());
+        Account account =
+                accountRepository.findById(command.actor().accountId()).orElseThrow(AccountNotFoundException::new);
+        account.changePassword(passwordHasher.hash(newPassword), clock.instant());
+        accountRepository.save(account);
+        return tokenIssuer.issue(
+                account.id(), account.signInNumber(), account.status(), account.roles(), clock.instant());
     }
 }

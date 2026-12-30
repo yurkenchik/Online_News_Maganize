@@ -12,11 +12,11 @@ public final class EdgeCookiesAdapter implements EdgeCookies {
     private static final Duration ONE_DAY = Duration.ofHours(24);
     private static final Duration TEN_YEARS = Duration.ofDays(3650);
 
-    private final BlockMarkSeal marks;
+    private final BlockMarkSeal blockMarkSeal;
     private final boolean httpsOnly;
 
-    public EdgeCookiesAdapter(BlockMarkSeal marks, boolean httpsOnly) {
-        this.marks = marks;
+    public EdgeCookiesAdapter(BlockMarkSeal blockMarkSeal, boolean httpsOnly) {
+        this.blockMarkSeal = blockMarkSeal;
         this.httpsOnly = httpsOnly;
     }
 
@@ -32,7 +32,7 @@ public final class EdgeCookiesAdapter implements EdgeCookies {
 
     @Override
     public String blocked(AccountId accountId) {
-        return cookie(BLOCK_MARK, marks.seal(accountId), TEN_YEARS);
+        return cookie(BLOCK_MARK, blockMarkSeal.seal(accountId), TEN_YEARS);
     }
 
     @Override

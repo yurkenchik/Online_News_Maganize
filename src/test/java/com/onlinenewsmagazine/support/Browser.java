@@ -19,7 +19,7 @@ import java.util.stream.Collectors;
 public final class Browser {
 
     private static final HttpClient HTTP = HttpClient.newHttpClient();
-    private static final ObjectMapper JSON = new ObjectMapper();
+    private static final ObjectMapper OBJECT_MAPPER = new ObjectMapper();
 
     private final String baseUrl;
     private final Map<String, String> cookies = new LinkedHashMap<>();
@@ -78,7 +78,7 @@ public final class Browser {
                             method,
                             body == null
                                     ? BodyPublishers.noBody()
-                                    : BodyPublishers.ofString(JSON.writeValueAsString(body)));
+                                    : BodyPublishers.ofString(OBJECT_MAPPER.writeValueAsString(body)));
             if (body != null) {
                 request.header("Content-Type", "application/json");
             }
@@ -121,7 +121,9 @@ public final class Browser {
                 .firstValue("Content-Type")
                 .filter(type -> type.contains("json"))
                 .isPresent();
-        return json ? JSON.readTree(response.body()) : JSON.getNodeFactory().textNode(response.body());
+        return json
+                ? OBJECT_MAPPER.readTree(response.body())
+                : OBJECT_MAPPER.getNodeFactory().textNode(response.body());
     }
 
     private void keep(String setCookie) {

@@ -22,7 +22,7 @@ import org.springframework.context.ApplicationContext;
 class ACCFR03DeletionMadeKnownTest extends MagazineTest {
 
     @Autowired
-    private ApplicationContext application;
+    private ApplicationContext applicationContext;
 
     // ACC-FR-03-INT-TST-01
     @Test
@@ -49,7 +49,8 @@ class ACCFR03DeletionMadeKnownTest extends MagazineTest {
         awaitDeleted(email);
 
         assertThat(ask(accountId)).isEqualTo(new AccountAnswer.Deleted(accountId));
-        assertThat(events.of("accounts.deleted", accountId.value().toString())).hasSize(1);
+        assertThat(receivedEvents.of("accounts.deleted", accountId.value().toString()))
+                .hasSize(1);
     }
 
     // ACC-FR-03-INT-TST-02
@@ -78,13 +79,15 @@ class ACCFR03DeletionMadeKnownTest extends MagazineTest {
 
         reader.delete("/v1/accounts/me");
 
-        assertThat(events.of("accounts.deleted", accountId)).singleElement().satisfies(event -> {
-            assertThat(event.eventId()).isNotBlank();
-            assertThat(event.version()).isEqualTo(1);
-            assertThat(ReceivedEvents.payload(event).fieldNames())
-                    .toIterable()
-                    .containsExactlyInAnyOrder("accountId", "deletedAt");
-        });
+        assertThat(receivedEvents.of("accounts.deleted", accountId))
+                .singleElement()
+                .satisfies(event -> {
+                    assertThat(event.eventId()).isNotBlank();
+                    assertThat(event.version()).isEqualTo(1);
+                    assertThat(ReceivedEvents.payload(event).fieldNames())
+                            .toIterable()
+                            .containsExactlyInAnyOrder("accountId", "deletedAt");
+                });
     }
 
     // ACC-FR-03-INT-TST-02
@@ -93,20 +96,21 @@ class ACCFR03DeletionMadeKnownTest extends MagazineTest {
         String email = newEmail();
         String reader = signUp(newBrowser(), email, GOOD_PASSWORD).text("accountId");
         String author = createStaff(systemAdministrator(), newEmail(), "AUTHOR").text("accountId");
-        int before = events.count();
+        int before = receivedEvents.count();
 
         signUp(newBrowser(), email, GOOD_PASSWORD);
 
-        assertThat(events.count()).isEqualTo(before);
-        assertThat(events.of("accounts.created", reader)).singleElement().satisfies(event -> assertThat(
-                        ReceivedEvents.payload(event).path("roles"))
-                .extracting(role -> role.asText())
-                .containsExactly("READER"));
-        assertThat(events.of("accounts.created", author)).hasSize(1);
+        assertThat(receivedEvents.count()).isEqualTo(before);
+        assertThat(receivedEvents.of("accounts.created", reader))
+                .singleElement()
+                .satisfies(event -> assertThat(ReceivedEvents.payload(event).path("roles"))
+                        .extracting(role -> role.asText())
+                        .containsExactly("READER"));
+        assertThat(receivedEvents.of("accounts.created", author)).hasSize(1);
     }
 
     private AccountAnswer ask(AccountId accountId) {
-        return application.getBean(GetAccount.class).execute(accountId);
+        return applicationContext.getBean(GetAccount.class).execute(accountId);
     }
 
     private static AccountId idOf(Browser person) {

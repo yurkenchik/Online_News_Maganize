@@ -12,19 +12,19 @@ import org.springframework.transaction.annotation.Transactional;
 @Service
 public class BlockAccountUseCase {
 
-    private final AccountRepository accounts;
+    private final AccountRepository accountRepository;
     private final Clock clock;
 
-    public BlockAccountUseCase(AccountRepository accounts, Clock clock) {
-        this.accounts = accounts;
+    public BlockAccountUseCase(AccountRepository accountRepository, Clock clock) {
+        this.accountRepository = accountRepository;
         this.clock = clock;
     }
 
     @Transactional
     public void execute(BlockAccountCommand command) {
         Account.requireAdministrator(command.actor());
-        Account account = accounts.findById(command.accountId()).orElseThrow(AccountNotFoundException::new);
+        Account account = accountRepository.findById(command.accountId()).orElseThrow(AccountNotFoundException::new);
         account.block(command.reason(), command.actor(), clock.instant());
-        accounts.save(account);
+        accountRepository.save(account);
     }
 }

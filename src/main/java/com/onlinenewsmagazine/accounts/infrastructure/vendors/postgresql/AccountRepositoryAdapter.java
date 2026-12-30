@@ -40,15 +40,16 @@ public final class AccountRepositoryAdapter implements AccountRepository {
             FROM accounts.account
             """;
 
-    private final JdbcClient database;
+    private final JdbcClient jdbcClient;
 
-    public AccountRepositoryAdapter(JdbcClient database) {
-        this.database = database;
+    public AccountRepositoryAdapter(JdbcClient jdbcClient) {
+        this.jdbcClient = jdbcClient;
     }
 
     @Override
     public Optional<Account> findById(AccountId accountId) {
-        return database.sql(SELECT + "WHERE id = :id AND status <> 'DELETED'")
+        return jdbcClient
+                .sql(SELECT + "WHERE id = :id AND status <> 'DELETED'")
                 .param("id", accountId.value())
                 .query(AccountRepositoryAdapter::toAccount)
                 .optional();
@@ -56,7 +57,8 @@ public final class AccountRepositoryAdapter implements AccountRepository {
 
     @Override
     public boolean wasDeleted(AccountId accountId) {
-        return database.sql("SELECT EXISTS (SELECT 1 FROM accounts.account WHERE id = :id AND status = 'DELETED')")
+        return jdbcClient
+                .sql("SELECT EXISTS (SELECT 1 FROM accounts.account WHERE id = :id AND status = 'DELETED')")
                 .param("id", accountId.value())
                 .query(Boolean.class)
                 .single();
@@ -64,7 +66,8 @@ public final class AccountRepositoryAdapter implements AccountRepository {
 
     @Override
     public Optional<Account> findByEmail(EmailAddress email) {
-        return database.sql(SELECT + "WHERE email = :email")
+        return jdbcClient
+                .sql(SELECT + "WHERE email = :email")
                 .param("email", email.value())
                 .query(AccountRepositoryAdapter::toAccount)
                 .optional();
@@ -72,7 +75,7 @@ public final class AccountRepositoryAdapter implements AccountRepository {
 
     @Override
     public List<AccountId> findDueForDeletion(LocalDate today) {
-        return database
+        return jdbcClient
                 .sql("SELECT id FROM accounts.account WHERE status = 'BLOCKED' AND delete_on <= :today")
                 .param("today", today)
                 .query(UUID.class)
@@ -84,7 +87,8 @@ public final class AccountRepositoryAdapter implements AccountRepository {
 
     @Override
     public boolean hasSystemAdministrator() {
-        return database.sql("SELECT EXISTS (SELECT 1 FROM accounts.account WHERE administrator_level = 'SYSTEM')")
+        return jdbcClient
+                .sql("SELECT EXISTS (SELECT 1 FROM accounts.account WHERE administrator_level = 'SYSTEM')")
                 .query(Boolean.class)
                 .single();
     }
@@ -141,7 +145,8 @@ public final class AccountRepositoryAdapter implements AccountRepository {
 
     private void append(AccountId accountId, AccountChange change) {
         StatusChange<AccountStatus> status = change.status();
-        database.sql(
+        jdbcClient
+                .sql(
                         """
                         INSERT INTO accounts.account_history (account_id, action, actor_id, at, reason,
                             status_before, status_after, roles)
@@ -163,7 +168,8 @@ public final class AccountRepositoryAdapter implements AccountRepository {
     }
 
     private JdbcClient.StatementSpec withState(Account account, String sql) {
-        return database.sql(sql)
+        return jdbcClient
+                .sql(sql)
                 .param("id", account.id().value())
                 .param("email", account.email().map(EmailAddress::value).orElse(null))
                 .param(

@@ -13,17 +13,17 @@ import java.util.UUID;
 /** Accepts only a sign-in token this server signed and that is still within its 24 hours (ACC-DEC-28). */
 public final class JwtTokenVerifier implements TokenVerifier {
 
-    private final SignedClaims claims;
+    private final SignedClaims signedClaims;
     private final Clock clock;
 
     public JwtTokenVerifier(byte[] key, Clock clock) {
-        this.claims = new SignedClaims(key, "sign-in");
+        this.signedClaims = new SignedClaims(key, "sign-in");
         this.clock = clock;
     }
 
     @Override
     public Optional<VerifiedToken> verify(String token) {
-        return claims.read(token).filter(this::stillValid).map(JwtTokenVerifier::toVerified);
+        return signedClaims.read(token).filter(this::stillValid).map(JwtTokenVerifier::toVerified);
     }
 
     private boolean stillValid(JWTClaimsSet read) {

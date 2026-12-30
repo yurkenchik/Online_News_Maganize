@@ -27,7 +27,7 @@ class NEWSBR13AccountsForEveryoneTest extends MagazineTest {
     private static final Pattern LOCAL_LINK = Pattern.compile("(?:href|src)=\"(/[^\"]*)\"");
 
     @Autowired
-    private GetAccount accounts;
+    private GetAccount getAccount;
 
     // NEWS-BR-13-E2E-TST-01, NEWS-BR-13-E2E-TST-02
     @ParameterizedTest
@@ -95,7 +95,7 @@ class NEWSBR13AccountsForEveryoneTest extends MagazineTest {
     }
 
     private Set<Role> rolesKnownToOtherModules(String id) {
-        return Optional.of(accounts.execute(new AccountId(UUID.fromString(id))))
+        return Optional.of(getAccount.execute(new AccountId(UUID.fromString(id))))
                 .map(AccountAnswer.Existing.class::cast)
                 .orElseThrow()
                 .roles();

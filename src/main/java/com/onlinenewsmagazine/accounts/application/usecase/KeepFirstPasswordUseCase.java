@@ -12,18 +12,18 @@ import org.springframework.transaction.annotation.Transactional;
 @Service
 public class KeepFirstPasswordUseCase {
 
-    private final AccountRepository accounts;
+    private final AccountRepository accountRepository;
     private final Clock clock;
 
-    public KeepFirstPasswordUseCase(AccountRepository accounts, Clock clock) {
-        this.accounts = accounts;
+    public KeepFirstPasswordUseCase(AccountRepository accountRepository, Clock clock) {
+        this.accountRepository = accountRepository;
         this.clock = clock;
     }
 
     @Transactional
     public void execute(Actor actor) {
-        Account account = accounts.findById(actor.accountId()).orElseThrow(AccountNotFoundException::new);
+        Account account = accountRepository.findById(actor.accountId()).orElseThrow(AccountNotFoundException::new);
         account.keepFirstPassword(clock.instant());
-        accounts.save(account);
+        accountRepository.save(account);
     }
 }

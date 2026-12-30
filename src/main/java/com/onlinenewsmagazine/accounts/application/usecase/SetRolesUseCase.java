@@ -13,20 +13,20 @@ import org.springframework.transaction.annotation.Transactional;
 @Service
 public class SetRolesUseCase {
 
-    private final AccountRepository accounts;
+    private final AccountRepository accountRepository;
     private final Clock clock;
 
-    public SetRolesUseCase(AccountRepository accounts, Clock clock) {
-        this.accounts = accounts;
+    public SetRolesUseCase(AccountRepository accountRepository, Clock clock) {
+        this.accountRepository = accountRepository;
         this.clock = clock;
     }
 
     @Transactional
     public AccountView execute(SetRolesCommand command) {
         Account.requireAdministrator(command.actor());
-        Account account = accounts.findById(command.accountId()).orElseThrow(AccountNotFoundException::new);
+        Account account = accountRepository.findById(command.accountId()).orElseThrow(AccountNotFoundException::new);
         account.setRoles(command.roles(), command.actor(), clock.instant());
-        accounts.save(account);
+        accountRepository.save(account);
         return AccountView.of(account);
     }
 }
