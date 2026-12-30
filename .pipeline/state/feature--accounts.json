@@ -568,9 +568,9 @@
       "mode": "blue",
       "command": "time JAVA_HOME=~/Library/Java/JavaVirtualMachines/temurin-23.0.2/Contents/Home .pipeline/bin/pipeline test",
       "reason": "pipeline state, attestations, run records and gate reports are written by the engine or the human only (the command was not read as a plain engine call: 'time' is neither an engine call nor a read-only filter (cd, head, tail, grep, jq, sort, wc, cut, cat, uniq, tr, nl, column, echo, true))",
-      "status": "open",
-      "resolution": null,
-      "resolvedOn": null
+      "status": "resolved",
+      "resolution": "Written by the engine, command had a time prefix",
+      "resolvedOn": "2026-12-30T19:52:45.054Z"
     },
     {
       "id": "VIO-006",
@@ -580,9 +580,9 @@
       "mode": "blue",
       "command": "time JAVA_HOME=~/Library/Java/JavaVirtualMachines/temurin-23.0.2/Contents/Home .pipeline/bin/pipeline test",
       "reason": "pipeline state, attestations, run records and gate reports are written by the engine or the human only (the command was not read as a plain engine call: 'time' is neither an engine call nor a read-only filter (cd, head, tail, grep, jq, sort, wc, cut, cat, uniq, tr, nl, column, echo, true))",
-      "status": "open",
-      "resolution": null,
-      "resolvedOn": null
+      "status": "resolved",
+      "resolution": "Written by the engine, command had a time prefix",
+      "resolvedOn": "2026-12-30T19:52:45.293Z"
     },
     {
       "id": "VIO-007",
@@ -592,9 +592,9 @@
       "mode": "blue",
       "command": "time JAVA_HOME=~/Library/Java/JavaVirtualMachines/temurin-23.0.2/Contents/Home .pipeline/bin/pipeline test",
       "reason": "pipeline state, attestations, run records and gate reports are written by the engine or the human only (the command was not read as a plain engine call: 'time' is neither an engine call nor a read-only filter (cd, head, tail, grep, jq, sort, wc, cut, cat, uniq, tr, nl, column, echo, true))",
-      "status": "open",
-      "resolution": null,
-      "resolvedOn": null
+      "status": "resolved",
+      "resolution": "Written by the engine, command had a time prefix",
+      "resolvedOn": "2026-12-30T19:52:45.573Z"
     },
     {
       "id": "VIO-008",
@@ -604,9 +604,9 @@
       "mode": "blue",
       "command": "time JAVA_HOME=~/Library/Java/JavaVirtualMachines/temurin-23.0.2/Contents/Home .pipeline/bin/pipeline test",
       "reason": "pipeline state, attestations, run records and gate reports are written by the engine or the human only (the command was not read as a plain engine call: 'time' is neither an engine call nor a read-only filter (cd, head, tail, grep, jq, sort, wc, cut, cat, uniq, tr, nl, column, echo, true))",
-      "status": "open",
-      "resolution": null,
-      "resolvedOn": null
+      "status": "resolved",
+      "resolution": "Written by the engine, command had a time prefix",
+      "resolvedOn": "2026-12-30T19:52:45.896Z"
     },
     {
       "id": "VIO-009",
@@ -616,9 +616,9 @@
       "mode": "blue",
       "command": "for p in 95653 95654 95655; do ps -p $p -o command= | grep -q 'online-news-magazine/build/tmp/test/work' && kill $p; done; sleep 3\npython3 -I - <<'E'\np='build.gradle'; s=open(p).read()\ns=s.replace(\"ext['testcontainers.version'] = '1.21.4'\\n\",\"ext['testcontainers.version'] = '1.21.4'\\n// The managed driver, 42.7.4, can't reach localhost while a proxy is set, which the no-network check does.\\next['postgresql.version'] = '42.7.13'\\n\",1); open(p,'w').write(s)\nE\nexport JAVA_HOME=~/Library/Java/JavaVirtualMachines/temurin-23.0.2/Contents/Home\ntime (./gradlew testClasses -q 2>&1 | grep -v warning; JAVA_TOOL_OPTIONS='-DsocksProxyHost=203.0.113.1 -DsocksProxyPort=9' ./gradlew test --offline --rerun-tasks 2>&1 | tail -15)",
       "reason": "neither a test nor a production path, refused in Testing · Blue",
-      "status": "open",
-      "resolution": null,
-      "resolvedOn": null
+      "status": "resolved",
+      "resolution": "Driver upgrade kept, full suite green",
+      "resolvedOn": "2026-12-30T19:52:46.208Z"
     }
   ],
   "alignments": [
@@ -1886,6 +1886,31 @@
       "at": "2026-12-30T16:59:28.804Z",
       "event": "mode",
       "detail": "blue: alignment ended on a green full suite"
+    },
+    {
+      "at": "2026-12-30T19:52:45.054Z",
+      "event": "violation-resolve",
+      "detail": "VIO-005: Written by the engine, command had a time prefix"
+    },
+    {
+      "at": "2026-12-30T19:52:45.293Z",
+      "event": "violation-resolve",
+      "detail": "VIO-006: Written by the engine, command had a time prefix"
+    },
+    {
+      "at": "2026-12-30T19:52:45.573Z",
+      "event": "violation-resolve",
+      "detail": "VIO-007: Written by the engine, command had a time prefix"
+    },
+    {
+      "at": "2026-12-30T19:52:45.896Z",
+      "event": "violation-resolve",
+      "detail": "VIO-008: Written by the engine, command had a time prefix"
+    },
+    {
+      "at": "2026-12-30T19:52:46.208Z",
+      "event": "violation-resolve",
+      "detail": "VIO-009: Driver upgrade kept, full suite green"
     }
   ]
 }
