@@ -10,16 +10,27 @@
     "final"
   ],
   "ladderOverrideReason": null,
-  "room": "testing",
-  "mode": "blue",
+  "room": "design",
+  "mode": null,
   "slice": null,
   "startedAt": "2026-12-21T08:24:23.499Z",
-  "roomEnteredAt": "2026-12-27T15:14:00.578Z",
+  "roomEnteredAt": "2026-12-30T13:18:58.989Z",
   "completed": false,
   "opened": true,
   "profileFingerprint": "b7652bb847ff91e115d5131aca65c0ca1c620ac3e184ff435496e9b430c00a4a",
-  "returnTo": null,
-  "escapes": [],
+  "returnTo": "testing",
+  "escapes": [
+    {
+      "id": "ESC-001",
+      "date": "2026-12-30T13:18:58.989Z",
+      "from": "testing",
+      "to": "design",
+      "reason": "Owner simplified the design: daily deletion task instead of a scheduler, in-process events without outbox and retries, idempotency keys and rate limit moved to\n  the roadmap",
+      "trigger": null,
+      "modeAtEscape": "blue",
+      "returnedOn": null
+    }
+  ],
   "gates": [
     {
       "gate": "RunStart",
@@ -198,9 +209,9 @@
       "mode": "green",
       "command": "export JAVA_HOME=~/Library/Java/JavaVirtualMachines/temurin-23.0.2/Contents/Home && ./gradlew spotlessApply -q && .pipeline/bin/pipeline test",
       "reason": "pipeline state, attestations, run records and gate reports are written by the engine or the human only (the command was not read as a plain engine call: 'export' is neither an engine call nor a read-only filter (cd, head, tail, grep, jq, sort, wc, cut, cat, uniq, tr, nl, column, echo, true))",
-      "status": "open",
-      "resolution": null,
-      "resolvedOn": null
+      "status": "resolved",
+      "resolution": "Formatter and engine ran in one command; only run records and formatting changed",
+      "resolvedOn": "2026-12-30T13:18:59.257Z"
     },
     {
       "id": "VIO-002",
@@ -210,9 +221,9 @@
       "mode": "green",
       "command": "export JAVA_HOME=~/Library/Java/JavaVirtualMachines/temurin-23.0.2/Contents/Home && ./gradlew spotlessApply -q && .pipeline/bin/pipeline test",
       "reason": "pipeline state, attestations, run records and gate reports are written by the engine or the human only (the command was not read as a plain engine call: 'export' is neither an engine call nor a read-only filter (cd, head, tail, grep, jq, sort, wc, cut, cat, uniq, tr, nl, column, echo, true))",
-      "status": "open",
-      "resolution": null,
-      "resolvedOn": null
+      "status": "resolved",
+      "resolution": "Formatter and engine ran in one command; only run records and formatting changed",
+      "resolvedOn": "2026-12-30T13:18:59.512Z"
     },
     {
       "id": "VIO-003",
@@ -222,9 +233,9 @@
       "mode": "green",
       "command": "export JAVA_HOME=~/Library/Java/JavaVirtualMachines/temurin-23.0.2/Contents/Home && ./gradlew spotlessApply -q && .pipeline/bin/pipeline test",
       "reason": "pipeline state, attestations, run records and gate reports are written by the engine or the human only (the command was not read as a plain engine call: 'export' is neither an engine call nor a read-only filter (cd, head, tail, grep, jq, sort, wc, cut, cat, uniq, tr, nl, column, echo, true))",
-      "status": "open",
-      "resolution": null,
-      "resolvedOn": null
+      "status": "resolved",
+      "resolution": "Formatter and engine ran in one command; only run records and formatting changed",
+      "resolvedOn": "2026-12-30T13:18:59.774Z"
     },
     {
       "id": "VIO-004",
@@ -234,9 +245,9 @@
       "mode": "green",
       "command": "export JAVA_HOME=~/Library/Java/JavaVirtualMachines/temurin-23.0.2/Contents/Home && ./gradlew spotlessApply -q && .pipeline/bin/pipeline test",
       "reason": "a test path, refused in Testing · Green — any change to a test of the slice sends it back to Blue (FW-DEC-15)",
-      "status": "open",
-      "resolution": null,
-      "resolvedOn": null
+      "status": "resolved",
+      "resolution": "Formatter and engine ran in one command; only run records and formatting changed",
+      "resolvedOn": "2026-12-30T13:19:00.023Z"
     }
   ],
   "alignments": [],
@@ -380,6 +391,33 @@
       "at": "2026-12-27T15:21:28.200Z",
       "event": "mode",
       "detail": "blue: ACC-BR-01 done — slice and full suite green"
+    },
+    {
+      "at": "2026-12-30T13:18:58.989Z",
+      "event": "escape",
+      "detail": "ESC-001 Testing → Design: Owner simplified the design: daily deletion task instead of a scheduler, in-process events without outbox and retries, idempotency keys and rate limit moved to\n  the roadmap",
+      "head": "9e7c9617459af8deb3c4416ccde0558c0e6e04c6",
+      "room": "design"
+    },
+    {
+      "at": "2026-12-30T13:18:59.257Z",
+      "event": "violation-resolve",
+      "detail": "VIO-001: Formatter and engine ran in one command; only run records and formatting changed"
+    },
+    {
+      "at": "2026-12-30T13:18:59.512Z",
+      "event": "violation-resolve",
+      "detail": "VIO-002: Formatter and engine ran in one command; only run records and formatting changed"
+    },
+    {
+      "at": "2026-12-30T13:18:59.774Z",
+      "event": "violation-resolve",
+      "detail": "VIO-003: Formatter and engine ran in one command; only run records and formatting changed"
+    },
+    {
+      "at": "2026-12-30T13:19:00.023Z",
+      "event": "violation-resolve",
+      "detail": "VIO-004: Formatter and engine ran in one command; only run records and formatting changed"
     }
   ]
 }
