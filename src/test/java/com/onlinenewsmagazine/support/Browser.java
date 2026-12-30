@@ -46,12 +46,22 @@ public final class Browser {
 
     /** What a form on another site can send: any text, but never as JSON. */
     public int postAs(String contentType, String path, String body) {
+        return postText(contentType, path, body).status();
+    }
+
+    /** Sends text that claims to be JSON. */
+    public Answer postRaw(String path, String body) {
+        return postText("application/json", path, body);
+    }
+
+    private Answer postText(String contentType, String path, String body) {
         try {
             HttpRequest request = HttpRequest.newBuilder(URI.create(baseUrl + path))
                     .header("Content-Type", contentType)
                     .POST(BodyPublishers.ofString(body))
                     .build();
-            return HTTP.send(request, BodyHandlers.discarding()).statusCode();
+            HttpResponse<String> response = HTTP.send(request, BodyHandlers.ofString());
+            return new Answer(response.statusCode(), read(response), List.of());
         } catch (IOException failure) {
             throw new IllegalStateException(failure);
         } catch (InterruptedException interrupted) {

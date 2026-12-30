@@ -3,6 +3,8 @@ package com.onlinenewsmagazine.platform.presentation;
 import com.onlinenewsmagazine.shared.DomainException;
 import com.onlinenewsmagazine.shared.ErrorKind;
 import java.util.List;
+import org.springframework.core.Ordered;
+import org.springframework.core.annotation.Order;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.http.converter.HttpMessageNotReadableException;
@@ -11,6 +13,7 @@ import org.springframework.web.bind.annotation.RestControllerAdvice;
 
 /** The one place that turns domain errors into answers (ARCHITECTURE.md §4, error contract). */
 @RestControllerAdvice
+@Order(Ordered.HIGHEST_PRECEDENCE) // before the framework, which would answer unreadable requests in its own shape
 class ErrorMapper {
 
     @ExceptionHandler

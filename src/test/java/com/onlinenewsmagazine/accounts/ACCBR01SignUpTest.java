@@ -83,6 +83,16 @@ class ACCBR01SignUpTest extends MagazineTest {
         assertThat(visitor.get("/v1/accounts/me").texts("roles")).isEqualTo(List.of("READER"));
     }
 
+    // ACC-BR-01-E2E-TST-02
+    @Test
+    void a_request_that_cannot_be_read_is_refused_in_the_magazines_own_words() {
+        Answer refused = newBrowser().postRaw("/v1/accounts", "{\"email\": ");
+
+        assertThat(refused.status()).isEqualTo(400);
+        assertThat(refused.text("code")).isEqualTo("platform.not-readable");
+        assertThat(refused.text("message")).isNotBlank();
+    }
+
     private static Map<String, Object> body(String email, String password) {
         Map<String, Object> body = new HashMap<>();
         body.put("email", email);
