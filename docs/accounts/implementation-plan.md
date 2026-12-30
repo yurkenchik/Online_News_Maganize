@@ -24,7 +24,7 @@ VERIFIED 2026-12-27 for the finished rows (`pipeline test` runs); the rest is th
 | 1 | Sign up, sign in, see one's own account | ACC-BR-01 | ACC-BR-01-E2E-TST-01..03 | ✅ done 2026-12-27 |
 | 2 | One account per email | ACC-BR-02 | ACC-BR-02-E2E-TST-01..03 | ✅ done 2026-12-30 |
 | 3 | The password rule | ACC-BR-03 | ACC-BR-03-E2E-TST-01..03 | ✅ done 2026-12-30 |
-| 4 | Refused sign-ins, the protected cookie | ACC-BR-04 | ACC-BR-04-E2E-TST-01..03 | tests and full suite green |
+| 4 | Refused sign-ins, the protected cookie | ACC-BR-04 | ACC-BR-04-E2E-TST-01..03 | ✅ done 2026-12-30 |
 | 5 | The seeder | ACC-FR-02 | ACC-FR-02-INT-TST-01..03 | tests and full suite green |
 | 6 | Staff accounts | ACC-BR-05 | ACC-BR-05-E2E-TST-01..04 | tests and full suite green |
 | 7 | Taking roles away | ACC-BR-11 | ACC-BR-11-E2E-TST-01..03 | tests and full suite green |
