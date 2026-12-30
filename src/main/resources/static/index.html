@@ -3,9 +3,25 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Online News Magazine</title>
+    <title>Home · Online News Magazine</title>
+    <link rel="stylesheet" href="/shared/magazine.css">
+    <script src="/shared/magazine.js"></script>
 </head>
 <body>
-<h1>Online News Magazine</h1>
+<header>
+    <a href="/">Online News Magazine</a>
+    <nav aria-label="Main"></nav>
+</header>
+<main hidden>
+    <h1>Online News Magazine</h1>
+    <p id="welcome"></p>
+</main>
+<script>
+    magazine.start((person) => {
+        document.getElementById('welcome').textContent = person
+            ? 'You are signed in as ' + person.email + ' (' + magazine.roleNames(person.roles) + ').'
+            : 'Welcome! Sign up to become a Reader.';
+    });
+</script>
 </body>
 </html>

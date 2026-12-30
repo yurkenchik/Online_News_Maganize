@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>My account · Online News Magazine</title>
+    <link rel="stylesheet" href="/shared/magazine.css">
+    <script src="/shared/magazine.js"></script>
+</head>
+<body>
+<header>
+    <a href="/">Online News Magazine</a>
+    <nav aria-label="Main"></nav>
+</header>
+<main hidden>
+    <h1>My account</h1>
+    <p id="who"></p>
+    <form data-action="sign-out">
+        <button class="quiet">Sign out</button>
+        <p class="message" role="status"></p>
+    </form>
+    <section id="offer" hidden>
+        <h2>Do you want to replace your first password?</h2>
+        <p>An Administrator chose it for you. You can set your own below, or keep this one.</p>
+        <form data-action="answer-first-password-offer">
+            <button>Keep this password</button>
+            <p class="message" role="status"></p>
+        </form>
+    </section>
+    <section>
+        <h2>Change password</h2>
+        <form data-action="change-password">
+            <label>New password
+                <input name="newPassword" type="password" autocomplete="new-password" required></label>
+            <p class="hint">8 to 64 characters: at least one capital letter, one small letter, one digit and one symbol. Your other devices will be signed out.</p>
+            <button>Change password</button>
+            <p class="message" role="status"></p>
+        </form>
+    </section>
+    <section id="deletion">
+        <h2>Delete my account</h2>
+        <form data-action="delete-account">
+            <p>Your email and password are erased at once. This can't be undone.</p>
+            <label><input name="sure" type="checkbox" required> I want to delete my account for good</label>
+            <button class="danger">Delete my account</button>
+            <p class="message" role="status"></p>
+        </form>
+    </section>
+</main>
+<script>
+    const goHome = () => { location.href = '/'; };
+    const hideOffer = () => { document.getElementById('offer').hidden = true; };
+    magazine.on('sign-out', () => magazine.api('DELETE', '/v1/accounts/sessions/current'), goHome);
+    magazine.on('answer-first-password-offer',
+        () => magazine.api('PUT', '/v1/accounts/me/first-password-offer', { answer: 'KEEP' }), hideOffer);
+    magazine.on('change-password',
+        (form) => magazine.api('PUT', '/v1/accounts/me/password', { newPassword: form.newPassword.value }),
+        (nothing, form) => {
+            form.reset();
+            hideOffer();
+            magazine.say(form, 'Your password is changed.');
+        });
+    magazine.on('delete-account', () => magazine.api('DELETE', '/v1/accounts/me'), goHome);
+    magazine.start((person) => {
+        if (!person) {
+            location.replace('/accounts/sign-in.html');
+            return false;
+        }
+        document.getElementById('who').textContent = person.email + ' · ' + magazine.roleNames(person.roles);
+        document.getElementById('offer').hidden = !person.firstPasswordOffer;
+        document.getElementById('deletion').hidden = person.administratorLevel === 'SYSTEM';
+    });
+</script>
+</body>
+</html>

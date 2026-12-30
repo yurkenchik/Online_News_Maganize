@@ -1,0 +1,86 @@
+:root {
+    --ink: #1c1b1a;
+    --muted: #6a6560;
+    --paper: #fbfaf7;
+    --line: #d9d4cb;
+    --accent: #8c1c13;
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font: 17px/1.55 Georgia, 'Times New Roman', serif;
+}
+
+header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: .5rem 2rem;
+    padding: 1rem clamp(1rem, 5vw, 4rem);
+    border-bottom: 3px double var(--ink);
+}
+
+header > a { color: inherit; font-size: 1.5rem; font-weight: bold; text-decoration: none; }
+
+nav { display: flex; flex-wrap: wrap; gap: .25rem 1.25rem; }
+
+a { color: var(--accent); }
+
+main { max-width: 40rem; margin: 0 auto; padding: 1.5rem 1rem 4rem; }
+
+h1 { font-size: 2rem; line-height: 1.2; }
+
+h2 { margin-top: 0; font-size: 1.25rem; }
+
+section { margin-top: 1.5rem; padding-top: 1.5rem; border-top: 1px solid var(--line); }
+
+label { display: block; margin: .75rem 0; }
+
+label input:not([type="checkbox"]), textarea {
+    display: block;
+    width: 100%;
+    margin-top: .25rem;
+    padding: .55rem .65rem;
+    border: 1px solid var(--muted);
+    border-radius: 3px;
+    background: #fff;
+    font: inherit;
+}
+
+fieldset { margin: .75rem 0; padding: .25rem .75rem; border: 1px solid var(--line); }
+
+fieldset label { display: inline-block; margin: .35rem 1rem .35rem 0; }
+
+button {
+    margin: .25rem .5rem .25rem 0;
+    padding: .55rem 1.1rem;
+    border: 1px solid var(--ink);
+    border-radius: 3px;
+    background: var(--ink);
+    color: #fff;
+    font: inherit;
+    cursor: pointer;
+}
+
+button.quiet { background: transparent; color: var(--ink); }
+
+button.danger { border-color: var(--accent); background: var(--accent); }
+
+button:disabled { opacity: .5; cursor: default; }
+
+:focus-visible { outline: 3px solid #d08b2c; outline-offset: 2px; }
+
+.hint { color: var(--muted); font-size: .9rem; }
+
+.message:empty { display: none; }
+
+.message.error { color: var(--accent); font-weight: bold; }
+
+.blocked { padding-top: 20vh; text-align: center; }
+
+[hidden] { display: none !important; }

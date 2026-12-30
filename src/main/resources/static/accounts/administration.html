@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Administration · Online News Magazine</title>
+    <link rel="stylesheet" href="/shared/magazine.css">
+    <script src="/shared/magazine.js"></script>
+</head>
+<body>
+<header>
+    <a href="/">Online News Magazine</a>
+    <nav aria-label="Main"></nav>
+</header>
+<main hidden>
+    <h1>Administration</h1>
+    <section>
+        <h2>Find a person</h2>
+        <form data-action="find-person">
+            <label>Exact email <input name="email" type="email" required></label>
+            <button>Find</button>
+            <p class="message" role="status"></p>
+        </form>
+    </section>
+    <section id="found" hidden>
+        <h2 id="found-email"></h2>
+        <form data-action="set-roles">
+            <fieldset>
+                <legend>Roles</legend>
+                <label><input type="checkbox" name="roles" value="READER"> Reader</label>
+                <label><input type="checkbox" name="roles" value="AUTHOR"> Author</label>
+                <label><input type="checkbox" name="roles" value="EDITOR"> Editor</label>
+                <label data-only="SYSTEM"><input type="checkbox" name="roles" value="ADMINISTRATOR"> Administrator</label>
+            </fieldset>
+            <button>Save roles</button>
+            <p class="message" role="status"></p>
+        </form>
+        <form data-action="block">
+            <label>Reason for the block, shown to the person
+                <textarea name="reason" rows="2" required></textarea></label>
+            <p class="hint">A block can't be lifted. The account is deleted 3 months later.</p>
+            <button class="danger">Block</button>
+            <p class="message" role="status"></p>
+        </form>
+    </section>
+    <section>
+        <h2>Create a staff account</h2>
+        <form data-action="create-staff">
+            <label>Email <input name="email" type="email" autocomplete="off" required></label>
+            <label>First password <input name="password" type="text" autocomplete="off" required></label>
+            <p class="hint">8 to 64 characters: at least one capital letter, one small letter, one digit and one symbol.</p>
+            <fieldset>
+                <legend>Roles</legend>
+                <label><input type="checkbox" name="roles" value="AUTHOR"> Author</label>
+                <label><input type="checkbox" name="roles" value="EDITOR"> Editor</label>
+                <label data-only="SYSTEM"><input type="checkbox" name="roles" value="ADMINISTRATOR"> Administrator</label>
+            </fieldset>
+            <button>Create</button>
+            <p class="message" role="status"></p>
+        </form>
+    </section>
+</main>
+<script>
+    let found = null;
+
+    function show(account) {
+        found = account;
+        document.getElementById('found').hidden = false;
+        document.getElementById('found-email').textContent = account.email;
+        document.querySelectorAll('[data-action="set-roles"] input[name="roles"]').forEach((box) => {
+            box.checked = account.roles.includes(box.value);
+        });
+    }
+
+    magazine.on('find-person', (form) => {
+        document.getElementById('found').hidden = true;
+        return magazine.api('GET', '/v1/accounts?email=' + encodeURIComponent(form.email.value));
+    }, (account) => {
+        document.querySelectorAll('#found .message').forEach((message) => { message.textContent = ''; });
+        show(account);
+    });
+    magazine.on('set-roles', (form) => magazine.api('PUT', '/v1/accounts/' + found.accountId + '/roles', {
+        roles: magazine.checkedRoles(form),
+    }), (account, form) => {
+        show(account);
+        magazine.say(form, 'Saved: ' + magazine.roleNames(account.roles) + '.');
+    });
+    magazine.on('block', (form) => magazine.api('POST', '/v1/accounts/' + found.accountId + '/blocks', {
+        reason: form.reason.value,
+    }), (nothing, form) => {
+        form.reset();
+        magazine.say(form, 'Blocked.');
+    });
+    magazine.on('create-staff', (form) => magazine.api('POST', '/v1/accounts/staff', {
+        email: form.email.value,
+        password: form.password.value,
+        roles: magazine.checkedRoles(form),
+    }), (account, form) => {
+        form.reset();
+        magazine.say(form, 'Created: ' + account.email + ' (' + magazine.roleNames(account.roles) + ').');
+    });
+    magazine.start((person) => {
+        if (!person || !person.roles.includes('ADMINISTRATOR')) {
+            location.replace(person ? '/' : '/accounts/sign-in.html');
+            return false;
+        }
+        document.querySelectorAll('[data-only="SYSTEM"]').forEach((choice) => {
+            choice.hidden = person.administratorLevel !== 'SYSTEM';
+        });
+    });
+</script>
+</body>
+</html>
