@@ -61,6 +61,17 @@ class ACCBR06FirstPasswordOfferTest extends MagazineTest {
         assertThat(isOffered(next)).isFalse();
     }
 
+    // ACC-BR-06-E2E-TST-03
+    @Test
+    void a_request_without_an_answer_leaves_the_offer_open() {
+        Browser editor = staffMember("EDITOR");
+
+        Answer refused = editor.put("/v1/accounts/me/first-password-offer", Map.of());
+
+        assertThat(refused.status()).isEqualTo(400);
+        assertThat(isOffered(me(editor))).isTrue();
+    }
+
     private static boolean isOffered(Answer answer) {
         assertThat(answer.body().has("firstPasswordOffer")).isTrue();
         return answer.body().path("firstPasswordOffer").asBoolean();
