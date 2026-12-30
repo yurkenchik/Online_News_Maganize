@@ -81,8 +81,16 @@
     },
     {
       "id": "ACC-BR-09",
-      "tests": [],
-      "code": []
+      "tests": [
+        "ACC-BR-09-E2E-TST-01",
+        "ACC-BR-09-E2E-TST-02",
+        "ACC-BR-09-E2E-TST-03",
+        "ACC-BR-09-E2E-TST-04"
+      ],
+      "code": [
+        "src/main/java/com/onlinenewsmagazine/accounts/application/usecase/DeleteOwnAccount.java:10",
+        "src/main/java/com/onlinenewsmagazine/accounts/domain/entity/Account.java:212"
+      ]
     },
     {
       "id": "ACC-BR-10",
@@ -288,11 +296,10 @@
     }
   ],
   "orphans": [],
-  "computedAt": "2026-12-30T13:49:51.604Z",
-  "lastRunId": "RUN-036",
+  "computedAt": "2026-12-30T13:51:39.680Z",
+  "lastRunId": "RUN-039",
   "uncovered": [
     "ACC-BR-08",
-    "ACC-BR-09",
     "ACC-BR-11",
     "ACC-FR-01",
     "ACC-FR-03",
