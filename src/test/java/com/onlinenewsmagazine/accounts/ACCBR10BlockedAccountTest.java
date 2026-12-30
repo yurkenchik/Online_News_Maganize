@@ -1,12 +1,10 @@
 package com.onlinenewsmagazine.accounts;
 
 import static org.assertj.core.api.Assertions.assertThat;
-import static org.awaitility.Awaitility.await;
 
 import com.onlinenewsmagazine.support.Answer;
 import com.onlinenewsmagazine.support.Browser;
 import com.onlinenewsmagazine.support.MagazineTest;
-import java.time.Duration;
 import java.time.Instant;
 import java.util.List;
 import java.util.Map;
@@ -147,10 +145,5 @@ class ACCBR10BlockedAccountTest extends MagazineTest {
         return administrator
                 .post("/v1/accounts/" + accountId + "/blocks", Map.of("reason", REASON))
                 .status();
-    }
-
-    private void awaitDeleted(String email) {
-        await().atMost(Duration.ofSeconds(10))
-                .until(() -> signIn(newBrowser(), email, GOOD_PASSWORD).status() == 401);
     }
 }

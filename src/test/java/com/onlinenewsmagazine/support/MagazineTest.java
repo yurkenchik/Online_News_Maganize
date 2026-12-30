@@ -1,7 +1,10 @@
 package com.onlinenewsmagazine.support;
 
+import static org.awaitility.Awaitility.await;
+
 import java.net.URLEncoder;
 import java.nio.charset.StandardCharsets;
+import java.time.Duration;
 import java.util.List;
 import java.util.Map;
 import java.util.UUID;
@@ -99,6 +102,12 @@ public abstract class MagazineTest {
     protected static Answer block(Browser administrator, String email, String reason) {
         String accountId = find(administrator, email).text("accountId");
         return administrator.post("/v1/accounts/" + accountId + "/blocks", Map.of("reason", reason));
+    }
+
+    /** Waits for the daily task, which runs every second in tests, to delete a blocked account. */
+    protected void awaitDeleted(String email) {
+        await().atMost(Duration.ofSeconds(10))
+                .until(() -> signIn(newBrowser(), email, GOOD_PASSWORD).status() == 401);
     }
 
     protected static Answer me(Browser person) {
