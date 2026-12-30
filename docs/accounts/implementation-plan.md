@@ -49,3 +49,5 @@ The web pages came with row 15; the start script and the architecture rules foll
 ## 4. Architecture alignment notes
 
 - ASSUMED ⏳: domain errors now carry their kind (not valid, not allowed, conflict, …), so platform can choose the status code without knowing any module.
+- OWNER-STATED 2026-12-30: every use-case class ends with `UseCase`. `ARCHITECTURE.md` lists them without the suffix: its `SignUp` is `SignUpUseCase` in the code.
+- OWNER-STATED 2026-12-30: presentation has data contracts of its own: a `…Request` comes in and a `…Response` goes out. Between them the use case takes a `…Command` (a read takes a `…Query`) and answers a `…View` (ARC-076, ARC-153, ARC-156).

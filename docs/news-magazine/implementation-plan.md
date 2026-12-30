@@ -33,3 +33,4 @@ One row is one run. Rows 2 and 3 are OWNER-STATED 2026-12-26 (NEWS-DEC-70); whic
 ## 4. Architecture alignment notes
 
 - Each run builds only the parts of `platform` its modules use (NEWS-DEC-74); MongoDB starts in row 2.
+- OWNER-STATED 2026-12-30: every module follows the names and data contracts of Accounts: `…Request` → `…Command` or `…Query` → `…UseCase` → `…View` → `…Response`. `ArchitectureRulesTest` fails the build when a use case, a command, or what a controller receives or answers breaks this.
