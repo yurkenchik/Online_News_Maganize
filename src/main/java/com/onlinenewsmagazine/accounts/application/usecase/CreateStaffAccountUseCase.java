@@ -40,6 +40,7 @@ public class CreateStaffAccountUseCase {
 
     @Transactional
     public AccountView execute(CreateStaffAccountCommand command) {
+        // The account checks this itself; asked here too, so a refusal comes before the slow hashing.
         Account.requireMayGive(command.actor(), command.roles());
         Account.requireStaffRoles(command.roles());
         EmailAddress emailAddress = new EmailAddress(command.email());

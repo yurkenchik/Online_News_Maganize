@@ -1,4 +1,4 @@
-package com.onlinenewsmagazine.accounts.domain.error;
+package com.onlinenewsmagazine.accounts.application.error;
 
 import com.onlinenewsmagazine.shared.DomainException;
 import com.onlinenewsmagazine.shared.ErrorKind;

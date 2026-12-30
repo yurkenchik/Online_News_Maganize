@@ -16,11 +16,6 @@ public final class OperationLogAdapter implements OperationLog {
     }
 
     @Override
-    public void warning(String title, Map<String, Object> body) {
-        LOG.warn("{} {}", title, body);
-    }
-
-    @Override
     public void error(String title, Map<String, Object> body) {
         LOG.error("{} {}", title, body);
     }

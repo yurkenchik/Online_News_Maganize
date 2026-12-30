@@ -12,26 +12,26 @@ import com.onlinenewsmagazine.accounts.domain.vo.Block;
 import com.onlinenewsmagazine.accounts.domain.vo.BlockReason;
 import com.onlinenewsmagazine.accounts.domain.vo.EmailAddress;
 import com.onlinenewsmagazine.accounts.domain.vo.PasswordHash;
+import com.onlinenewsmagazine.accounts.domain.vo.SignInNumber;
 import com.onlinenewsmagazine.shared.AccountId;
 import com.onlinenewsmagazine.shared.AdministratorLevel;
-import com.onlinenewsmagazine.shared.Role;
 import com.onlinenewsmagazine.shared.StatusChange;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Types;
 import java.time.LocalDate;
 import java.time.ZoneOffset;
-import java.util.Arrays;
 import java.util.List;
 import java.util.Optional;
-import java.util.Set;
 import java.util.UUID;
-import java.util.stream.Collectors;
 import org.springframework.dao.DuplicateKeyException;
 import org.springframework.jdbc.core.simple.JdbcClient;
 
 /** Accounts in the PostgreSQL schema "accounts" (NEWS-DEC-63, NEWS-DEC-73). */
 public final class AccountRepositoryAdapter implements AccountRepository {
+
+    private static final String ONE_ACCOUNT_PER_EMAIL = "account_email_once";
+    private static final String ONE_SYSTEM_ADMINISTRATOR = "account_one_system_administrator";
 
     private static final String SELECT =
             """
@@ -103,10 +103,20 @@ public final class AccountRepositoryAdapter implements AccountRepository {
             }
             account.takeChanges().forEach(change -> append(account.id(), change));
         } catch (DuplicateKeyException duplicate) {
-            throw String.valueOf(duplicate.getMessage()).contains("account_one_system_administrator")
-                    ? new SystemAdministratorExistsException()
-                    : new EmailTakenException();
+            throw refusalOf(duplicate);
         }
+    }
+
+    /** Only the two rules held by an index are refusals; any other duplicate is a fault and stays one. */
+    private static RuntimeException refusalOf(DuplicateKeyException duplicate) {
+        String message = String.valueOf(duplicate.getMessage());
+        if (message.contains(ONE_ACCOUNT_PER_EMAIL)) {
+            return new EmailTakenException();
+        }
+        if (message.contains(ONE_SYSTEM_ADMINISTRATOR)) {
+            return new SystemAdministratorExistsException();
+        }
+        return duplicate;
     }
 
     private void insert(Account account) {
@@ -159,12 +169,8 @@ public final class AccountRepositoryAdapter implements AccountRepository {
                 .param("reason", status.reason().orElse(null))
                 .param("before", status.from().map(Enum::name).orElse(null))
                 .param("after", status.to().name())
-                .param("roles", joined(change.roles()))
+                .param("roles", RolesColumn.write(change.roles()))
                 .update();
-    }
-
-    private static String joined(Set<Role> roles) {
-        return roles.stream().map(Role::name).sorted().collect(Collectors.joining(","));
     }
 
     private JdbcClient.StatementSpec withState(Account account, String sql) {
@@ -175,12 +181,12 @@ public final class AccountRepositoryAdapter implements AccountRepository {
                 .param(
                         "passwordHash",
                         account.passwordHash().map(PasswordHash::value).orElse(null))
-                .param("roles", joined(account.roles()))
+                .param("roles", RolesColumn.write(account.roles()))
                 .param(
                         "administratorLevel",
                         account.administratorLevel().map(Enum::name).orElse(null))
                 .param("status", account.status().name())
-                .param("signInNumber", account.signInNumber())
+                .param("signInNumber", account.signInNumber().value())
                 .param("firstPasswordOffer", account.firstPasswordOffer())
                 .param(
                         "blockReason",
@@ -202,10 +208,10 @@ public final class AccountRepositoryAdapter implements AccountRepository {
                 row.getLong("version"),
                 new EmailAddress(row.getString("email")),
                 new PasswordHash(row.getString("password_hash")),
-                rolesOf(row.getString("roles")),
+                RolesColumn.read(row.getString("roles")),
                 Optional.ofNullable(row.getString("administrator_level")).map(AdministratorLevel::valueOf),
                 AccountStatus.valueOf(row.getString("status")),
-                row.getLong("sign_in_number"),
+                new SignInNumber(row.getLong("sign_in_number")),
                 row.getBoolean("first_password_offer"),
                 blockOf(row));
     }
@@ -218,12 +224,5 @@ public final class AccountRepositoryAdapter implements AccountRepository {
                         new BlockReason(reason),
                         row.getTimestamp("blocked_at").toInstant(),
                         row.getObject("delete_on", LocalDate.class)));
-    }
-
-    private static Set<Role> rolesOf(String joined) {
-        return Arrays.stream(joined.split(","))
-                .filter(name -> !name.isEmpty())
-                .map(Role::valueOf)
-                .collect(Collectors.toUnmodifiableSet());
     }
 }

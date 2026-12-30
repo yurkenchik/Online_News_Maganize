@@ -1,6 +1,7 @@
 package com.onlinenewsmagazine.accounts.domain.port;
 
 import com.onlinenewsmagazine.accounts.domain.enums.AccountStatus;
+import com.onlinenewsmagazine.accounts.domain.vo.SignInNumber;
 import com.onlinenewsmagazine.shared.AccountId;
 import com.onlinenewsmagazine.shared.Role;
 import java.time.Instant;
@@ -12,5 +13,6 @@ import java.util.Set;
  */
 public interface TokenIssuer {
 
-    String issue(AccountId accountId, long signInNumber, AccountStatus status, Set<Role> roles, Instant issuedAt);
+    String issue(
+            AccountId accountId, SignInNumber signInNumber, AccountStatus status, Set<Role> roles, Instant issuedAt);
 }

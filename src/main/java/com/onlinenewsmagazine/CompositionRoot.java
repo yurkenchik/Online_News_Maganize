@@ -6,10 +6,10 @@ import com.onlinenewsmagazine.accounts.domain.port.PasswordHasher;
 import com.onlinenewsmagazine.accounts.domain.port.TokenIssuer;
 import com.onlinenewsmagazine.accounts.domain.repository.AccountRepository;
 import com.onlinenewsmagazine.accounts.infrastructure.AccountEventsAdapter;
-import com.onlinenewsmagazine.accounts.infrastructure.AccountsStandingAdapter;
 import com.onlinenewsmagazine.accounts.infrastructure.vendors.bouncycastle.Argon2PasswordHasher;
 import com.onlinenewsmagazine.accounts.infrastructure.vendors.nimbus.JwtTokenIssuer;
 import com.onlinenewsmagazine.accounts.infrastructure.vendors.postgresql.AccountRepositoryAdapter;
+import com.onlinenewsmagazine.accounts.infrastructure.vendors.postgresql.AccountsStandingAdapter;
 import com.onlinenewsmagazine.platform.application.published.EdgeCookies;
 import com.onlinenewsmagazine.platform.application.published.EventPublisher;
 import com.onlinenewsmagazine.platform.domain.port.AccountStandingSource;
@@ -91,8 +91,8 @@ public class CompositionRoot {
     }
 
     @Bean
-    public AccountStandingSource accountStandingSource(AccountRepository accountRepository) {
-        return new AccountsStandingAdapter(accountRepository);
+    public AccountStandingSource accountStandingSource(JdbcClient jdbcClient) {
+        return new AccountsStandingAdapter(jdbcClient);
     }
 
     @Bean

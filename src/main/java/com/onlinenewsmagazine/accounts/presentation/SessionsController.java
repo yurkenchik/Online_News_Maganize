@@ -1,9 +1,9 @@
 package com.onlinenewsmagazine.accounts.presentation;
 
 import com.onlinenewsmagazine.accounts.application.command.SignInCommand;
+import com.onlinenewsmagazine.accounts.application.error.BlockedException;
 import com.onlinenewsmagazine.accounts.application.result.SignedIn;
 import com.onlinenewsmagazine.accounts.application.usecase.SignInUseCase;
-import com.onlinenewsmagazine.accounts.domain.error.BlockedException;
 import com.onlinenewsmagazine.platform.application.published.EdgeCookies;
 import jakarta.servlet.http.HttpServletResponse;
 import org.springframework.http.HttpHeaders;

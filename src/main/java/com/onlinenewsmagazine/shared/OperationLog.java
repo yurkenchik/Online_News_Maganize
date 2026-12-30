@@ -10,7 +10,5 @@ public interface OperationLog {
 
     void info(String title, Map<String, Object> body);
 
-    void warning(String title, Map<String, Object> body);
-
     void error(String title, Map<String, Object> body);
 }

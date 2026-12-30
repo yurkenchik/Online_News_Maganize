@@ -1,4 +1,4 @@
-package com.onlinenewsmagazine.accounts.domain.error;
+package com.onlinenewsmagazine.accounts.application.error;
 
 import com.onlinenewsmagazine.accounts.domain.vo.BlockReason;
 import com.onlinenewsmagazine.shared.AccountId;

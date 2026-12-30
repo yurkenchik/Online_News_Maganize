@@ -15,6 +15,7 @@ import com.onlinenewsmagazine.accounts.domain.vo.Block;
 import com.onlinenewsmagazine.accounts.domain.vo.BlockReason;
 import com.onlinenewsmagazine.accounts.domain.vo.EmailAddress;
 import com.onlinenewsmagazine.accounts.domain.vo.PasswordHash;
+import com.onlinenewsmagazine.accounts.domain.vo.SignInNumber;
 import com.onlinenewsmagazine.shared.AccountId;
 import com.onlinenewsmagazine.shared.Actor;
 import com.onlinenewsmagazine.shared.AdministratorLevel;
@@ -44,7 +45,7 @@ public final class Account {
     private Set<Role> roles;
     private Optional<AdministratorLevel> administratorLevel;
     private AccountStatus status;
-    private long signInNumber;
+    private SignInNumber signInNumber;
     private boolean firstPasswordOffer;
     private Optional<Block> block;
     private final List<AccountEvent> events = new ArrayList<>();
@@ -60,7 +61,7 @@ public final class Account {
             Set<Role> roles,
             Optional<AdministratorLevel> administratorLevel,
             AccountStatus status,
-            long signInNumber,
+            SignInNumber signInNumber,
             boolean firstPasswordOffer,
             Optional<Block> block) {
         this.id = id;
@@ -83,9 +84,10 @@ public final class Account {
                 id, OpenedBy.SIGN_UP, Optional.of(id), now, email, passwordHash, Set.of(Role.READER), Optional.empty());
     }
 
-    /** ACC-BR-05: an Administrator opens a staff account; the caller has already asked requireMayGive. */
+    /** ACC-BR-05: an Administrator allowed to give these roles opens a staff account. */
     public static Account createStaff(
             AccountId id, EmailAddress email, PasswordHash passwordHash, Set<Role> roles, Actor actor, Instant now) {
+        requireMayGive(actor, roles);
         requireStaffRoles(roles);
         return open(
                 id,
@@ -131,7 +133,7 @@ public final class Account {
                 roles,
                 level,
                 AccountStatus.ACTIVE,
-                1,
+                SignInNumber.FIRST,
                 openedBy == OpenedBy.ADMINISTRATOR,
                 Optional.empty());
         account.events.add(new AccountCreated(id, account.roles, now));
@@ -150,7 +152,7 @@ public final class Account {
             Set<Role> roles,
             Optional<AdministratorLevel> administratorLevel,
             AccountStatus status,
-            long signInNumber,
+            SignInNumber signInNumber,
             boolean firstPasswordOffer,
             Optional<Block> block) {
         return new Account(
@@ -191,23 +193,26 @@ public final class Account {
 
     /** ACC-DEC-25: the sign-in number goes up with the password, so every older token is refused. */
     public void changePassword(PasswordHash newPassword, Instant now) {
+        requireNotBlocked();
         passwordHash = Optional.of(newPassword);
-        signInNumber++;
+        signInNumber = signInNumber.next();
         firstPasswordOffer = false;
         record(AccountAction.PASSWORD_CHANGED, Optional.of(id), now);
     }
 
-    /** ACC-BR-06: the other answer to the offer is a new password. */
-    public void keepFirstPassword(Instant now) {
+    /** ACC-BR-06: the other answer to the offer is a new password. Tells whether anything changed. */
+    public boolean keepFirstPassword(Instant now) {
+        requireNotBlocked();
         if (!firstPasswordOffer) {
-            return;
+            return false;
         }
         firstPasswordOffer = false;
         record(AccountAction.FIRST_PASSWORD_KEPT, Optional.of(id), now);
+        return true;
     }
 
-    /** ACC-BR-11: sets exactly these roles, for an Administrator allowed to govern this person. */
-    public void setRoles(Set<Role> wanted, Actor actor, Instant now) {
+    /** ACC-BR-11: sets exactly these roles, for an Administrator allowed to govern this person. Tells whether anything changed. */
+    public boolean setRoles(Set<Role> wanted, Actor actor, Instant now) {
         requireGovernedBy(actor);
         requireMayGive(actor, wanted);
         requireNotBlocked();
@@ -220,11 +225,12 @@ public final class Account {
         both.addAll(wanted);
         requireHeldTogether(both);
         if (roles.equals(wanted)) {
-            return;
+            return false;
         }
         roles = Set.copyOf(wanted);
         administratorLevel = levelFor(wanted);
         record(AccountAction.ROLES_CHANGED, Optional.of(actor.accountId()), now);
+        return true;
     }
 
     /** ACC-DEC-15: a block is final; its reason is all the person sees until the account is deleted. */
@@ -387,7 +393,7 @@ public final class Account {
         return block;
     }
 
-    public long signInNumber() {
+    public SignInNumber signInNumber() {
         return signInNumber;
     }
 }

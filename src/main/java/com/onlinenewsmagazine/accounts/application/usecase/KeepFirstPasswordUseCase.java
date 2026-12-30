@@ -1,7 +1,7 @@
 package com.onlinenewsmagazine.accounts.application.usecase;
 
+import com.onlinenewsmagazine.accounts.application.error.AccountNotFoundException;
 import com.onlinenewsmagazine.accounts.domain.entity.Account;
-import com.onlinenewsmagazine.accounts.domain.error.AccountNotFoundException;
 import com.onlinenewsmagazine.accounts.domain.repository.AccountRepository;
 import com.onlinenewsmagazine.shared.Actor;
 import java.time.Clock;
@@ -23,7 +23,8 @@ public class KeepFirstPasswordUseCase {
     @Transactional
     public void execute(Actor actor) {
         Account account = accountRepository.findById(actor.accountId()).orElseThrow(AccountNotFoundException::new);
-        account.keepFirstPassword(clock.instant());
-        accountRepository.save(account);
+        if (account.keepFirstPassword(clock.instant())) {
+            accountRepository.save(account);
+        }
     }
 }
