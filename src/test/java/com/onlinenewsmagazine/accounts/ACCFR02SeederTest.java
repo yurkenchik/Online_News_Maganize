@@ -2,6 +2,8 @@ package com.onlinenewsmagazine.accounts;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
+import com.onlinenewsmagazine.accounts.application.command.SeedSystemAdministratorCommand;
+import com.onlinenewsmagazine.accounts.application.usecase.SeedSystemAdministratorUseCase;
 import com.onlinenewsmagazine.support.Answer;
 import com.onlinenewsmagazine.support.Browser;
 import com.onlinenewsmagazine.support.MagazineTest;
@@ -24,6 +26,9 @@ class ACCFR02SeederTest extends MagazineTest {
 
     @Autowired
     private JdbcClient jdbcClient;
+
+    @Autowired
+    private SeedSystemAdministratorUseCase seedSystemAdministratorUseCase;
 
     @BeforeEach
     @AfterEach
@@ -71,10 +76,12 @@ class ACCFR02SeederTest extends MagazineTest {
         String first = newEmail();
         String second = newEmail();
 
-        Stream.of(first, second)
-                .map(email -> CompletableFuture.supplyAsync(() -> Seeder.run(email, GOOD_PASSWORD)))
-                .toList()
-                .forEach(CompletableFuture::join);
+        // Both seed inside this server: two servers can't start safely at once in one process.
+        CompletableFuture.allOf(Stream.of(first, second)
+                        .map(email -> CompletableFuture.runAsync(() -> seed(email)))
+                        .toArray(CompletableFuture[]::new))
+                .handle((nothing, theLaterOneIsRefused) -> nothing)
+                .join();
 
         assertThat(Stream.of(first, second)
                         .map(email -> signIn(newBrowser(), email, GOOD_PASSWORD).status()))
@@ -93,5 +100,9 @@ class ACCFR02SeederTest extends MagazineTest {
         assertThat(signIn(newBrowser(), email, "Short-1").status()).isEqualTo(401);
         assertThat(Seeder.run(email, GOOD_PASSWORD)).isZero();
         assertThat(signIn(newBrowser(), email, GOOD_PASSWORD).status()).isEqualTo(201);
+    }
+
+    private void seed(String email) {
+        seedSystemAdministratorUseCase.execute(new SeedSystemAdministratorCommand(email, GOOD_PASSWORD));
     }
 }

@@ -76,7 +76,8 @@ public final class AccountRepositoryAdapter implements AccountRepository {
     @Override
     public List<AccountId> findDueForDeletion(LocalDate today) {
         return jdbcClient
-                .sql("SELECT id FROM accounts.account WHERE status = 'BLOCKED' AND delete_on <= :today")
+                .sql(
+                        "SELECT id FROM accounts.account WHERE status = 'BLOCKED' AND delete_on <= :today ORDER BY delete_on, id")
                 .param("today", today)
                 .query(UUID.class)
                 .list()
