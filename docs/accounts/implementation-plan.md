@@ -51,3 +51,5 @@ The web pages came with row 15; the start script and the architecture rules foll
 - ASSUMED ⏳: domain errors now carry their kind (not valid, not allowed, conflict, …), so platform can choose the status code without knowing any module.
 - OWNER-STATED 2026-12-30: every use-case class ends with `UseCase`. `ARCHITECTURE.md` lists them without the suffix: its `SignUp` is `SignUpUseCase` in the code.
 - OWNER-STATED 2026-12-30: presentation has data contracts of its own: a `…Request` comes in and a `…Response` goes out. Between them the use case takes a `…Command` (a read takes a `…Query`) and answers a `…View` (ARC-076, ARC-153, ARC-156).
+- ASSUMED ⏳: platform alone writes and reads the sign-in token; Accounts' `TokenIssuer` has it signed through the published `SignInTokenSigner`. The token says the same as before (ACC-DEC-28).
+- OWNER-STATED 2026-12-30: a collaborator is named for its role, `idGenerator` and not `ids` (FMT-093); `ArchitectureRulesTest` fails the build otherwise.
