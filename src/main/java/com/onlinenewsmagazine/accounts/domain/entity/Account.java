@@ -1,86 +1,188 @@
 package com.onlinenewsmagazine.accounts.domain.entity;
 
 import com.onlinenewsmagazine.accounts.domain.enums.AccountStatus;
+import com.onlinenewsmagazine.accounts.domain.enums.OpenedBy;
+import com.onlinenewsmagazine.accounts.domain.error.NotAllowedException;
+import com.onlinenewsmagazine.accounts.domain.error.RolesNotValidException;
+import com.onlinenewsmagazine.accounts.domain.error.SignedUpNeverStaffException;
 import com.onlinenewsmagazine.accounts.domain.vo.EmailAddress;
 import com.onlinenewsmagazine.accounts.domain.vo.PasswordHash;
 import com.onlinenewsmagazine.shared.AccountId;
+import com.onlinenewsmagazine.shared.Actor;
 import com.onlinenewsmagazine.shared.AdministratorLevel;
 import com.onlinenewsmagazine.shared.Role;
 import java.time.Instant;
+import java.util.Collections;
+import java.util.EnumSet;
 import java.util.Optional;
 import java.util.Set;
 
 /** One person's account: the aggregate root that guards every rule about it (ARCHITECTURE.md §2.1). */
 public final class Account {
 
+    private static final Set<Role> CONTENT_ROLES = Set.of(Role.AUTHOR, Role.EDITOR);
+
     private final AccountId id;
-    private final EmailAddress email;
-    private final PasswordHash passwordHash;
-    private final Set<Role> roles;
-    private final Optional<AdministratorLevel> administratorLevel;
-    private final AccountStatus status;
-    private final long signInNumber;
+    private final OpenedBy openedBy;
     private final Instant openedAt;
     private final long version;
+    private EmailAddress email;
+    private PasswordHash passwordHash;
+    private Set<Role> roles;
+    private Optional<AdministratorLevel> administratorLevel;
+    private AccountStatus status;
+    private long signInNumber;
 
     private Account(
             AccountId id,
+            OpenedBy openedBy,
+            Instant openedAt,
+            long version,
             EmailAddress email,
             PasswordHash passwordHash,
             Set<Role> roles,
             Optional<AdministratorLevel> administratorLevel,
             AccountStatus status,
-            long signInNumber,
-            Instant openedAt,
-            long version) {
+            long signInNumber) {
         this.id = id;
+        this.openedBy = openedBy;
+        this.openedAt = openedAt;
+        this.version = version;
         this.email = email;
         this.passwordHash = passwordHash;
         this.roles = Set.copyOf(roles);
         this.administratorLevel = administratorLevel;
         this.status = status;
         this.signInNumber = signInNumber;
-        this.openedAt = openedAt;
-        this.version = version;
     }
 
     /** ACC-BR-01: whoever signs up is a Reader, whatever else they asked for. */
     public static Account signUp(AccountId id, EmailAddress email, PasswordHash passwordHash, Instant now) {
-        return new Account(
-                id, email, passwordHash, Set.of(Role.READER), Optional.empty(), AccountStatus.ACTIVE, 1, now, 0);
+        return open(id, OpenedBy.SIGN_UP, now, email, passwordHash, Set.of(Role.READER), Optional.empty());
+    }
+
+    /** ACC-BR-05: an Administrator opens a staff account; the caller has already asked requireMayGive. */
+    public static Account createStaff(
+            AccountId id, EmailAddress email, PasswordHash passwordHash, Set<Role> roles, Instant now) {
+        requireStaffRoles(roles);
+        return open(id, OpenedBy.ADMINISTRATOR, now, email, passwordHash, roles, levelFor(roles));
     }
 
     /** ACC-FR-02: only the seeder opens an account this way, never the running magazine. */
     public static Account seedSystemAdministrator(
             AccountId id, EmailAddress email, PasswordHash passwordHash, Instant now) {
-        return new Account(
+        return open(
                 id,
+                OpenedBy.SEEDER,
+                now,
                 email,
                 passwordHash,
                 Set.of(Role.ADMINISTRATOR),
-                Optional.of(AdministratorLevel.SYSTEM),
-                AccountStatus.ACTIVE,
-                1,
-                now,
-                0);
+                Optional.of(AdministratorLevel.SYSTEM));
+    }
+
+    private static Account open(
+            AccountId id,
+            OpenedBy openedBy,
+            Instant now,
+            EmailAddress email,
+            PasswordHash passwordHash,
+            Set<Role> roles,
+            Optional<AdministratorLevel> level) {
+        return new Account(id, openedBy, now, 0, email, passwordHash, roles, level, AccountStatus.ACTIVE, 1);
     }
 
     /** Rebuilds a saved account; nothing happens to it. */
     public static Account restore(
             AccountId id,
+            OpenedBy openedBy,
+            Instant openedAt,
+            long version,
             EmailAddress email,
             PasswordHash passwordHash,
             Set<Role> roles,
             Optional<AdministratorLevel> administratorLevel,
             AccountStatus status,
-            long signInNumber,
-            Instant openedAt,
-            long version) {
-        return new Account(id, email, passwordHash, roles, administratorLevel, status, signInNumber, openedAt, version);
+            long signInNumber) {
+        return new Account(
+                id, openedBy, openedAt, version, email, passwordHash, roles, administratorLevel, status, signInNumber);
+    }
+
+    /** Any Administrator hands out Author and Editor; only a System Administrator hands out Administrator. */
+    public static void requireMayGive(Actor actor, Set<Role> roles) {
+        requireAdministrator(actor);
+        if (roles.contains(Role.ADMINISTRATOR) && !isSystemAdministrator(actor)) {
+            throw new NotAllowedException();
+        }
+    }
+
+    public static void requireAdministrator(Actor actor) {
+        if (!actor.roles().contains(Role.ADMINISTRATOR)) {
+            throw new NotAllowedException();
+        }
+    }
+
+    public static void requireStaffRoles(Set<Role> roles) {
+        if (roles.stream().allMatch(role -> role == Role.READER)) {
+            throw new RolesNotValidException("Choose at least one staff role: Author, Editor or Administrator.");
+        }
+        requireHeldTogether(roles);
+    }
+
+    /** Sets exactly these roles, for an Administrator allowed to govern this person. */
+    public void setRoles(Set<Role> wanted, Actor actor) {
+        requireGovernedBy(actor);
+        requireMayGive(actor, wanted);
+        if (openedBy == OpenedBy.SIGN_UP && wanted.stream().anyMatch(role -> role != Role.READER)) {
+            throw new SignedUpNeverStaffException();
+        }
+        // Old and new together, so Administrator is never given while Author or Editor is still held.
+        Set<Role> both = EnumSet.noneOf(Role.class);
+        both.addAll(roles);
+        both.addAll(wanted);
+        requireHeldTogether(both);
+        roles = Set.copyOf(wanted);
+        administratorLevel = levelFor(wanted);
+    }
+
+    /** NEWS-DEC-47: nobody governs a System Administrator here, and only one of them governs an Administrator. */
+    private void requireGovernedBy(Actor actor) {
+        requireAdministrator(actor);
+        boolean systemAdministrator = administratorLevel.equals(Optional.of(AdministratorLevel.SYSTEM));
+        if (systemAdministrator || (administratorLevel.isPresent() && !isSystemAdministrator(actor))) {
+            throw new NotAllowedException();
+        }
+    }
+
+    private static void requireHeldTogether(Set<Role> roles) {
+        if (roles.contains(Role.ADMINISTRATOR) && !Collections.disjoint(roles, CONTENT_ROLES)) {
+            throw new RolesNotValidException("An Administrator can't also be an Author or an Editor.");
+        }
+    }
+
+    private static Optional<AdministratorLevel> levelFor(Set<Role> roles) {
+        return roles.contains(Role.ADMINISTRATOR) ? Optional.of(AdministratorLevel.HUMAN) : Optional.empty();
+    }
+
+    private static boolean isSystemAdministrator(Actor actor) {
+        return actor.administratorLevel().equals(Optional.of(AdministratorLevel.SYSTEM));
     }
 
     public AccountId id() {
         return id;
+    }
+
+    public OpenedBy openedBy() {
+        return openedBy;
+    }
+
+    public Instant openedAt() {
+        return openedAt;
+    }
+
+    /** How often the account was saved before; 0 for one that is new. */
+    public long version() {
+        return version;
     }
 
     public EmailAddress email() {
@@ -105,13 +207,5 @@ public final class Account {
 
     public long signInNumber() {
         return signInNumber;
-    }
-
-    public Instant openedAt() {
-        return openedAt;
-    }
-
-    public long version() {
-        return version;
     }
 }

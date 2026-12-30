@@ -2,6 +2,8 @@ package com.onlinenewsmagazine.accounts.infrastructure.vendors.postgresql;
 
 import com.onlinenewsmagazine.accounts.domain.entity.Account;
 import com.onlinenewsmagazine.accounts.domain.enums.AccountStatus;
+import com.onlinenewsmagazine.accounts.domain.enums.OpenedBy;
+import com.onlinenewsmagazine.accounts.domain.error.AccountChangedMeanwhileException;
 import com.onlinenewsmagazine.accounts.domain.error.EmailTakenException;
 import com.onlinenewsmagazine.accounts.domain.error.SystemAdministratorExistsException;
 import com.onlinenewsmagazine.accounts.domain.repository.AccountRepository;
@@ -25,7 +27,11 @@ import org.springframework.jdbc.core.simple.JdbcClient;
 public final class AccountRepositoryAdapter implements AccountRepository {
 
     private static final String SELECT =
-            "SELECT id, email, password_hash, roles, administrator_level, status, sign_in_number, opened_at, version FROM accounts.account ";
+            """
+            SELECT id, opened_by, opened_at, version, email, password_hash, roles, administrator_level, status,
+                sign_in_number
+            FROM accounts.account
+            """;
 
     private final JdbcClient database;
 
@@ -59,7 +65,11 @@ public final class AccountRepositoryAdapter implements AccountRepository {
     @Override
     public void save(Account account) {
         try {
-            insert(account);
+            if (account.version() == 0) {
+                insert(account);
+            } else {
+                update(account);
+            }
         } catch (DuplicateKeyException duplicate) {
             throw String.valueOf(duplicate.getMessage()).contains("account_one_system_administrator")
                     ? new SystemAdministratorExistsException()
@@ -68,12 +78,38 @@ public final class AccountRepositoryAdapter implements AccountRepository {
     }
 
     private void insert(Account account) {
-        database.sql(
+        withState(
+                        account,
                         """
-                        INSERT INTO accounts.account
-                            (id, email, password_hash, roles, administrator_level, status, sign_in_number, opened_at, version)
-                        VALUES (:id, :email, :passwordHash, :roles, :administratorLevel, :status, :signInNumber, :openedAt, 1)
+                        INSERT INTO accounts.account (id, opened_by, opened_at, version, email, password_hash, roles,
+                            administrator_level, status, sign_in_number)
+                        VALUES (:id, :openedBy, :openedAt, 1, :email, :passwordHash, :roles,
+                            :administratorLevel, :status, :signInNumber)
                         """)
+                .param("openedBy", account.openedBy().name())
+                .param("openedAt", account.openedAt().atOffset(ZoneOffset.UTC))
+                .update();
+    }
+
+    private void update(Account account) {
+        int saved = withState(
+                        account,
+                        """
+                        UPDATE accounts.account
+                        SET version = version + 1, email = :email, password_hash = :passwordHash, roles = :roles,
+                            administrator_level = :administratorLevel, status = :status,
+                            sign_in_number = :signInNumber
+                        WHERE id = :id AND version = :version
+                        """)
+                .param("version", account.version())
+                .update();
+        if (saved == 0) {
+            throw new AccountChangedMeanwhileException();
+        }
+    }
+
+    private JdbcClient.StatementSpec withState(Account account, String sql) {
+        return database.sql(sql)
                 .param("id", account.id().value())
                 .param("email", account.email().value())
                 .param("passwordHash", account.passwordHash().value())
@@ -84,22 +120,21 @@ public final class AccountRepositoryAdapter implements AccountRepository {
                         "administratorLevel",
                         account.administratorLevel().map(Enum::name).orElse(null))
                 .param("status", account.status().name())
-                .param("signInNumber", account.signInNumber())
-                .param("openedAt", account.openedAt().atOffset(ZoneOffset.UTC))
-                .update();
+                .param("signInNumber", account.signInNumber());
     }
 
     private static Account toAccount(ResultSet row, int rowNumber) throws SQLException {
         return Account.restore(
                 new AccountId(row.getObject("id", UUID.class)),
+                OpenedBy.valueOf(row.getString("opened_by")),
+                row.getTimestamp("opened_at").toInstant(),
+                row.getLong("version"),
                 new EmailAddress(row.getString("email")),
                 new PasswordHash(row.getString("password_hash")),
                 rolesOf(row.getString("roles")),
                 Optional.ofNullable(row.getString("administrator_level")).map(AdministratorLevel::valueOf),
                 AccountStatus.valueOf(row.getString("status")),
-                row.getLong("sign_in_number"),
-                row.getTimestamp("opened_at").toInstant(),
-                row.getLong("version"));
+                row.getLong("sign_in_number"));
     }
 
     private static Set<Role> rolesOf(String joined) {
