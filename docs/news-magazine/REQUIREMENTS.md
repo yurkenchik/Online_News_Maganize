@@ -480,7 +480,7 @@ Items for later rooms are parked: PARK-001 (keep working when the Editor count d
 | `NEWS-BR-12` | ✅ | ✅ | — | Ready — re-confirmed 2026-12-17 (NEWS-DEC-56) |
 | `NEWS-BR-22` | ✅ | ✅ | — | Ready — re-confirmed 2026-12-17 (NEWS-DEC-56) |
 | `NEWS-BR-23` | ✅ | ✅ | — | Ready — re-confirmed 2026-12-17 (NEWS-DEC-56) |
-| `NEWS-BR-13` | ✅ | ✅ | — | Ready — re-confirmed 2026-12-26 (NEWS-DEC-58) |
+| `NEWS-BR-13` | ✅ | ✅ | — | Ready — re-confirmed 2026-12-26 (NEWS-DEC-58) · built 2026-12-30 |
 | `NEWS-BR-14` | ✅ | ✅ | — | Ready — re-confirmed 2026-12-17 (NEWS-DEC-56) |
 | `NEWS-BR-15` | ✅ | ✅ | — | Ready — re-confirmed 2026-12-17 (NEWS-DEC-56) |
 | `NEWS-BR-16` | ✅ | ✅ | — | Ready — re-confirmed 2026-12-17 (NEWS-DEC-56) |

@@ -289,20 +289,20 @@ Index only; the full rows are in [`DECISIONS.md`](./DECISIONS.md). `NEWS-DEC` ro
 
 | Requirement | R1 Value | R2 Feasibility | R3 Adversarial | State |
 |-------------|:--------:|:--------------:|:--------------:|-------|
-| `ACC-BR-01` | ✅ | ✅ | — | Ready — confirmed 2026-12-26 |
-| `ACC-BR-02` | ✅ | ✅ | — | Ready — confirmed 2026-12-26 |
-| `ACC-BR-03` | ✅ | ✅ | — | Ready — confirmed 2026-12-26 |
-| `ACC-BR-04` | ✅ | ✅ | — | Ready — confirmed 2026-12-26 |
-| `ACC-BR-05` | ✅ | ✅ | — | Ready — confirmed 2026-12-26 |
-| `ACC-BR-06` | ✅ | ✅ | — | Ready — confirmed 2026-12-26 |
-| `ACC-BR-08` | ✅ | ✅ | — | Ready — confirmed 2026-12-26 |
-| `ACC-BR-09` | ✅ | ✅ | — | Ready — confirmed 2026-12-26 |
-| `ACC-BR-10` | ✅ | ✅ | — | Ready — confirmed 2026-12-26 |
-| `ACC-BR-11` | ✅ | ✅ | — | Ready — confirmed 2026-12-26 |
-| `ACC-BR-12` | ✅ | ✅ | — | Ready — confirmed 2026-12-26 |
-| `ACC-FR-01` | ✅ | ✅ | — | Ready — confirmed 2026-12-26 |
-| `ACC-FR-02` | ✅ | ✅ | — | Ready — confirmed 2026-12-26 |
-| `ACC-FR-03` | ✅ | ✅ | — | Ready — confirmed 2026-12-26 |
+| `ACC-BR-01` | ✅ | ✅ | — | Ready — confirmed 2026-12-26 · built 2026-12-30 |
+| `ACC-BR-02` | ✅ | ✅ | — | Ready — confirmed 2026-12-26 · built 2026-12-30 |
+| `ACC-BR-03` | ✅ | ✅ | — | Ready — confirmed 2026-12-26 · built 2026-12-30 |
+| `ACC-BR-04` | ✅ | ✅ | — | Ready — confirmed 2026-12-26 · built 2026-12-30 |
+| `ACC-BR-05` | ✅ | ✅ | — | Ready — confirmed 2026-12-26 · built 2026-12-30 |
+| `ACC-BR-06` | ✅ | ✅ | — | Ready — confirmed 2026-12-26 · built 2026-12-30 |
+| `ACC-BR-08` | ✅ | ✅ | — | Ready — confirmed 2026-12-26 · built 2026-12-30 |
+| `ACC-BR-09` | ✅ | ✅ | — | Ready — confirmed 2026-12-26 · built 2026-12-30 |
+| `ACC-BR-10` | ✅ | ✅ | — | Ready — confirmed 2026-12-26 · built 2026-12-30 |
+| `ACC-BR-11` | ✅ | ✅ | — | Ready — confirmed 2026-12-26 · built 2026-12-30 |
+| `ACC-BR-12` | ✅ | ✅ | — | Ready — confirmed 2026-12-26 · built 2026-12-30 |
+| `ACC-FR-01` | ✅ | ✅ | — | Ready — confirmed 2026-12-26 · built 2026-12-30 |
+| `ACC-FR-02` | ✅ | ✅ | — | Ready — confirmed 2026-12-26 · built 2026-12-30 |
+| `ACC-FR-03` | ✅ | ✅ | — | Ready — confirmed 2026-12-26 · built 2026-12-30 |
 
 Legend: ✅ passed · ⏳ in progress · ❌ failed · — not yet / N/A.
 
@@ -316,7 +316,7 @@ Measured when the `feature/accounts` run reaches its final check.
 
 | Axis | Score | ≥95%? |
 |------|:-----:|:-----:|
-| Requirement→Test | — | — |
-| Requirement→Impl | — | — |
-| Test→Requirement | — | — |
-| Failure-mode coverage | — | — |
+| Requirement→Test | 100% (14 of 14) | ✅ |
+| Requirement→Impl | 100% (14 of 14) | ✅ |
+| Test→Requirement | 100% | ✅ |
+| Failure-mode coverage | 100% (44 of 44 listed tests exist and pass) | ✅ |

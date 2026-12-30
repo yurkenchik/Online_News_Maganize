@@ -2,7 +2,7 @@
 
 | Field | Value |
 |---|---|
-| **Status** | being built — 2026-12-27 |
+| **Status** | built — 2026-12-30 |
 | **Feature code** | `ACC` |
 | **Owning repo(s)** | `online-news-magazine` (this repo) |
 | **Last updated at** | 2026-12-30 |
@@ -26,9 +26,11 @@ The module that knows who a person is: signing up and in, staff accounts and rol
 | `happy-path.md` | The success scenarios, step by step |
 | `ARCHITECTURE.md` | The code shape: aggregate, use-cases, ports, edge check, web pages |
 | `implementation-plan.md` | The build order: one slice per requirement, with its state |
+| `AS-BUILT.md` | How Accounts behaves today, with code citations |
 
 ## History
 
+- 2026-12-30: all 15 slices built with their web pages; `AS-BUILT.md` added.
 - 2026-12-30: architecture cut to what was agreed with the owner: no outbox, idempotency keys, rate limit or scheduler (NEWS-DEC-75, ACC-DEC-30).
 - 2026-12-30: back to the Design room — architecture reviewed with the owner; daily deletion task, start script for the seeder (ACC-DEC-30, ACC-DEC-31).
 - 2026-12-27: Testing room — architecture approved by the owner; build plan written, signing up (ACC-BR-01) built.

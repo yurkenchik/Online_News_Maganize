@@ -2,7 +2,7 @@
 
 | Field | Value |
 |---|---|
-| **Status** | architecture — 2026-12-20 |
+| **Status** | being built: Accounts done — 2026-12-30 |
 | **Feature code** | `NEWS` |
 | **Owning repo(s)** | `online-news-magazine` (this repo) |
 | **Last updated at** | 2026-12-30 |
@@ -29,9 +29,11 @@ This is the **system-scope** workspace: the module map, shared actors, cross-mod
 | `core-design.md` | The design in one page: TL;DR, why this shape, key concepts, impact |
 | `happy-path.md` | The end-to-end success scenarios of the first usable version, the E2E test skeletons |
 | `ARCHITECTURE.md` | Context map, per-context design inventory, composition root, cross-cutting placement (Architecture room) |
+| `AS-BUILT.md` | How the shared parts behave today |
 
 ## History
 
+- 2026-12-30: Accounts built (`feature/accounts`); `AS-BUILT.md` added for the shared parts.
 - 2026-12-30: `ARCHITECTURE.md` and the `platform` skeleton cut to match (NEWS-DEC-75).
 - 2026-12-30: shared technical parts reduced to basic logging and in-process events, no general scheduler (NEWS-DEC-75, NEWS-DEC-76).
 - 2026-12-27: web pages, database access and the build order of `platform` decided (NEWS-DEC-72..74); `ARCHITECTURE.md` brought in line with Accounts.
