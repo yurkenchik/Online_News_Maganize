@@ -7,12 +7,13 @@ import com.onlinenewsmagazine.platform.application.published.EdgeCookies;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
-/** Signing in: the token goes into a cookie, never into the answer's body (ACC-DEC-28). */
+/** Signing in and out: the token goes into a cookie, never into the answer's body (ACC-DEC-28). */
 @RestController
 @RequestMapping("/v1/accounts/sessions")
 class SessionsController {
@@ -31,5 +32,12 @@ class SessionsController {
         return ResponseEntity.status(HttpStatus.CREATED)
                 .header(HttpHeaders.SET_COOKIE, cookies.signedIn(signedIn.token()))
                 .body(signedIn.account());
+    }
+
+    @DeleteMapping("/current")
+    ResponseEntity<Void> signOut() {
+        return ResponseEntity.noContent()
+                .header(HttpHeaders.SET_COOKIE, cookies.signedOut())
+                .build();
     }
 }
