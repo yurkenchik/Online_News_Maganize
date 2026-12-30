@@ -1,5 +1,7 @@
 package com.onlinenewsmagazine.platform.presentation;
 
+import com.fasterxml.jackson.databind.ObjectMapper;
+import com.onlinenewsmagazine.platform.application.published.EdgeCookies;
 import com.onlinenewsmagazine.platform.application.usecase.AuthenticateRequest;
 import java.util.List;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnWebApplication;
@@ -22,14 +24,16 @@ import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
 class EdgeConfiguration implements WebMvcConfigurer {
 
     @Bean
-    SecurityFilterChain edge(HttpSecurity http, AuthenticateRequest authenticate) throws Exception {
+    SecurityFilterChain edge(
+            HttpSecurity http, AuthenticateRequest authenticate, EdgeCookies cookies, ObjectMapper json)
+            throws Exception {
         return http.csrf(AbstractHttpConfigurer::disable)
                 .formLogin(AbstractHttpConfigurer::disable)
                 .httpBasic(AbstractHttpConfigurer::disable)
                 .logout(AbstractHttpConfigurer::disable)
                 .sessionManagement(sessions -> sessions.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .authorizeHttpRequests(requests -> requests.anyRequest().permitAll())
-                .addFilterBefore(new AuthenticationFilter(authenticate), AuthorizationFilter.class)
+                .addFilterBefore(new AuthenticationFilter(authenticate, cookies, json), AuthorizationFilter.class)
                 .build();
     }
 

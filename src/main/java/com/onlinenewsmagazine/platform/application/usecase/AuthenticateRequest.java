@@ -1,7 +1,10 @@
 package com.onlinenewsmagazine.platform.application.usecase;
 
+import com.onlinenewsmagazine.platform.application.result.EdgeDecision;
 import com.onlinenewsmagazine.platform.domain.port.AccountStandingSource;
 import com.onlinenewsmagazine.platform.domain.port.TokenVerifier;
+import com.onlinenewsmagazine.platform.domain.vo.AccountStanding;
+import com.onlinenewsmagazine.platform.domain.vo.VerifiedToken;
 import com.onlinenewsmagazine.shared.Actor;
 import java.util.Optional;
 import org.springframework.stereotype.Service;
@@ -18,9 +21,18 @@ public class AuthenticateRequest {
         this.accounts = accounts;
     }
 
-    public Optional<Actor> execute(String token) {
-        return tokens.verify(token)
-                .flatMap(verified -> accounts.standingOf(verified.accountId()))
-                .map(standing -> new Actor(standing.accountId(), standing.roles(), standing.administratorLevel()));
+    public EdgeDecision execute(Optional<String> token) {
+        return token.flatMap(tokens::verify).map(this::decide).orElseGet(EdgeDecision.Visitor::new);
+    }
+
+    private EdgeDecision decide(VerifiedToken token) {
+        return accounts.standingOf(token.accountId())
+                .filter(standing -> standing.signInNumber() == token.signInNumber())
+                .<EdgeDecision>map(standing -> new EdgeDecision.Person(actorOf(standing)))
+                .orElseGet(EdgeDecision.SignedOutElsewhere::new);
+    }
+
+    private static Actor actorOf(AccountStanding standing) {
+        return new Actor(standing.accountId(), standing.roles(), standing.administratorLevel());
     }
 }

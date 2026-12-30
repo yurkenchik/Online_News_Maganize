@@ -129,6 +129,12 @@ public final class Account {
         requireHeldTogether(roles);
     }
 
+    /** ACC-DEC-25: the sign-in number goes up with the password, so every older token is refused. */
+    public void changePassword(PasswordHash newPassword) {
+        passwordHash = newPassword;
+        signInNumber++;
+    }
+
     /** Sets exactly these roles, for an Administrator allowed to govern this person. */
     public void setRoles(Set<Role> wanted, Actor actor) {
         requireGovernedBy(actor);

@@ -1,15 +1,20 @@
 package com.onlinenewsmagazine.platform.presentation;
 
+import com.fasterxml.jackson.databind.ObjectMapper;
 import com.onlinenewsmagazine.platform.application.published.EdgeCookies;
+import com.onlinenewsmagazine.platform.application.result.EdgeDecision;
 import com.onlinenewsmagazine.platform.application.usecase.AuthenticateRequest;
-import com.onlinenewsmagazine.shared.Actor;
 import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.Cookie;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import java.io.IOException;
+import java.util.List;
 import java.util.Optional;
+import org.springframework.http.HttpHeaders;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.MediaType;
 import org.springframework.web.filter.OncePerRequestFilter;
 import org.springframework.web.util.WebUtils;
 
@@ -19,9 +24,13 @@ final class AuthenticationFilter extends OncePerRequestFilter {
     static final String ACTOR = "magazine.actor";
 
     private final AuthenticateRequest authenticate;
+    private final EdgeCookies cookies;
+    private final ObjectMapper json;
 
-    AuthenticationFilter(AuthenticateRequest authenticate) {
+    AuthenticationFilter(AuthenticateRequest authenticate, EdgeCookies cookies, ObjectMapper json) {
         this.authenticate = authenticate;
+        this.cookies = cookies;
+        this.json = json;
     }
 
     @Override
@@ -32,10 +41,30 @@ final class AuthenticationFilter extends OncePerRequestFilter {
     @Override
     protected void doFilterInternal(HttpServletRequest request, HttpServletResponse response, FilterChain chain)
             throws ServletException, IOException {
-        Optional<Actor> actor = Optional.ofNullable(WebUtils.getCookie(request, EdgeCookies.TOKEN))
-                .map(Cookie::getValue)
-                .flatMap(authenticate::execute);
-        actor.ifPresent(person -> request.setAttribute(ACTOR, person));
-        chain.doFilter(request, response);
+        switch (authenticate.execute(cookie(request, EdgeCookies.TOKEN))) {
+            case EdgeDecision.Visitor visitor -> chain.doFilter(request, response);
+            case EdgeDecision.Person person -> {
+                request.setAttribute(ACTOR, person.actor());
+                chain.doFilter(request, response);
+            }
+            case EdgeDecision.SignedOutElsewhere gone -> {
+                response.addHeader(HttpHeaders.SET_COOKIE, cookies.signedOut());
+                refuse(
+                        response,
+                        HttpStatus.UNAUTHORIZED,
+                        new ErrorAnswer(
+                                "platform.signed-out", "You were signed out. Please sign in again.", List.of()));
+            }
+        }
+    }
+
+    private void refuse(HttpServletResponse response, HttpStatus status, ErrorAnswer answer) throws IOException {
+        response.setStatus(status.value());
+        response.setContentType(MediaType.APPLICATION_JSON_VALUE);
+        json.writeValue(response.getOutputStream(), answer);
+    }
+
+    private static Optional<String> cookie(HttpServletRequest request, String name) {
+        return Optional.ofNullable(WebUtils.getCookie(request, name)).map(Cookie::getValue);
     }
 }
