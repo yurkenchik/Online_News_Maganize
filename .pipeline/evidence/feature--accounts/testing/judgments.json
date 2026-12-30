@@ -44,8 +44,8 @@
   "TS-17": {
     "constraintId": "TS-17",
     "verdict": "concern",
-    "concern": "CompositionRoot / application/usecase: use cases carry @Service and @Transactional (ARC-010) and are found by component scan; there is no adapters switch and no startup check of receivers (ARC-119); EdgeConfiguration wires the edge filter outside the root (ARC-115)",
-    "at": "2026-12-30T21:13:34.840Z"
+    "concern": "CompositionRoot: no adapters switch and no startup check of event receivers (ARC-119), and EdgeConfiguration wires the edge filter outside the root (ARC-115); the owner agreed on 2026-12-30 that the first two come with the first module that needs them and the filter stays",
+    "at": "2026-12-30T21:21:35.718Z"
   },
   "TS-19": {
     "constraintId": "TS-19",
