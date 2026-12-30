@@ -3,11 +3,11 @@
   "documents": [
     {
       "path": "docs/accounts/system-design.md",
-      "blob": "58d3601aea430d7a68e921699040e463162304af"
+      "blob": "1295f1f34577a7b07c830db8850b5d6ed05e08af"
     },
     {
       "path": "docs/news-magazine/system-design.md",
-      "blob": "375b1a652f1e51055e2d69546c0e231f5db9cdaa"
+      "blob": "184dac7d815d7fa60d278f49d6135893db3351bb"
     }
   ],
   "decisions": [
@@ -17,5 +17,5 @@
     "ACC-DEC-26"
   ],
   "note": null,
-  "at": "2026-12-27T07:47:56.068Z"
+  "at": "2026-12-30T13:21:38.178Z"
 }
