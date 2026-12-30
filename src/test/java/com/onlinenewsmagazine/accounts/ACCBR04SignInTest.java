@@ -110,12 +110,4 @@ class ACCBR04SignInTest extends MagazineTest {
 
         assertThat(signIn(reader, email, GOOD_PASSWORD).status()).isEqualTo(201);
     }
-
-    private Browser signedInReader() {
-        Browser reader = newBrowser();
-        String email = newEmail();
-        signUp(reader, email, GOOD_PASSWORD);
-        signIn(reader, email, GOOD_PASSWORD);
-        return reader;
-    }
 }

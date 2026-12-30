@@ -1,5 +1,6 @@
 package com.onlinenewsmagazine.support;
 
+import java.util.List;
 import java.util.Map;
 import java.util.UUID;
 import org.junit.jupiter.api.BeforeEach;
@@ -19,6 +20,8 @@ import org.springframework.test.context.ActiveProfiles;
 public abstract class MagazineTest {
 
     protected static final String GOOD_PASSWORD = "Morning-Paper-1";
+
+    private static final String SYSTEM_ADMINISTRATOR = "system-administrator@example.com";
 
     @LocalServerPort
     private int port;
@@ -50,6 +53,44 @@ public abstract class MagazineTest {
 
     protected static Answer signIn(Browser browser, String email, String password) {
         return browser.post("/v1/accounts/sessions", credentials(email, password));
+    }
+
+    /** The environment's one System Administrator, seeded by the first test that needs one. */
+    protected Browser systemAdministrator() {
+        Browser administrator = newBrowser();
+        if (signIn(administrator, SYSTEM_ADMINISTRATOR, GOOD_PASSWORD).status() != 201) {
+            Seeder.run(SYSTEM_ADMINISTRATOR, GOOD_PASSWORD);
+            signIn(administrator, SYSTEM_ADMINISTRATOR, GOOD_PASSWORD);
+        }
+        return administrator;
+    }
+
+    protected static Answer createStaff(Browser administrator, String email, String... roles) {
+        return administrator.post(
+                "/v1/accounts/staff", Map.of("email", email, "password", GOOD_PASSWORD, "roles", List.of(roles)));
+    }
+
+    /** A new staff member, created by the System Administrator and signed in. */
+    protected Browser staffMember(String... roles) {
+        String email = newEmail();
+        createStaff(systemAdministrator(), email, roles);
+        return signedIn(email);
+    }
+
+    protected Browser signedInReader() {
+        String email = newEmail();
+        signUp(newBrowser(), email, GOOD_PASSWORD);
+        return signedIn(email);
+    }
+
+    protected Browser signedIn(String email) {
+        Browser person = newBrowser();
+        signIn(person, email, GOOD_PASSWORD);
+        return person;
+    }
+
+    protected static Answer me(Browser person) {
+        return person.get("/v1/accounts/me");
     }
 
     @TestConfiguration
