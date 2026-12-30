@@ -8,14 +8,20 @@
         "ACC-BR-01-E2E-TST-03"
       ],
       "code": [
-        "src/main/java/com/onlinenewsmagazine/accounts/application/usecase/SignUp.java:15",
+        "src/main/java/com/onlinenewsmagazine/accounts/application/usecase/SignUp.java:16",
         "src/main/java/com/onlinenewsmagazine/accounts/domain/entity/Account.java:42"
       ]
     },
     {
       "id": "ACC-BR-02",
-      "tests": [],
-      "code": []
+      "tests": [
+        "ACC-BR-02-E2E-TST-01",
+        "ACC-BR-02-E2E-TST-02",
+        "ACC-BR-02-E2E-TST-03"
+      ],
+      "code": [
+        "src/main/java/com/onlinenewsmagazine/accounts/domain/error/EmailTakenException.java:6"
+      ]
     },
     {
       "id": "ACC-BR-03",
@@ -213,10 +219,9 @@
     }
   ],
   "orphans": [],
-  "computedAt": "2026-12-27T15:21:28.202Z",
-  "lastRunId": "RUN-003",
+  "computedAt": "2026-12-30T13:30:24.733Z",
+  "lastRunId": "RUN-006",
   "uncovered": [
-    "ACC-BR-02",
     "ACC-BR-03",
     "ACC-BR-04",
     "ACC-BR-05",
