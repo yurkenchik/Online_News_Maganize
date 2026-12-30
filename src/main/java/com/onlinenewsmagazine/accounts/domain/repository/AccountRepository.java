@@ -12,6 +12,9 @@ public interface AccountRepository {
 
     Optional<Account> findByEmail(EmailAddress email);
 
-    /** Refuses with EmailTakenException when another account has the same email, also at the same moment. */
+    boolean hasSystemAdministrator();
+
+    /** Refuses with EmailTakenException when another account has the same email, also at the same moment;
+     *  likewise with SystemAdministratorExistsException for a second System Administrator. */
     void save(Account account);
 }

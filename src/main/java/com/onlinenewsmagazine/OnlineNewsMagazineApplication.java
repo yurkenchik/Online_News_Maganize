@@ -3,6 +3,7 @@ package com.onlinenewsmagazine;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.boot.autoconfigure.security.servlet.UserDetailsServiceAutoConfiguration;
+import org.springframework.context.ConfigurableApplicationContext;
 
 /**
  * Online news magazine service entrypoint.
@@ -16,6 +17,9 @@ import org.springframework.boot.autoconfigure.security.servlet.UserDetailsServic
 public class OnlineNewsMagazineApplication {
 
     public static void main(String[] args) {
-        SpringApplication.run(OnlineNewsMagazineApplication.class, args);
+        ConfigurableApplicationContext application = SpringApplication.run(OnlineNewsMagazineApplication.class, args);
+        if (application.getEnvironment().matchesProfiles("seed")) {
+            System.exit(SpringApplication.exit(application));
+        }
     }
 }

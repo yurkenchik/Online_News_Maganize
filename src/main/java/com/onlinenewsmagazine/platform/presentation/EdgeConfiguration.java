@@ -2,6 +2,7 @@ package com.onlinenewsmagazine.platform.presentation;
 
 import com.onlinenewsmagazine.platform.application.usecase.AuthenticateRequest;
 import java.util.List;
+import org.springframework.boot.autoconfigure.condition.ConditionalOnWebApplication;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
@@ -17,6 +18,7 @@ import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
  * the token cookie is SameSite=Strict, so another site can't act for a signed-in person (ACC-DEC-28).
  */
 @Configuration
+@ConditionalOnWebApplication
 class EdgeConfiguration implements WebMvcConfigurer {
 
     @Bean

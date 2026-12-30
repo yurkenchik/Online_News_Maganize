@@ -31,6 +31,6 @@ public final class AccountsStandingAdapter implements AccountStandingSource {
                 Optional.empty(),
                 account.roles(),
                 account.signInNumber(),
-                Optional.empty());
+                account.administratorLevel());
     }
 }
