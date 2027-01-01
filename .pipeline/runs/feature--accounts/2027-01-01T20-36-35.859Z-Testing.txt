@@ -1,0 +1,34 @@
+ValidationRun::Testing   branch=feature/accounts   stage=Testing
+ TS-01  Blue: a wrapper exists for every requirem…mechanical   L1      GateFailed          NEWS-BR-01 has no wrapper quoting a derived test ID (NEWS-BR-01-<LEVEL>-TST-NN); NEWS-BR-02 has no wrapper quoting a derived test ID (NEWS-BR-02-<LEVEL>-TST-NN); NEWS-BR-03 has no wrapper quoting a derived test ID (NEWS-BR-03-<LEVEL>-TST-NN); NEWS-BR-04 has no wrapper quoting a derived test ID (NEWS-BR-04-<LEVEL>-TST-NN); NEWS-BR-06 has no wrapper quoting a derived test ID (NEWS-BR-06-<LEVEL>-TST-NN); NEWS-BR-07 has no wrapper quoting a derived test ID (NEWS-BR-07-<LEVEL>-TST-NN); NEWS-BR-09 has no wrapper quoting a derived test ID (NEWS-BR-09-<LEVEL>-TST-NN); NEWS-BR-12 has no wrapper quoting a derived test ID (NEWS-BR-12-<LEVEL>-TST-NN); NEWS-BR-14 has no wrapper quoting a derived test ID (NEWS-BR-14-<LEVEL>-TST-NN); NEWS-BR-15 has no wrapper quoting a derived test ID (NEWS-BR-15-<LEVEL>-TST-NN); NEWS-BR-16 has no wrapper quoting a derived test ID (NEWS-BR-16-<LEVEL>-TST-NN); NEWS-BR-17 has no wrapper quoting a derived test ID (NEWS-BR-17-<LEVEL>-TST-NN); … and 11 more
+ TS-02  Red: a recorded failing run precedes any …evidence+judgment L1      GatePassed
+ TS-03  Green: the same wrapper recorded passing,…evidence     L1      GatePassed
+ TS-04  Alignment only on green, and coverage nev…mechanical+evidence+judgment L1      GatePassed
+ TS-05  No skipped, focused, or failing tests rea…mechanical   L2      GatePassed
+ TS-06  The suite is a trustworthy signal: isolat…mechanical+judgment L2      GatePassed
+ TS-07  Every test and every implementing code bl…mechanical   L2      GateFailed          NEWS-BR-01 → no test quoting a derived test ID; NEWS-BR-01 → no annotated code site in the production paths; NEWS-BR-02 → no test quoting a derived test ID; NEWS-BR-02 → no annotated code site in the production paths; NEWS-BR-03 → no test quoting a derived test ID; NEWS-BR-03 → no annotated code site in the production paths; NEWS-BR-04 → no test quoting a derived test ID; NEWS-BR-04 → no annotated code site in the production paths; NEWS-BR-05 → no annotated code site in the production paths; NEWS-BR-06 → no test quoting a derived test ID; NEWS-BR-06 → no annotated code site in the production paths; NEWS-BR-07 → no test quoting a derived test ID; … and 32 more
+ TS-08  No orphans, and requirement changes propa…mechanical   L2      GatePassed
+ TS-09  Upstream gates happened first, and a red …mechanical   L1      GatePassed
+ TS-10  The 95% bar, measured as traceable comple…mechanical+judgment L2      GateFailed          requirement → test 45% (18 of 40) < 95%; requirement → implementation 45% (18 of 40) < 95%
+ TS-11  No unaddressed technical debt             evidence+judgment L2      GatePassed
+ TS-12  Tests sit at agreed seams and mock only a…mechanical+judgment L2      GatePassed
+ TS-13  No banned anti-patterns; assertions are i…mechanical+judgment L2      GatePassed
+ TS-14  The dependency rule, enforced on code     mechanical   L2      GatePassed
+ TS-15  Safety-critical code rules                mechanical   L2      GatePassed
+ TS-16  Domain model integrity                    judgment     L3/4    GatePassed
+ TS-17  Application, repository, composition and …judgment     L3/4    TradeOffApplied     trade-off: The adapters switch and the receiver check come with the first module that needs them; the security filter stays in presentation
+ TS-18  Features toggle cleanly and are removable mechanical+judgment L2      NeedsConsideration  not judged (pipeline judge)
+ TS-19  Requirement trace hygiene: backward trace…mechanical+judgment         GatePassed
+ TS-20  Coverage is reported as a current map; th…evidence+judgment         TradeOffApplied     trade-off: The scores are recorded in section 6; only the verdict line is missing, and it can't be added in Testing
+ TS-21  Blue-green-red discipline: minimum green,…evidence+judgment         GatePassed
+ TS-22  Alignment pass stays outside the loop and…evidence+judgment         GatePassed
+ TS-23  Tests are the executable specification: b…judgment             GatePassed
+ TS-24  Seams and mocking quality: verify through…judgment             GatePassed
+ TS-25  Test anti-patterns and assertion quality:…judgment             GatePassed
+ TS-26  Suite hygiene: fast by default, flaky tes…mechanical+judgment         GatePassed
+ TS-27  Mechanical architecture conventions       mechanical           GatePassed
+ TS-28  Architecture quality by judgment: ports, …judgment             GatePassed
+ TS-29  Mechanical formatting and hygiene         mechanical           GatePassed
+ TS-30  Formatting and naming by judgment         judgment             GatePassed
+ TS-31  Feature isolation quality: declarative si…mechanical+judgment         NeedsConsideration  not judged (pipeline judge)
+ TS-32  Hardening set (advisory)                  mechanical+judgment         NeedsConsideration  mechanical validator not built (G6)
+VERDICT: GateFailed (3 Blocking) · 2 NeedsConsideration open  →  stage stays at Testing
