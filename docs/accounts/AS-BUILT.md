@@ -1,5 +1,5 @@
 > **Status:** as-built · **Feature:** ACC · **Fragment:** AS-BUILT.
-> **Created:** 2026-12-30 · **Last updated at:** 2026-12-30 · **Last updated by:** yurkenchik · **Verified against:** online-news-magazine @ 1bc33d6
+> **Created:** 2026-12-30 · **Last updated at:** 2027-01-01 · **Last updated by:** yurkenchik · **Verified against:** online-news-magazine @ 1bc33d6
 
 # Accounts — As Built
 
@@ -13,7 +13,7 @@ Each row is covered by the tests of the requirement named in it (`pipeline test`
 | One account per email, compared exactly as typed; two sign-ups at the same moment give one account (ACC-BR-02) | `src/main/resources/db/migration/accounts/V2026_12_30_1__one_account_per_email.sql:2` | VERIFIED 2026-12-30 |
 | A password has at least 10 characters, a capital letter, a digit and a special character, and Latin letters only; a refusal names every broken part (ACC-BR-03) | `src/main/java/com/onlinenewsmagazine/accounts/domain/vo/NewPassword.java:11` | VERIFIED 2026-12-30 |
 | Signing in puts a signed token into a protected cookie; wrong details are refused without saying which one is wrong (ACC-BR-04) | `src/main/java/com/onlinenewsmagazine/accounts/application/usecase/SignInUseCase.java:37` | VERIFIED 2026-12-30 |
-| An Administrator creates staff accounts; only the System Administrator creates or governs Administrators (ACC-BR-05) | `src/main/java/com/onlinenewsmagazine/accounts/domain/entity/Account.java` (`createStaff`) | VERIFIED 2026-12-30 |
+| An Administrator creates staff accounts; only the System Administrator creates or governs Administrators (ACC-BR-05) | `src/main/java/com/onlinenewsmagazine/accounts/domain/entity/Account.java:88` | VERIFIED 2026-12-30 |
 | A staff member is offered to replace the first password until they answer (ACC-BR-06) | `src/main/java/com/onlinenewsmagazine/accounts/application/usecase/KeepFirstPasswordUseCase.java:22` | VERIFIED 2026-12-30 |
 | A blocked browser gets only the reason, signed in or not, until the account is deleted (ACC-BR-08) | `src/main/java/com/onlinenewsmagazine/platform/application/usecase/AuthenticateRequestUseCase.java:30` | VERIFIED 2026-12-30 |
 | A person deletes their own account; the email and password are erased, the ID stays (ACC-BR-09) | `src/main/java/com/onlinenewsmagazine/accounts/application/usecase/DeleteOwnAccountUseCase.java:25` | VERIFIED 2026-12-30 |
@@ -36,6 +36,8 @@ Each row is covered by the tests of the requirement named in it (`pipeline test`
 | `magazine.accounts.deletion-schedule` | every day at 00:00 UTC | When due accounts are deleted | VERIFIED |
 
 ## 3. Known gaps vs the design
+
+VERIFIED 2026-12-30 against the code; both gaps are accepted in the decisions named.
 
 | Gap | Design says | System does | Tracked in |
 |---|---|---|---|
