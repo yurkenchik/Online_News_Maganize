@@ -106,5 +106,23 @@
     "verdict": "pass",
     "concern": null,
     "at": "2026-12-30T20:39:33.532Z"
+  },
+  "TS-10": {
+    "constraintId": "TS-10",
+    "verdict": "pass",
+    "concern": null,
+    "at": "2027-01-01T20:46:29.417Z"
+  },
+  "TS-18": {
+    "constraintId": "TS-18",
+    "verdict": "pass",
+    "concern": null,
+    "at": "2027-01-01T20:46:32.984Z"
+  },
+  "TS-31": {
+    "constraintId": "TS-31",
+    "verdict": "pass",
+    "concern": null,
+    "at": "2027-01-01T20:46:36.587Z"
   }
 }

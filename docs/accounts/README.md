@@ -5,7 +5,7 @@
 | **Status** | built — 2026-12-30 |
 | **Feature code** | `ACC` |
 | **Owning repo(s)** | `online-news-magazine` (this repo) |
-| **Last updated at** | 2026-12-30 |
+| **Last updated at** | 2027-01-01 |
 
 ## What this capability is
 
@@ -30,6 +30,7 @@ The module that knows who a person is: signing up and in, staff accounts and rol
 
 ## History
 
+- 2027-01-01: `AS-BUILT.md` reconciled with the code again after the architecture corrections; framework upgraded to v0.3.1.
 - 2026-12-30: all 15 slices built with their web pages; `AS-BUILT.md` added.
 - 2026-12-30: architecture cut to what was agreed with the owner: no outbox, idempotency keys, rate limit or scheduler (NEWS-DEC-75, ACC-DEC-30).
 - 2026-12-30: back to the Design room — architecture reviewed with the owner; daily deletion task, start script for the seeder (ACC-DEC-30, ACC-DEC-31).

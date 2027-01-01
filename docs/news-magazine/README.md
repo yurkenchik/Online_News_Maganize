@@ -5,7 +5,7 @@
 | **Status** | being built: Accounts done — 2026-12-30 |
 | **Feature code** | `NEWS` |
 | **Owning repo(s)** | `online-news-magazine` (this repo) |
-| **Last updated at** | 2026-12-30 |
+| **Last updated at** | 2027-01-01 |
 
 ## What this capability is
 
@@ -34,6 +34,7 @@ This is the **system-scope** workspace: the module map, shared actors, cross-mod
 
 ## History
 
+- 2027-01-01: `AS-BUILT.md` reconciled with the code; every claim now points at a line.
 - 2026-12-30: `implementation-plan.md` added: the order in which the modules are built.
 - 2026-12-30: Accounts built (`feature/accounts`); `AS-BUILT.md` added for the shared parts.
 - 2026-12-30: `ARCHITECTURE.md` and the `platform` skeleton cut to match (NEWS-DEC-75).
