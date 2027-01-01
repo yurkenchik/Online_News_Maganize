@@ -15,7 +15,7 @@
   "slice": null,
   "startedAt": "2026-12-21T08:24:23.499Z",
   "roomEnteredAt": "2027-01-01T20:51:25.511Z",
-  "completed": false,
+  "completed": true,
   "opened": true,
   "profileFingerprint": "fdec42d3968a2648da76efaa0e4ae2cbd4b5cd109a7895a024b0aa23f15ff255",
   "returnTo": null,
@@ -398,6 +398,16 @@
       "report": ".pipeline/runs/feature--accounts/2027-01-01T20-53-55.538Z-PipelineRules.txt",
       "kind": "gate",
       "at": "2027-01-01T20:53:55.539Z"
+    },
+    {
+      "gate": "PipelineRules",
+      "room": "final",
+      "verdict": "GatePassed",
+      "summary": "ValidationRun::PipelineRules passed",
+      "openItems": [],
+      "report": ".pipeline/runs/feature--accounts/2027-01-01T20-56-30.300Z-PipelineRules.txt",
+      "kind": "gate",
+      "at": "2027-01-01T20:56:30.302Z"
     }
   ],
   "parked": [
@@ -3747,6 +3757,18 @@
       "at": "2027-01-01T20:53:55.539Z",
       "event": "gate",
       "detail": "Final check · NeedsConsideration"
+    },
+    {
+      "at": "2027-01-01T20:56:30.302Z",
+      "event": "gate",
+      "detail": "Final check · GatePassed"
+    },
+    {
+      "at": "2027-01-01T20:56:30.302Z",
+      "event": "complete",
+      "detail": "final check passed",
+      "head": "2cbaabfdb565812be664fb48d853f6ad97735125",
+      "room": "final"
     }
   ]
 }
