@@ -1,0 +1,92 @@
+ValidationRun::PipelineRules   branch=feature/accounts   stage=Final check
+ RC-01  One source of truth for the requirement c…mechanical   L2      GatePassed
+ RC-02  Every requirement is identified, and no I…mechanical   L2      GatePassed
+ RC-03  Exactly one classification                mechanical+judgment L2      GatePassed
+ RC-04  Every requirement has Acceptance and Testsmechanical   L2      GatePassed
+ RC-05  Acceptance is testable                    judgment     L3/4    TradeOffApplied     trade-off: Both details are parked for Design as PARK-003 and will be decided there
+ RC-06  No contradiction or open question left un…evidence     L2      GatePassed          27 question(s), all dispositioned
+ RC-07  The human narrated the major scenarios un…attestation  L1+L2   GatePassed
+ RC-09  At least two re-validation rounds, reset …mechanical+evidence L2      GatePassed
+ RC-10  New scope enters as a new requirement     mechanical+judgment L2      GatePassed          resolved by the human: The changes are clarifications under recorded decisions and I re-confirmed them, NEWS-BR-13 on 2026-12-26
+ RC-11  Each requirement is complete: owner, valu…mechanical+judgment         GatePassed
+ RC-12  Each requirement is well-formed: outcomes…judgment             GatePassed
+ RC-13  Negotiation was a real stress test        judgment             GatePassed
+ RC-14  Re-validation had distinct lenses, was re…evidence+judgment         GatePassed
+ RC-15  Every business requirement predicts a mea…evidence+judgment         TradeOffApplied     trade-off: ACC-BR-03, 04, 06 and 08 are measured by their end-to-end tests instead of the account records
+ RC-16  Scope and lifecycle are explicit: decisio…mechanical+judgment         TradeOffApplied     trade-off: NEWS-BR-08 and NEWS-BR-10 were cut by NEWS-DEC-56, and the NEWS-DEC-58 row is only a cross-reference
+ RC-17  Hardening set (advisory)                  mechanical+judgment         NeedsConsideration  mechanical validator not built (G6)
+ SD-01  Design preconditions are on paper         evidence+judgment L2      GatePassed
+ SD-02  The design is the human's                 attestation  L1+L2   GatePassed
+ SD-03  The design is validated, and every correc…evidence+judgment L2      GatePassed
+ SD-04  A breaking contract change is designed to…judgment     L3/4    GatePassed
+ SD-05  Features have explicit boundaries, declar…mechanical+evidence         GatePassed
+ SD-06  The seams under test are written down bef…evidence             GatePassed
+ SD-07  Modules and vendors: extract at the secon…judgment             GatePassed
+ SD-08  Effects and events: explicit effect order…evidence+judgment         GatePassed
+ SD-09  Inventory entries carry provenance; corre…evidence+judgment         GatePassed
+ SD-10  Hardening set (advisory)                  mechanical+judgment         NeedsConsideration  mechanical validator not built (G6)
+ AR-20  The architecture is recorded before code,…evidence     L2      GatePassed
+ AR-21  The human approved the architecture, afte…attestation  L1+L2   GatePassed
+ AR-01  Every context has the four layers, and fo…mechanical+evidence L2      GatePassed
+ AR-02  Contexts talk only through published cont…evidence+judgment L2      GatePassed
+ AR-03  Ports are interfaces in the domain; adapt…mechanical+evidence L2      GatePassed
+ AR-04  All outward I/O goes through a port, in d…evidence+judgment L2      GatePassed
+ AR-05  The domain model is rich and framework-fr…mechanical+judgment L2      GatePassed
+ AR-06  Aggregates are the consistency boundary; …evidence+judgment L2      GatePassed
+ AR-07  Writes and async edges are safe under ret…evidence     L2      GatePassed
+ AR-08  One composition root decides the wiring   evidence+judgment L2      GatePassed
+ AR-09  Security has a place in the design        evidence     L2      GatePassed
+ AR-10  Shared modules own the model; the product…judgment     L3/4    GatePassed
+ AR-11  Vendor names stay inside their adapter    mechanical+judgment L2      GatePassed
+ AR-12  Context and module boundaries are clean: …evidence+judgment         GatePassed
+ AR-13  Ports are well-designed: narrow role inte…judgment             GatePassed
+ AR-14  The domain model is expressive: explicit …judgment             GatePassed
+ AR-15  Aggregates and repositories are shaped ri…evidence+judgment         GatePassed
+ AR-16  Use-cases are focused and testable: one o…judgment             GatePassed
+ AR-17  Errors and boot are designed: invariant v…judgment             GatePassed
+ AR-18  Vendor neutrality and isolation: canonica…judgment             GatePassed
+ AR-19  Aggregates are kept small (advisory)      judgment             GatePassed
+ TS-01  Blue: a wrapper exists for every requirem…mechanical   L1      GatePassed
+ TS-02  Red: a recorded failing run precedes any …evidence+judgment L1      GatePassed
+ TS-03  Green: the same wrapper recorded passing,…evidence     L1      GatePassed
+ TS-04  Alignment only on green, and coverage nev…mechanical+evidence+judgment L1      GatePassed
+ TS-05  No skipped, focused, or failing tests rea…mechanical   L2      GatePassed
+ TS-06  The suite is a trustworthy signal: isolat…mechanical+judgment L2      GatePassed
+ TS-07  Every test and every implementing code bl…mechanical   L2      GatePassed
+ TS-08  No orphans, and requirement changes propa…mechanical   L2      GatePassed
+ TS-09  Upstream gates happened first, and a red …mechanical   L1      GatePassed
+ TS-10  The 95% bar, measured as traceable comple…mechanical+judgment L2      GatePassed
+ TS-11  No unaddressed technical debt             evidence+judgment L2      GatePassed
+ TS-12  Tests sit at agreed seams and mock only a…mechanical+judgment L2      GatePassed
+ TS-13  No banned anti-patterns; assertions are i…mechanical+judgment L2      GatePassed
+ TS-14  The dependency rule, enforced on code     mechanical   L2      GatePassed
+ TS-15  Safety-critical code rules                mechanical   L2      GatePassed
+ TS-16  Domain model integrity                    judgment     L3/4    GatePassed
+ TS-17  Application, repository, composition and …judgment     L3/4    TradeOffApplied     trade-off: The adapters switch and the receiver check come with the first module that needs them; the security filter stays in presentation
+ TS-18  Features toggle cleanly and are removable mechanical+judgment L2      GatePassed
+ TS-19  Requirement trace hygiene: backward trace…mechanical+judgment         GatePassed
+ TS-20  Coverage is reported as a current map; th…evidence+judgment         TradeOffApplied     trade-off: The scores are recorded in section 6; only the verdict line is missing, and it can't be added in Testing
+ TS-21  Blue-green-red discipline: minimum green,…evidence+judgment         GatePassed
+ TS-22  Alignment pass stays outside the loop and…evidence+judgment         GatePassed
+ TS-23  Tests are the executable specification: b…judgment             GatePassed
+ TS-24  Seams and mocking quality: verify through…judgment             GatePassed
+ TS-25  Test anti-patterns and assertion quality:…judgment             GatePassed
+ TS-26  Suite hygiene: fast by default, flaky tes…mechanical+judgment         GatePassed
+ TS-27  Mechanical architecture conventions       mechanical           GatePassed
+ TS-28  Architecture quality by judgment: ports, …judgment             GatePassed
+ TS-29  Mechanical formatting and hygiene         mechanical           GatePassed
+ TS-30  Formatting and naming by judgment         judgment             GatePassed
+ TS-31  Feature isolation quality: declarative si…mechanical+judgment         GatePassed
+ TS-32  Hardening set (advisory)                  mechanical+judgment         NeedsConsideration  mechanical validator not built (G6)
+ DM-01  The workspace has a complete, current REA…mechanical   L2      GatePassed
+ DM-02  No iteration folders or versioned copies  mechanical   L2      GatePassed
+ DM-03  Decision logs are append-only             mechanical   L2      GatePassed
+ DM-04  Every claim carries a provenance mark     mechanical+judgment L2      NeedsConsideration  docs/news-magazine/AS-BUILT.md:1 "(top)" has no provenance mark; docs/news-magazine/system-design.md:187 "8. Carried forward to Architecture — SD-09" has no provenance mark; docs/news-magazine/system-design.md:194 "9. Open points" has no provenance mark — judge which hold non-obvious claims
+ DM-05  Docs move with the work                   mechanical   L1      GatePassed
+ DM-06  As-built reconciliation before production…evidence+judgment L2      GatePassed
+ DM-07  Workspace structure: one workspace per ca…mechanical+judgment         GatePassed
+ DM-08  Each slot keeps its shape: glossary-only …mechanical+judgment         GatePassed
+ DM-09  Provenance quality: VERIFIED cites eviden…judgment             GatePassed
+ DM-10  Currency: read before write, lines not fi…mechanical+judgment         GatePassed
+ DM-11  Hardening set (advisory): ticket IDs out …mechanical+judgment         NeedsConsideration  mechanical validator not built (G6)
+VERDICT: NeedsConsideration · 1 open  →  stage stays at Final check

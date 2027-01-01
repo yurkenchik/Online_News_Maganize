@@ -386,6 +386,18 @@
       "report": ".pipeline/runs/feature--accounts/2027-01-01T20-51-25.510Z-DocumentationMaintenance.txt",
       "kind": "documentation",
       "at": "2027-01-01T20:51:25.511Z"
+    },
+    {
+      "gate": "PipelineRules",
+      "room": "final",
+      "verdict": "NeedsConsideration",
+      "summary": "ValidationRun::PipelineRules: 0 Blocking failed, 0 Should-fix failed, 1 NeedsConsideration open",
+      "openItems": [
+        "DM-04"
+      ],
+      "report": ".pipeline/runs/feature--accounts/2027-01-01T20-53-55.538Z-PipelineRules.txt",
+      "kind": "gate",
+      "at": "2027-01-01T20:53:55.539Z"
     }
   ],
   "parked": [
@@ -3730,6 +3742,11 @@
       "at": "2027-01-01T20:51:25.523Z",
       "event": "roadmap",
       "detail": "PARK-002, PARK-004, PARK-005 moved to ROADMAP.md"
+    },
+    {
+      "at": "2027-01-01T20:53:55.539Z",
+      "event": "gate",
+      "detail": "Final check · NeedsConsideration"
     }
   ]
 }
