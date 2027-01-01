@@ -10,14 +10,14 @@
     "final"
   ],
   "ladderOverrideReason": null,
-  "room": "testing",
-  "mode": "blue",
+  "room": "final",
+  "mode": null,
   "slice": null,
   "startedAt": "2026-12-21T08:24:23.499Z",
-  "roomEnteredAt": "2026-12-30T13:29:14.788Z",
+  "roomEnteredAt": "2027-01-01T20:51:25.511Z",
   "completed": false,
   "opened": true,
-  "profileFingerprint": "13ea4f55d9f0f2b1ac55d5f1caa217649b93022f23cc25a13ab16887cf0bb72d",
+  "profileFingerprint": "fdec42d3968a2648da76efaa0e4ae2cbd4b5cd109a7895a024b0aa23f15ff255",
   "returnTo": null,
   "escapes": [
     {
@@ -296,6 +296,96 @@
       "report": ".pipeline/runs/feature--accounts/2026-12-30T13-29-14.788Z-DocumentationMaintenance.txt",
       "kind": "documentation",
       "at": "2026-12-30T13:29:14.788Z"
+    },
+    {
+      "gate": "RunStart",
+      "room": "testing",
+      "verdict": "GatePassed",
+      "summary": "ValidationRun::RunStart passed",
+      "openItems": [],
+      "report": ".pipeline/runs/feature--accounts/2027-01-01T20-48-45.175Z-RunStart.txt",
+      "kind": "runStart",
+      "at": "2027-01-01T20:48:45.180Z"
+    },
+    {
+      "gate": "RequirementsCompliance",
+      "room": "requirements",
+      "verdict": "GatePassed",
+      "summary": "ValidationRun::RequirementsCompliance passed",
+      "openItems": [],
+      "report": ".pipeline/runs/feature--accounts/2027-01-01T20-48-47.722Z-RequirementsCompliance.txt",
+      "kind": "gate",
+      "at": "2027-01-01T20:48:47.722Z"
+    },
+    {
+      "gate": "DocumentationMaintenance",
+      "room": "requirements",
+      "verdict": "GatePassed",
+      "summary": "ValidationRun::DocumentationMaintenance passed",
+      "openItems": [],
+      "report": ".pipeline/runs/feature--accounts/2027-01-01T20-48-51.293Z-DocumentationMaintenance.txt",
+      "kind": "documentation",
+      "at": "2027-01-01T20:48:51.293Z"
+    },
+    {
+      "gate": "SystemDesign",
+      "room": "design",
+      "verdict": "GatePassed",
+      "summary": "ValidationRun::SystemDesign passed",
+      "openItems": [],
+      "report": ".pipeline/runs/feature--accounts/2027-01-01T20-48-51.806Z-SystemDesign.txt",
+      "kind": "gate",
+      "at": "2027-01-01T20:48:51.806Z"
+    },
+    {
+      "gate": "DocumentationMaintenance",
+      "room": "design",
+      "verdict": "GatePassed",
+      "summary": "ValidationRun::DocumentationMaintenance passed",
+      "openItems": [],
+      "report": ".pipeline/runs/feature--accounts/2027-01-01T20-48-53.400Z-DocumentationMaintenance.txt",
+      "kind": "documentation",
+      "at": "2027-01-01T20:48:53.400Z"
+    },
+    {
+      "gate": "Architecture",
+      "room": "architecture",
+      "verdict": "GatePassed",
+      "summary": "ValidationRun::Architecture passed",
+      "openItems": [],
+      "report": ".pipeline/runs/feature--accounts/2027-01-01T20-48-55.341Z-Architecture.txt",
+      "kind": "gate",
+      "at": "2027-01-01T20:48:55.342Z"
+    },
+    {
+      "gate": "DocumentationMaintenance",
+      "room": "architecture",
+      "verdict": "GatePassed",
+      "summary": "ValidationRun::DocumentationMaintenance passed",
+      "openItems": [],
+      "report": ".pipeline/runs/feature--accounts/2027-01-01T20-48-57.080Z-DocumentationMaintenance.txt",
+      "kind": "documentation",
+      "at": "2027-01-01T20:48:57.080Z"
+    },
+    {
+      "gate": "Testing",
+      "room": "testing",
+      "verdict": "GatePassed",
+      "summary": "ValidationRun::Testing passed",
+      "openItems": [],
+      "report": ".pipeline/runs/feature--accounts/2027-01-01T20-51-23.696Z-Testing.txt",
+      "kind": "gate",
+      "at": "2027-01-01T20:51:23.697Z"
+    },
+    {
+      "gate": "DocumentationMaintenance",
+      "room": "testing",
+      "verdict": "GatePassed",
+      "summary": "ValidationRun::DocumentationMaintenance passed",
+      "openItems": [],
+      "report": ".pipeline/runs/feature--accounts/2027-01-01T20-51-25.510Z-DocumentationMaintenance.txt",
+      "kind": "documentation",
+      "at": "2027-01-01T20:51:25.511Z"
     }
   ],
   "parked": [
@@ -317,9 +407,9 @@
       "item": "Editorial and Engagement runs - after an account is deleted, its articles show Former author and its comments show deleted user (ACC-DEC-12, ACC-FR-03)",
       "raisedBy": "agent",
       "date": "2026-12-26T13:17:51.011Z",
-      "status": "parked",
-      "resolution": null,
-      "resolvedOn": null
+      "status": "roadmap",
+      "resolution": "moved to ROADMAP.md",
+      "resolvedOn": "2027-01-01T20:51:25.523Z"
     },
     {
       "id": "PARK-003",
@@ -339,9 +429,9 @@
       "item": "Production-grade shared parts: saved events with retries (outbox), idempotency keys, a rate limit per client, JSON logs with a request ID (NEWS-DEC-75)",
       "raisedBy": "agent",
       "date": "2026-12-30T13:21:00.897Z",
-      "status": "parked",
-      "resolution": null,
-      "resolvedOn": null
+      "status": "roadmap",
+      "resolution": "moved to ROADMAP.md",
+      "resolvedOn": "2027-01-01T20:51:25.523Z"
     },
     {
       "id": "PARK-005",
@@ -350,9 +440,9 @@
       "item": "Startup check that every event receiver handles a known event type (ARC-119), with the first module that receives events",
       "raisedBy": "agent",
       "date": "2026-12-30T21:21:36.576Z",
-      "status": "parked",
-      "resolution": null,
-      "resolvedOn": null
+      "status": "roadmap",
+      "resolution": "moved to ROADMAP.md",
+      "resolvedOn": "2027-01-01T20:51:25.523Z"
     }
   ],
   "slices": [
@@ -3578,6 +3668,68 @@
       "at": "2027-01-01T20:48:25.447Z",
       "event": "violation-resolve",
       "detail": "VIO-011: Gate report written by the engine; the agent's waiting command was blamed for it"
+    },
+    {
+      "at": "2027-01-01T20:48:45.180Z",
+      "event": "runStart",
+      "detail": "Run start · GatePassed"
+    },
+    {
+      "at": "2027-01-01T20:48:47.722Z",
+      "event": "gate",
+      "detail": "Requirements · GatePassed"
+    },
+    {
+      "at": "2027-01-01T20:48:51.293Z",
+      "event": "documentation",
+      "detail": "Requirements · GatePassed"
+    },
+    {
+      "at": "2027-01-01T20:48:51.806Z",
+      "event": "gate",
+      "detail": "Design · GatePassed"
+    },
+    {
+      "at": "2027-01-01T20:48:53.400Z",
+      "event": "documentation",
+      "detail": "Design · GatePassed"
+    },
+    {
+      "at": "2027-01-01T20:48:55.342Z",
+      "event": "gate",
+      "detail": "Architecture · GatePassed"
+    },
+    {
+      "at": "2027-01-01T20:48:57.080Z",
+      "event": "documentation",
+      "detail": "Architecture · GatePassed"
+    },
+    {
+      "at": "2027-01-01T20:48:57.080Z",
+      "event": "profile",
+      "detail": "changed profile accepted after re-running RunStart and the passed gates"
+    },
+    {
+      "at": "2027-01-01T20:51:23.697Z",
+      "event": "gate",
+      "detail": "Testing · GatePassed"
+    },
+    {
+      "at": "2027-01-01T20:51:25.511Z",
+      "event": "documentation",
+      "detail": "Testing · GatePassed"
+    },
+    {
+      "at": "2027-01-01T20:51:25.511Z",
+      "event": "advance",
+      "detail": "entered Final check",
+      "head": "1c27cb7e3dbd91b21be466921c57cab889f84eb7",
+      "room": "final"
+    },
+    {
+      "at": "2027-01-01T20:51:25.523Z",
+      "event": "roadmap",
+      "detail": "PARK-002, PARK-004, PARK-005 moved to ROADMAP.md"
     }
   ]
 }
