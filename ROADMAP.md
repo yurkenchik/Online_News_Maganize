@@ -22,3 +22,11 @@
 | PARK-003 | Architecture → roadmap | feature/accounts: unblocking and account deletion, not settled by analysis/system-scope, see ARCHITECTURE.md section 6 | agent | 2026-12-20 |
 | PARK-004 | Architecture → roadmap | feature/accounts: email rules, normalisation, uniqueness and whether email is verified, see ARCHITECTURE.md section 6 | agent | 2026-12-20 |
 | PARK-005 | Architecture → roadmap | feature/accounts: ArchUnit rules from ARCHITECTURE.md section 6 (ports placement, published contracts, platform depends on nothing, accounts depends on no business module, vendor folders) and removal of the empty-layer allowances | agent | 2026-12-20 |
+
+## Parked from `feature/accounts` · 2027-01-01
+
+| ID | Raised in → belongs to | Item | Raised by | Date |
+|----|------------------------|------|-----------|------|
+| PARK-002 | Requirements → roadmap | Editorial and Engagement runs - after an account is deleted, its articles show Former author and its comments show deleted user (ACC-DEC-12, ACC-FR-03) | agent | 2026-12-26 |
+| PARK-004 | Design → roadmap | Production-grade shared parts: saved events with retries (outbox), idempotency keys, a rate limit per client, JSON logs with a request ID (NEWS-DEC-75) | agent | 2026-12-30 |
+| PARK-005 | Testing → roadmap | Startup check that every event receiver handles a known event type (ARC-119), with the first module that receives events | agent | 2026-12-30 |
