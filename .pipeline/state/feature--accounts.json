@@ -630,6 +630,30 @@
       "status": "resolved",
       "resolution": "Driver upgrade kept, full suite green",
       "resolvedOn": "2026-12-30T19:52:46.208Z"
+    },
+    {
+      "id": "VIO-010",
+      "at": "2027-01-01T20:46:19.456Z",
+      "path": ".pipeline/runs/feature--accounts/2027-01-01T20-46-16.404Z-Testing.json",
+      "room": "testing",
+      "mode": "blue",
+      "command": "while pgrep -f 'engine/src/cli/cli.ts gate' >/dev/null; do sleep 3; done; grep -vE 'GatePassed' /private/tmp/claude-501/-Users-yurii-proffesional-online-news-magazine/11abfba9-eb02-4e4e-915b-a903d24a004e/tasks/bs31fv7f5.output | cut -c1-260",
+      "reason": "pipeline state, attestations, run records and gate reports are written by the engine or the human only (the command was not read as a plain engine call: 'while' is neither an engine call nor a read-only filter (cd, head, tail, grep, jq, sort, wc, cut, cat, uniq, tr, nl, column, echo, true))",
+      "status": "resolved",
+      "resolution": "Gate report written by the engine; the agent's waiting command was blamed for it",
+      "resolvedOn": "2027-01-01T20:48:25.190Z"
+    },
+    {
+      "id": "VIO-011",
+      "at": "2027-01-01T20:46:19.456Z",
+      "path": ".pipeline/runs/feature--accounts/2027-01-01T20-46-16.404Z-Testing.txt",
+      "room": "testing",
+      "mode": "blue",
+      "command": "while pgrep -f 'engine/src/cli/cli.ts gate' >/dev/null; do sleep 3; done; grep -vE 'GatePassed' /private/tmp/claude-501/-Users-yurii-proffesional-online-news-magazine/11abfba9-eb02-4e4e-915b-a903d24a004e/tasks/bs31fv7f5.output | cut -c1-260",
+      "reason": "pipeline state, attestations, run records and gate reports are written by the engine or the human only (the command was not read as a plain engine call: 'while' is neither an engine call nor a read-only filter (cd, head, tail, grep, jq, sort, wc, cut, cat, uniq, tr, nl, column, echo, true))",
+      "status": "resolved",
+      "resolution": "Gate report written by the engine; the agent's waiting command was blamed for it",
+      "resolvedOn": "2027-01-01T20:48:25.447Z"
     }
   ],
   "alignments": [
@@ -3539,6 +3563,21 @@
       "at": "2026-12-30T21:21:36.576Z",
       "event": "park",
       "detail": "PARK-005 for the roadmap: Startup check that every event receiver handles a known event type (ARC-119), with the first module that receives events"
+    },
+    {
+      "at": "2027-01-01T20:46:19.456Z",
+      "event": "violation",
+      "detail": "VIO-010 .pipeline/runs/feature--accounts/2027-01-01T20-46-16.404Z-Testing.json, VIO-011 .pipeline/runs/feature--accounts/2027-01-01T20-46-16.404Z-Testing.txt"
+    },
+    {
+      "at": "2027-01-01T20:48:25.190Z",
+      "event": "violation-resolve",
+      "detail": "VIO-010: Gate report written by the engine; the agent's waiting command was blamed for it"
+    },
+    {
+      "at": "2027-01-01T20:48:25.447Z",
+      "event": "violation-resolve",
+      "detail": "VIO-011: Gate report written by the engine; the agent's waiting command was blamed for it"
     }
   ]
 }
