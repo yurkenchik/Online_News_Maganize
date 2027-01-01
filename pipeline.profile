@@ -97,6 +97,6 @@ Run in the repo root (exit 0 = passed). Gradle 8.10 needs a JDK 21–23 as `JAVA
 | `TS-13` | `bad=$(grep -L -F -e assert -e 'verify(' -e '.check(' -e expect -e 'then(' $(grep -rl '@Test' src/test/java)); if [ -n "$bad" ]; then echo "assertion-free test files: $bad"; exit 1; fi` — no assertion-free tests (a file with `@Test` and no assertion fails) |
 | `TS-14` · `TS-27` | `./gradlew test --tests "*ArchitectureRulesTest*"` — the dependency rule, mechanical architecture conventions (ArchUnit) |
 | `TS-15` | `node enforcement/checkers/check-secrets.mjs` — safety-critical rules (secrets) |
-| `TS-18` · `TS-31` | `./gradlew test --tests "*FeatureRemovalTest*"` — the feature removal test (feature off → prior behaviour); each feature ships one |
+| `TS-18` · `TS-31` | `if grep -rqE "FEATURE_[A-Z]" src/main; then ./gradlew test --tests "*FeatureRemovalTest*"; else echo "no switchable feature yet"; fi` — the feature removal test (feature off → prior behaviour); each feature ships one. Skipped while no `FEATURE_…` flag exists: Accounts has none, it can't be switched off (`system-design.md` §2) |
 | `TS-26` | `perl -e 'alarm shift; exec @ARGV' 300 ./gradlew test` — the suite under a 5-minute budget |
 | `TS-29` | `./gradlew spotlessCheck` — mechanical formatting and hygiene |
