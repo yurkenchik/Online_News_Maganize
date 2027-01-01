@@ -1,0 +1,9 @@
+# The operator's seeder (ACC-DEC-13): starts, creates the first System Administrator, ends.
+spring:
+  main:
+    web-application-type: none
+
+magazine:
+  seed:
+    email: ${SEED_EMAIL:}
+    password: ${SEED_PASSWORD:}

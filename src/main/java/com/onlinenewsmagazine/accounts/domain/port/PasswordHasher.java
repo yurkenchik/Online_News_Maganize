@@ -1,9 +1,12 @@
 package com.onlinenewsmagazine.accounts.domain.port;
 
-/** Hashes and checks passwords; the algorithm is chosen in feature/accounts (PARK-001 of infra/system-architecture). */
+import com.onlinenewsmagazine.accounts.domain.vo.NewPassword;
+import com.onlinenewsmagazine.accounts.domain.vo.PasswordHash;
+
+/** Hashes and checks passwords; the hash carries its own salt and settings (ACC-DEC-27). */
 public interface PasswordHasher {
 
-    String hash(char[] password);
+    PasswordHash hash(NewPassword password);
 
-    boolean matches(char[] password, String hash);
+    boolean matches(String candidate, PasswordHash hash);
 }

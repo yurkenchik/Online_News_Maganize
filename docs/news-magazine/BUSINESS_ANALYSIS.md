@@ -1,5 +1,5 @@
 > **Status:** draft · **Feature:** NEWS · **Fragment:** BUSINESS_ANALYSIS.
-> **Created:** 2026-12-15 · **Last updated at:** 2026-12-17 · **Last updated by:** yurkenchik
+> **Created:** 2026-12-15 · **Last updated at:** 2026-12-26 · **Last updated by:** yurkenchik
 
 # Online News Magazine — Business Analysis (system scope)
 
@@ -85,6 +85,8 @@ How the modules communicate is a Design question (PARK-003, PARK-004). Each modu
 **Anchor — the first usable version: Accounts → Editorial → News feed** (OWNER-STATED 2026-12-16). With these three the core chain works end to end: an Author writes, an Editor approves, a reader finds and reads the article. Every later module is built on this anchor.
 
 After the anchor, each module is built only after the modules it depends on (§0.5); Subscriptions and Advertising come last, together (ads only make sense next to what removes them; money comes last, NEWS-DEC-03). The exact order is chosen when the next module run starts — OWNER-STATED 2026-12-16 (NEWS-DEC-46).
+
+**Deadline 2026-12-30** — OWNER-STATED 2026-12-26 (NEWS-DEC-70): every module is built in a thin form. After Accounts come two combined runs: Editorial with News feed, then the other modules in their simplest form (payment simulated, notifications shown inside the application).
 
 ## 1. Actors, roles and access levels
 
@@ -195,7 +197,7 @@ OWNER-STATED 2026-12-16..17 — each use case's main scenario, taken from the re
 Given an Author submits an article, When an Editor approves it within 48 hours, Then readers can find and read it at its publication time (NEWS-BR-01, NEWS-BR-22).
 
 ### UC-02 Staff the magazine
-Given a person with an account, When the Administrator appoints them as Author or Editor, or a System Administrator appoints them as Human Administrator, Then they can act in that role, and never as Administrator together with Editor or Author (NEWS-BR-05, NEWS-BR-13, NEWS-BR-23).
+Given a person joining the staff, When the Administrator creates their account as Author or Editor, or a System Administrator creates it as Human Administrator (NEWS-DEC-58, ACC-BR-05), Then they can act in that role, and never as Administrator together with Editor or Author (NEWS-BR-05, NEWS-BR-13, NEWS-BR-23).
 
 ### UC-03 Sign up
 Given a Visitor, When they sign up, Then they have an account and are a Reader at Free, without paying (NEWS-BR-09, NEWS-BR-13).

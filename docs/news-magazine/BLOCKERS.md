@@ -1,5 +1,5 @@
 > **Status:** living register · **Feature:** NEWS · **Fragment:** BLOCKERS.
-> **Created:** 2026-12-17 · **Last updated at:** 2026-12-17 · **Last updated by:** yurkenchik
+> **Created:** 2026-12-17 · **Last updated at:** 2026-12-26 · **Last updated by:** yurkenchik
 
 # Online News Magazine — Blockers, Risks, Open Questions
 
@@ -17,7 +17,7 @@ OWNER-STATED 2026-12-16..17 — logged during the Feasibility round and the narr
 |----|------|---------------------|------------------------|-------|--------|------------|
 | NEWS-BTL-01 | **Editor capacity:** the 48-hour decision (NEWS-BR-22), the lone-Editor and no-Editor cases (NEWS-BR-03) and review after publication all depend on how many Editors are active; with few Editors, missed deadlines pile up | high · medium | The clock pauses with no active Editor (NEWS-DEC-43); a lone Editor can still publish (NEWS-BR-03); keeping work moving when the Editor count drops is designed in the Design room (PARK-001), random assignment to one Editor later (PARK-005); sanctions in the Editorial run (NEWS-Q-17) | yurkenchik | closed 2026-12-17 — the owner judged it not a real risk (NEWS-DEC-57); row kept | OWNER-STATED |
 | NEWS-BTL-02 | **User profile is a hub:** Engagement, Personalisation and Notifications depend on it (NEWS-DEC-45); a change there reaches three modules | medium · medium | The dependency map is checked on every build (NEWS-FR-03); how modules communicate is settled in the Design room (PARK-003) | yurkenchik | closed 2026-12-17 — the owner judged it not a real risk (NEWS-DEC-57); row kept | OWNER-STATED |
-| NEWS-BTL-03 | **A blocked person can still read from another browser or device:** once signed out, a person is recognised only by their browser | medium · low | Accepted limit (NEWS-DEC-55); the owner resolves it in the Accounts run, when sign-up is analysed; how the browser is recognised is designed in the Design room (PARK-008) | yurkenchik | open — to be resolved in the Accounts run, with sign-up (NEWS-DEC-57) | OWNER-STATED |
+| NEWS-BTL-03 | **A blocked person can still read from another browser or device:** once signed out, a person is recognised only by their browser | medium · low | Accepted limit (NEWS-DEC-55); the browser that showed the block keeps showing it (ACC-BR-08) | yurkenchik | accepted 2026-12-21 in the Accounts run — no action, handling it is an over-complication now (ACC-DEC-14) | OWNER-STATED |
 
 ## 3. Open questions
 

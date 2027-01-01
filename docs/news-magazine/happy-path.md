@@ -1,4 +1,4 @@
-> **Status:** agreed · **Created:** 2026-12-19 · **Last updated at:** 2026-12-19 · **Last updated by:** yurkenchik
+> **Status:** agreed · **Created:** 2026-12-19 · **Last updated at:** 2026-12-30 · **Last updated by:** yurkenchik
 > **Feature:** NEWS · **Fragment:** happy-path.
 
 # Online News Magazine — Happy Path
@@ -12,7 +12,7 @@
 - **Flow:**
   ```
   sign-up request ──► Accounts saves the account and `accounts.created` in one transaction ──► 201 Created
-      ──► the dispatcher delivers `accounts.created` ──► User profile creates the person's profile
+      ──► `accounts.created` is raised ──► User profile creates the person's profile
   ```
 - **Outcome:** the person is a Reader at Free (the Subscription system is off) and has one profile, identified by their account ID. Accounts records the account; User profile records the profile.
 - **Requirement(s):** NEWS-BR-06, NEWS-BR-09, NEWS-BR-13 · design I-13, NEWS-DEC-60, NEWS-DEC-61 — OWNER-STATED
@@ -27,7 +27,7 @@
   Administrator's request ──► per-request check reads status and roles from Accounts
       ──► Accounts creates each staff account (refuses Administrator + Editor/Author) ──► `accounts.created` ──► profiles created
   ```
-- **Outcome:** the magazine has an Author and an active Editor, each with a profile. Accounts records the accounts and roles.
+- **Outcome:** the magazine has an Author and an active Editor, each with a profile. Accounts records the accounts and roles. At their first sign-in each is offered to change the password they were given (ACC-BR-06).
 - **Requirement(s):** NEWS-BR-05, NEWS-BR-13 · NEWS-DEC-58 · design I-5, I-6 — OWNER-STATED
 - **Covered by:** NEWS-BR-13-E2E-TST-02
 
@@ -39,7 +39,7 @@
   ```
   draft ──► submitted (Editorial reads the active Editor count from Accounts; the 48-hour window starts)
       ──► Editor approves within 48 hours ──► published: Editorial saves the state and "article published" together
-      ──► the dispatcher delivers "article published" ──► Notifications tells the Readers who follow its kind
+      ──► "article published" is raised ──► Notifications tells the Readers who follow its kind
   ```
 - **Outcome:** the article is published. Editorial records every state change; the Readers who chose it are notified.
 - **Requirement(s):** NEWS-BR-01, NEWS-BR-14, NEWS-BR-19, NEWS-BR-22 · design I-1, I-2, I-12 — OWNER-STATED
@@ -60,11 +60,11 @@
 ## Scenario 5 — A Reader comments on the published article
 
 - **Actor:** a Reader (signed in, one JWT)
-- **Trigger:** `POST` a comment with an `Idempotency-Key` (request)
+- **Trigger:** `POST` a comment (request)
 - **Flow:**
   ```
   comment request ──► per-request check (active, roles) ──► Engagement checks the article is published
-      ──► comment saved ──► 201 Created (a repeat with the same key replays the same response)
+      ──► comment saved ──► 201 Created
   ```
 - **Outcome:** the comment appears with the Reader's name and picture, read from User profile. Engagement records the comment.
 - **Requirement(s):** NEWS-BR-16 · design I-11b, I-15 — OWNER-STATED

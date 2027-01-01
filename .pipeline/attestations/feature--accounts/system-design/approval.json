@@ -1,0 +1,21 @@
+{
+  "constraintId": "SD-02",
+  "documents": [
+    {
+      "path": "docs/accounts/system-design.md",
+      "blob": "1295f1f34577a7b07c830db8850b5d6ed05e08af"
+    },
+    {
+      "path": "docs/news-magazine/system-design.md",
+      "blob": "184dac7d815d7fa60d278f49d6135893db3351bb"
+    }
+  ],
+  "decisions": [
+    "ACC-DEC-15",
+    "ACC-DEC-21",
+    "ACC-DEC-03",
+    "ACC-DEC-26"
+  ],
+  "note": null,
+  "at": "2026-12-30T13:21:38.178Z"
+}

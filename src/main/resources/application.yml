@@ -1,9 +1,19 @@
 spring:
   application:
     name: online-news-magazine
-  mvc:
-    problemdetails:
-      enabled: true          # RFC-7807 ProblemDetail for framework-raised exceptions
+  datasource:
+    url: ${DATABASE_URL}
+    username: ${DATABASE_USER}
+    password: ${DATABASE_PASSWORD}
+  flyway:
+    locations: classpath:db/migration/accounts
+
+magazine:
+  accounts:
+    deletion-schedule: "0 0 0 * * *"   # every day at 00:00 UTC (ACC-DEC-30)
+  edge:
+    signing-key: ${TOKEN_SIGNING_KEY}
+    secure-cookies: ${SECURE_COOKIES:true}   # false only for local development over plain HTTP
 
 server:
   port: 8080

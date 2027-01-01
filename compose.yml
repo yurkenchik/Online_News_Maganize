@@ -1,0 +1,21 @@
+# The database of a local run. The tests start their own throwaway one.
+name: online-news-magazine
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: magazine
+      POSTGRES_USER: magazine
+      POSTGRES_PASSWORD: ${DATABASE_PASSWORD:?run ./start.sh, which writes the settings to .env}
+    ports:
+      - "127.0.0.1:${DATABASE_PORT:-54329}:5432"
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "magazine", "-d", "magazine"]
+      interval: 1s
+      retries: 30
+
+volumes:
+  postgres-data:

@@ -1,5 +1,5 @@
 > **Status:** live profile for `online-news-magazine`.
-> **Last updated at:** 2026-12-15 · Template: framework `milestones/06-pipeline-rules/profiles/pipeline.profile.template.md` @ v0.1.0.
+> **Last updated at:** 2026-12-27 · Template: framework `milestones/06-pipeline-rules/profiles/pipeline.profile.template.md` @ v0.1.0.
 
 # Pipeline Profile — `online-news-magazine`
 
@@ -26,7 +26,7 @@ Online news magazine. A Java / Spring Boot service (Gradle). Product scope and b
 | Base package / import alias root | `com.onlinenewsmagazine.<context>` — package-by-layer-within-context (`domain / application / infrastructure / presentation`); `shared` + the Spring Boot entrypoint (root package) carved out of the placement rule |
 | Test paths (globs) | `src/test/**` — writable in Blue / Red (Milestone 5, Layer 1) |
 | Production paths (globs) | `src/main/**` — writable in Green only |
-| Slice test command | `./gradlew test --tests "*{slice}*"` — run by `pipeline test` for the open slice; `{slice}` is replaced by the requirement ID (ENG-FR-16) |
+| Slice test command | `IFS=-; set -- $(echo {slice}); ./gradlew test --tests "*$1$2$3*"` — run by `pipeline test` for the open slice; `{slice}` is replaced by the requirement ID (ENG-FR-16). Java names can't hold hyphens, so the test class of `ACC-BR-01` starts with `ACCBR01` |
 | Full-suite command | `./gradlew test` — must pass for a slice to leave Green (ENG-FR-16) |
 | Base branch | `main` — what the history checks diff against (G6, OP-V4) |
 
@@ -97,6 +97,6 @@ Run in the repo root (exit 0 = passed). Gradle 8.10 needs a JDK 21–23 as `JAVA
 | `TS-13` | `bad=$(grep -L -F -e assert -e 'verify(' -e '.check(' -e expect -e 'then(' $(grep -rl '@Test' src/test/java)); if [ -n "$bad" ]; then echo "assertion-free test files: $bad"; exit 1; fi` — no assertion-free tests (a file with `@Test` and no assertion fails) |
 | `TS-14` · `TS-27` | `./gradlew test --tests "*ArchitectureRulesTest*"` — the dependency rule, mechanical architecture conventions (ArchUnit) |
 | `TS-15` | `node enforcement/checkers/check-secrets.mjs` — safety-critical rules (secrets) |
-| `TS-18` · `TS-31` | `./gradlew test --tests "*FeatureRemovalTest*"` — the feature removal test (feature off → prior behaviour); each feature ships one |
+| `TS-18` · `TS-31` | `if grep -rqE "FEATURE_[A-Z]" src/main; then ./gradlew test --tests "*FeatureRemovalTest*"; else echo "no switchable feature yet"; fi` — the feature removal test (feature off → prior behaviour); each feature ships one. Skipped while no `FEATURE_…` flag exists: Accounts has none, it can't be switched off (`system-design.md` §2) |
 | `TS-26` | `perl -e 'alarm shift; exec @ARGV' 300 ./gradlew test` — the suite under a 5-minute budget |
 | `TS-29` | `./gradlew spotlessCheck` — mechanical formatting and hygiene |

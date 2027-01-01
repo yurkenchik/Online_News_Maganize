@@ -1,0 +1,24 @@
+{
+  "constraintId": "AR-21",
+  "documents": [
+    {
+      "path": "docs/accounts/ARCHITECTURE.md",
+      "blob": "697c87bc33d4e986a42bbbec76fa8670a2cbbc07"
+    },
+    {
+      "path": "docs/news-magazine/ARCHITECTURE.md",
+      "blob": "a8d2de020decc84e3943ed0ca4db547c9b2a3e54"
+    }
+  ],
+  "decisions": [
+    "NEWS-DEC-59",
+    "NEWS-DEC-60",
+    "NEWS-DEC-62",
+    "NEWS-DEC-63",
+    "NEWS-DEC-65",
+    "NEWS-DEC-66",
+    "NEWS-DEC-67"
+  ],
+  "note": null,
+  "at": "2026-12-30T13:28:48.191Z"
+}

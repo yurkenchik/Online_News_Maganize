@@ -12,4 +12,5 @@ public record AccountStanding(
         boolean blocked,
         Optional<String> blockReason,
         Set<Role> roles,
+        long signInNumber,
         Optional<AdministratorLevel> administratorLevel) {}

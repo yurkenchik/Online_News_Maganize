@@ -1,0 +1,14 @@
+{
+  "TS-17": {
+    "constraintId": "TS-17",
+    "as": "tradeoff",
+    "reason": "The adapters switch and the receiver check come with the first module that needs them; the security filter stays in presentation",
+    "at": "2026-12-30T21:27:38.583Z"
+  },
+  "TS-20": {
+    "constraintId": "TS-20",
+    "as": "tradeoff",
+    "reason": "The scores are recorded in section 6; only the verdict line is missing, and it can't be added in Testing",
+    "at": "2026-12-30T21:31:17.773Z"
+  }
+}

@@ -5,7 +5,7 @@ import java.util.Set;
 
 /**
  * SPI: a receiving use-case declares the event types it handles and is registered by them (ARC-106). It must be
- * idempotent by event ID (ARC-105, NEWS-DEC-64).
+ * idempotent by event ID (ARC-105).
  */
 public interface DomainEventReceiver {
 

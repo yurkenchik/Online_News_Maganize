@@ -1,0 +1,353 @@
+{
+  "requirements": [
+    {
+      "id": "ACC-BR-01",
+      "tests": [
+        "ACC-BR-01-E2E-TST-01",
+        "ACC-BR-01-E2E-TST-02",
+        "ACC-BR-01-E2E-TST-03"
+      ],
+      "code": [
+        "src/main/java/com/onlinenewsmagazine/accounts/application/usecase/SignUpUseCase.java:17",
+        "src/main/java/com/onlinenewsmagazine/accounts/domain/entity/Account.java:81"
+      ]
+    },
+    {
+      "id": "ACC-BR-02",
+      "tests": [
+        "ACC-BR-02-E2E-TST-01",
+        "ACC-BR-02-E2E-TST-02",
+        "ACC-BR-02-E2E-TST-03"
+      ],
+      "code": [
+        "src/main/java/com/onlinenewsmagazine/accounts/domain/error/EmailTakenException.java:6"
+      ]
+    },
+    {
+      "id": "ACC-BR-03",
+      "tests": [
+        "ACC-BR-03-E2E-TST-01",
+        "ACC-BR-03-E2E-TST-02",
+        "ACC-BR-03-E2E-TST-03"
+      ],
+      "code": [
+        "src/main/java/com/onlinenewsmagazine/accounts/domain/vo/NewPassword.java:8"
+      ]
+    },
+    {
+      "id": "ACC-BR-04",
+      "tests": [
+        "ACC-BR-04-E2E-TST-01",
+        "ACC-BR-04-E2E-TST-02",
+        "ACC-BR-04-E2E-TST-03"
+      ],
+      "code": [
+        "src/main/java/com/onlinenewsmagazine/accounts/application/usecase/SignInUseCase.java:19"
+      ]
+    },
+    {
+      "id": "ACC-BR-05",
+      "tests": [
+        "ACC-BR-05-E2E-TST-01",
+        "ACC-BR-05-E2E-TST-02",
+        "ACC-BR-05-E2E-TST-03",
+        "ACC-BR-05-E2E-TST-04",
+        "ACC-BR-05-UNIT-TST-01"
+      ],
+      "code": [
+        "src/main/java/com/onlinenewsmagazine/accounts/application/usecase/CreateStaffAccountUseCase.java:17",
+        "src/main/java/com/onlinenewsmagazine/accounts/domain/entity/Account.java:87"
+      ]
+    },
+    {
+      "id": "ACC-BR-06",
+      "tests": [
+        "ACC-BR-06-E2E-TST-01",
+        "ACC-BR-06-E2E-TST-02",
+        "ACC-BR-06-E2E-TST-03",
+        "ACC-BR-06-E2E-TST-04",
+        "ACC-BR-06-UNIT-TST-01"
+      ],
+      "code": [
+        "src/main/java/com/onlinenewsmagazine/accounts/application/usecase/KeepFirstPasswordUseCase.java:10",
+        "src/main/java/com/onlinenewsmagazine/accounts/domain/entity/Account.java:203"
+      ]
+    },
+    {
+      "id": "ACC-BR-08",
+      "tests": [
+        "ACC-BR-08-E2E-TST-01",
+        "ACC-BR-08-E2E-TST-02"
+      ],
+      "code": [
+        "src/main/java/com/onlinenewsmagazine/platform/application/usecase/AuthenticateRequestUseCase.java:29"
+      ]
+    },
+    {
+      "id": "ACC-BR-09",
+      "tests": [
+        "ACC-BR-09-E2E-TST-01",
+        "ACC-BR-09-E2E-TST-02",
+        "ACC-BR-09-E2E-TST-03",
+        "ACC-BR-09-E2E-TST-04"
+      ],
+      "code": [
+        "src/main/java/com/onlinenewsmagazine/accounts/application/usecase/DeleteOwnAccountUseCase.java:11",
+        "src/main/java/com/onlinenewsmagazine/accounts/domain/entity/Account.java:254"
+      ]
+    },
+    {
+      "id": "ACC-BR-10",
+      "tests": [
+        "ACC-BR-10-E2E-TST-01",
+        "ACC-BR-10-E2E-TST-02",
+        "ACC-BR-10-E2E-TST-03",
+        "ACC-BR-10-E2E-TST-04",
+        "ACC-BR-10-UNIT-TST-01"
+      ],
+      "code": [
+        "src/main/java/com/onlinenewsmagazine/accounts/application/usecase/DeleteAllDueAccountsUseCase.java:11",
+        "src/main/java/com/onlinenewsmagazine/accounts/application/usecase/DeleteDueAccountUseCase.java:9",
+        "src/main/java/com/onlinenewsmagazine/accounts/domain/entity/Account.java:245"
+      ]
+    },
+    {
+      "id": "ACC-BR-11",
+      "tests": [
+        "ACC-BR-11-E2E-TST-01",
+        "ACC-BR-11-E2E-TST-02",
+        "ACC-BR-11-E2E-TST-03",
+        "ACC-BR-11-UNIT-TST-01"
+      ],
+      "code": [
+        "src/main/java/com/onlinenewsmagazine/accounts/domain/entity/Account.java:214"
+      ]
+    },
+    {
+      "id": "ACC-BR-12",
+      "tests": [
+        "ACC-BR-12-E2E-TST-01",
+        "ACC-BR-12-E2E-TST-02",
+        "ACC-BR-12-E2E-TST-03"
+      ],
+      "code": [
+        "src/main/java/com/onlinenewsmagazine/accounts/application/usecase/ChangePasswordUseCase.java:13"
+      ]
+    },
+    {
+      "id": "ACC-FR-01",
+      "tests": [
+        "ACC-FR-01-INT-TST-01",
+        "ACC-FR-01-INT-TST-02",
+        "ACC-FR-01-INT-TST-03"
+      ],
+      "code": [
+        "src/main/java/com/onlinenewsmagazine/accounts/domain/entity/Account.java:291"
+      ]
+    },
+    {
+      "id": "ACC-FR-02",
+      "tests": [
+        "ACC-FR-02-INT-TST-01",
+        "ACC-FR-02-INT-TST-02",
+        "ACC-FR-02-INT-TST-03"
+      ],
+      "code": [
+        "src/main/java/com/onlinenewsmagazine/accounts/application/usecase/SeedSystemAdministratorUseCase.java:16",
+        "src/main/java/com/onlinenewsmagazine/accounts/domain/entity/Account.java:103"
+      ]
+    },
+    {
+      "id": "ACC-FR-03",
+      "tests": [
+        "ACC-FR-03-INT-TST-01",
+        "ACC-FR-03-INT-TST-02"
+      ],
+      "code": [
+        "src/main/java/com/onlinenewsmagazine/accounts/application/usecase/AnswerAboutAccountUseCase.java:10"
+      ]
+    },
+    {
+      "id": "NEWS-BR-01",
+      "tests": [],
+      "code": []
+    },
+    {
+      "id": "NEWS-BR-02",
+      "tests": [],
+      "code": []
+    },
+    {
+      "id": "NEWS-BR-03",
+      "tests": [],
+      "code": []
+    },
+    {
+      "id": "NEWS-BR-04",
+      "tests": [],
+      "code": []
+    },
+    {
+      "id": "NEWS-BR-05",
+      "tests": [
+        "NEWS-BR-05-E2E-TST-01",
+        "NEWS-BR-05-E2E-TST-02"
+      ],
+      "code": []
+    },
+    {
+      "id": "NEWS-BR-06",
+      "tests": [],
+      "code": []
+    },
+    {
+      "id": "NEWS-BR-07",
+      "tests": [],
+      "code": [
+        "src/main/java/com/onlinenewsmagazine/shared/Role.java:3"
+      ]
+    },
+    {
+      "id": "NEWS-BR-09",
+      "tests": [],
+      "code": []
+    },
+    {
+      "id": "NEWS-BR-11",
+      "tests": [
+        "NEWS-BR-11-E2E-TST-02",
+        "NEWS-BR-11-E2E-TST-03",
+        "NEWS-BR-11-E2E-TST-04",
+        "NEWS-BR-11-E2E-TST-05",
+        "NEWS-BR-11-E2E-TST-06"
+      ],
+      "code": [
+        "src/main/java/com/onlinenewsmagazine/platform/application/error/BlockedAtTheEdgeException.java:6"
+      ]
+    },
+    {
+      "id": "NEWS-BR-12",
+      "tests": [],
+      "code": []
+    },
+    {
+      "id": "NEWS-BR-13",
+      "tests": [
+        "NEWS-BR-13-E2E-TST-01",
+        "NEWS-BR-13-E2E-TST-02"
+      ],
+      "code": [
+        "src/main/java/com/onlinenewsmagazine/accounts/presentation/AccountsController.java:12"
+      ]
+    },
+    {
+      "id": "NEWS-BR-14",
+      "tests": [],
+      "code": []
+    },
+    {
+      "id": "NEWS-BR-15",
+      "tests": [],
+      "code": []
+    },
+    {
+      "id": "NEWS-BR-16",
+      "tests": [],
+      "code": []
+    },
+    {
+      "id": "NEWS-BR-17",
+      "tests": [],
+      "code": []
+    },
+    {
+      "id": "NEWS-BR-18",
+      "tests": [],
+      "code": []
+    },
+    {
+      "id": "NEWS-BR-19",
+      "tests": [],
+      "code": []
+    },
+    {
+      "id": "NEWS-BR-20",
+      "tests": [],
+      "code": []
+    },
+    {
+      "id": "NEWS-BR-21",
+      "tests": [],
+      "code": []
+    },
+    {
+      "id": "NEWS-BR-22",
+      "tests": [],
+      "code": []
+    },
+    {
+      "id": "NEWS-BR-23",
+      "tests": [
+        "NEWS-BR-23-E2E-TST-01",
+        "NEWS-BR-23-E2E-TST-02",
+        "NEWS-BR-23-E2E-TST-03"
+      ],
+      "code": [
+        "src/main/java/com/onlinenewsmagazine/shared/AdministratorLevel.java:3"
+      ]
+    },
+    {
+      "id": "NEWS-FR-01",
+      "tests": [],
+      "code": []
+    },
+    {
+      "id": "NEWS-FR-02",
+      "tests": [],
+      "code": []
+    },
+    {
+      "id": "NEWS-FR-03",
+      "tests": [],
+      "code": []
+    },
+    {
+      "id": "NEWS-FR-04",
+      "tests": [],
+      "code": []
+    },
+    {
+      "id": "NEWS-FR-05",
+      "tests": [],
+      "code": []
+    }
+  ],
+  "orphans": [],
+  "computedAt": "2026-12-30T21:21:17.005Z",
+  "lastRunId": "RUN-065",
+  "uncovered": [
+    "NEWS-BR-01",
+    "NEWS-BR-02",
+    "NEWS-BR-03",
+    "NEWS-BR-04",
+    "NEWS-BR-05",
+    "NEWS-BR-06",
+    "NEWS-BR-07",
+    "NEWS-BR-09",
+    "NEWS-BR-12",
+    "NEWS-BR-14",
+    "NEWS-BR-15",
+    "NEWS-BR-16",
+    "NEWS-BR-17",
+    "NEWS-BR-18",
+    "NEWS-BR-19",
+    "NEWS-BR-20",
+    "NEWS-BR-21",
+    "NEWS-BR-22",
+    "NEWS-FR-01",
+    "NEWS-FR-02",
+    "NEWS-FR-03",
+    "NEWS-FR-04",
+    "NEWS-FR-05"
+  ]
+}

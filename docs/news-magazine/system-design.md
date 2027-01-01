@@ -1,4 +1,4 @@
-> **Status:** draft · **Created:** 2026-12-18 · **Last updated at:** 2026-12-19 · **Last updated by:** yurkenchik
+> **Status:** draft · **Created:** 2026-12-18 · **Last updated at:** 2026-12-30 · **Last updated by:** yurkenchik
 > **Feature:** NEWS · **Fragment:** system-design.
 
 # Online News Magazine — System Design (system scope)
@@ -29,7 +29,7 @@ The Approach column below names, for each module, which of these behaviours it u
 
 **Accounts vs. User profile** (OWNER-STATED 2026-12-18): Accounts carries the **operational** responsibility — the person's roles, the Administrator levels, blocking — and is the module almost every other module depends on; **Subscriptions works with Accounts, not with User profile**. User profile is how a person **shows up** to other people and keeps their **personal settings**. Accounts depends on no module (`NEWS-FR-02`).
 
-**The block screen outlives the token** (OWNER-STATED 2026-12-18, PARK-008): the first time a blocked person is shown the block reason, the browser receives a long-lived **"blocked" mark**. While the mark is there, the magazine shows only the block reason — with or without a token, so a blocked person never turns back into a Visitor once the token expires or they sign out (`NEWS-BR-11`). Clearing the browser's data removes the mark: the accepted limit of NEWS-BTL-03. A block always has a valid reason, so this is not softened.
+**The block screen outlives the token** (OWNER-STATED 2026-12-18, PARK-008): the first time a blocked person is shown the block reason, the browser receives a long-lived **"blocked" mark**. While the mark is there, the magazine shows only the block reason — with or without a token, so a blocked person never turns back into a Visitor once the token expires or they sign out (`NEWS-BR-11`). Clearing the browser's data removes the mark: the accepted limit of NEWS-BTL-03. The mark ends when the blocked account is deleted, 3 months after the block (ACC-DEC-16, OWNER-STATED 2026-12-26). A block always has a valid reason, so this is not softened.
 
 **System Administrators** (OWNER-STATED 2026-12-18, PARK-006): they never come from the app — the first one is created by a **seed script** when an environment is set up; the app refuses to create, change, block or delete any System Administrator (`NEWS-BR-23`). The script's details are left to the build.
 
@@ -40,7 +40,7 @@ The Approach column below names, for each module, which of these behaviours it u
 - **Events, for something that happened that another module must act on:** the owning module raises the event after saving, and the receivers act in their own boundary. Example: an account was created in Accounts, so Accounts raises `accounts.created` and User profile creates that person's profile. Raising an event makes Accounts depend on no module (`NEWS-FR-02`): it does not know who receives it.
 - **A demand is also an event:** a module that needs work outside its boundary asks the module that owns that work, which completes it. Editorial demands a staff alert; **only Notifications sends anything** (C-01). Mixing these responsibilities would erase the domain boundaries.
 
-Deleting an account, which other modules must react to, is a cross-module rule left to the module runs (`BUSINESS_ANALYSIS.md` §6).
+**Deleting an account** (OWNER-STATED 2026-12-26, NEWS-DEC-71): Accounts raises `accounts.deleted` with the account ID only, and answers "deleted" when a module asks about that ID. Each module then does its own part in its own run: User profile erases the profile, Editorial shows "Former author", Engagement shows "deleted user". The details are in [`../accounts/system-design.md`](../accounts/system-design.md).
 
 ## 2. Boundaries, dependencies and features — SD-01, SD-05
 
@@ -48,7 +48,7 @@ Deleting an account, which other modules must react to, is a cross-module rule l
 
 | Boundary | Between | Kind | Handled by | Provenance |
 |----------|---------|------|------------|------------|
-| Client ↔ server | web client ↔ the server | transport · trust | HTTP in local development, HTTPS in every other environment; JSON in and out; every input validated; each request carries an idempotency key where it changes state (§7) and is rate-limited (§7) | OWNER-STATED |
+| Client ↔ server | web client ↔ the server | transport · trust | HTTP in local development, HTTPS in every other environment; JSON in and out; every input validated | OWNER-STATED |
 | Server ↔ relational store | modules holding people data ↔ PostgreSQL | ownership | each module owns its own data; no module reads or writes another module's tables or collections — it asks that module (the DDD boundary rule, `NEWS-FR-01..03`, applied to storage) | OWNER-STATED 2026-12-19 |
 | Server ↔ document store | modules holding content and activity ↔ MongoDB | ownership | each module owns its own data; no module reads or writes another module's tables or collections — it asks that module (the DDD boundary rule, `NEWS-FR-01..03`, applied to storage) | OWNER-STATED 2026-12-19 |
 | Server ↔ file storage | documents such as contracts and certificates ↔ an AWS S3 bucket (LocalStack in local development) | ownership · trust | the bucket is **private**: files are reached only through the server, which checks who may open each one, and nothing is linked publicly; the owning module keeps each file's S3 key, owner, original name and upload time in its own store, written only after the upload succeeded | OWNER-STATED 2026-12-19 |
@@ -62,7 +62,7 @@ Deleting an account, which other modules must react to, is a cross-module rule l
 | AWS S3 (LocalStack locally) | the modules that keep documents (contracts, certificates) | Uploading or opening a document fails with an explicit error; everything else keeps working; no record points to a file that was never stored | OWNER-STATED |
 | Email and push delivery | Notifications | A failed send is retried automatically with growing delays for up to 24 hours; a send that still fails is set aside, never dropped, and raises a CloudWatch alarm (locally, an error in the log); the action that caused it stands (consistency rule, §3) | OWNER-STATED 2026-12-19 |
 
-OWNER-STATED 2026-12-19 — **common rule for an unavailable dependency:** no retries inside a request, no fallback copies, no half-done writes; the requester gets an explicit error and the failure is logged with the request ID. **Every component and external service has its own health check, run every hour** (§7).
+OWNER-STATED 2026-12-19 — **common rule for an unavailable dependency:** no retries inside a request, no fallback copies, no half-done writes; the requester gets an explicit error and the failure is logged. **Every component and external service has its own health check, run every hour** (§7).
 
 **Features** (OWNER-STATED 2026-12-19): one flag per module, one module per flag. **Accounts has no flag** — it is the foundation and cannot be switched off. While a flag is off, the module's data is **retained** untouched and hidden, nothing is deleted, and switching it back on restores everything.
 
@@ -86,6 +86,7 @@ OWNER-STATED 2026-12-19 — **common rule for an unavailable dependency:** no re
 | 3 | any module | Accounts | reads the current data about a person (roles, Administrator level, block, active Editor count) when it needs it | sync (read) | OWNER-STATED |
 | 4 | Editorial | Notifications | demands a staff alert (an Editor's review window missed; no active Editor), which Notifications sends to the Administrators and the Author | async (event) | OWNER-STATED 2026-12-19 (C-01) |
 | 5 | Accounts | User profile | `accounts.created`: an account was created, so User profile creates that person's profile | async (event) | OWNER-STATED 2026-12-19 (C-03) |
+| 6 | Accounts | User profile | `accounts.deleted`: an account was deleted, so User profile erases that person's profile | async (event) | OWNER-STATED 2026-12-26 (NEWS-DEC-71) |
 
 **Editor count drops to 1 or 0** (PARK-001, OWNER-STATED 2026-12-18 — no design beyond the requirements): Editorial reads the active Editor count from Accounts at the moment it decides (submit, approve, a scheduled 48-hour job), so no stored count can go stale; the outcomes are those of `NEWS-BR-03` and `NEWS-BR-22` (lone Editor publishes marked; no Editor: articles wait, Administrator and Author told, clock paused).
 
@@ -93,17 +94,12 @@ The system is **partly event-driven**: some modules learn of changes through in-
 
 **Failure inside a request** (PARK-003, OWNER-STATED 2026-12-18): when one request passes through several modules (A → B → C) and B fails, the chain stops there and **the error is carried to the end of the request**: nothing after B acts as if B had succeeded, and the requester gets B's error as an explicit message (see Errors, §7).
 
-**Consistency rule** (OWNER-STATED 2026-12-19, NEWS-DEC-61 — no trade-offs: the system state stays consistent whatever happens to module A or B):
-- **A passed, B failed (A tells B through an event):**
-  - **Transactional outbox:** A saves its change and the event in its own store **in one transaction**, so an event is never lost after A succeeds and never exists if A failed.
-  - **Reliable delivery:** an in-process dispatcher hands each stored event to its receivers and **retries a failing receiver automatically, with growing delays for up to 24 hours**, so B eventually completes.
-  - **Idempotent receivers:** every event has an ID; a receiver that already handled it does nothing, so retries never duplicate (no second profile, no second email).
-  - **Last resort:** an event still failing after 24 hours is set aside, never dropped, and raises a **CloudWatch alarm** (locally, an error in the log).
-- **A failed, B passed:**
-  - **Through an event:** impossible — B only reacts to an event that exists, and it exists only if A's transaction committed.
-  - **Inside one request (saga with compensation):** every step that changes data across a module boundary has a matching **undo**. When a later step fails, the steps already done are undone in reverse order, then the error is carried to the requester.
+**Consistency rule** (OWNER-STATED 2026-12-30, NEWS-DEC-75, replaces NEWS-DEC-61):
+- **Inside one module:** a change and its history record are saved in one transaction, so nothing is half-saved.
+- **A tells B through an event:** A raises the event inside the server only after its change is saved, so B never reacts to something that did not happen. If B fails, A's change stands and the failure is logged as an error. Nothing is stored or retried, so an event can be lost when B fails or the server stops at that moment. The owner accepts this for the coursework.
+- **Inside one request (saga with compensation):** every step that changes data across a module boundary has a matching **undo**. When a later step fails, the steps already done are undone in reverse order, then the error is carried to the requester.
 
-In one sentence: a change and its announcement are saved together, deliveries are retried until they succeed, receivers ignore repeats, and a cross-module request either completes fully or undoes what it did. How the outbox is stored and how the dispatcher runs is carried forward to Architecture (§8, PARK-014).
+Saved events with retries are on the roadmap.
 
 ## 4. Invariants and their guardians — SD-01
 
@@ -125,7 +121,7 @@ Each invariant has **one guardian**: the module that owns what the rule protects
 | **I-11a** Only published, not taken-down articles are shown to readers | News feed | News feed reads the published state from Editorial for every listing | `NEWS-BR-15` | OWNER-STATED 2026-12-18 (confirmed) |
 | **I-11b** Only published, not taken-down articles are commented on, rated or liked | Engagement | Engagement reads the published state from Editorial before accepting any interaction | `NEWS-BR-16` | OWNER-STATED 2026-12-18 (confirmed) |
 | **I-12** A Reader gets only the notifications they chose | Notifications | Notifications reads each Reader's choices from User profile before sending | `NEWS-BR-19` | OWNER-STATED 2026-12-18 |
-| **I-13** Every person has exactly one profile, whatever their roles | User profile | User profile creates the profile when it receives `accounts.created`; the profile is identified by the account ID, so a repeated event never makes a second one, and delivery is retried until it succeeds (C-03, consistency rule §3) | PARK-011 | OWNER-STATED 2026-12-18 (Q-D14) |
+| **I-13** Every person has exactly one profile, whatever their roles | User profile | User profile creates the profile when it receives `accounts.created`; the profile is identified by the account ID, so a repeated event never makes a second one, and a profile missing because its event was lost is created when it is first needed (ASSUMED ⏳, settled in the User profile run; NEWS-DEC-75) | PARK-011 | OWNER-STATED 2026-12-18 (Q-D14) |
 | **I-14** Only the person changes their own profile and settings (name, picture, favourites, notification choices, light / dark mode, saved articles) | User profile | every change is checked against the requester's identity | `NEWS-BR-18` | OWNER-STATED 2026-12-18 (Q-D14) |
 | **I-15** A person's name and picture have one source: wherever shown (e.g. with a comment) they come from User profile, never copied and edited elsewhere | User profile | other modules read them from User profile when showing them | NEWS-DEC-39 | OWNER-STATED 2026-12-18 (Q-D14) |
 | **I-16** A saved article that was taken down is no longer offered to the Reader as readable | User profile | User profile reads from News feed whether each saved article still exists | `NEWS-BR-18`, `BUSINESS_ANALYSIS.md` §0.5 | OWNER-STATED 2026-12-18 (Q-D14) |
@@ -136,10 +132,12 @@ Each invariant has **one guardian**: the module that owns what the rule protects
 
 | # | Use-case | Effect | Failure semantics if the next step crashes |
 |---|----------|--------|--------------------------------------------|
-| 1 | Publish an article | Save the publication | Nothing published and no event saved (one transaction with the event); the Editor gets the error |
-| 2 | Publish an article | Raise "article published" (saved with the publication, outbox) | The publication stands; a failing receiver (e.g. Notifications) is retried for up to 24 hours, then set aside with a CloudWatch alarm (consistency rule, §3) |
-| 1 | Create an account | Save the account (sign-up, or by an Administrator) | Nothing created and no event saved (one transaction with the event); the requester gets the error |
-| 2 | Create an account | Raise `accounts.created` (saved with the account, outbox) | The account stands; User profile is retried for up to 24 hours, then the event is set aside with a CloudWatch alarm (consistency rule, §3) |
+| 1 | Publish an article | Save the publication | Nothing published and no event raised; the Editor gets the error |
+| 2 | Publish an article | Raise "article published" (after the publication is saved) | The publication stands; the failure is logged as an error and the event is not repeated (consistency rule, §3) |
+| 1 | Create an account | Save the account (sign-up, or by an Administrator) | Nothing created and no event raised; the requester gets the error |
+| 2 | Create an account | Raise `accounts.created` (after the account is saved) | The account stands; the failure is logged as an error and the event is not repeated (consistency rule, §3) |
+| 1 | Delete an account | Erase the account's personal data | Nothing erased and no event raised; the requester gets the error |
+| 2 | Delete an account | Raise `accounts.deleted` (after the deletion is saved) | The deletion stands; the failure is logged as an error and the event is not repeated (consistency rule, §3) |
 
 **Events**
 
@@ -147,9 +145,10 @@ Each invariant has **one guardian**: the module that owns what the rule protects
 |-------|---------|------------------|------------|
 | Article published | article ID, author, section and topics, breaking-news mark, publication time — enough for Notifications to choose the readers who follow it without reading Editorial's data | v1 | OWNER-STATED 2026-12-19 |
 | `accounts.created` | account ID, roles, creation time — the data User profile needs to create the profile | v1 | OWNER-STATED 2026-12-19 (C-03) |
+| `accounts.deleted` | account ID, deletion time — no personal data | v1 | OWNER-STATED 2026-12-26 (NEWS-DEC-71) |
 | Staff alert demanded | the reason (review window missed / no active Editor), article ID, who must be told (the Administrators, the Author), time | v1 | OWNER-STATED 2026-12-19 (C-01) |
 
-**Scheduled actions** (OWNER-STATED): time windows are enforced by **system schedulers** that do an action at a set time — e.g. the Editor's 48-hour review window (`NEWS-BR-22`).
+**Scheduled actions** (OWNER-STATED for Accounts, ACC-DEC-30; proposed for the other modules, NEWS-DEC-76): time windows are enforced by regular tasks that handle whatever is due — e.g. the Editor's 48-hour review window (`NEWS-BR-22`).
 
 ## 6. Seams under test — SD-06
 
@@ -157,7 +156,7 @@ OWNER-STATED 2026-12-19 — written down before any test exists.
 
 | Seam | Between | Real or faked in tests | Why the test sits here |
 |------|---------|------------------------|------------------------|
-| Clock | scheduled jobs (48-hour windows, plan end, digests, idempotency-key expiry) ↔ real time | faked | a test can move time 48 hours instead of waiting |
+| Clock | scheduled jobs (48-hour windows, plan end, digests) ↔ real time | faked | a test can move time 48 hours instead of waiting |
 | File storage | modules keeping documents ↔ S3 | faked, or LocalStack | no real bucket in tests |
 | Outgoing messages | Notifications ↔ email / push delivery | faked | tests see what would be sent without sending it |
 | PostgreSQL, MongoDB | modules ↔ their stores | real, in a throwaway test instance | faking a database hides real errors |
@@ -175,15 +174,13 @@ Nothing is built yet, so "Seen at" is empty for every row.
 | Transport | HTTP locally, HTTPS in every other environment, for client ↔ server | — | OWNER-STATED |
 | Persistence | Two stores by kind of data: **PostgreSQL** for people data (users, accounts, settings), where safety of personal and sensitive data matters more than speed; **MongoDB** for content and activity (articles, reviews, interactions, other actions; reviews confirmed 2026-12-18), where speed matters. **Blocks (bans) live in PostgreSQL** with Accounts: they are sensitive and change rarely, unlike comments | — | OWNER-STATED |
 | Documents | Contracts, certificates and similar files in an **AWS S3 bucket**; **LocalStack** stands in for AWS in local development | — | OWNER-STATED |
-| Idempotency | Every state-changing request carries an `Idempotency-Key` header. The client creates the key **once per request** and reuses it on every retry of that request until it succeeds, so the request stays traceable as one. The server keeps each key with its response for **24 hours** and replays that response to a repeat (e.g. a Reader taps "send comment" again after a freeze: the comment is posted once). The same key with a **different body** is refused while the key is kept | — | OWNER-STATED |
-| Rate limiting | One limit **per client**, shared across every endpoint, in the first version | — | OWNER-STATED |
-| Data contracts | JSON in and out; field names in camelCase on server and client; the status code follows the **outcome**, not the method (e.g. 201 created, 400/422 invalid input, 403 not allowed or blocked, 409 same idempotency key with a different body, 429 rate limit) | — | OWNER-STATED |
+| Data contracts | JSON in and out; field names in camelCase on server and client; the status code follows the **outcome**, not the method (e.g. 201 created, 400/422 invalid input, 403 not allowed or blocked, 409 a conflict such as an email already taken) | — | OWNER-STATED |
 | API addressing | `{baseUrl}/v{N}/{module}/…` — the version first, then the module (e.g. `/v1/accounts/…`, `/v1/subscriptions/…`, `/v1/engagement/…`). Paths name **resources, never verbs**: the HTTP method is the verb (e.g. `PUT /v1/accounts/{accountId}/roles` sets roles; `POST /v1/accounts/{accountId}/blocks` blocks a person, the body carrying the reason; `POST /v1/editorial/articles/{articleId}/approvals` approves) | — | OWNER-STATED |
-| Headers | Plain header names, no `X-` prefix required (e.g. `Idempotency-Key`); `X-Request-Id`, a widely used name, may keep its prefix. **Both are kept and do different jobs:** `X-Request-Id` traces one request through the logs; `Idempotency-Key` deduplicates repeats of a state-changing request | — | OWNER-STATED |
-| Scheduling | Dynamic scheduling is a general facility: the system tracks which action must happen at which time — windows, expiries, TTLs (e.g. a plan's end, a kept idempotency key) — and acts then. Dynamically scheduled jobs act when a time window ends — e.g. when an Editor's 48 hours pass with no approval and no remarks, the miss is recorded and the Administrators are warned, so a sanction can follow (`NEWS-BR-22`; the sanctions themselves are NEWS-Q-17). No data-retention rules (how long data is kept) in the first version | — | OWNER-STATED |
-| Events | Partly event-driven, **inside the one server** through the language's own event mechanism (an in-process event emitter) — no message broker; e.g. a published article triggers notifications to readers who follow its kind; a created account triggers its profile. Modules talk by queries (current state) and events (something happened, or work demanded from another module) — NEWS-DEC-60. Events are saved with the action (outbox), delivered with retries for up to 24 hours to idempotent receivers; cross-module requests use sagas with undo steps (consistency rule, §3, NEWS-DEC-61) | — | OWNER-STATED |
+| Headers | Plain header names, no `X-` prefix required | — | OWNER-STATED |
+| Scheduling | Accounts keeps the due day of a deletion with the blocked account, and a daily task deletes the accounts that are due (ACC-DEC-30). There is no shared scheduler. The other modules decide in their own runs how their time windows are handled (e.g. the Editor's 48 hours, `NEWS-BR-22`; a plan's end, `NEWS-BR-09`), with NEWS-DEC-76 as the starting proposal. No data-retention rules (how long data is kept) in the first version | — | OWNER-STATED 2026-12-30 |
+| Events | Partly event-driven, **inside the one server** through the language's own event mechanism (an in-process event emitter) — no message broker; e.g. a published article triggers notifications to readers who follow its kind; a created account triggers its profile. Modules talk by queries (current state) and events (something happened, or work demanded from another module) — NEWS-DEC-60. Events are raised after the change is saved, without storing or retrying them (consistency rule, §3, NEWS-DEC-75) | — | OWNER-STATED |
 | Errors | Every failure — input validation, external services, and the rest — returns an explicit message the requester's kind of user understands | — | OWNER-STATED |
-| Logging & tracing | Every part of the server is traceable through logs; status changes of records are traceable too; levels INFO, WARNING, ERROR and more, with outputs configured by the infrastructure; no sensitive data in logs; each entry has a short text title plus a JSON body; every entry carries the request ID (`X-Request-Id`). **Readability goal:** in CloudWatch every entry folds and unfolds as one whole JSON object, never cut into separate rows; locally it is printed as pretty JSON | — | OWNER-STATED |
+| Logging & tracing | Ordinary log lines with levels (INFO, WARNING, ERROR); no sensitive data in logs; status changes of records are kept in their own history. JSON entries and a request ID on every entry are on the roadmap (NEWS-DEC-75) | — | OWNER-STATED |
 | Health checks | Every system component and every external service (PostgreSQL, MongoDB, S3) has **its own health check, run every hour**. A failed check raises a **CloudWatch alarm**; locally, where there is no CloudWatch, it is written to the log as an error (Q-D15) | — | OWNER-STATED 2026-12-19 |
 | Scaling | Not designed: out of scope for a one-week build | — | OWNER-STATED |
 
@@ -191,7 +188,7 @@ Nothing is built yet, so "Seen at" is empty for every row.
 
 - **Corrections touching layering, ports, or the model boundary** (DSN-010): the per-request account check and the database distribution, below.
 - **Per-request account check (Q-D10):** every request reads the person's status and roles from Accounts. Architecture decides where this check sits and how it calls Accounts without the presentation layer reaching a database directly (PARK-012).
-- **Outbox and dispatcher (PARK-014):** where each module's outbox is stored (PostgreSQL or MongoDB, with its own data), how the in-process dispatcher reads it and schedules retries, and where set-aside events are kept.
+- **Outbox and dispatcher (PARK-014):** no longer needed (NEWS-DEC-75).
 - **Database distribution (PARK-013):** how PostgreSQL and MongoDB are distributed, and whether Visitors keep reading published articles while PostgreSQL is down.
 
 ## 9. Open points
@@ -201,7 +198,7 @@ Nothing is built yet, so "Seen at" is empty for every row.
 | Q-D1 | An Administrator creating a staff member's account is not in `NEWS-BR-13` (it has the Administrator *appointing* an existing account). Requirement for the Accounts run, or an Escape to Requirements now? | 2026-12-18 | resolved 2026-12-18 — staff accounts are created only by an Administrator (NEWS-DEC-58); required in the Accounts run (PARK-010) |
 | Q-D2 | Blocks are an Accounts concern (`NEWS-BR-11`, a person is an account), yet listed for MongoDB with activity data. Which store holds a block? | 2026-12-18 | resolved 2026-12-18 — PostgreSQL, with Accounts |
 | Q-D3 | Header naming: the `X-` prefix vs. plain names such as `Idempotency-Key` | 2026-12-18 | resolved 2026-12-18 — plain names; `X-Request-Id` may keep its prefix |
-| Q-D4 | "Global" rate limit: one limit per client applied to every endpoint, or one shared limit for all clients? | 2026-12-18 | resolved 2026-12-18 — one limit per client, shared across endpoints |
+| Q-D4 | "Global" rate limit: one limit per client applied to every endpoint, or one shared limit for all clients? | 2026-12-18 | on the roadmap since 2026-12-30 (NEWS-DEC-75); resolved 2026-12-18 — one limit per client, shared across endpoints |
 | Q-D5 | Contracts and certificates: PostgreSQL or a bucket? | 2026-12-18 | resolved 2026-12-18 — AWS S3, LocalStack locally |
 | Q-D7 | Does Accounts also announce changes as events (account created, roles changed, person blocked, account deleted), or do modules only read from Accounts when they need to? | 2026-12-18 | resolved 2026-12-18 — read only; Accounts announces nothing (PARK-004 dropped). **Revised 2026-12-19** (NEWS-DEC-60): queries for current state, events for what happened — Accounts raises `accounts.created` |
 | Q-D8 | With one JWT and no refresh token: is the block and role check read from Accounts on every request (proposed), and how long does a token live? | 2026-12-18 | resolved 2026-12-18 — the token carries identity first, then status and roles; it lives 24 hours |
@@ -213,5 +210,5 @@ Nothing is built yet, so "Seen at" is empty for every row.
 | Q-D14 | User profile invariants I-13..I-16 (§4) were proposed after the owner noted User profile guarded nothing: confirm or correct | 2026-12-18 | resolved 2026-12-18 — all four confirmed |
 | Q-D15 | When an hourly health check fails, who is told (e.g. the Administrators, an alert in CloudWatch) and how? | 2026-12-19 | resolved 2026-12-19 — a CloudWatch alarm; locally, an error in the log |
 | Q-D16 | Validation corrections C-01..C-03 (`pass-component-fit`, `pass-boundary-integrity`, `pass-invariant-safety`) | 2026-12-19 | resolved 2026-12-19 — all accepted; C-03 settled by an `accounts.created` event, revising Q-D7 (NEWS-DEC-60) |
-| Q-D17 | A receiver that fails leaves another module's state behind (e.g. no profile until a manual replay). Accept the gap, add a backstop, or a common pattern? | 2026-12-19 | resolved 2026-12-19 — a common consistency rule: outbox, retries with growing delays for up to 24 hours, idempotent receivers, sagas with undo steps (NEWS-DEC-61) |
+| Q-D17 | A receiver that fails leaves another module's state behind (e.g. no profile until a manual replay). Accept the gap, add a backstop, or a common pattern? | 2026-12-19 | replaced 2026-12-30 by NEWS-DEC-75; first resolved 2026-12-19 — a common consistency rule: outbox, retries with growing delays for up to 24 hours, idempotent receivers, sagas with undo steps (NEWS-DEC-61) |
 | Q-D6 | Events: carried inside the one server, or through a message broker; and what happens when the receiving module is down (PARK-003) | 2026-12-18 | resolved 2026-12-18 — in-process events; receiver failures settled under Q-D11 (PARK-003 closed) |

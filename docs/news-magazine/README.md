@@ -2,10 +2,10 @@
 
 | Field | Value |
 |---|---|
-| **Status** | architecture — 2026-12-20 |
+| **Status** | being built: Accounts done — 2026-12-30 |
 | **Feature code** | `NEWS` |
 | **Owning repo(s)** | `online-news-magazine` (this repo) |
-| **Last updated at** | 2026-12-20 |
+| **Last updated at** | 2027-01-01 |
 
 ## What this capability is
 
@@ -29,9 +29,20 @@ This is the **system-scope** workspace: the module map, shared actors, cross-mod
 | `core-design.md` | The design in one page: TL;DR, why this shape, key concepts, impact |
 | `happy-path.md` | The end-to-end success scenarios of the first usable version, the E2E test skeletons |
 | `ARCHITECTURE.md` | Context map, per-context design inventory, composition root, cross-cutting placement (Architecture room) |
+| `implementation-plan.md` | The order in which the modules are built |
+| `AS-BUILT.md` | How the shared parts behave today |
 
 ## History
 
+- 2027-01-01: `AS-BUILT.md` reconciled with the code; every claim now points at a line.
+- 2026-12-30: `implementation-plan.md` added: the order in which the modules are built.
+- 2026-12-30: Accounts built (`feature/accounts`); `AS-BUILT.md` added for the shared parts.
+- 2026-12-30: `ARCHITECTURE.md` and the `platform` skeleton cut to match (NEWS-DEC-75).
+- 2026-12-30: shared technical parts reduced to basic logging and in-process events, no general scheduler (NEWS-DEC-75, NEWS-DEC-76).
+- 2026-12-27: web pages, database access and the build order of `platform` decided (NEWS-DEC-72..74); `ARCHITECTURE.md` brought in line with Accounts.
+- 2026-12-26: finishing by 2026-12-30 — every module thin, two combined runs after Accounts (NEWS-DEC-70).
+- 2026-12-26: `accounts.deleted` added to the system design (NEWS-DEC-71).
+- 2026-12-26: Accounts workspace opened (`docs/accounts/`, `feature/accounts`); NEWS-BR-13 and UC-02 reworded to creating staff accounts (NEWS-DEC-58), NEWS-BTL-03 accepted, decision index completed to NEWS-DEC-69.
 - 2026-12-20: Architecture room opened (`infra/system-architecture`); per-request check at the edge, schema/collections per module, outbox and dispatcher, status history, a `platform` context for shared mechanisms (NEWS-DEC-62..66; settles PARK-012..014 from `analysis/system-scope`).
 - 2026-12-19: Design gate passed with the owner's design-authorship attestation; core-design.md and happy-path.md added.
 - 2026-12-19: common consistency rule — outbox, retries up to 24 hours, idempotent receivers, sagas with undo steps (NEWS-DEC-61); outbox storage carried forward (PARK-014).
